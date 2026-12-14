@@ -50,6 +50,11 @@ Thang điểm: **Quyền lực (P)** và **Quan tâm (I)** từ 1 (thấp) đế
 
 ## 4. Power/Interest Matrix
 
+![Power/Interest Matrix](images/fig-11-power-interest.svg)
+
+
+<details><summary>Bản chữ (ASCII)</summary>
+
 ```
  Quyền lực
    cao │  KEEP SATISFIED           │  MANAGE CLOSELY
@@ -64,6 +69,8 @@ Thang điểm: **Quyền lực (P)** và **Quan tâm (I)** từ 1 (thấp) đế
        └───────────────────────────┴────────────────────────
           thấp                Mức quan tâm                cao
 ```
+
+</details>
 
 Bản vẽ draw.io: [`stakeholder-matrix.drawio`](stakeholder-matrix.drawio).
 
@@ -87,3 +94,4 @@ Bản vẽ draw.io: [`stakeholder-matrix.drawio`](stakeholder-matrix.drawio).
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 14/12/2026 | Bản đầu: 9 stakeholder, ma trận ban đầu (giả định) |
+| v1.0 | 15/12/2026 | Bổ sung hình ma trận Power/Interest (SVG) — nội dung không đổi |

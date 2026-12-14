@@ -29,6 +29,9 @@
 
 ## 2. Kho
 
+![Các loại tồn kho của một SKU](images/fig-14-inventory-states.svg)
+
+
 | # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
 |---|---|---|---|---|---|
 | K-01 | **FEFO** (First Expired, First Out) | Hết hạn trước, xuất trước | Nguyên tắc chọn lô khi xuất bán: ưu tiên lô có HSD gần nhất **còn hợp lệ**; lô đã hết hạn bị chặn. Khác FIFO (nhập trước xuất trước). | Có lô HSD 03/2027 và lô HSD 06/2027 → bán lô 03/2027 trước | BR-03 |
@@ -53,6 +56,9 @@
 | B-08 | **Return / Exchange** | Đổi / trả hàng | Khách mang hàng đã mua quay lại để đổi hoặc trả trong thời hạn quy định; làm giảm doanh thu thuần và hoa hồng trong kỳ phát sinh. | Đổi áo M sang L trong 7 ngày | BR-05, BR-11 |
 
 ## 4. Ca làm và chấm công
+
+![Ca làm khác ca thu ngân](images/fig-13-shift-vs-cashier-shift.svg)
+
 
 | # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
 |---|---|---|---|---|---|
@@ -106,3 +112,10 @@
 - [x] Định nghĩa khớp DOC-12 v1.1 (đặc biệt: hoa hồng, giờ công, lệch két).
 - [x] Có bảng phân biệt thuật ngữ dễ nhầm.
 - [ ] PO duyệt và cập nhật trạng thái.
+
+## 9. Lịch sử phiên bản
+
+| Phiên bản | Ngày | Nội dung |
+|---|---|---|
+| v1.0 | 14/12/2026 | Bản đầu: 42 thuật ngữ, bảng thuật ngữ dễ nhầm |
+| v1.0 | 15/12/2026 | Bổ sung 2 hình: các loại tồn kho; ca làm ≠ ca thu ngân — nội dung không đổi |

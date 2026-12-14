@@ -107,6 +107,9 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 
 ### 4.3 Chấm công
 
+![BR-10 cách tính giờ công](images/fig-15-worked-hours.svg)
+
+
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
 | BR-09 | Chấm công hợp lệ khi điện thoại nối wifi cửa hàng hoặc ở trong bán kính **100m**; cho phép vào ca sớm tối đa **30 phút**. | ATT-01 | ✅ |
@@ -115,12 +118,18 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 
 ### 4.4 Ca thu ngân
 
+![BR-20 xử lý lệch két](images/fig-16-cash-discrepancy.svg)
+
+
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
 | BR-15 | Mọi chênh lệch tiền khi đóng ca phải ghi lý do; lệch quá **200.000đ** cần Quản lý xác nhận ngay khi đóng ca. Mọi chênh lệch gắn với 1 ca và 1 thu ngân mở ca. | CSH-01 | ✏️ |
 | BR-20 | **Xử lý lệch két:** (1) *Thừa tiền* → ghi vào thu khác của cửa hàng, không trả cho nhân viên. (2) *Thiếu tiền* → **mọi khoản thiếu, không phân biệt số tiền** (không có ngưỡng tự đóng — D-012), đều tạo hồ sơ chênh lệch trạng thái "Chờ xử lý"; Quản lý kiểm tra giao dịch ca và ghi kết luận: *Không xác định được lỗi* / *Lỗi hệ thống hoặc nhầm lẫn đã tìm ra* / *Xác định lỗi của nhân viên*. Chỉ trường hợp cuối mới có thể dẫn tới bồi thường, và phải qua quy trình xử lý bồi thường có biên bản (ngoài phần mềm). Hệ thống **không tự động trừ lương** vì lệch két. (3) Nhân viên có từ **3 lần** lệch trong tháng → cảnh báo Chủ. | CSH-01, PAY-03 | 🆕 (D-010, D-012) |
 
 ### 4.5 Hoa hồng và lương
+
+![Thành phần lương và hoa hồng](images/fig-17-payroll-composition.svg)
+
 
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
@@ -175,3 +184,4 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 |---|---|---|---|
 | v1.0 | 13/12/2026 | 15 BR đầu tiên trong DOC-01 | BA |
 | v1.1 | 14/12/2026 | Giải quyết 6 câu hỏi mở; thêm BR-16 → BR-22; thêm Constraints, Assumptions; BR-20 không có ngưỡng tự đóng (D-012); thưởng chuyên cần mặc định tắt (D-013) | BA soạn · PO duyệt 14/12/2026 |
+| v1.1 | 15/12/2026 | Bổ sung 3 hình minh họa (giờ công BR-10, lệch két BR-20, thành phần lương) — **nội dung quy tắc không đổi** | BA |

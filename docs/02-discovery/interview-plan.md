@@ -65,6 +65,9 @@
 
 ## 5. Kịch bản buổi phỏng vấn (chủ cửa hàng, 60 phút)
 
+![Quy trình và kịch bản phỏng vấn 60 phút](images/fig-12-interview-process.svg)
+
+
 | Phút | Phần | Nội dung |
 |---|---|---|
 | 0–5 | Mở đầu | Cảm ơn; giới thiệu: "Em đang làm dự án học tập về phần mềm quản lý cửa hàng, muốn hiểu cách anh/chị đang làm thực tế. Không có câu trả lời đúng/sai, em không bán gì." Xin phép ghi âm. Cam kết ẩn danh. |
@@ -221,3 +224,4 @@ Dự phòng: không hẹn được trước 16/12 → dời sang Thứ 6–Thứ
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 14/12/2026 | Bản đầu: mục tiêu, kịch bản, 20 câu chủ shop, 10 câu nhân viên, mẫu ghi nhận, cách tổng hợp pain point |
+| v1.0 | 15/12/2026 | Bổ sung hình quy trình phỏng vấn (SVG) — nội dung không đổi |
