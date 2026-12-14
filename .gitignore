@@ -1,0 +1,15 @@
+# IDE
+.idea/workspace.xml
+.idea/shelf/
+database/.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Office temp files
+~$*
+
+# Env
+.env

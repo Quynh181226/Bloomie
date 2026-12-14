@@ -1,0 +1,10 @@
+Dùng Expo chắc k cần android studio hay Xcode đâu
+Cơ bản thì hiểu như vầy:
+Expo SDK: thư viện có sẵn cho camera, thông báo đẩy, vị trí, lưu trữ, xác thực… và không cần tự viết code native.
+Expo Go: app cài trên điện thoại. Quét mã QR là xem ngay app đang code, không cần build.
+Expo Router: điều hướng màn hình theo cấu trúc thư mục, giống Next.js.
+EAS (Expo Application Services), dịch vụ đám mây:
+EAS Build: build file iOS/Android trên cloud, nên build iOS được cả khi không có máy Mac.
+EAS Submit: đẩy app lên App Store / Google Play.
+EAS Update: cập nhật code JS cho người dùng mà không phải nộp lại bản mới lên store (OTA).
+Code 1 lần cho cả 3 được luông: web, IOS, Android /-strong: à đây nhé tôi sẽ code bằng cái này nhé

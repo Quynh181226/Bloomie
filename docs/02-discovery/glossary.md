@@ -1,0 +1,108 @@
+# DOC-10 — Business Glossary (Từ điển thuật ngữ nghiệp vụ)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Mã tài liệu | DOC-10 |
+| Phiên bản | v1.0 |
+| Ngày cập nhật | 14/12/2026 |
+| Trạng thái | Nháp — đã tự review, chờ PO duyệt |
+| Liên quan | DOC-12 Business Rules v1.1, DOC-01 |
+
+**Mục đích:** để BA, Developer, Tester và người dùng hiểu **một** nghĩa cho mỗi khái niệm. Tên tiếng Anh dùng trong code, database, API; tên tiếng Việt dùng trên giao diện và tài liệu nghiệp vụ.
+
+**Quy ước:** ví dụ dùng bối cảnh giả lập LAM Boutique; số liệu là minh họa. Cột "BR" trỏ tới quy tắc liên quan trong DOC-12.
+
+---
+
+## 1. Hàng hóa
+
+| # | Thuật ngữ | Tiếng Việt (trên giao diện) | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| G-01 | **Product** | Sản phẩm | Mặt hàng ở mức chung, chưa phân biệt size/màu/dung tích. Chứa thông tin dùng chung: tên, nhóm hàng, thương hiệu, mô tả. Không bán trực tiếp — bán qua Variant. | "Áo sơ mi lụa Bloom" | BR-01 |
+| G-02 | **Variant** | Biến thể | Một phiên bản cụ thể của sản phẩm theo thuộc tính (size × màu với quần áo; dung tích với mỹ phẩm). Là đơn vị có giá bán, SKU, mã vạch và tồn riêng. | "Áo sơ mi lụa Bloom – Trắng – M"; "Serum C – 30ml" | BR-01, BR-02 |
+| G-03 | **SKU** (Stock Keeping Unit) | Mã hàng | Mã nội bộ duy nhất định danh một biến thể, do cửa hàng đặt theo quy ước. | `SM-BLOOM-TR-M` | BR-01 |
+| G-04 | **Barcode** | Mã vạch | Mã in trên tem/bao bì để máy quét đọc. Mỗi biến thể có ≥ 1 mã vạch; có thể là mã của nhà sản xuất (EAN-13) hoặc mã cửa hàng tự in. | `8936012345678` | BR-01 |
+| G-05 | **Batch / Lot** | Lô hàng | Nhóm đơn vị cùng một biến thể mỹ phẩm, cùng số lô và hạn sử dụng, nhập cùng nhau. Tồn mỹ phẩm được theo dõi tới mức lô. | Lô `L2401` – Serum C 30ml – 40 chai | BR-02, BR-03 |
+| G-06 | **Expiry Date** | Hạn sử dụng (HSD) | Ngày cuối cùng sản phẩm được phép bán/sử dụng, ghi trên bao bì, nhập theo lô. Sau ngày này lô **không được bán**. | Lô `L2401` HSD 31/03/2027 | BR-02, BR-03, BR-04 |
+| G-07 | **Near-expiry Batch** | Lô cận hạn | Lô có số ngày còn lại tới HSD nhỏ hơn ngưỡng cảnh báo (mặc định 60 ngày). | Ngày 01/02/2027, lô HSD 31/03/2027 còn 58 ngày → cận hạn | BR-04 |
+| G-08 | **Tester** | Hàng dùng thử | Đơn vị mỹ phẩm mở ra cho khách thử, **không bán**, nằm ở vị trí tồn "Tester" riêng, được ghi chi phí theo giá vốn khi chuyển. | 1 chai Serum C 30ml chuyển sang tester ngày 14/12 | BR-21 |
+
+## 2. Kho
+
+| # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| K-01 | **FEFO** (First Expired, First Out) | Hết hạn trước, xuất trước | Nguyên tắc chọn lô khi xuất bán: ưu tiên lô có HSD gần nhất **còn hợp lệ**; lô đã hết hạn bị chặn. Khác FIFO (nhập trước xuất trước). | Có lô HSD 03/2027 và lô HSD 06/2027 → bán lô 03/2027 trước | BR-03 |
+| K-02 | **Actual Stock / On-hand** | Tồn thực | Số lượng hàng đang thực sự có trong kho (hàng bán, không gồm tester). | Kho đếm được 10 áo Trắng M | BR-06 |
+| K-03 | **Reserved Stock** | Tồn đang giữ | Số lượng đã cam kết cho đơn online chưa giao đi (trạng thái Mới/Đóng gói). Vẫn nằm trong kho nhưng không được bán cho người khác. | 2 áo Trắng M đang giữ cho 2 đơn Facebook | BR-06 |
+| K-04 | **Available Stock** | Tồn khả dụng | Số lượng còn bán được = **Tồn thực − Tồn đang giữ**. POS chỉ cho bán tối đa con số này. | 10 − 2 = 8 áo có thể bán tại quầy | BR-06 |
+| K-05 | **Average Cost** | Giá vốn bình quân | Giá vốn một đơn vị tính theo bình quân gia quyền, cập nhật mỗi khi nhập hàng: (tồn cũ × giá vốn cũ + SL nhập × giá nhập) ÷ (tồn cũ + SL nhập). Dùng tính lợi nhuận gộp và chi phí tester. | Tồn 10 × 200.000đ, nhập 10 × 220.000đ → 210.000đ | BR-21 |
+| K-06 | **Stock Receipt** | Phiếu nhập kho | Chứng từ ghi nhận hàng nhập từ nhà cung cấp: hàng, số lượng, giá nhập, (lô, HSD với mỹ phẩm). Chỉ khi **xác nhận** mới tăng tồn và cập nhật giá vốn. | PN-0012: 20 Serum C, lô L2401, HSD 31/03/2027 | BR-02 |
+| K-07 | **Stock Adjustment** | Điều chỉnh tồn | Chứng từ thay đổi tồn không do mua/bán (kiểm kê lệch, xuất hủy, chuyển sang tester), bắt buộc có lý do và người tạo. | Kiểm kê thiếu 1 son → điều chỉnh −1, lý do "mất" | BR-21 |
+
+## 3. Bán hàng
+
+| # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| B-01 | **POS** (Point of Sale) | Bán tại quầy / Máy bán hàng | Màn hình và thiết bị thu ngân dùng để bán trực tiếp: quét hàng, giảm giá, thanh toán, in hóa đơn. Chỉ dùng được khi có Ca thu ngân đang mở. | Máy POS-01 tại quầy chính | BR-07 |
+| B-02 | **Sales Order (POS Order)** | Đơn bán tại quầy | Đơn bán hàng tạo trên POS, thanh toán ngay, gắn với 1 ca thu ngân và 1 nhân viên tư vấn. | HD-000231, 2 món, 850.000đ | BR-07, BR-11 |
+| B-03 | **Online Order** | Đơn online | Đơn từ Facebook/Zalo do nhân viên nhập tay; có địa chỉ giao, phí ship, kênh nguồn; đi qua các trạng thái Mới → Đóng gói → Đang giao → Hoàn thành / Hoàn hàng / Hủy. Tạo đơn thì **giữ tồn**. | DH-0088, kênh Facebook, COD | BR-06, BR-16 |
+| B-04 | **COD** (Cash on Delivery) | Thu hộ / Giao hàng thu tiền | Hình thức thanh toán khi khách trả tiền cho đơn vị vận chuyển lúc nhận hàng; đơn vị vận chuyển chuyển lại tiền cho shop sau. | Đơn 450.000đ COD, shipper thu hộ | — |
+| B-05 | **Discount** | Giảm giá | Số tiền giảm trên một dòng hàng hoặc cả đơn, theo % hoặc số tiền cố định. Vượt ngưỡng (mặc định 10% giá trị đơn) cần Quản lý nhập PIN. | Giảm 15% đơn 1.000.000đ → cần PIN | BR-08 |
+| B-06 | **Net Revenue** | Doanh thu thuần | Doanh thu sau khi trừ giảm giá và hàng bị trả; **không** gồm phí ship. Là cơ sở tính hoa hồng. | Đơn 1.000.000đ, giảm 100.000đ, ship 30.000đ → 900.000đ | BR-11, BR-16 |
+| B-07 | **Sales Consultant** | Nhân viên tư vấn | Nhân viên được ghi nhận là người bán của một đơn tại quầy (mặc định thu ngân đang đăng nhập); hưởng hoa hồng của đơn. Với đơn online gọi là *nhân viên chốt đơn*. | Vy tư vấn, Huy đứng máy → hoa hồng cho Vy | BR-11, BR-16 |
+| B-08 | **Return / Exchange** | Đổi / trả hàng | Khách mang hàng đã mua quay lại để đổi hoặc trả trong thời hạn quy định; làm giảm doanh thu thuần và hoa hồng trong kỳ phát sinh. | Đổi áo M sang L trong 7 ngày | BR-05, BR-11 |
+
+## 4. Ca làm và chấm công
+
+| # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| C-01 | **Shift (Shift Template)** | Ca làm / Ca mẫu | Khung giờ làm việc được định nghĩa sẵn, có giờ bắt đầu, giờ kết thúc và định mức số người. | Ca Sáng 8:30–15:00, cần 3 người | — |
+| C-02 | **Shift Schedule** | Lịch ca / Xếp ca | Bảng phân công nhân viên × ngày × ca cho một tuần, do Quản lý lập và **công bố**; chỉ lịch đã công bố mới dùng để chấm công. | Tuần 21–27/12: Vy làm Sáng T2, T4, T6 | — |
+| C-03 | **Check-in** | Vào ca | Thao tác chấm công đầu ca trên app; hợp lệ khi nối wifi cửa hàng hoặc ở trong bán kính 100m, kèm ảnh selfie; sớm tối đa 30 phút. | Vy vào ca 8:27 | BR-09 |
+| C-04 | **Check-out** | Ra ca | Thao tác chấm công cuối ca, cùng điều kiện như vào ca. Quên ra ca → gửi yêu cầu chỉnh công. | Vy ra ca 15:02 | BR-09 |
+| C-05 | **Late Arrival** | Đi muộn | Vào ca trễ hơn giờ bắt đầu ca quá số phút ân hạn (mặc định 5). Được ghi nhận số phút và số lần; **không** phát sinh tiền phạt. | Ca 8:30, vào 8:42 → muộn 12 phút | BR-10, BR-18 |
+| C-06 | **Worked Hours** | Giờ công | Thời gian làm việc được tính lương trong ca = từ max(giờ bắt đầu ca, giờ vào) đến min(giờ kết thúc ca, giờ ra), tính theo phút; vào trong ân hạn tính từ giờ bắt đầu ca. | Ca 8:30–15:00, vào 8:42 → 6 giờ 18 phút | BR-10 |
+| C-07 | **Attendance Adjustment Request** | Yêu cầu chỉnh công | Đề nghị của nhân viên sửa dữ liệu chấm công (quên chấm, chấm sai), có lý do, chờ Quản lý duyệt. | "Quên ra ca 21/12, thực tế ra 22:00" | — |
+| C-08 | **Timesheet** | Bảng công | Tổng hợp theo nhân viên × ngày trong tháng: ca được xếp, giờ vào/ra, giờ công, phút muộn/về sớm, nghỉ. | Bảng công tháng 12 của Vy: 96 giờ | BR-10 |
+| C-09 | **Timesheet Closing** | Chốt công | Thao tác Quản lý khóa bảng công tháng sau khi xử lý hết yêu cầu chỉnh công và đơn nghỉ; là điều kiện để tính lương. | Chốt công tháng 12 ngày 01/01 | BR-14 |
+
+## 5. Thu ngân
+
+| # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| T-01 | **Cashier Shift** | Ca thu ngân | Phiên làm việc của một thu ngân trên một máy POS, từ lúc **mở ca** (nhập tiền đầu ca) đến lúc **đóng ca** (đếm tiền theo mệnh giá). Mọi giao dịch tiền trong phiên gắn với ca này. Khác *Ca làm* (C-01): một ca làm có thể có nhiều ca thu ngân nếu đổi người đứng két. | CT-1221-01, Vy, mở 8:35 với 2.000.000đ | BR-07, BR-15 |
+| T-02 | **Expected Cash** | Tiền dự kiến | Số tiền mặt hệ thống tính phải có trong két khi đóng ca = tiền đầu ca + thu tiền mặt − chi tiền mặt. | 2.000.000 + 5.300.000 − 100.000 = 7.200.000đ | BR-15 |
+| T-03 | **Cash Discrepancy** | Chênh lệch tiền két | Hiệu số giữa tiền đếm thực tế và tiền dự kiến khi đóng ca. Âm = thiếu, dương = thừa. Bắt buộc ghi lý do; > 200.000đ cần Quản lý xác nhận; **không** tự động trừ lương. | Đếm 7.150.000đ → lệch −50.000đ | BR-15, BR-20 |
+
+## 6. Tiền lương
+
+| # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
+|---|---|---|---|---|---|
+| L-01 | **Salary Policy** | Chính sách lương | Cấu hình cách tính lương cho một nhóm nhân viên: hình thức (giờ/ngày/tháng), đơn giá, phụ cấp, % hoa hồng theo nhóm hàng, thưởng chuyên cần, hệ số đặc biệt. | Part-time: 25.000đ/giờ, HH thời trang 2%, mỹ phẩm 3% | BR-11, BR-17, BR-19 |
+| L-02 | **Commission** | Hoa hồng | Khoản thu nhập theo doanh số = doanh thu thuần của đơn do nhân viên tư vấn/chốt × % theo nhóm hàng. Đơn online chỉ tính khi Hoàn thành. | Đơn mỹ phẩm 900.000đ × 3% = 27.000đ | BR-11, BR-16 |
+| L-03 | **Attendance Bonus** | Thưởng chuyên cần | Khoản thưởng cố định cộng thêm khi trong tháng không đi muộn/về sớm vượt ân hạn và không nghỉ không phép. Không đủ điều kiện thì không nhận, không bị trừ. Mặc định **tắt (0đ)**; Chủ bật trong chính sách lương. | Chủ bật mức 300.000đ → Vy không đi muộn tháng 12 được +300.000đ (ví dụ minh họa) | BR-19 |
+| L-04 | **Salary Advance** | Tạm ứng | Khoản tiền nhân viên nhận trước trong tháng, trừ lại khi tính lương; tối đa 50% lương theo công đã làm tới ngày ứng. | Ngày 15 đã làm 3.000.000đ công → ứng tối đa 1.500.000đ | BR-13 |
+| L-05 | **Deduction** | Khấu trừ | Khoản trừ hợp lệ trên bảng lương: tạm ứng, hoặc bồi thường thiệt hại có biên bản (≤ 30% lương thực trả tháng). Không có khoản "phạt". | Trừ tạm ứng 1.500.000đ | BR-12, BR-22 |
+| L-06 | **Payroll** | Bảng lương | Bảng tính lương của toàn bộ nhân viên cho một kỳ (tháng), lấy dữ liệu từ bảng công đã chốt, doanh số, tạm ứng. Trạng thái: Nháp → Chờ duyệt → Đã duyệt & khóa → Đã trả. Đã khóa thì không sửa. | Bảng lương tháng 12/2026 | BR-12, BR-14 |
+| L-07 | **Payslip** | Phiếu lương | Chi tiết lương của **một** nhân viên trong kỳ, xem trên app; nhân viên bấm xác nhận hoặc gửi phản hồi sai sót. | Phiếu lương 12/2026 của Vy: thực nhận 4.850.000đ | BR-12 |
+
+---
+
+## 7. Thuật ngữ dễ nhầm
+
+| Cặp | Phân biệt |
+|---|---|
+| Ca làm (Shift) vs Ca thu ngân (Cashier Shift) | Ca làm là lịch làm việc của **người**; ca thu ngân là phiên giữ **tiền** trên một máy POS. |
+| Tồn thực vs Tồn khả dụng | Tồn thực là hàng đang có trong kho; tồn khả dụng là phần còn bán được sau khi trừ hàng giữ cho đơn online. |
+| FEFO vs FIFO | FEFO ưu tiên theo **hạn sử dụng**; FIFO ưu tiên theo **ngày nhập**. Bloomie dùng FEFO cho mỹ phẩm. |
+| Product vs Variant vs SKU | Product là mặt hàng chung; Variant là phiên bản cụ thể; SKU là mã của Variant. |
+| Doanh thu vs Doanh thu thuần | Doanh thu thuần đã trừ giảm giá và hàng trả, không gồm phí ship. |
+| Khấu trừ vs Phạt | Bloomie chỉ có khấu trừ hợp lệ (tạm ứng, bồi thường có biên bản); không có phạt tiền (Điều 127 BLLĐ 2019). |
+
+## 8. Tự review (checklist trước khi PO duyệt)
+
+- [x] Đủ 30 thuật ngữ theo danh sách Day 01 (+ 12 thuật ngữ bổ sung: Near-expiry Batch, Tester, Stock Adjustment, Sales Consultant, Return/Exchange, Late Arrival, Worked Hours, Attendance Adjustment Request, Expected Cash, Salary Policy, Attendance Bonus, Deduction).
+- [x] Mỗi thuật ngữ có tiếng Việt, định nghĩa, ví dụ.
+- [x] Định nghĩa khớp DOC-12 v1.1 (đặc biệt: hoa hồng, giờ công, lệch két).
+- [x] Có bảng phân biệt thuật ngữ dễ nhầm.
+- [ ] PO duyệt và cập nhật trạng thái.

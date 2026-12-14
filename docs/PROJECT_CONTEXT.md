@@ -1,0 +1,92 @@
+# PROJECT CONTEXT — Bloomie
+
+> Phiên bản 1.0 · Cập nhật 14/12/2026 · Trạng thái: Đang áp dụng
+> **Dán file này vào đầu mỗi phiên làm việc với GPT / Claude / Codex.**
+
+## 1. Sản phẩm
+
+**Bloomie** — phần mềm quản lý trọn gói cho cửa hàng bán lẻ **thời trang (quần áo, phụ kiện) + mỹ phẩm/chăm sóc da**: bán tại quầy và online, kho, nhân viên, ca làm, chấm công, lương, công việc hằng ngày trên cùng một dữ liệu.
+
+- **Nền tảng:** Web (quản lý + POS tại quầy) · App điện thoại riêng cho nhân viên.
+- **Quy mô:** dữ liệu thiết kế sẵn đa chi nhánh; giao diện bản đầu cho 1 cửa hàng.
+- **Điểm khác biệt:** *Ca làm là trục nối các phân hệ* — chấm công → ca thu ngân → bán hàng ghi doanh số theo người → đóng ca đối chiếu tiền → bảng công + doanh số → bảng lương có hoa hồng.
+
+## 2. Mục đích dự án
+
+Dự án portfolio cho vị trí **Business Analyst** (trọng tâm), làm như sản phẩm thật; có thêm góc nhìn SA, Developer, QA, DA, DevOps. Một người thực hiện, có hỗ trợ của AI.
+
+## 3. Bối cảnh giả lập (dùng xuyên suốt tài liệu)
+
+| Hạng mục | Giá trị (giả định) |
+|---|---|
+| Thương hiệu | LAM Boutique, 1 cửa hàng tại TP.HCM, dự kiến thêm 2 chi nhánh trong 2 năm |
+| Nhân sự | 12 người: 1 chủ, 1 quản lý, 8 bán hàng/thu ngân, 2 kho |
+| Hàng hóa | ~600 mã hàng |
+| Kênh | 40% doanh thu từ Facebook/Zalo |
+| Ca mẫu | Sáng 8:30–15:00 · Chiều 15:00–22:00 · Full 9:00–21:00 |
+
+## 4. Vấn đề hiện tại (As-is — giả định, chưa phỏng vấn xác nhận)
+
+1. Đơn Facebook/Zalo ghi tay hoặc Excel → sót đơn, không trừ tồn → bán trùng hàng hết.
+2. Mỹ phẩm hết hạn nằm trong kho đến khi kiểm kê mới biết.
+3. Xếp ca qua nhóm Zalo, chấm công bằng sổ → cuối tháng mất 1–2 ngày tính công, hoa hồng, lương; hay sai, gây tranh cãi.
+4. Tiền két cuối ca lệch nhưng không truy được ca nào, ai phụ trách.
+
+## 5. Mục tiêu đo được (sau 3 tháng dùng)
+
+| Mục tiêu | Chỉ số |
+|---|---|
+| Giảm thời gian tính lương | Từ 1–2 ngày xuống < 1 giờ/tháng |
+| Không bán vượt tồn | 0 đơn bán hàng đã hết |
+| Giảm hàng hết hạn | 100% lô mỹ phẩm cận hạn được cảnh báo trước 60 ngày |
+| Kiểm soát tiền | Mọi chênh lệch két gắn với 1 ca và 1 thu ngân |
+| Tốc độ bán | 1 đơn tại quầy hoàn tất < 60 giây |
+
+## 6. Người dùng (4 vai trò đăng nhập)
+
+| Vai trò | Persona giả định | Việc chính |
+|---|---|---|
+| Chủ cửa hàng (Owner) | Chị Lan, 34 | Xem doanh thu/lợi nhuận, cài giá, chính sách lương, duyệt bảng lương |
+| Quản lý (Manager) | Anh Huy, 28 | Xếp ca, duyệt đơn từ, giao việc, nhập hàng, kiểm kho, chốt công |
+| Thu ngân/Bán hàng (Staff) | Bạn Vy, 21, part-time | Chấm công, mở/đóng ca thu ngân, bán hàng, tạo đơn online, checklist |
+| Nhân viên kho (Warehouse) | Anh Tân, 30 | Nhận hàng, nhập kho theo lô, đóng gói đơn online, kiểm kê |
+
+Bên liên quan gián tiếp: khách hàng, nhà cung cấp, đơn vị vận chuyển. Một người có thể có nhiều vai trò.
+
+## 7. Phạm vi
+
+**Trong phạm vi (bản đầu):** 34 chức năng Must — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhập kho, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
+
+**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI (chỉ ở Mức 3); livestream.
+
+## 8. Công nghệ đề xuất (chốt bằng ADR, Tuần 4)
+
+React + TS + Vite + Ant Design · React Native Expo · Java 21 + Spring Boot 3 (modular monolith) · PostgreSQL · Docker Compose · GitHub Actions · Nginx.
+
+## 9. Mốc chính
+
+| Gate | Hạn | Điều kiện |
+|---|---|---|
+| Gate 1 — Tài liệu & thiết kế | 10/01/2027 | Bộ BA + SA + prototype qua review, không còn lỗi Critical |
+| Gate 2 — Mức 1 | 07/03/2027 | Luồng xương sống chạy end-to-end trên bản deploy, có video |
+| Gate 3 — Mức 2 | 21/03/2027 | Đủ 34 chức năng Must, UAT ≥ 90% |
+| Gate 4 — v1.0 | 04/04/2027 | Portfolio hoàn chỉnh |
+
+## 10. Nguyên tắc làm việc
+
+1. Không code khi chưa hiểu nghiệp vụ và chưa có Acceptance Criteria.
+2. **AI không tự quyết business rule** — PO (chủ dự án) là người chốt.
+3. Mỗi việc: 1 AI làm chính, 1 AI phản biện, PO duyệt cuối.
+4. Phân biệt rõ **dữ kiện / giả định / quyết định**. Không trình bày dữ liệu giả lập như dữ liệu thật.
+5. Chính sách lương, kỷ luật, bồi thường phải phù hợp Bộ luật Lao động 2019 — **không phạt tiền, không tự động trừ lương** (xem DOC-12).
+
+## 11. Tài liệu tham chiếu
+
+| Tài liệu | Vị trí |
+|---|---|
+| Master Plan | `docs/00-initiation/master-plan.md` (bản làm việc) · bản gốc: `docs/_legacy-do-not-touch/Bloomie - Master Plan.md` |
+| DOC-01 Phân tích nghiệp vụ giai đoạn 0–2 | `docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx` · Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
+| Phân tích MISA AMIS + prompt Stitch | `docs/_legacy-do-not-touch/Phân tích 4 phân hệ MISA AMIS và bộ prompt Stitch.docx` · Claude Doc: https://claude.ai/artifact/D82yV3VPcMrCyJKRsxmSDW |
+| Business Rules v1.1 | `docs/03-analysis/business-rules.md` |
+| Glossary | `docs/02-discovery/glossary.md` |
+| Kế hoạch Excel | `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |
