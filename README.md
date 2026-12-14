@@ -3,6 +3,8 @@
 > Phần mềm quản lý **bán hàng · kho · ca làm · chấm công · lương · công việc** cho cửa hàng **thời trang + mỹ phẩm** quy mô nhỏ (1–3 cửa hàng, 5–30 nhân viên).
 > Web quản lý + máy bán hàng tại quầy (POS) + app điện thoại cho nhân viên.
 
+![Tổng quan Bloomie](docs/00-initiation/images/fig-00-project-overview.svg)
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Trạng thái | Phase 1–2 — Research & Business Discovery (Tuần 1) |
@@ -37,9 +39,9 @@ Vào ca (chấm công) → Mở ca thu ngân → Bán hàng (doanh số ghi theo
 | Thu ngân / Nhân viên bán hàng (Staff) | Web (POS), app |
 | Nhân viên kho (Warehouse) | Web, app |
 
-## Công nghệ (đề xuất — chốt bằng ADR ở Tuần 4)
+## Công nghệ (đã chốt hướng: D-022 → D-024; chi tiết chốt bằng ADR ở Tuần 4)
 
-React + TypeScript + Ant Design (web) · React Native Expo (app) · Java 21 + Spring Boot 3 modular monolith · PostgreSQL · Docker · GitHub Actions.
+Expo — React Native + TypeScript, một codebase cho web, iOS, Android · Java 21 + Spring Boot 3 microservices · PostgreSQL · Giao diện: Google Stitch → Figma · Docker · GitHub Actions.
 
 ## Cấu trúc repository
 
@@ -74,7 +76,10 @@ Các thư mục code (`frontend/`, `backend/`, `database/`, …) hiện chỉ l�
 | Mã | Tài liệu | Trạng thái |
 |---|---|---|
 | DOC-01 | [Phân tích nghiệp vụ giai đoạn 0–2](<docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx>) | Đã chốt v1 |
+| DOC-02 | [Competitor Analysis](docs/01-research/competitors.md) + [Feature Matrix](docs/01-research/feature-matrix.xlsx) | Nháp |
+| DOC-03 | [Gap Analysis & Value Proposition](docs/01-research/gap-analysis.md) | Nháp |
 | DOC-04 | [Stakeholder Register](docs/02-discovery/stakeholders.md) + [Power/Interest Matrix](docs/02-discovery/stakeholder-matrix.drawio) | Nháp |
+| DOC-05 | [User Personas](docs/02-discovery/personas.md) | Nháp |
 | DOC-06 | [Interview Plan & Questionnaire](docs/02-discovery/interview-plan.md) | Nháp |
 | DOC-10 | [Business Glossary](docs/02-discovery/glossary.md) | Nháp |
 | DOC-12 | [Business Rules v1.1](docs/03-analysis/business-rules.md) | Chờ PO duyệt |

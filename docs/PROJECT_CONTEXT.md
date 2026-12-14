@@ -55,13 +55,13 @@ Bên liên quan gián tiếp: khách hàng, nhà cung cấp, đơn vị vận ch
 
 ## 7. Phạm vi
 
-**Trong phạm vi (bản đầu):** 34 chức năng Must — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhập kho, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
+**Trong phạm vi (bản đầu):** 35 chức năng Must — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhập kho, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
 
 **Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI (chỉ ở Mức 3); livestream.
 
-## 8. Công nghệ đề xuất (chốt bằng ADR, Tuần 4)
+## 8. Công nghệ (hướng đã chốt D-022 → D-024; chi tiết chốt bằng ADR, Tuần 4)
 
-React + TS + Vite + Ant Design · React Native Expo · Java 21 + Spring Boot 3 (modular monolith) · PostgreSQL · Docker Compose · GitHub Actions · Nginx.
+Expo (React Native + TS) cho web + iOS + Android (D-023) · Java 21 + Spring Boot 3 **microservices** (D-022) · PostgreSQL · UI: Stitch → Figma (D-024) · Docker Compose · GitHub Actions · Nginx.
 
 ## 9. Mốc chính
 
@@ -69,7 +69,7 @@ React + TS + Vite + Ant Design · React Native Expo · Java 21 + Spring Boot 3 (
 |---|---|---|
 | Gate 1 — Tài liệu & thiết kế | 10/01/2027 | Bộ BA + SA + prototype qua review, không còn lỗi Critical |
 | Gate 2 — Mức 1 | 07/03/2027 | Luồng xương sống chạy end-to-end trên bản deploy, có video |
-| Gate 3 — Mức 2 | 21/03/2027 | Đủ 34 chức năng Must, UAT ≥ 90% |
+| Gate 3 — Mức 2 | 21/03/2027 | Đủ 35 chức năng Must, UAT ≥ 90% |
 | Gate 4 — v1.0 | 04/04/2027 | Portfolio hoàn chỉnh |
 
 ## 10. Nguyên tắc làm việc

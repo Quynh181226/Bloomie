@@ -9,8 +9,55 @@
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
 | Gate kế tiếp | Gate 1 — 10/01/2027 |
-| Tài liệu xong / đang làm | DOC-01 ✅ · DOC-12 v1.1 ✅ · DOC-04, 06, 10 🟨 (nháp) |
+| Tài liệu xong / đang làm | DOC-01 ✅ · DOC-12 v1.1 ✅ · DOC-02, 03, 04, 05, 06, 10 🟨 (nháp) |
 | Phỏng vấn | 0 / 1–2 (chưa liên hệ) |
+
+---
+
+## Day 02 — Thứ 3, 15/12/2026 · Persona & Competitor Research
+
+### Đã làm
+
+| Nhóm | Kết quả | Đầu ra |
+|---|---|---|
+| 01. Kiểm tra đầu vào | Đối chiếu nháp GPT với DOC-12 v1.1, D-006 → D-015; tạo bản Markdown của Vision & Scope | `00-initiation/vision-and-scope.md` |
+| 02. Persona | 4 persona đủ 17 trường + JTBD + empathy map; 24 pain point giả thuyết (PPH); ma trận persona × phân hệ; 10 giả định PA | DOC-05 `02-discovery/personas.md`, `validation-questions.md` |
+| 03. Competitor Research | 5 hệ thống × 7 góc nhìn; đọc lại 12 trang công khai + khảo sát MISA của PO → 13 nguồn EV | DOC-02 `01-research/competitors.md`, `evidence/` |
+| 04. Feature Matrix | 40 tiêu chí × 5 đối thủ, 6 sheet; 25/40 tiêu chí có ít nhất 1 nguồn nói rõ; 0 ô ✗ | DOC-02 `01-research/feature-matrix.xlsx` |
+| 05. Gap & Value | 12 Business Gap, Market Gap theo nguồn, root cause, 3 VP, định vị, canvas, 5 KPI, feasibility 6 mặt, 10 vấn đề kỹ thuật, 6 rủi ro mới (R10 → R15) | DOC-03 `01-research/gap-analysis.md` |
+| Review | 0 Critical (2 Critical trong nháp GPT đã sửa), 4 Major, 4 Minor | `01-research/review-day02.md` |
+| Hình minh họa | 10 hình SVG tự vẽ theo màu design system: persona, ma trận persona × phân hệ, heatmap Feature Matrix, bản đồ định vị, luồng lấy ca làm trục, AS-IS → TO-BE, nguyên nhân gốc, VPC, FEFO, ma trận rủi ro | `02-discovery/images/`, `01-research/images/` |
+| Bổ sung Day 01 (v1.1) | 8 hình: tổng quan dự án (README), Power/Interest, quy trình phỏng vấn, ca làm ≠ ca thu ngân, các loại tồn kho, giờ công BR-10, lệch két BR-20, thành phần lương — nội dung tài liệu không đổi | `00-initiation/images/`, `02-discovery/images/fig-11 → 14`, `03-analysis/images/` |
+| Công nghệ | D-022 microservices, D-023 Expo (web + iOS + Android), D-024 Stitch → Figma; thêm rủi ro R16 | `master-plan.md` 5.3, `PROJECT_CONTEXT.md`, `README.md` |
+| Quản trị | D-016 → D-024 (PO duyệt 15/12); Document Register; HANDOFF | `DECISION_LOG.md`, `master-plan.md`, `HANDOFF.md` |
+
+### Phát hiện chính
+
+- KiotViet đã công bố xếp ca, tính lương từ công, hoa hồng theo doanh số; Sapo có FEFO tự động; Haravan có ca bán hàng → các chức năng riêng lẻ của Bloomie **không mới**.
+- Khác biệt khả dĩ: luồng nối *ca làm → ca thu ngân → doanh số theo người → lương* và một số chức năng chưa thấy nguồn (duyệt giảm giá, giữ tồn online, checklist theo ca) — **chưa kết luận**.
+
+### Chưa xong / cần PO làm
+
+- [x] Duyệt D-016 → D-019 — PO duyệt 15/12/2026.
+- [x] Owner dùng web + app → D-020: RPT-04 lên Must, MVP 35 Must.
+- [x] Không dùng thử đối thủ (D-021); F-05, F-06 kiểm chứng qua phỏng vấn.
+- [ ] (Tùy chọn) Đọc thêm tài liệu công khai cho 15 tiêu chí chưa có nguồn; chụp ảnh trang công khai vào `evidence/`.
+- [ ] Hẹn phỏng vấn (treo từ Day 01).
+- [ ] Cập nhật file Excel kế hoạch (Day 01 + Day 02).
+
+### Chuẩn bị môi trường code (khi tới Tuần 5 — không làm bây giờ)
+
+- [ ] **Expo MCP:** đã có trong cấu hình nhưng **chưa đăng nhập** → khi cần, chạy `/mcp` trong Claude Code để xác thực.
+- [ ] **Stitch MCP:** đã kết nối, dùng được ngay ở Tuần 4 (sinh màn hình → xuất Figma).
+- [ ] Figma: cài Figma MCP (Dev Mode) nếu muốn AI đọc thiết kế khi code.
+- [ ] API key (Expo/EAS token, Stitch, LLM…): để trong `.env` hoặc cấu hình MCP của máy, **không commit**.
+- [ ] Tạo `CLAUDE.md` / `AGENTS.md` ở gốc repo trỏ tới tài liệu chính thức Expo (docs.expo.dev, Expo Router, EAS) và quy ước Stitch → Figma, để agent code đọc sẵn.
+
+### Day 03 — Thứ 4, 16/12/2026
+
+1. Phỏng vấn chủ shop #1 nếu hẹn được → DOC-07; nếu không, ghi "chưa phỏng vấn".
+2. DOC-08 BPMN As-is: bán tại quầy + đơn Facebook; xếp ca + chấm công sổ; tính lương Excel.
+3. Dùng `validation-questions.md` làm kịch bản ưu tiên.
 
 ---
 

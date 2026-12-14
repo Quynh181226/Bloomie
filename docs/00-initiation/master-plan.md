@@ -60,7 +60,7 @@
 | Quy mô | Dữ liệu thiết kế sẵn đa chi nhánh, giao diện bản đầu cho 1 cửa hàng |
 | Bối cảnh giả lập | "LAM Boutique", TP.HCM, 12 nhân viên, ~600 mã hàng, 40% doanh thu từ Facebook/Zalo |
 | Mục đích | Portfolio cho vị trí **BA** (trọng tâm), có thêm góc nhìn SA, Developer, QA, DA, DevOps |
-| Phạm vi bản đầu | 34 chức năng Bắt buộc (xem tài liệu phân tích, mục 6) |
+| Phạm vi bản đầu | 35 chức năng Bắt buộc (34 trong tài liệu phân tích mục 6 + RPT-04 theo D-020) |
 
 ---
 
@@ -79,7 +79,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 
 ### Mức 2 — Sản phẩm đầy đủ MVP (MỤC TIÊU CHÍNH, hạn 21/3/2027)
 
-- Đủ 34 chức năng Bắt buộc, gồm app điện thoại nhân viên (lịch ca, chấm công wifi/GPS, việc, phiếu lương, thông báo).
+- Đủ 35 chức năng Bắt buộc, gồm app điện thoại nhân viên (lịch ca, chấm công wifi/GPS, việc, phiếu lương, thông báo).
 - Dashboard báo cáo, đơn online, checklist theo ca.
 - Kiểm thử UAT theo RTM, có Test Report.
 
@@ -95,7 +95,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 |---|---|---|
 | Gate 1 — Tài liệu & thiết kế | Cuối Tuần 4 (10/1/2027) | Bộ BA + SA + prototype được tự review và Claude review, không còn lỗi Critical |
 | Gate 2 — Mức 1 | Cuối Tuần 12 (7/3/2027) | Luồng xương sống chạy end-to-end trên bản deploy, có video |
-| Gate 3 — Mức 2 | Cuối Tuần 14 (21/3/2027) | Đủ 34 chức năng Bắt buộc, UAT đạt ≥ 90% test case |
+| Gate 3 — Mức 2 | Cuối Tuần 14 (21/3/2027) | Đủ 35 chức năng Bắt buộc, UAT đạt ≥ 90% test case |
 | Gate 4 — v1.0 | Cuối Tuần 16 (4/4/2027) | Portfolio hoàn chỉnh, demo trơn tru |
 
 > **Ngày bảo vệ / nộp:** ……/……/………… *(điền khi có)*. Nếu hạn sớm hơn 7/3/2027: cắt Mức 2–3, dồn toàn lực cho Mức 1.
@@ -163,9 +163,9 @@ Nguyên tắc: **mỗi việc có 1 AI làm chính, 1 AI phản biện, và bạ
 
 | Lớp | Công nghệ | Lý do chọn |
 |---|---|---|
-| Web frontend | React + TypeScript + Vite, Ant Design, TanStack Query, React Router, ECharts | Ant Design mạnh về bảng/form cho phần mềm quản trị |
-| App nhân viên | React Native (Expo) + TypeScript | Dùng chung TypeScript với web; có sẵn API vị trí, wifi, camera, push notification |
-| Backend | Java 21 + Spring Boot 3 (Web, Security + JWT, Data JPA, Validation), kiến trúc **modular monolith** | Phổ biến tại doanh nghiệp VN; modular monolith đủ để thể hiện ranh giới phân hệ mà không phải gánh microservices |
+| Frontend (web + iOS + Android) | **Expo** (React Native + TypeScript, Expo Router, Expo SDK; react-native-web cho bản web) — **một codebase cho cả 3 nền tảng** (D-023) | Expo Go xem nhanh trên điện thoại bằng QR; EAS Build build iOS/Android trên cloud (không cần Mac, không cần Android Studio/Xcode); EAS Update cập nhật OTA; có sẵn API camera, vị trí, thông báo đẩy |
+| ~~Web riêng React + Vite + Ant Design~~ | Thay bằng Expo web (D-023) | Ant Design là thư viện web, không dùng được trong React Native → chọn thư viện UI cho RN ở Tuần 4 (ADR) |
+| Backend | Java 21 + Spring Boot 3 (Web, Security + JWT, Data JPA, Validation), kiến trúc **microservices** (D-022) — số service, API gateway, giao tiếp giữa service chốt ở DOC-29/ADR Tuần 4 | PO chọn microservices để thể hiện kỹ năng kiến trúc phân tán; ngôn ngữ backend giữ Java/Spring Boot cho tới khi PO đổi |
 | Database | **PostgreSQL** | Bán hàng, kho, lương là dữ liệu giao dịch cần ràng buộc chặt và giao dịch ACID (trừ tồn + ghi doanh số + cộng tiền ca phải cùng thành công); ERD quan hệ trình bày rõ khi bảo vệ BA/SA |
 | Cache/hàng đợi | Redis (giai đoạn sau, cho phiên đăng nhập và tác vụ nền) | Chỉ thêm khi cần |
 | Lưu ảnh | Local storage khi dev, S3-compatible (MinIO/Cloudflare R2) khi deploy | Ảnh selfie chấm công, ảnh sản phẩm |
@@ -175,15 +175,15 @@ Nguyên tắc: **mỗi việc có 1 AI làm chính, 1 AI phản biện, và bạ
 | Dữ liệu & phân tích (Mức 3) | SQL, Python (Pandas, Faker), Power BI | Dashboard DA, dữ liệu giả lập 3 tháng |
 | AI trong sản phẩm (Mức 3) | API LLM + tool calling gọi API nghiệp vụ của Bloomie | Trợ lý hỏi số liệu, tôn trọng phân quyền; có chi phí API riêng |
 
-> Ghi chú: tài liệu tham khảo bạn gửi đề xuất MongoDB + microservices + Airflow cho AgriCoop. Với Bloomie, tôi chọn PostgreSQL + modular monolith vì nghiệp vụ là giao dịch tiền và tồn kho. Đây là đề xuất, chốt bằng ADR-001 trong Tuần 4.
+> Ghi chú: đề xuất ban đầu là modular monolith. **Ngày 15/12/2026 PO chốt microservices (D-022).** Vì nghiệp vụ là giao dịch tiền và tồn kho, thiết kế ở Tuần 4 phải trả lời: một giao dịch bán hàng chạm Sales + Inventory + Cash nằm trong cùng service hay cần saga/outbox; mỗi service một schema PostgreSQL riêng. Rủi ro độ phức tạp ghi ở R16.
 
 ### 5.4 Mức độ ưu tiên học/công nghệ
 
 | Mức | Công nghệ |
 |---|---|
-| P0 — bắt buộc cho Mức 1–2 | Git/GitHub, draw.io, Figma, Stitch, React + TS, Ant Design, React Native Expo, Spring Boot, PostgreSQL, Swagger, Postman, Docker Compose, GitHub Actions, Nginx |
+| P0 — bắt buộc cho Mức 1–2 | Git/GitHub, draw.io, Figma, Stitch, Expo (React Native + TS, Expo Router, EAS), Spring Boot (microservices, API gateway), PostgreSQL, Swagger, Postman, Docker Compose, GitHub Actions, Nginx |
 | P1 — cho Mức 3 | Playwright, Testcontainers, Redis, Power BI, Python/Pandas/Faker, LLM API + tool calling, Uptime Kuma |
-| P2 — chỉ khi dư thời gian | Prometheus/Grafana, k6, OWASP ZAP, tách microservice |
+| P2 — chỉ khi dư thời gian | Prometheus/Grafana, k6, OWASP ZAP, message broker (nếu ADR chọn giao tiếp bất đồng bộ) |
 
 ---
 
@@ -233,7 +233,7 @@ Mỗi Phase ghi rõ: **mục tiêu · đầu ra · công cụ · AI làm chính 
 
 ### Phase 6 — Solution Architecture (Tuần 4)
 
-- **Đầu ra:** DOC-29 High-Level Architecture (modular monolith: các module Identity, Catalog, Inventory, Sales, Shift & Cash, Attendance, Payroll, Task, Report, Notification), DOC-30 API Specification (OpenAPI), DOC-31 ADR (các quyết định: DB, kiến trúc, mobile, auth…), DOC-32 Security & RBAC design, DOC-33 Deployment Diagram.
+- **Đầu ra:** DOC-29 High-Level Architecture (microservices theo D-022; ranh giới dự kiến từ các module Identity, Catalog, Inventory, Sales, Shift & Cash, Attendance, Payroll, Task, Report, Notification), DOC-30 API Specification (OpenAPI), DOC-31 ADR (các quyết định: DB, kiến trúc, mobile, auth…), DOC-32 Security & RBAC design, DOC-33 Deployment Diagram.
 - **Công cụ:** draw.io, Swagger Editor. **AI:** GPT đề xuất, Claude review kiến trúc.
 
 ### Phase 7 — Product Planning (Tuần 3–4)
@@ -278,10 +278,10 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | Mã | Tài liệu | Phase | Tuần | Công cụ | AI làm / review | Lưu tại | TT |
 |---|---|---|---|---|---|---|---|
 | DOC-01 | Vision & Scope + chức năng MoSCoW + BR v1 | 0 | 0 | Claude Docs | Claude / bạn | `docs/00-initiation/` (link Claude Doc) | ✅ |
-| DOC-02 | Benchmark & Feature Matrix | 1 | 1 | Excel | GPT / Claude | `docs/01-research/feature-matrix.xlsx` | ⬜ |
-| DOC-03 | Gap Analysis & Value Proposition | 1 | 1 | Markdown | GPT / Claude | `docs/01-research/gap-analysis.md` | ⬜ |
+| DOC-02 | Benchmark & Feature Matrix | 1 | 1 | Excel | GPT / Claude | `docs/01-research/feature-matrix.xlsx` | 🟨 Nháp v1.0 (25/40 tiêu chí có nguồn) |
+| DOC-03 | Gap Analysis & Value Proposition | 1 | 1 | Markdown | GPT / Claude | `docs/01-research/gap-analysis.md` | 🟨 Nháp v1.0 |
 | DOC-04 | Stakeholder Register + Power/Interest | 2 | 1 | Markdown, draw.io | GPT / Claude | `docs/02-discovery/stakeholders.md` | 🟨 Nháp v1.0 (chưa phỏng vấn xác nhận) |
-| DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | ⬜ |
+| DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | 🟨 Nháp v1.0 (giả định) |
 | DOC-06 | Kế hoạch + bộ câu hỏi phỏng vấn | 2 | 1 | Markdown, Forms | GPT / Claude | `docs/02-discovery/interview-plan.md` | 🟨 Nháp v1.0 (chưa hẹn phỏng vấn) |
 | DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` | ⬜ |
 | DOC-08 | BPMN As-is | 2 | 1 | draw.io | Bạn vẽ / Claude review | `docs/02-discovery/bpmn/as-is-*.drawio` | ⬜ |
@@ -436,7 +436,7 @@ Mỗi Chủ nhật, dùng khung dưới đây để lập bảng ngày cho tuầ
 | T3 | Đặc tả UC Kho + Hàng hóa (biến thể, lô, nhập, cảnh báo) |
 | T4 | Đặc tả UC Ca làm + Chấm công + Chỉnh công |
 | T5 | Đặc tả UC Lương + Tạm ứng + Phiếu lương + Việc theo ca |
-| T6 | User story + AC (Given/When/Then) cho 34 chức năng Bắt buộc (phần 1) |
+| T6 | User story + AC (Given/When/Then) cho 35 chức năng Bắt buộc (phần 1) |
 | T7 | User story + AC (phần 2); BRD bản nháp |
 | CN | Claude review cả bộ; hoàn thiện BRD; tổng kết tuần |
 
@@ -516,10 +516,9 @@ bloomie/
 │   ├── 11-devops/            # DOC-44
 │   ├── 12-portfolio/         # DOC-46 → 49
 │   └── adr/                  # ADR-001-database.md, ADR-002-architecture.md…
-├── backend/                  # Spring Boot modular monolith
+├── services/                 # Spring Boot microservices (D-022) — danh sách service chốt ở DOC-29
 ├── apps/
-│   ├── web/                  # React + Vite + Ant Design
-│   └── mobile/               # React Native Expo
+│   └── bloomie/              # Expo: web + iOS + Android, một codebase (D-023)
 ├── tests/
 │   ├── e2e/                  # Playwright
 │   └── api/                  # Postman collection
