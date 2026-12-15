@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-07 |
-| Phiên bản | v1.0 |
+| Phiên bản | v1.1 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — PO đã duyệt mã, phạm vi (D-026 → D-029, PO-1 → PO-4, 16/12/2026).** Tình trạng phỏng vấn: **chưa phỏng vấn** (0/1–2) |
 | Người soạn | BA (Claude review và hoàn thiện từ nháp GPT Day 03) · PO duyệt |
@@ -23,6 +23,14 @@
 | Phỏng vấn nhân viên (INT-02) | ⬜ Chưa liên hệ | Nhờ chủ shop giới thiệu (câu O-20) |
 | Biên bản | Đã chuẩn bị mẫu | [INT-01_chu-shop_TEMPLATE.md](INT-01_chu-shop_TEMPLATE.md) — đổi tên file theo ngày thật khi phỏng vấn xong |
 | Pain point thực tế (PP-xx) | 0 | Chỉ tạo PP-xx khi có câu nói hoặc số liệu từ INT-0x |
+
+### 1b. Nguồn bổ sung: quan sát nghiệp vụ do PO cung cấp
+
+| Mã | Ngày | Nguồn | Bối cảnh | Nội dung ghi nhận | Dùng cho |
+|---|---|---|---|---|---|
+| OBS-01 | 16/12/2026 | Kinh nghiệm thực tế của PO, mô tả lại qua bản phân tích GPT | **Cửa hàng thuộc chuỗi bán lẻ** nhận hàng theo đơn — *không phải LAM Boutique* | Hàng về kèm tập chứng từ (phiếu giao hàng / danh sách đóng gói theo thùng, kiện). Nhân viên tra đơn trên máy cầm tay bằng quét mã hoặc nhập mã đơn / 3 số cuối → hệ thống hiện sẵn hàng dự kiến nhận (SKU, số lượng, kiện, lô, HSD) → kiểm đếm, đối chiếu → khớp thì xác nhận; lệch thì sửa **số lượng thực nhận** (không sửa số đặt) → xác nhận ngày nhận → hệ thống tạo phiếu nhận và cập nhật tồn | Rà soát QT-03 ([review-qt03-receiving.md](../review-qt03-receiving.md)), D-031 |
+
+> OBS-01 là **bằng chứng về thông lệ ngành**, không phải lời của người dùng mục tiêu → không tạo PP-xx từ nguồn này. PO cần xác nhận nội dung mô tả đúng trải nghiệm của mình. Kiểm chứng với LAM Boutique qua V-16 → V-20.
 
 ---
 
@@ -50,7 +58,7 @@ Nháp GPT Day 03 đặt các mã mới AP-xx, BN-xx, Q01–Q30. Các mã này **
 
 | Loại | Mã dùng | Nguồn | Ghi chú |
 |---|---|---|---|
-| Pain point giả thuyết | **PPH-xx** | DOC-05 (PPH-01 → PPH-24), DOC-05 v1.1 (PPH-25 → PPH-29, D-026) | D-016 |
+| Pain point giả thuyết | **PPH-xx** | DOC-05 (PPH-01 → PPH-24), DOC-05 v1.1 (PPH-25 → PPH-29, D-026), DOC-05 v1.2 (PPH-30, PPH-31, D-031) | D-016 |
 | Pain point thực tế | **PP-xx** | Biên bản INT-0x | Chưa có |
 | Nhu cầu nghiệp vụ | **GAP-xx** | DOC-03 (GAP-01 → GAP-13) | Không tạo BN-xx |
 | Câu hỏi phỏng vấn | **O-xx, S-xx, V-xx** | DOC-06, validation-questions.md | Câu mới: V-05 → V-15 |
@@ -149,6 +157,13 @@ Bảng dưới gom các PPH của DOC-05 theo **bước trong quy trình As-is**
 | PPH-28 | PS-03, PS-04 | Chọn đúng biến thể có SKU riêng | PRD-02, POS-01 (BR-01) |
 | PPH-29 | PS-03 | Mọi đơn online nằm trong một danh sách có trạng thái | ORD-01, ORD-02 |
 
+**Thêm sau rà soát QT-03 (D-031, 16/12/2026)** — không thuộc 3 quy trình As-is đã vẽ; nguồn là OBS-01 (mục 1b), vẫn là **giả thuyết** với LAM Boutique:
+
+| Mã | Persona | Pain point | GAP | Chức năng | Câu hỏi kiểm chứng |
+|---|---|---|---|---|---|
+| PPH-30 | PS-04, PS-02 | Hàng NCC giao thiếu/hỏng không có chứng từ, khó đòi bù | GAP-14 | INV-01 (BR-23, BR-25) | V-17, V-18 |
+| PPH-31 | PS-02 | Không biết hàng đã đặt còn bao nhiêu chưa về | GAP-14 | PUR-02 (BR-23) | V-16, V-19 |
+
 ---
 
 ## 6. Root Cause Analysis — 5 Whys cho 3 vấn đề chính
@@ -193,6 +208,7 @@ Mã chức năng đã đối chiếu với danh mục DOC-01 mục 6 (bản gố
 | PPH-17, PPH-18 | 03 | QT-08 | GAP-09, GAP-10 | PAY-04, POS-04 | Must | BR-11, BR-16 |
 | PPH-10 (ghi nhận) | 02B (B06) | QT-07 | GAP-07 | TSK-01, TSK-02 | Must | — |
 | PPH-01 (ghi nhận) | Xuyên quy trình | Xuyên phân hệ | GAP-12 | RPT-01, RPT-02, RPT-04 | Must | — |
+| PPH-30, PPH-31 | — (To-be QT-03, OBS-01) | QT-03 | GAP-14 | PUR-01, PUR-02, INV-01 | Must (D-031) | BR-23 → BR-28 |
 
 **Sửa so với nháp GPT:** "Phân hệ công việc" → TSK-01, TSK-02; "Phân hệ báo cáo" → RPT-01, RPT-02, RPT-04 (D-020); bổ sung ORD-01 cho người chốt đơn online (BR-16); ghi rõ SHF-04, ATT-04, CSH-02, SYS-05 là **Should**.
 
@@ -275,3 +291,4 @@ Sau mỗi buổi phỏng vấn:
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
 | v1.0 | 16/12/2026 | Bản đầu: tình trạng khảo sát (chưa phỏng vấn), đối chiếu câu hỏi, V-05 → V-15, pain point theo quy trình As-is, PPH-25 → PPH-29, 5 Whys, traceability, đối chiếu BN → GAP, 2 hình minh họa | BA (Claude, từ nháp GPT) |
+| v1.1 | 16/12/2026 | Thêm OBS-01 (mục 1b); PPH-30, PPH-31 + dòng truy vết GAP-14 theo D-031 | BA (Claude) |

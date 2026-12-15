@@ -68,8 +68,14 @@ Trạng thái: ⬜ Chưa kiểm chứng · ✅ Xác nhận · ❌ Bác bỏ · �
 | V-13 | Khi khách trả hàng hoặc hủy đơn, hoa hồng của người bán đơn đó được xử lý thế nào? | Mở | Chủ shop | BR-11, BR-16 |
 | V-14 | Ai lập bảng lương, ai kiểm tra? Thường phải sửa mấy lần trước khi trả? File cuối cùng được lưu ở đâu? | Mở | Chủ shop | PPH-27, PAY-03, ASIS-03 |
 | V-15 | Nhân viên biết số lương, hoa hồng của mình qua đâu, có kèm chi tiết công và doanh số không? Thắc mắc thì gửi cho ai? | Mở | Chủ shop | PPH-17, PPH-18, PAY-04 |
+| V-16 | Shop có đặt hàng trước với nhà cung cấp không (qua Zalo, điện thoại, đơn giấy)? Ai đặt, có ghi lại số lượng đã đặt không? | Mở | Chủ shop / quản lý | D-031, PUR-02 |
+| V-17 | Khi hàng về có kèm chứng từ gì (phiếu giao hàng, hóa đơn, danh sách kiện)? Trên đó có số lô, HSD không? Cho xem mẫu (che thông tin) | Mở | Quản lý / kho | D-031, BR-02, INV-01 |
+| V-18 | Lần gần nhất hàng về thiếu, thừa hoặc hỏng: phát hiện lúc nào, xử lý ra sao, có đòi được nhà cung cấp không? | Mở | Quản lý / kho | PPH-30, BR-23 → BR-25 |
+| V-19 | Một đơn đặt có hay về làm nhiều đợt không? Có khi nào nhận hàng không đặt trước (mua gấp, ký gửi)? | Mở | Quản lý / kho | E-01, E-09, BR-28 |
+| V-20 | Nhà cung cấp nào giao nhiều nhất? Họ có gửi file danh sách hàng (Excel) trước khi giao không? | Mở | Chủ shop | A-09, PRD-04 |
 
 > V-01 → V-04 sẽ được đưa vào DOC-06 v1.1 khi PO duyệt.
+> V-16 → V-20 thêm ngày 16/12/2026 từ rà soát QT-03 ([review-qt03-receiving.md](review-qt03-receiving.md)) — dùng được ngay cho buổi phỏng vấn, không phụ thuộc D-031.
 > V-05 → V-15 thêm ngày 16/12/2026 từ phân tích As-is Day 03 ([DOC-07 mục 4](interview-notes/pain-point-analysis.md)) — thay cho mã tạm Q01–Q30 của nháp GPT; PO duyệt 16/12/2026 (D-026).
 
 ## 4b. Pain point giả thuyết mới từ As-is (DOC-07)
@@ -84,4 +90,4 @@ Trạng thái: ⬜ Chưa kiểm chứng · ✅ Xác nhận · ❌ Bác bỏ · �
 
 ## 5. Xác minh đối thủ còn thiếu (DOC-02)
 
-15/40 tiêu chí chưa có trang nguồn nào nói rõ (FM-01, 04, 06, 17, 18, 20, 22, 23, 27, 28, 30, 32, 33, 36, 40). Cách xác minh: dùng thử tài khoản (nếu có) hoặc đọc tài liệu hướng dẫn chính thức, chụp ảnh lưu `docs/01-research/evidence/`. Chi tiết: [competitors.md](../01-research/competitors.md) mục 5.
+16/45 tiêu chí chưa có trang nguồn nào nói rõ (FM-01, 04, 06, 17, 18, 20, 22, 23, 27, 28, 30, 32, 33, 36, 40, 44 — FM-44 thêm 16/12/2026). Cách xác minh: dùng thử tài khoản (nếu có) hoặc đọc tài liệu hướng dẫn chính thức, chụp ảnh lưu `docs/01-research/evidence/`. Chi tiết: [competitors.md](../01-research/competitors.md) mục 5.

@@ -33,6 +33,9 @@
 ### Chưa xong / cần PO làm
 
 - [x] Duyệt D-026 → D-029 và 4 câu hỏi trong DOC-07 mục 10 (16/12/2026).
+- [x] **D-031** PO duyệt mô hình B (16/12): PUR-01, PUR-02 (Must) → 37 Must; INV-08 (Should); BR-23 → BR-28 (DOC-12 v1.2); GAP-14; PPH-30, PPH-31; glossary K-06 sửa, K-08 → K-13; vision-and-scope, PROJECT_CONTEXT, master-plan tuần 6 cập nhật.
+- [x] Benchmark nhóm Mua hàng (16/12): DOC-02 v1.1 + feature-matrix — FM-41 → FM-45, EV-14 → EV-22; KiotViet, Sapo có đủ đặt hàng nhập / nhận theo đơn / trả hàng nhập (F-08).
+- [x] Rà soát QT-03 so với nghiệp vụ nhận hàng theo PO: ghi OBS-01 (DOC-07), V-16 → V-20, hình fig-25, fig-26; sửa cột công cụ Master Plan (draw.io → Visual Paradigm).
 - [x] Kiểm tra Visual Paradigm (16/12): CE và gói Online hiện tại không có AI sinh BPMN → D-030: PO vẽ tay theo hình tham chiếu fig-19 → fig-23.
 - [ ] Chạy 6 prompt trên Visual Paradigm AI; kiểm tra theo checklist DOC-08 README mục 5; ghi lại giới hạn lượt AI, định dạng xuất.
 - [ ] Gửi ảnh sơ đồ cho GPT/Claude review; sửa bằng prompt R-02.
@@ -47,7 +50,7 @@
 
 ### Day 04 — Thứ 5, 17/12/2026
 
-BPMN To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Nhập hàng, QT-04 Xếp ca (Visual Paradigm AI, D-025), có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn. Dùng bảng "Liên kết As-is → To-be" cuối `process-specifications.md`.
+BPMN To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Nhập hàng, QT-04 Xếp ca (Visual Paradigm, PO vẽ theo hình tham chiếu — D-025, D-030). **QT-03 Đặt hàng & nhận hàng theo đơn (D-031 đã duyệt)** — vẽ theo hình fig-26 + 11 ngoại lệ E-01 → E-11 ở `02-discovery/review-qt03-receiving.md` mục 5, có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn. Dùng bảng "Liên kết As-is → To-be" cuối `process-specifications.md`.
 
 ---
 

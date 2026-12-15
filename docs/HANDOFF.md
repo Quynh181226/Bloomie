@@ -49,6 +49,7 @@
 
 **Việc tiếp theo:**
 1. ~~PO duyệt D-026 → D-029 và 4 câu hỏi DOC-07 mục 10~~ → xong 16/12/2026.
+1b. ~~PO quyết D-031~~ → duyệt mô hình B 16/12/2026, đã cập nhật tài liệu Day 01–03 (`docs/02-discovery/review-qt03-receiving.md` mục 6.3). Benchmark nhóm Mua hàng đã thêm (DOC-02 v1.1, FM-41 → FM-45, EV-14 → EV-22). To-be QT-03 vẽ theo fig-26 + ngoại lệ E-01 → E-11.
 2. PO vẽ tay 6 sơ đồ trong Visual Paradigm Online (Business Process Diagram) theo hình `docs/02-discovery/images/fig-19 → fig-23` + bảng bước trong `process-specifications.md` (D-030); lưu ảnh + nguồn theo DOC-08 README mục 4.3.
 3. Review sơ đồ (GPT hoặc Claude) theo checklist DOC-08 README mục 5.
 4. Day 04 (17/12): BPMN To-be QT-01 → QT-04 bằng Visual Paradigm AI, dùng bảng "Liên kết As-is → To-be" cuối `process-specifications.md` và DOC-12 v1.1.
