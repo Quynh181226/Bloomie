@@ -5,10 +5,10 @@
 | Mã tài liệu | DOC-12 |
 | Phiên bản | **v1.2** |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Đã chốt v1.1** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
-| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 |
-| Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở) |
-| Liên quan | DECISION_LOG (D-006 → D-011), Glossary DOC-10 |
+| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
+| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2) |
+| Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở); BR-23 → BR-28 từ rà soát QT-03 ([review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)) |
+| Liên quan | DECISION_LOG (D-006 → D-011, D-031), Glossary DOC-10 v1.1 |
 
 ---
 
@@ -84,7 +84,7 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 
 ---
 
-## 4. Danh sách Business Rules v1.1
+## 4. Danh sách Business Rules v1.2
 
 Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 mới.
 

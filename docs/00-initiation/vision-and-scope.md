@@ -6,7 +6,7 @@
 | Phiên bản | v1.0 (13/12/2026) — bản Markdown tạo 15/12/2026 |
 | Trạng thái | Đã chốt |
 | Bản gốc | `docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx` · Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
-| Ghi chú | Bản tóm tắt để AI và người đọc tra nhanh. Business Rules mục 7 của bản gốc đã được thay bằng [DOC-12 v1.1](../03-analysis/business-rules.md). Khi khác nhau, bản gốc + DOC-12 là chuẩn. |
+| Ghi chú | Bản tóm tắt để AI và người đọc tra nhanh. Business Rules mục 7 của bản gốc đã được thay bằng [DOC-12 v1.2](../03-analysis/business-rules.md). Khi khác nhau, bản gốc + DOC-12 là chuẩn. |
 
 ## 1. Tầm nhìn
 

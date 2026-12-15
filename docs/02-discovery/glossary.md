@@ -115,7 +115,7 @@
 
 - [x] Đủ 30 thuật ngữ theo danh sách Day 01 (+ 12 thuật ngữ bổ sung: Near-expiry Batch, Tester, Stock Adjustment, Sales Consultant, Return/Exchange, Late Arrival, Worked Hours, Attendance Adjustment Request, Expected Cash, Salary Policy, Attendance Bonus, Deduction).
 - [x] Mỗi thuật ngữ có tiếng Việt, định nghĩa, ví dụ.
-- [x] Định nghĩa khớp DOC-12 v1.1 (đặc biệt: hoa hồng, giờ công, lệch két).
+- [x] Định nghĩa khớp DOC-12 v1.2 (đặc biệt: hoa hồng, giờ công, lệch két, nhận hàng theo đơn BR-23 → BR-28).
 - [x] Có bảng phân biệt thuật ngữ dễ nhầm.
 - [ ] PO duyệt và cập nhật trạng thái.
 

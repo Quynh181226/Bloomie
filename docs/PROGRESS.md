@@ -9,14 +9,14 @@
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
 | Gate kế tiếp | Gate 1 — 10/01/2027 |
-| Tài liệu xong / đang làm | DOC-01 ✅ · DOC-12 v1.1 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + prompt, chưa sinh sơ đồ) |
+| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.2 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + hình tham chiếu; sơ đồ VP chờ PO vẽ tay, D-030) |
 | Phỏng vấn | 0 / 1–2 (chưa liên hệ) — dời sang 18–19/12 |
 
 ---
 
 ## Day 03 — Thứ 4, 16/12/2026 · Requirement Elicitation & BPMN As-is
 
-> Trạng thái: **Đang làm.** Bản nháp tài liệu xong; sơ đồ Visual Paradigm, phỏng vấn và PO duyệt chưa làm.
+> Trạng thái: **Tài liệu xong, còn việc chuyển tiếp.** DOC-07, DOC-08 (đặc tả + hình), rà soát QT-03 và D-025 → D-031 đã chốt, commit 16/12. **Chưa xong và mang sang:** PO vẽ 6 sơ đồ VP + review + xuất file (D-030), phỏng vấn chủ shop (18–19/12), cập nhật Excel kế hoạch Day 01 → 03 (giờ thực tế do PO ghi). Không đánh dấu các việc này là xong khi chưa có file / biên bản thật.
 
 ### Đã làm (Claude review + hoàn thiện nháp GPT)
 
@@ -37,8 +37,8 @@
 - [x] Benchmark nhóm Mua hàng (16/12): DOC-02 v1.1 + feature-matrix — FM-41 → FM-45, EV-14 → EV-22; KiotViet, Sapo có đủ đặt hàng nhập / nhận theo đơn / trả hàng nhập (F-08).
 - [x] Rà soát QT-03 so với nghiệp vụ nhận hàng theo PO: ghi OBS-01 (DOC-07), V-16 → V-20, hình fig-25, fig-26; sửa cột công cụ Master Plan (draw.io → Visual Paradigm).
 - [x] Kiểm tra Visual Paradigm (16/12): CE và gói Online hiện tại không có AI sinh BPMN → D-030: PO vẽ tay theo hình tham chiếu fig-19 → fig-23.
-- [ ] Chạy 6 prompt trên Visual Paradigm AI; kiểm tra theo checklist DOC-08 README mục 5; ghi lại giới hạn lượt AI, định dạng xuất.
-- [ ] Gửi ảnh sơ đồ cho GPT/Claude review; sửa bằng prompt R-02.
+- [ ] PO vẽ tay 6 sơ đồ trong Visual Paradigm theo đặc tả và hình tham chiếu (D-030); kiểm tra theo checklist DOC-08 README mục 5.
+- [ ] Gửi ảnh sơ đồ cho GPT/Claude review; sửa trực tiếp trong Visual Paradigm (prompt R-02 chỉ là tài liệu tham khảo).
 - [ ] Xuất ảnh + nguồn vào `docs/02-discovery/bpmn/as-is/` (Codex sắp xếp nếu cần).
 - [ ] Hẹn phỏng vấn chủ shop 18–19/12 (treo từ Day 01).
 - [ ] Cập nhật file Excel kế hoạch (Day 01 → Day 03).
@@ -46,7 +46,7 @@
 ### Rủi ro
 
 - R04 (nghiệp vụ dựa trên giả định) tăng: 3 ngày chưa có phỏng vấn. Day 04–05 vẫn làm To-be theo giả định; sau INT-01 phải quay lại sửa As-is.
-- Chưa biết Visual Paradigm AI có sinh được BPMN nhiều pool không → dự phòng: sửa tay trong BPMN editor của VP theo hình tham chiếu fig-19 → fig-23.
+- Visual Paradigm CE/Online hiện không đáp ứng luồng AI đã dự kiến; theo D-030, PO vẽ tay trong BPMN editor dựa trên hình tham chiếu fig-19 → fig-23.
 
 ### Day 04 — Thứ 5, 17/12/2026
 

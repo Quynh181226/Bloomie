@@ -5,7 +5,7 @@
 | Thuộc | DOC-08 BPMN As-is — xem [README.md](README.md) |
 | Phiên bản | v1.0 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | Đã review (Claude) — **chưa chạy** trên Visual Paradigm AI |
+| Trạng thái | Đã review (Claude) — **không chạy**: gói VP hiện tại không có AI sinh BPMN; giữ làm tài liệu tham khảo (D-030) |
 | Nguồn nghiệp vụ | [process-specifications.md](process-specifications.md) — khi đặc tả đổi, sửa prompt theo |
 
 ## Cách dùng

@@ -87,6 +87,6 @@ Expo (React Native + TS) cho web + iOS + Android (D-023) · Java 21 + Spring Boo
 | Master Plan | `docs/00-initiation/master-plan.md` (bản làm việc) · bản gốc: `docs/_legacy-do-not-touch/Bloomie - Master Plan.md` |
 | DOC-01 Phân tích nghiệp vụ giai đoạn 0–2 | `docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx` · Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
 | Phân tích MISA AMIS + prompt Stitch | `docs/_legacy-do-not-touch/Phân tích 4 phân hệ MISA AMIS và bộ prompt Stitch.docx` · Claude Doc: https://claude.ai/artifact/D82yV3VPcMrCyJKRsxmSDW |
-| Business Rules v1.1 | `docs/03-analysis/business-rules.md` |
+| Business Rules v1.2 (BR-01 → BR-28) | `docs/03-analysis/business-rules.md` |
 | Glossary | `docs/02-discovery/glossary.md` |
 | Kế hoạch Excel | `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |

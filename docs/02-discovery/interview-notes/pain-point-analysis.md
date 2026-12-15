@@ -8,7 +8,7 @@
 | Trạng thái | **Nháp — PO đã duyệt mã, phạm vi (D-026 → D-029, PO-1 → PO-4, 16/12/2026).** Tình trạng phỏng vấn: **chưa phỏng vấn** (0/1–2) |
 | Người soạn | BA (Claude review và hoàn thiện từ nháp GPT Day 03) · PO duyệt |
 | Phase | 2 — Business Discovery |
-| Liên quan | DOC-04 Stakeholders, DOC-05 Personas (PPH-xx), DOC-06 Interview Plan (O-/S-xx), DOC-03 Gap Analysis (GAP-xx), DOC-08 BPMN As-is, DOC-12 Business Rules v1.1 |
+| Liên quan | DOC-04 Stakeholders, DOC-05 Personas (PPH-xx), DOC-06 Interview Plan (O-/S-xx), DOC-03 Gap Analysis (GAP-xx), DOC-08 BPMN As-is, DOC-12 Business Rules v1.2 |
 | File kèm | [INT-01_chu-shop_TEMPLATE.md](INT-01_chu-shop_TEMPLATE.md) · [validation-questions.md](../validation-questions.md) (thêm V-05 → V-15) |
 
 > **Nguyên tắc trung thực (DOC-06):** tài liệu này **không chứa kết quả phỏng vấn**. Mọi pain point, nguyên nhân và quy trình là **giả thuyết** dựng từ bối cảnh giả lập LAM Boutique. Chỉ chuyển sang *Xác nhận* khi có biên bản INT-0x làm bằng chứng.
@@ -60,7 +60,7 @@ Nháp GPT Day 03 đặt các mã mới AP-xx, BN-xx, Q01–Q30. Các mã này **
 |---|---|---|---|
 | Pain point giả thuyết | **PPH-xx** | DOC-05 (PPH-01 → PPH-24), DOC-05 v1.1 (PPH-25 → PPH-29, D-026), DOC-05 v1.2 (PPH-30, PPH-31, D-031) | D-016 |
 | Pain point thực tế | **PP-xx** | Biên bản INT-0x | Chưa có |
-| Nhu cầu nghiệp vụ | **GAP-xx** | DOC-03 (GAP-01 → GAP-13) | Không tạo BN-xx |
+| Nhu cầu nghiệp vụ | **GAP-xx** | DOC-03 (GAP-01 → GAP-14) | Không tạo BN-xx |
 | Câu hỏi phỏng vấn | **O-xx, S-xx, V-xx** | DOC-06, validation-questions.md | Câu mới: V-05 → V-15 |
 | Quy trình As-is | **ASIS-01 → ASIS-03** (sơ đồ con A/B/C) | DOC-08 | Khác QT-xx (To-be) |
 | Bước trong sơ đồ | S, O, A, B, C, P + số | DOC-08 process-specifications | Chỉ có nghĩa bên trong DOC-08 |

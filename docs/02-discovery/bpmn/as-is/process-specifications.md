@@ -6,7 +6,7 @@
 | Phiên bản | v1.0 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Hypothetical AS-IS — chờ kiểm chứng.** Chưa có phỏng vấn (DOC-07 mục 1) |
-| Dùng để | (1) Nguồn nghiệp vụ duy nhất cho prompt Visual Paradigm AI; (2) Tiêu chí kiểm tra sơ đồ AI sinh ra |
+| Dùng để | (1) Nguồn nghiệp vụ duy nhất khi PO vẽ tay sơ đồ trong Visual Paradigm (D-030); (2) Tiêu chí kiểm tra sơ đồ |
 
 > Mọi bước, công cụ, vai trò dưới đây là **giả định** dựa trên bối cảnh LAM Boutique (PROJECT_CONTEXT mục 3–4). Sơ đồ chỉ mô tả **cách làm khi chưa có Bloomie** — không có tự động hóa, không có business rule To-be (giữ hàng, FEFO, PIN duyệt, khóa bảng lương).
 
@@ -334,7 +334,7 @@ Tỷ lệ 2% / 3% là mặc định BR-11 (cấu hình được); 25.000 đ/gi�
 
 ## Liên kết As-is → To-be (đầu vào Day 04–05)
 
-Hướng giải quyết dưới đây trích từ **DOC-12 v1.1** đã duyệt, không đặt quy tắc mới.
+Hướng giải quyết dưới đây trích từ **DOC-12 v1.1** đã duyệt (vẫn giữ nguyên trong v1.2), không đặt quy tắc mới.
 
 | Vấn đề As-is | Bước | Hướng To-be | BR |
 |---|---|---|---|

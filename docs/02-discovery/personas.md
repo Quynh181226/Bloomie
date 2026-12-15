@@ -6,8 +6,8 @@
 | Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — Pending Validation** (chưa phỏng vấn người dùng thật) |
-| Nguồn | GPT soạn nháp → Claude chuẩn hóa, đối chiếu DOC-12 v1.1 · PO duyệt |
-| Liên quan | DOC-01 Vision & Scope (mục 3), DOC-04 Stakeholder (SH-01 → SH-04), DOC-06 Interview Plan, DOC-12 Business Rules v1.1, [validation-questions.md](validation-questions.md) |
+| Nguồn | GPT soạn nháp → Claude chuẩn hóa, đối chiếu DOC-12 v1.2 · PO duyệt |
+| Liên quan | DOC-01 Vision & Scope (mục 3), DOC-04 Stakeholder (SH-01 → SH-04), DOC-06 Interview Plan, DOC-12 Business Rules v1.2, [validation-questions.md](validation-questions.md) |
 
 > ⚠️ **Toàn bộ persona là giả lập.** Tên, tuổi, câu nói, hành vi, mức thành thạo công nghệ và pain point là **giả thuyết nghiên cứu**, không phải lời trích dẫn từ người được phỏng vấn. Mỗi persona có trường *Validation Status*; chỉ đổi sang "Đã xác thực" khi có biên bản DOC-07.
 
@@ -244,7 +244,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 ## 6. Kết quả
 
-4 persona · 29 pain point giả thuyết (PPH) · 4 JTBD · 4 empathy map · 10 giả định cần xác thực · ma trận persona × phân hệ.
+4 persona · 31 pain point giả thuyết (PPH-01 → PPH-31) · 4 JTBD · 4 empathy map · 10 giả định cần xác thực · ma trận persona × phân hệ.
 
 ## 7. Lịch sử phiên bản
 

@@ -8,7 +8,7 @@
 | Trạng thái | Nháp — chờ PO duyệt |
 | Tình trạng phỏng vấn | **Chưa phỏng vấn được.** Chưa liên hệ được người nào (cập nhật mục 8 khi có lịch hẹn) |
 | Đầu ra kế tiếp | DOC-07 Biên bản phỏng vấn + Pain Points (`docs/02-discovery/interview-notes/`) |
-| Liên quan | DOC-04 Stakeholder Register, DOC-12 Business Rules v1.1 (mục 6, 7) |
+| Liên quan | DOC-04 Stakeholder Register, DOC-12 Business Rules v1.2 (mục 6, 7); câu bổ sung V-01 → V-20 ở [validation-questions.md](validation-questions.md) |
 
 > **Nguyên tắc trung thực:** Không dùng AI tạo kết quả phỏng vấn rồi trình bày như dữ liệu thật. Nếu không phỏng vấn được, DOC-07 ghi rõ "Chưa phỏng vấn" và mọi pain point giữ nhãn **Giả định**.
 

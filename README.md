@@ -7,7 +7,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Trạng thái | Phase 1–2 — Research & Business Discovery (Tuần 1) |
+| Trạng thái | Phase 1–2 — Research & Business Discovery (Tuần 1) · MVP 37 chức năng Must (D-031) |
 | Ngày bắt đầu | 14/12/2026 (Day 01) |
 | Mục tiêu | Portfolio Business Analyst (trọng tâm), có thêm góc SA, Developer, QA, DA, DevOps |
 | Kế hoạch | [Master Plan 16 tuần](docs/00-initiation/master-plan.md) |
@@ -76,13 +76,15 @@ Các thư mục code (`frontend/`, `backend/`, `database/`, …) hiện chỉ l�
 | Mã | Tài liệu | Trạng thái |
 |---|---|---|
 | DOC-01 | [Phân tích nghiệp vụ giai đoạn 0–2](<docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx>) | Đã chốt v1 |
-| DOC-02 | [Competitor Analysis](docs/01-research/competitors.md) + [Feature Matrix](docs/01-research/feature-matrix.xlsx) | Nháp |
+| DOC-02 | [Competitor Analysis](docs/01-research/competitors.md) + [Feature Matrix](docs/01-research/feature-matrix.xlsx) | Nháp v1.1 (45 tiêu chí) |
 | DOC-03 | [Gap Analysis & Value Proposition](docs/01-research/gap-analysis.md) | Nháp |
 | DOC-04 | [Stakeholder Register](docs/02-discovery/stakeholders.md) + [Power/Interest Matrix](docs/02-discovery/stakeholder-matrix.drawio) | Nháp |
 | DOC-05 | [User Personas](docs/02-discovery/personas.md) | Nháp |
 | DOC-06 | [Interview Plan & Questionnaire](docs/02-discovery/interview-plan.md) | Nháp |
-| DOC-10 | [Business Glossary](docs/02-discovery/glossary.md) | Nháp |
-| DOC-12 | [Business Rules v1.1](docs/03-analysis/business-rules.md) | Chờ PO duyệt |
+| DOC-07 | [Interview Notes & Pain Point Analysis](docs/02-discovery/interview-notes/pain-point-analysis.md) | Nháp — chưa phỏng vấn |
+| DOC-08 | [BPMN As-is](docs/02-discovery/bpmn/as-is/README.md) — đặc tả + hình tham chiếu | Nháp — sơ đồ Visual Paradigm chờ PO vẽ (D-030) |
+| DOC-10 | [Business Glossary](docs/02-discovery/glossary.md) | Nháp v1.1 |
+| DOC-12 | [Business Rules v1.2](docs/03-analysis/business-rules.md) | Đã chốt (BR-23 → BR-28 theo D-031) |
 
 Danh mục đầy đủ: [Master Plan, mục 7](docs/00-initiation/master-plan.md#7-danh-mục-tài-liệu-document-register).
 

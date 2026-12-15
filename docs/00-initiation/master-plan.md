@@ -60,7 +60,7 @@
 | Quy mô | Dữ liệu thiết kế sẵn đa chi nhánh, giao diện bản đầu cho 1 cửa hàng |
 | Bối cảnh giả lập | "LAM Boutique", TP.HCM, 12 nhân viên, ~600 mã hàng, 40% doanh thu từ Facebook/Zalo |
 | Mục đích | Portfolio cho vị trí **BA** (trọng tâm), có thêm góc nhìn SA, Developer, QA, DA, DevOps |
-| Phạm vi bản đầu | 35 chức năng Bắt buộc (34 trong tài liệu phân tích mục 6 + RPT-04 theo D-020) |
+| Phạm vi bản đầu | 37 chức năng Bắt buộc (34 trong tài liệu phân tích mục 6 + RPT-04 theo D-020 + PUR-01, PUR-02 theo D-031) |
 
 ---
 
@@ -79,7 +79,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 
 ### Mức 2 — Sản phẩm đầy đủ MVP (MỤC TIÊU CHÍNH, hạn 21/3/2027)
 
-- Đủ 35 chức năng Bắt buộc, gồm app điện thoại nhân viên (lịch ca, chấm công wifi/GPS, việc, phiếu lương, thông báo).
+- Đủ 37 chức năng Bắt buộc (D-031), gồm app điện thoại nhân viên (lịch ca, chấm công wifi/GPS, việc, phiếu lương, thông báo).
 - Dashboard báo cáo, đơn online, checklist theo ca.
 - Kiểm thử UAT theo RTM, có Test Report.
 
@@ -95,7 +95,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 |---|---|---|
 | Gate 1 — Tài liệu & thiết kế | Cuối Tuần 4 (10/1/2027) | Bộ BA + SA + prototype được tự review và Claude review, không còn lỗi Critical |
 | Gate 2 — Mức 1 | Cuối Tuần 12 (7/3/2027) | Luồng xương sống chạy end-to-end trên bản deploy, có video |
-| Gate 3 — Mức 2 | Cuối Tuần 14 (21/3/2027) | Đủ 35 chức năng Bắt buộc, UAT đạt ≥ 90% test case |
+| Gate 3 — Mức 2 | Cuối Tuần 14 (21/3/2027) | Đủ 37 chức năng Bắt buộc (D-031), UAT đạt ≥ 90% test case |
 | Gate 4 — v1.0 | Cuối Tuần 16 (4/4/2027) | Portfolio hoàn chỉnh, demo trơn tru |
 
 > **Ngày bảo vệ / nộp:** ……/……/………… *(điền khi có)*. Nếu hạn sớm hơn 7/3/2027: cắt Mức 2–3, dồn toàn lực cho Mức 1.
@@ -284,8 +284,8 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | 🟨 Nháp v1.0 (giả định) |
 | DOC-06 | Kế hoạch + bộ câu hỏi phỏng vấn | 2 | 1 | Markdown, Forms | GPT / Claude | `docs/02-discovery/interview-plan.md` | 🟨 Nháp v1.0 (chưa hẹn phỏng vấn) |
 | DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` (`pain-point-analysis.md`, `INT-0x_*.md`) | 🟨 Nháp v1.0 (chưa phỏng vấn — giả thuyết) |
-| DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm AI + Visual Paradigm (D-025) | VP AI sinh / Claude review / bạn nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 Đặc tả + prompt v1.0; sơ đồ VP chưa sinh |
-| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | Visual Paradigm AI + Visual Paradigm (D-025) | VP AI sinh / Claude review | `docs/02-discovery/bpmn/to-be/` | ⬜ |
+| DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ, nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 Đặc tả + prompt v1.0; sơ đồ VP chưa sinh |
+| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ / Claude review | `docs/02-discovery/bpmn/to-be/` | ⬜ |
 | DOC-10 | Business Glossary | 2 | 1 | Markdown | GPT / Claude | `docs/02-discovery/glossary.md` | 🟨 Nháp v1.0 (42 thuật ngữ) |
 | DOC-11 | BRD | 3 | 2 | Docs/Word | GPT / Claude | `docs/03-analysis/BRD.md` | ⬜ |
 | DOC-12 | Business Rules BR-xx | 3 | 1–2 | Markdown | Bạn chốt / Claude review | `docs/03-analysis/business-rules.md` | ✅ v1.1 — PO duyệt 14/12 (giả định chờ phỏng vấn) |
@@ -436,7 +436,7 @@ Mỗi Chủ nhật, dùng khung dưới đây để lập bảng ngày cho tuầ
 | T3 | Đặc tả UC Kho + Hàng hóa (biến thể, lô, nhập, cảnh báo) |
 | T4 | Đặc tả UC Ca làm + Chấm công + Chỉnh công |
 | T5 | Đặc tả UC Lương + Tạm ứng + Phiếu lương + Việc theo ca |
-| T6 | User story + AC (Given/When/Then) cho 35 chức năng Bắt buộc (phần 1) |
+| T6 | User story + AC (Given/When/Then) cho 37 chức năng Bắt buộc (phần 1) |
 | T7 | User story + AC (phần 2); BRD bản nháp |
 | CN | Claude review cả bộ; hoàn thiện BRD; tổng kết tuần |
 

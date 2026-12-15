@@ -5,9 +5,9 @@
 | Mã tài liệu | DOC-08 |
 | Phiên bản | v1.0 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Nháp — Hypothetical AS-IS, chờ kiểm chứng.** Đặc tả và prompt xong; **sơ đồ Visual Paradigm chưa sinh** |
-| Công cụ | Visual Paradigm AI (sinh sơ đồ) + Visual Paradigm (kiểm tra, chỉnh) — thay draw.io (D-025) |
-| Liên quan | DOC-07 Pain Points, DOC-05 Personas, DOC-12 Business Rules v1.1, DOC-09 BPMN To-be (Day 04–05) |
+| Trạng thái | **Nháp — Hypothetical AS-IS, chờ kiểm chứng.** Đặc tả + hình tham chiếu fig-19 → fig-23 xong; **sơ đồ Visual Paradigm chưa vẽ — PO vẽ tay (D-030)** |
+| Công cụ | Visual Paradigm (PO vẽ tay theo hình tham chiếu, D-030) — thay draw.io (D-025); prompt AI chỉ để tham khảo |
+| Liên quan | DOC-07 Pain Points, DOC-05 Personas, DOC-12 Business Rules v1.2, DOC-09 BPMN To-be (Day 04–05) |
 
 ## 1. Bộ file
 
