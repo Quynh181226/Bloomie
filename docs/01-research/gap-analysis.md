@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-03 |
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — Pending Validation** |
 | Liên quan | DOC-01 Vision & Scope, DOC-02 [competitors.md](competitors.md) + [feature-matrix.xlsx](feature-matrix.xlsx), DOC-05 [personas.md](../02-discovery/personas.md), DOC-12 Business Rules v1.1 |
@@ -42,8 +42,10 @@
 | GAP-11 | Lệch két không truy được | Mọi chênh lệch gắn 1 ca + 1 thu ngân; mọi khoản thiếu mở hồ sơ | Cao | PS-01, PS-02, PS-03 | QT-06 | CSH-01 | BR-07, BR-15, BR-20 |
 | GAP-12 | Báo cáo gom từ nhiều nguồn | Dashboard tập trung, truy xuống giao dịch | Trung bình | PS-01, PS-02 | Xuyên phân hệ | RPT-01, RPT-02 | — |
 | GAP-13 | Biến thể size/màu không có mã riêng, ghi tay → nhầm khi nhập, bán, đóng gói | Mỗi biến thể có SKU riêng, chọn biến thể khi bán và soạn đơn | Trung bình | PS-03, PS-04 | QT-01, QT-02 | PRD-02, POS-01 | BR-01 |
+| GAP-14 | Nhận hàng NCC không đối chiếu đơn đặt: chỉ ghi một con số, thiếu/hỏng không có chứng từ, không biết hàng đặt còn bao nhiêu chưa về | Đặt hàng NCC có trạng thái; phiếu nhận lưu riêng SL đặt / thực nhận / hỏng / nhập kho, có lý do | Trung bình | PS-02, PS-04 | QT-03 | PUR-01, PUR-02, INV-01 | BR-23 → BR-28 |
 
 > GAP-13 thêm 16/12/2026 (PO-2, DOC-07 mục 10): nền là PPH-19, PPH-28; không thêm chức năng mới — PRD-02, POS-01 đã là Must.
+> GAP-14 thêm 16/12/2026 (D-031): nền là PPH-30, PPH-31, OBS-01; thêm chức năng PUR-01, PUR-02.
 
 Mỗi GAP sẽ là một dòng gốc trong RTM (DOC-18): GAP → yêu cầu → use case → màn hình → test case.
 
@@ -149,7 +151,7 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 | Technical | Khả thi có điều kiện | Giao dịch tồn kho/tiền đồng thời, engine lương cần test kỹ (TC-01 → TC-10); microservices (D-022) khiến TC-01 → TC-03 khó hơn nếu tồn kho và bán hàng tách service; Expo web (D-023) cần thử hiệu năng POS và bảng dữ liệu lớn |
 | Operational | Cần xác thực | Phụ thuộc nhân viên chịu chấm công app + selfie (PA-04, V-03) |
 | Economic | Chưa đủ dữ liệu | Dự án portfolio; chưa tính chi phí/lợi ích thực |
-| Schedule | Có rủi ro | 1 người, 35 Must, 16 tuần (R01, R11) |
+| Schedule | Có rủi ro | 1 người, 37 Must (D-031), 16 tuần (R01, R11) |
 | Legal | Cần rà soát | Lương/khấu trừ (đã xử lý ở DOC-12 C-01 → C-04); dữ liệu cá nhân: vị trí GPS, ảnh selfie, lương — cần đồng ý và giới hạn quyền xem (R14) |
 
 ### Vấn đề kỹ thuật cần ghi nhận (chưa chọn giải pháp)
@@ -175,7 +177,7 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 
 | Mã | Rủi ro | K | A | Điểm | Phương án |
 |---|---|---|---|---|---|
-| R01 | Mở rộng phạm vi (vd thêm chức năng thấy ở đối thủ) | 5 | 5 | 25 | Giữ 35 Must; mọi đề xuất mới qua Decision Log (D-019) |
+| R01 | Mở rộng phạm vi (vd thêm chức năng thấy ở đối thủ) | 5 | 5 | 25 | Giữ 37 Must (35 + PUR-01/02 theo D-031); mọi đề xuất mới qua Decision Log (D-019) |
 | R10 | Sai lệch tồn kho do giao dịch đồng thời | 4 | 5 | 20 | TC-01 → TC-03; test tích hợp |
 | R03 | Tính lương/hoa hồng sai | 4 | 5 | 20 | 5 ca tính tay; unit test (Master Plan) |
 | R04 | Chưa có người dùng thật xác thực | 4 | 4 | 16 | Phỏng vấn Day 03; giữ nhãn Giả định |
@@ -192,7 +194,7 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 - **Không thêm chức năng Must nào** từ benchmark (D-019). Các tính năng thấy ở đối thủ (AI, sàn TMĐT, hóa đơn điện tử, BHXH/TNCN, tích điểm) giữ nguyên Could/Won't như DOC-01.
 - Chức năng **INV-07 Tester (Should)** đã thêm ở Day 01 (D-011).
 - **RPT-04 Dashboard chủ trên app: Could → Must** (D-020) — quyết định của PO khi xử lý mâu thuẫn R2-03, không phải do benchmark; MVP thành 35 Must.
-- 13 GAP đều trỏ về chức năng Must đã có; không GAP nào đòi chức năng mới (GAP-13 thêm 16/12/2026).
+- GAP-01 → GAP-13 trỏ về chức năng Must đã có. **GAP-14** (thêm 16/12/2026, D-031) là GAP duy nhất đòi chức năng mới: PUR-01, PUR-02 (Must) → MVP thành **37 Must**. Nguồn là nghiệp vụ nhận hàng theo đơn đặt do PO cung cấp (OBS-01); benchmark bổ sung 16/12 (DOC-02 mục 4.1, F-08) xác nhận KiotViet, Sapo đều có đặt hàng nhập + nhận theo đơn + trả hàng nhập → đây là chuẩn thị trường còn thiếu, không phải mở rộng theo đối thủ — D-019 vẫn giữ.
 
 ## 12. Giả định và câu hỏi cho PO
 
@@ -206,3 +208,4 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 |---|---|---|
 | v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude thêm Market Gap theo nguồn, root cause, đối chiếu DOC-12 v1.1, đổi mã rủi ro theo Master Plan |
 | v1.1 | 16/12/2026 | Thêm GAP-13 (biến thể size/màu) theo PO-2 Day 03 |
+| v1.2 | 16/12/2026 | Thêm GAP-14 (nhận hàng không đối chiếu đơn đặt) theo D-031 |

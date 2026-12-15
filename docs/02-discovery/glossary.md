@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-10 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 14/12/2026 |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
 | Trạng thái | Nháp — đã tự review, chờ PO duyệt |
-| Liên quan | DOC-12 Business Rules v1.1, DOC-01 |
+| Liên quan | DOC-12 Business Rules v1.2, DOC-01 |
 
 **Mục đích:** để BA, Developer, Tester và người dùng hiểu **một** nghĩa cho mỗi khái niệm. Tên tiếng Anh dùng trong code, database, API; tên tiếng Việt dùng trên giao diện và tài liệu nghiệp vụ.
 
@@ -39,8 +39,14 @@
 | K-03 | **Reserved Stock** | Tồn đang giữ | Số lượng đã cam kết cho đơn online chưa giao đi (trạng thái Mới/Đóng gói). Vẫn nằm trong kho nhưng không được bán cho người khác. | 2 áo Trắng M đang giữ cho 2 đơn Facebook | BR-06 |
 | K-04 | **Available Stock** | Tồn khả dụng | Số lượng còn bán được = **Tồn thực − Tồn đang giữ**. POS chỉ cho bán tối đa con số này. | 10 − 2 = 8 áo có thể bán tại quầy | BR-06 |
 | K-05 | **Average Cost** | Giá vốn bình quân | Giá vốn một đơn vị tính theo bình quân gia quyền, cập nhật mỗi khi nhập hàng: (tồn cũ × giá vốn cũ + SL nhập × giá nhập) ÷ (tồn cũ + SL nhập). Dùng tính lợi nhuận gộp và chi phí tester. | Tồn 10 × 200.000đ, nhập 10 × 220.000đ → 210.000đ | BR-21 |
-| K-06 | **Stock Receipt** | Phiếu nhập kho | Chứng từ ghi nhận hàng nhập từ nhà cung cấp: hàng, số lượng, giá nhập, (lô, HSD với mỹ phẩm). Chỉ khi **xác nhận** mới tăng tồn và cập nhật giá vốn. | PN-0012: 20 Serum C, lô L2401, HSD 31/03/2027 | BR-02 |
+| K-06 | **Goods Receipt / Stock Receipt** | Phiếu nhận hàng (phiếu nhập kho) | Chứng từ ghi nhận một lần hàng về: theo **đơn đặt** hoặc **không có đơn** (BR-28). Mỗi dòng có SL thực nhận, SL hỏng/từ chối + lý do, giá nhập thực tế, (lô, HSD với mỹ phẩm). Chỉ khi **xác nhận** mới tăng tồn bằng **SL nhập kho** và cập nhật giá vốn; đã xác nhận thì không sửa (BR-27). | PN-0012 theo DH-0005: nhận 195 Serum C, hỏng 3 → nhập kho 192, lô L2401, HSD 31/03/2027 | BR-02, BR-23 → BR-28 |
 | K-07 | **Stock Adjustment** | Điều chỉnh tồn | Chứng từ thay đổi tồn không do mua/bán (kiểm kê lệch, xuất hủy, chuyển sang tester), bắt buộc có lý do và người tạo. | Kiểm kê thiếu 1 son → điều chỉnh −1, lý do "mất" | BR-21 |
+| K-08 | **Supplier** | Nhà cung cấp (NCC) | Bên bán hàng cho cửa hàng; là **dữ liệu**, không đăng nhập hệ thống (SH-06). | Đại lý mỹ phẩm A, xưởng may B | — |
+| K-09 | **Purchase Order (PO)** | Đơn đặt hàng NCC | Chứng từ cửa hàng gửi NCC: hàng, **SL đặt**, giá đặt. Trạng thái: Nháp → Đã đặt → Nhận một phần → Đã nhận đủ / Đã đóng (có lý do) · Đã hủy. | DH-0005: đặt 200 Serum C | BR-23 |
+| K-10 | **Ordered / Received / Rejected / Accepted Qty** | SL đặt / thực nhận / hỏng-từ chối / nhập kho | 4 con số lưu **riêng**: SL đặt không sửa khi nhận; **SL nhập kho = SL thực nhận − SL hỏng/từ chối**, chỉ con số này vào tồn. | 200 / 195 / 3 / 192 | BR-23, BR-25 |
+| K-11 | **Shortage / Overage** | Giao thiếu / giao thừa | Thiếu = SL đặt − SL thực nhận (> 0); thừa = SL thực nhận − SL đặt (> 0). Thừa cần Quản lý quyết. | Thiếu 5 → đơn "Nhận một phần" | BR-23, BR-24 |
+| K-12 | **Receiving Discrepancy** | Chênh lệch khi nhận hàng | Mọi khác biệt giữa đơn đặt và hàng thực về: thiếu, thừa, hỏng, sai mẫu/size/màu, hàng ngoài đơn, lệch giá, HSD quá ngắn. Luôn có lý do. | 3 chai móp vỡ, lý do "hỏng vận chuyển" | BR-24 → BR-27 |
+| K-13 | **Supplier Return** | Trả hàng NCC | Chứng từ trả hàng cho NCC (hàng hỏng, thừa, sai), giảm tồn nếu hàng đã nhập kho (INV-08, Should). | Trả 3 chai móp cho đại lý A | BR-27 |
 
 ## 3. Bán hàng
 
@@ -119,3 +125,4 @@
 |---|---|---|
 | v1.0 | 14/12/2026 | Bản đầu: 42 thuật ngữ, bảng thuật ngữ dễ nhầm |
 | v1.0 | 15/12/2026 | Bổ sung 2 hình: các loại tồn kho; ca làm ≠ ca thu ngân — nội dung không đổi |
+| v1.1 | 16/12/2026 | D-031: sửa K-06 thành phiếu nhận hàng; thêm K-08 → K-13 (nhà cung cấp, đơn đặt hàng, 4 loại số lượng, thiếu/thừa, chênh lệch, trả hàng NCC) |

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-05 |
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — Pending Validation** (chưa phỏng vấn người dùng thật) |
 | Nguồn | GPT soạn nháp → Claude chuẩn hóa, đối chiếu DOC-12 v1.1 · PO duyệt |
@@ -82,7 +82,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Persona ID | PS-02 · Stakeholder SH-02 |
 | Demographics | 28 tuổi, quản lý vận hành |
 | Background | Điều phối nhân viên, xử lý tình huống phát sinh, giám sát kho, báo cáo cho chủ; vẫn đứng quầy thu ngân khi đông khách (một người nhiều vai trò) |
-| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo phiếu nhập, kiểm kho, chốt công, xác nhận lệch két > 200.000đ và kết luận mọi hồ sơ thiếu tiền (BR-15, BR-20, D-012) |
+| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo đơn đặt hàng NCC và duyệt chênh lệch khi nhận (D-031), kiểm kho, chốt công, xác nhận lệch két > 200.000đ và kết luận mọi hồ sơ thiếu tiền (BR-15, BR-20, D-012) |
 | Goals | Cửa hàng không gián đoạn; đủ người mỗi ca; chốt công nhanh cuối tháng |
 | Motivations | Giảm thao tác thủ công, giảm sai sót, được chủ tin tưởng |
 | Pain Points | PPH-07 → PPH-12 |
@@ -145,8 +145,8 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Responsibilities | Nhập kho theo lô; đóng gói + nhập mã vận đơn; kiểm kê; báo hàng cận hạn |
 | Goals | Đúng số lượng, đúng biến thể, đúng lô; không xuất hàng hết hạn |
 | Motivations | Giảm chênh lệch kho, giảm hàng hết hạn, không bị đổ lỗi khi thiếu hàng |
-| Pain Points | PPH-19 → PPH-24 |
-| User Needs | Phiếu nhập có lô/HSD; gợi ý lô theo FEFO; phân biệt tồn thực / tồn giữ / tồn khả dụng; danh sách đơn chờ đóng gói; lịch sử biến động hàng |
+| Pain Points | PPH-19 → PPH-24, PPH-30 |
+| User Needs | Nhận hàng theo đơn đặt: thấy sẵn hàng dự kiến, ghi SL thực nhận, hỏng, lý do (D-031); phiếu nhận có lô/HSD; gợi ý lô theo FEFO; phân biệt tồn thực / tồn giữ / tồn khả dụng; danh sách đơn chờ đóng gói; lịch sử biến động hàng |
 | Behavior | Kiểm hàng khi nhập và trước khi giao; ghi sổ kho tay |
 | Technology Proficiency | Trung bình — bảng tính, máy quét mã |
 | Devices | Máy tính ở kho, điện thoại |
@@ -198,8 +198,10 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PPH-27 | PS-01, PS-02 | Nhiều phiên bản file lương, khó biết bản cuối | Một bảng lương duy nhất, duyệt rồi khóa | GAP-10 | PAY-03 (BR-14) |
 | PPH-28 | PS-03, PS-04 | Nhầm size/màu khi bán hoặc đóng gói | Chọn đúng biến thể có SKU riêng | GAP-13 | PRD-02, POS-01 (BR-01) |
 | PPH-29 | PS-03 | Tin nhắn đặt hàng bị trôi, sót trên Facebook/Zalo | Mọi đơn online nằm trong một danh sách có trạng thái | GAP-01 | ORD-01, ORD-02 |
+| PPH-30 | PS-04, PS-02 | Hàng NCC giao thiếu/hỏng không có chứng từ, khó đòi bù | Phiếu nhận ghi riêng SL thực nhận, hỏng, lý do | GAP-14 | INV-01 (BR-23, BR-25) |
+| PPH-31 | PS-02 | Không biết hàng đã đặt còn bao nhiêu chưa về | Đơn đặt có trạng thái nhận một phần | GAP-14 | PUR-02 (BR-23) |
 
-> PPH-25 → PPH-29 thêm 16/12/2026 từ mô hình hóa As-is ([DOC-07](interview-notes/pain-point-analysis.md), D-026). Vẫn là **giả thuyết**, chờ phỏng vấn.
+> PPH-25 → PPH-29 thêm 16/12/2026 từ mô hình hóa As-is ([DOC-07](interview-notes/pain-point-analysis.md), D-026). Vẫn là **giả thuyết**, chờ phỏng vấn. PPH-30, PPH-31 thêm 16/12/2026 theo D-031 ([review-qt03-receiving.md](review-qt03-receiving.md)), kiểm chứng qua V-16 → V-19.
 
 ## 4. Ma trận Persona × Phân hệ (mức độ sử dụng)
 
@@ -250,3 +252,4 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 |---|---|---|
 | v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude chuẩn hóa mã PPH, đối chiếu DOC-12 v1.1 và DOC-06 |
 | v1.1 | 16/12/2026 | Thêm PPH-25 → PPH-29 từ phân tích As-is Day 03 (D-026 PO duyệt); PPH-19 đổi GAP-03 → GAP-13 |
+| v1.2 | 16/12/2026 | D-031: thêm PPH-30, PPH-31; PS-02, PS-04 thêm việc đặt hàng / nhận hàng theo đơn |

@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-02 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 15/12/2026 |
-| Trạng thái | **Nháp — Evidence-based, chưa xác minh đủ** (25/40 tiêu chí có ít nhất 1 nguồn nói rõ) |
-| Phương pháp | Desk research: trang sản phẩm và tài liệu hướng dẫn chính thức (đọc 15/12/2026); MISA có thêm khảo sát tài khoản dùng thử của PO (13/12/2026) |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
+| Trạng thái | **Nháp — Evidence-based, chưa xác minh đủ** (29/45 tiêu chí có ít nhất 1 nguồn nói rõ) |
+| Phương pháp | Desk research: trang sản phẩm và tài liệu hướng dẫn chính thức (đọc 15/12/2026; nhóm Mua hàng đọc 16/12/2026); MISA có thêm khảo sát tài khoản dùng thử của PO (13/12/2026) |
 | Feature Matrix | [`feature-matrix.xlsx`](feature-matrix.xlsx) — 6 sheet: Overview, Competitors, Feature Matrix, UX Benchmark, Evidence, Findings |
 | Minh chứng | [`evidence/`](evidence/README.md) |
 | Liên quan | DOC-03 [gap-analysis.md](gap-analysis.md), DOC-05 [personas.md](../02-discovery/personas.md) |
@@ -33,7 +33,7 @@
 | Base.vn | Đối thủ gián tiếp (HRM) | Nhân sự, phân ca, quy trình |
 | Haravan | Đối thủ trực tiếp | POS, ca bán hàng, omnichannel |
 
-**40 tiêu chí** FM-01 → FM-40 chia 11 nhóm (Hệ thống 4 · Hàng hóa 5 · Kho 5 · Bán hàng 6 · Đơn hàng 4 · Khách hàng 2 · Nhân sự 4 · Chấm công 3 · Thu ngân 2 · Công việc 2 · Tiền lương 3), mỗi tiêu chí gắn mã chức năng Bloomie (SYS-01, POS-02…).
+**45 tiêu chí** FM-01 → FM-45 chia 12 nhóm (Hệ thống 4 · Hàng hóa 5 · Kho 5 · Bán hàng 6 · Đơn hàng 4 · Khách hàng 2 · Nhân sự 4 · Chấm công 3 · Thu ngân 2 · Công việc 2 · Tiền lương 3 · Mua hàng 5 — thêm 16/12/2026 theo D-031), mỗi tiêu chí gắn mã chức năng Bloomie (SYS-01, POS-02…).
 
 **Ký hiệu:** ✓ có nguồn nói rõ · △ một phần/khác phạm vi/chỉ mức tiêu đề · ✗ có nguồn xác nhận không hỗ trợ · ? chưa đủ bằng chứng · — ngoài lĩnh vực sản phẩm (Base.vn không có POS/kho) · M = Must của Bloomie (yêu cầu, chưa lập trình).
 
@@ -60,6 +60,7 @@
 |---|---|---|
 | Business | Phần mềm bán lẻ phổ biến, có quản lý nhân viên | EV-12 |
 | Process | Xếp ca → chấm công → tính lương | EV-12 ("Sắp xếp ca làm việc linh hoạt"; "Tự động tính lương dựa trên công, phụ cấp, thưởng phạt") |
+| Process (mua hàng) | Đặt hàng nhập → nhập hàng từ phiếu đặt, sửa SL thực nhận, nhiều phiếu nhập cho một phiếu đặt → trả hàng nhập | EV-14, EV-15 |
 | User | Chủ shop, quản lý, nhân viên | EV-12 |
 | UI/UX | Chưa khảo sát giao diện | — |
 | System | Lương liên kết công và doanh số: "chính sách hoa hồng đa dạng theo doanh số, sản phẩm" | EV-12 |
@@ -74,7 +75,7 @@
 | Góc nhìn | Nội dung | Nguồn |
 |---|---|---|
 | Business | Bán hàng, tồn kho, đa kênh | EV-07 |
-| Process | Nhập hàng tạo lô → quản lý tồn theo lô/chi nhánh → bán → tự chọn lô FEFO | EV-08 |
+| Process | Đặt hàng nhập → nhập hàng theo đơn (nhập một phần) hoặc nhập không theo đơn, tạo lô → quản lý tồn theo lô/chi nhánh → bán → tự chọn lô FEFO; trả hàng nhập | EV-08, EV-16 → EV-18 |
 | User | Chủ cửa hàng, thu ngân, kho | EV-07 |
 | UI/UX | Cấu hình bật/tắt quản lý lô, chọn lô tự động | EV-08 |
 | System | Đơn hàng liên kết biến động kho theo lô | EV-08 |
@@ -116,11 +117,11 @@ Chi tiết từng ô: sheet **Feature Matrix** trong [`feature-matrix.xlsx`](fea
 
 | Sản phẩm | ✓ | △ | ? | — |
 |---|---|---|---|---|
-| MISA AMIS | 21 | 7 | 12 | 0 |
-| KiotViet | 6 | 3 | 31 | 0 |
-| Sapo | 9 | 5 | 26 | 0 |
-| Base.vn | 1 | 6 | 9 | 24 |
-| Haravan | 16 | 5 | 19 | 0 |
+| MISA AMIS | 23 | 8 | 14 | 0 |
+| KiotViet | 10 | 3 | 32 | 0 |
+| Sapo | 13 | 5 | 27 | 0 |
+| Base.vn | 1 | 6 | 9 | 29 |
+| Haravan | 16 | 9 | 20 | 0 |
 
 > Số ✓ cao/thấp phản ánh **mức độ đã thu thập được nguồn**, không phải chất lượng sản phẩm. KiotViet có nhiều "?" vì trang hướng dẫn chưa đọc được nguyên văn, không phải vì thiếu chức năng.
 
@@ -143,8 +144,40 @@ Chi tiết từng ô: sheet **Feature Matrix** trong [`feature-matrix.xlsx`](fea
 | EV-11 | Haravan | https://help.haravan.com/docs/pos/settings/thiet-lap-cau-hinh-ban-hang/ | Đầy đủ |
 | EV-12 | KiotViet | https://www.kiotviet.vn/ | Đầy đủ (không tính nhận xét khách hàng) |
 | EV-13 | Haravan | https://www.haravan.com/ | Đầy đủ |
+| EV-14 | KiotViet | https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/retail-giao-dich/dat-hang-nhap/ | Đầy đủ |
+| EV-15 | KiotViet | https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/retail-giao-dich/tra-hang-nhap/ | Phần giới thiệu + bước đầu |
+| EV-16 | Sapo | https://help.sapo.vn/nhap-hang-tu-don-dat-hang-nhap-tren-sapo-omniai | Đầy đủ |
+| EV-17 | Sapo | https://help.sapo.vn/nhap-hang-tu-nha-cung-cap-tren-sapo-omniai | Đầy đủ |
+| EV-18 | Sapo | https://www.sapo.vn/cap-nhat-tinh-nang/quan-ly-kho-hieu-qua | Đầy đủ |
+| EV-19 | Haravan | https://docs.haravan.com/docs/omni-apis/inventory-purchase-orders | Đầy đủ — tài liệu API |
+| EV-20 | Haravan | https://docs.haravan.com/docs/omni-apis/inventory-purchase-receives/ | Đầy đủ — tài liệu API |
+| EV-21 | Haravan | https://docs.haravan.com/docs/omni-apis/inventory-purchase-returns | Đầy đủ — tài liệu API |
+| EV-22 | MISA (eShop) | https://www.misaeshop.vn/220/quan-ly-mua-hang-va-nha-cung-cap-tren-phan-mem-quan-ly-cua-hang/ | Đầy đủ — bài năm 2018 |
 
-Ngày truy cập EV-02 → EV-13: 15/12/2026. Trích dẫn nguyên văn cho từng nguồn: sheet **Evidence**.
+Ngày truy cập EV-02 → EV-13: 15/12/2026; EV-14 → EV-22: 16/12/2026.
+
+### 4.1 Nhóm Mua hàng (thêm 16/12/2026 theo D-031)
+
+| ID | Tiêu chí | MISA | KiotViet | Sapo | Base.vn | Haravan | Bloomie |
+|---|---|---|---|---|---|---|---|
+| FM-41 | Danh mục nhà cung cấp | ✓ EV-22 | ✓ EV-14, EV-15 | ✓ EV-17 | — | △ EV-19 | PUR-01 (M) |
+| FM-42 | Đơn đặt hàng nhà cung cấp | △ EV-22 | ✓ EV-14 | ✓ EV-16 | — | △ EV-19 | PUR-02 (M) |
+| FM-43 | Nhận hàng theo đơn đặt: sửa SL thực nhận, nhận nhiều đợt, đơn "nhập một phần" | ? | ✓ EV-14 | ✓ EV-16 | — | △ EV-20 | INV-01, BR-23 (M) |
+| FM-44 | Ghi hàng hỏng/từ chối kèm lý do ngay khi nhận | ? | ? | ? | — | ? | INV-01, BR-25 (M) |
+| FM-45 | Trả hàng nhà cung cấp (theo phiếu nhập hoặc không theo phiếu) | ✓ EV-22 | ✓ EV-15 | ✓ EV-18 | — | △ EV-21 | INV-08 (S) |
+
+![Nghiệp vụ mua hàng ở KiotViet và Sapo so với Bloomie](images/fig-27-purchasing-benchmark.svg)
+
+*Hình 27 — Bước nào đối thủ đã có (có nguồn), bước nào Bloomie thêm. Không sao chép giao diện đối thủ.*
+
+**Trích dẫn chính:**
+- KiotViet (EV-14): khi nhập từ phiếu đặt, "chỉnh sửa lại số lượng thực nhận (nếu có chênh lệch)"; "Một phiếu đặt hàng có thể tạo nhiều phiếu nhập hàng", trạng thái tự chuyển "Nhập một phần hoặc Hoàn thành".
+- Sapo (EV-16): nhập từ đơn đặt giúp "đối chiếu số lượng thực tế với số lượng đã đặt"; trạng thái Đơn nháp → Chờ nhập → Nhập một phần. Nhập không cần đơn đặt vẫn được (EV-17).
+- KiotViet (EV-15), Sapo (EV-18): trả hàng nhập có hai cách — theo phiếu nhập và không theo phiếu.
+
+**Phát hiện F-08:** đặt hàng NCC → nhận theo đơn (sửa SL thực nhận, nhận nhiều đợt) → trả hàng NCC là **chuẩn thị trường** ở đối thủ trực tiếp, đúng như nghiệp vụ thực tế PO mô tả (OBS-01). D-031 chỉ đưa Bloomie lên **mức tối thiểu phải có**, không phải điểm khác biệt. Riêng FM-44 (ghi hỏng/từ chối kèm lý do ngay khi nhận, tách khỏi SL thực nhận) chưa thấy nguồn nào → ứng viên khác biệt nhỏ, **chưa kết luận** đối thủ thiếu.
+
+> Haravan chỉ có nguồn ở mức tài liệu API (có đối tượng đơn đặt, phiếu nhập gắn đơn đặt, phiếu trả hàng nhập) nên đánh △. MISA dùng bài về MISA eShop (sản phẩm bán lẻ cùng hãng, bài năm 2018). Trích dẫn nguyên văn cho từng nguồn: sheet **Evidence**.
 
 ## 5. Còn phải xác minh
 
@@ -154,6 +187,7 @@ Ngày truy cập EV-02 → EV-13: 15/12/2026. Trích dẫn nguyên văn cho từ
 | 2 | KiotViet: toàn bộ nhóm Kho, Thu ngân | Đối thủ trực tiếp nhưng mới có trang chủ | Mở lại EV-05 và trang hướng dẫn kho/ca bán hàng của KiotViet |
 | 3 | Sapo, Haravan: nhóm Nhân sự, Chấm công, Lương | Chưa biết có hay không | Tìm trang hướng dẫn nhân viên/chấm công |
 | 4 | FM-01, 04, 06, 27, 28, 30, 32, 33, 40 | Chưa có nguồn nói rõ ở đối thủ nào | Đọc hướng dẫn chi tiết |
+| 4b | FM-44 ghi hỏng/từ chối khi nhận; FM-43 ở MISA; Haravan nhóm Mua hàng ở mức màn hình | Chưa nguồn / chỉ có API | Đọc hướng dẫn nhập hàng chi tiết của từng hãng |
 | 5 | Ảnh chụp minh chứng | Chưa có | Lưu vào `evidence/` theo quy ước |
 
 ## 6. Điều chỉnh so với bản nháp GPT
@@ -173,3 +207,4 @@ Ngày truy cập EV-02 → EV-13: 15/12/2026. Trích dẫn nguyên văn cho từ
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude đối chiếu lại 13 nguồn, sửa các ô không đủ căn cứ |
+| v1.1 | 16/12/2026 | Thêm nhóm Mua hàng FM-41 → FM-45 (D-031), nguồn EV-14 → EV-22, phát hiện F-08, hình 27; heatmap cập nhật |

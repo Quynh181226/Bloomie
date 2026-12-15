@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-04 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 14/12/2026 |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
 | Trạng thái | Nháp — **đánh giá ban đầu, chưa xác nhận qua phỏng vấn** |
 | Sơ đồ | [`stakeholder-matrix.drawio`](stakeholder-matrix.drawio) (mở bằng draw.io / diagrams.net) |
 | Liên quan | DOC-01 mục 3, DOC-05 Persona (Day 02), DOC-06 Interview Plan |
@@ -43,7 +43,7 @@ Thang điểm: **Quyền lực (P)** và **Quan tâm (I)** từ 1 (thấp) đế
 | SH-03 | Thu ngân / Nhân viên bán hàng (Staff) — *Bạn Vy* | Trực tiếp | Người dùng đông nhất | Chấm công, mở/đóng ca thu ngân, bán hàng, tạo đơn online, làm checklist | Chấm công đúng; xem được lương + hoa hồng của mình; bán nhanh | POS nhanh (< 60 giây/đơn); app chấm công dễ; xem thu nhập tạm tính; phiếu lương minh bạch | Không biết hoa hồng tạm tính; tranh cãi giờ công, lệch két | 2 | 5 | **Keep Informed** | Phỏng vấn ngắn (8–10 câu); usability test POS + app; giải thích rõ quy tắc hoa hồng, đi muộn, lệch két (không phạt tiền) | Giả định |
 | SH-04 | Nhân viên kho (Warehouse) — *Anh Tân* | Trực tiếp | Người dùng nghiệp vụ kho | Nhận hàng, nhập kho theo lô, đóng gói đơn online, kiểm kê, quản lý tester | Nhập nhanh; không nhầm lô/HSD; không đóng nhầm đơn | Phiếu nhập có lô/HSD; danh sách đơn cần đóng gói; cảnh báo cận hạn; quét mã vạch | Hàng hết hạn phát hiện muộn; tồn trên sổ khác tồn thực | 2 | 4 | **Keep Informed** | Phỏng vấn ngắn; review QT-02, QT-03; test thử phiếu nhập | Giả định |
 | SH-05 | Khách hàng | Gián tiếp | Người mua (tại quầy & online) | Thanh toán; cung cấp SĐT/địa chỉ | Thanh toán nhanh; đơn online đúng, đủ, đúng hẹn; được tích điểm | POS nhanh; hóa đơn rõ; không bị báo "hết hàng" sau khi đã chốt | Đơn online bị sót hoặc bán trùng hàng đã hết | 1 | 3 | **Keep Informed** | Không tương tác trực tiếp ở MVP; đại diện qua Chủ + nhân viên; bảo vệ dữ liệu cá nhân (SĐT, địa chỉ) | Giả định |
-| SH-06 | Nhà cung cấp | Gián tiếp | Cung cấp hàng | Giao hàng, xuất hóa đơn, cung cấp số lô/HSD | Đối chiếu đơn nhập, thanh toán đúng hạn | Phiếu nhập rõ ràng để đối chiếu | Đối chiếu công nợ thủ công | 2 | 1 | **Monitor** | Không tham gia; chỉ thu thập mẫu phiếu giao hàng thực tế để thiết kế phiếu nhập | Giả định |
+| SH-06 | Nhà cung cấp | Gián tiếp | Cung cấp hàng | Giao hàng, xuất hóa đơn, cung cấp số lô/HSD | Đối chiếu đơn nhập, thanh toán đúng hạn | Đơn đặt hàng + phiếu nhận ghi rõ SL đặt / thực nhận / hỏng để đối chiếu (D-031) | Đối chiếu công nợ thủ công | 2 | 1 | **Monitor** | Không tham gia; chỉ thu thập mẫu phiếu giao hàng thực tế để thiết kế phiếu nhập | Giả định |
 | SH-07 | Đơn vị vận chuyển (GHN, GHTK…) | Gián tiếp | Giao đơn online, thu hộ COD | Giao hàng, trả tiền COD, hoàn hàng | Mã vận đơn, thông tin người nhận chính xác | Mã vận đơn trên đơn; trạng thái giao | Thông tin địa chỉ sai, đối soát COD thủ công | 1 | 1 | **Monitor** | Ngoài phạm vi API ở MVP (ORD-03 là Could); theo dõi định dạng dữ liệu để chuẩn bị giai đoạn 2 | Giả định |
 | SH-08 | Product Owner / BA (bạn) | Nội bộ dự án | Chủ dự án | Chốt phạm vi, business rule; duyệt tài liệu, code | Portfolio BA hoàn chỉnh, demo được | — | Thời gian giới hạn, một người làm | 5 | 5 | **Manage Closely** | Tự quản lý qua Master Plan, Decision Log, Gate | Thực tế |
 | SH-09 | Người hướng dẫn / Hội đồng đánh giá / Nhà tuyển dụng | Nội bộ dự án | Người đánh giá kết quả | Chấm điểm, phỏng vấn | Thấy năng lực BA rõ ràng, có bằng chứng | Bộ tài liệu nhất quán, demo end-to-end | — | 4 | 2 | **Keep Satisfied** | Báo cáo tại các Gate; giữ tài liệu truy vết (RTM); case study | Giả định |
@@ -95,3 +95,4 @@ Bản vẽ draw.io: [`stakeholder-matrix.drawio`](stakeholder-matrix.drawio).
 |---|---|---|
 | v1.0 | 14/12/2026 | Bản đầu: 9 stakeholder, ma trận ban đầu (giả định) |
 | v1.0 | 15/12/2026 | Bổ sung hình ma trận Power/Interest (SVG) — nội dung không đổi |
+| v1.1 | 16/12/2026 | SH-06: kỳ vọng đối chiếu dựa trên đơn đặt + phiếu nhận (D-031); NCC vẫn không đăng nhập |
