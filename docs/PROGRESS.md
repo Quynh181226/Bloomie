@@ -9,8 +9,45 @@
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
 | Gate kế tiếp | Gate 1 — 10/01/2027 |
-| Tài liệu xong / đang làm | DOC-01 ✅ · DOC-12 v1.1 ✅ · DOC-02, 03, 04, 05, 06, 10 🟨 (nháp) |
-| Phỏng vấn | 0 / 1–2 (chưa liên hệ) |
+| Tài liệu xong / đang làm | DOC-01 ✅ · DOC-12 v1.1 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + prompt, chưa sinh sơ đồ) |
+| Phỏng vấn | 0 / 1–2 (chưa liên hệ) — dời sang 18–19/12 |
+
+---
+
+## Day 03 — Thứ 4, 16/12/2026 · Requirement Elicitation & BPMN As-is
+
+> Trạng thái: **Đang làm.** Bản nháp tài liệu xong; sơ đồ Visual Paradigm, phỏng vấn và PO duyệt chưa làm.
+
+### Đã làm (Claude review + hoàn thiện nháp GPT)
+
+| Nhóm | Kết quả | Đầu ra |
+|---|---|---|
+| Đối chiếu Day 01–02 | Nháp GPT dùng mã mới AP-01→16, BN-01→15, Q01–Q30 trùng nghĩa PPH, GAP, O-/S- → giữ mã cũ, chỉ thêm PPH-25→29, V-05→V-15; thư mục đề xuất `03-analysis/bpmn/` lệch Register → dùng `02-discovery/bpmn/as-is/` | DOC-07 Phụ lục A, D-026 |
+| DOC-07 | Tình trạng khảo sát (chưa phỏng vấn); đối chiếu 30 câu nháp → O/S/V; 18 pain point theo bước As-is (5 PPH mới); 5 Whys × 3 vấn đề; traceability đã kiểm mã chức năng với DOC-01 mục 6; BN → GAP; mẫu biên bản INT-01 | `02-discovery/interview-notes/pain-point-analysis.md`, `INT-01_chu-shop_TEMPLATE.md` |
+| DOC-08 | Đặc tả 3 quy trình / 6 sơ đồ (01A, 01B, 02A, 02B, 02C, 03): mỗi bước một lane, pool khách/vận chuyển thu gọn, đủ nhánh ngoại lệ, bỏ ngưỡng To-be; 6 prompt Visual Paradigm AI + prompt kiểm tra R-01, sửa R-02; checklist 14 tiêu chí | `02-discovery/bpmn/as-is/` (README, process-specifications, visual-paradigm-prompts) |
+| Hình minh họa | 7 SVG: bằng chứng → yêu cầu, 5 sơ đồ swimlane tham chiếu As-is, phụ thuộc 3 quy trình + mô phỏng lương | `02-discovery/images/fig-18 → fig-24` |
+| Bổ trợ | V-05→V-15 và PPH-25→29 vào danh sách kiểm chứng | `validation-questions.md` v1.1 |
+| Quản trị | D-025 (Visual Paradigm thay draw.io — PO yêu cầu); D-026 → D-029, PO-1 → PO-4 PO duyệt 16/12 (thêm GAP-13 vào DOC-03 v1.1, PPH-25 → 29 vào DOC-05 v1.1); Register DOC-07, 08, 09, 13; Master Plan v1.2 | `DECISION_LOG.md`, `master-plan.md`, `HANDOFF.md` |
+| Review | Lỗi nháp GPT đã sửa + câu hỏi cho PO | `02-discovery/review-day03.md` |
+
+### Chưa xong / cần PO làm
+
+- [x] Duyệt D-026 → D-029 và 4 câu hỏi trong DOC-07 mục 10 (16/12/2026).
+- [x] Kiểm tra Visual Paradigm (16/12): CE và gói Online hiện tại không có AI sinh BPMN → D-030: PO vẽ tay theo hình tham chiếu fig-19 → fig-23.
+- [ ] Chạy 6 prompt trên Visual Paradigm AI; kiểm tra theo checklist DOC-08 README mục 5; ghi lại giới hạn lượt AI, định dạng xuất.
+- [ ] Gửi ảnh sơ đồ cho GPT/Claude review; sửa bằng prompt R-02.
+- [ ] Xuất ảnh + nguồn vào `docs/02-discovery/bpmn/as-is/` (Codex sắp xếp nếu cần).
+- [ ] Hẹn phỏng vấn chủ shop 18–19/12 (treo từ Day 01).
+- [ ] Cập nhật file Excel kế hoạch (Day 01 → Day 03).
+
+### Rủi ro
+
+- R04 (nghiệp vụ dựa trên giả định) tăng: 3 ngày chưa có phỏng vấn. Day 04–05 vẫn làm To-be theo giả định; sau INT-01 phải quay lại sửa As-is.
+- Chưa biết Visual Paradigm AI có sinh được BPMN nhiều pool không → dự phòng: sửa tay trong BPMN editor của VP theo hình tham chiếu fig-19 → fig-23.
+
+### Day 04 — Thứ 5, 17/12/2026
+
+BPMN To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Nhập hàng, QT-04 Xếp ca (Visual Paradigm AI, D-025), có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn. Dùng bảng "Liên kết As-is → To-be" cuối `process-specifications.md`.
 
 ---
 

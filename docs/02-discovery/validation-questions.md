@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Thuộc | DOC-05 / DOC-03 (tài liệu bổ trợ) |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 15/12/2026 |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
 | Trạng thái | Đang mở — cập nhật sau mỗi buổi phỏng vấn (DOC-07) |
 
 **Mục đích:** gom mọi giả định của Day 01–02 vào một chỗ, mỗi giả định có cách kiểm chứng và câu hỏi tương ứng, để Day 03 phỏng vấn đúng trọng tâm.
@@ -57,8 +57,30 @@ Trạng thái: ⬜ Chưa kiểm chứng · ✅ Xác nhận · ❌ Bác bỏ · �
 | V-02 | Wifi/mạng ở cửa hàng có hay bị chập chờn không? Lần gần nhất mất mạng thì bán hàng thế nào? | Mở | Chủ shop, nhân viên | PA-08, NFR-02 |
 | V-03 | Nếu phải chụp ảnh khi vào ca, bạn thấy thế nào? Vì sao? | Mở | Nhân viên | PA-04, NFR-04 (quyền riêng tư) |
 | V-04 | Nếu shop đang dùng một phần mềm bán hàng, việc gì anh/chị vẫn phải làm ngoài phần mềm đó (Excel, sổ, Zalo)? | Mở | Chủ shop | H-06, DOC-03 Market Gap |
+| V-05 | Khi khách hỏi một mẫu, size cụ thể, nhân viên biết còn hàng bằng cách nào? Lần gần nhất tìm không thấy hàng thì xử lý ra sao? | Mở | Chủ shop, NV | PPH-16, ASIS-01A |
+| V-06 ⭐ | Khi khách online đã chốt nhưng chưa giao, món hàng đó có được để riêng không? Nếu có khách tại quầy hỏi đúng món đó thì sao? | Mở | Chủ shop | BR-06, PPH-22, ASIS-01B |
+| V-07 | Khi khách nói đã chuyển khoản, ai kiểm tra và kiểm tra ở đâu? Đã bao giờ nhầm chưa? | Mở | Chủ shop, thu ngân | ASIS-01A/01B |
+| V-08 | Đơn online do ai lấy hàng, ai đóng gói, ai gọi đơn vị vận chuyển? Kho biết có đơn mới qua đâu? | Mở | Chủ shop, NV kho | PPH-23, ASIS-01B |
+| V-09 | Lần gần nhất có đơn giao không thành công, hàng quay về được kiểm tra và ghi lại thế nào? Tiền khách đã chuyển xử lý ra sao? | Mở | Chủ shop | ASIS-01B, ORD-02 |
+| V-10 ⭐ | Mỗi ca thường cần ít nhất bao nhiêu người? Lần gần nhất ca bị thiếu người hoặc xếp trùng là chuyện gì, xử lý thế nào? | Mở | Chủ shop / quản lý | SHF-01, PPH-08, ASIS-02A |
+| V-11 | Khi sổ chấm công thiếu giờ vào/ra, ai xác nhận lại, dựa vào đâu? Lần sửa đó có được ghi lại không? | Mở | Quản lý | PPH-09, ATT-03, ASIS-02B |
+| V-12 | Sổ chấm công được kiểm tra vào lúc nào (cuối ca, cuối ngày, cuối tháng)? Bảng công tháng được lập và ai xác nhận? | Mở | Quản lý | ATT-05, ASIS-02B/02C |
+| V-13 | Khi khách trả hàng hoặc hủy đơn, hoa hồng của người bán đơn đó được xử lý thế nào? | Mở | Chủ shop | BR-11, BR-16 |
+| V-14 | Ai lập bảng lương, ai kiểm tra? Thường phải sửa mấy lần trước khi trả? File cuối cùng được lưu ở đâu? | Mở | Chủ shop | PPH-27, PAY-03, ASIS-03 |
+| V-15 | Nhân viên biết số lương, hoa hồng của mình qua đâu, có kèm chi tiết công và doanh số không? Thắc mắc thì gửi cho ai? | Mở | Chủ shop | PPH-17, PPH-18, PAY-04 |
 
 > V-01 → V-04 sẽ được đưa vào DOC-06 v1.1 khi PO duyệt.
+> V-05 → V-15 thêm ngày 16/12/2026 từ phân tích As-is Day 03 ([DOC-07 mục 4](interview-notes/pain-point-analysis.md)) — thay cho mã tạm Q01–Q30 của nháp GPT; PO duyệt 16/12/2026 (D-026).
+
+## 4b. Pain point giả thuyết mới từ As-is (DOC-07)
+
+| ID | Giả thuyết | Câu hỏi | TT |
+|---|---|---|---|
+| PPH-25 | Sổ bán/đơn không ghi người tư vấn, người chốt đơn | O-10, S-04 | ⬜ |
+| PPH-26 | Hoa hồng cộng tay từ nhiều sổ, dễ sai | O-10, V-13 | ⬜ |
+| PPH-27 | Nhiều phiên bản file lương, khó biết bản cuối | V-14 | ⬜ |
+| PPH-28 | Nhầm size/màu khi bán hoặc đóng gói | O-04, V-08 | ⬜ |
+| PPH-29 | Tin nhắn đặt hàng bị trôi, sót trên Facebook/Zalo | O-05 | ⬜ |
 
 ## 5. Xác minh đối thủ còn thiếu (DOC-02)
 

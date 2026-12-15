@@ -1,0 +1,13 @@
+# Project-scoped MCP servers for Codex.
+# Codex loads this file after the repository is marked as trusted.
+
+[mcp_servers.expo]
+url = "https://mcp.expo.dev/mcp"
+auth = "oauth"
+enabled = true
+
+[mcp_servers.stitch]
+url = "https://stitch.googleapis.com/mcp"
+env_http_headers = { "X-Goog-Api-Key" = "STITCH_API_KEY" }
+enabled = true
+

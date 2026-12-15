@@ -2,7 +2,7 @@
 
 > Phần mềm quản lý bán hàng, kho, ca làm, chấm công, lương và công việc cho cửa hàng **thời trang + mỹ phẩm** (web quản lý + máy bán hàng tại quầy + app điện thoại cho nhân viên).
 >
-> Phiên bản: 1.1 · Ngày lập: 13/12/2026 · Cập nhật: 14/12/2026 (trạng thái Document Register sau Day 01) · Người phụ trách: *(tên bạn)* · Trạng thái: Đang áp dụng
+> Phiên bản: 1.2 · Ngày lập: 13/12/2026 · Cập nhật: 16/12/2026 (Document Register sau Day 03; công cụ mô hình hóa đổi sang Visual Paradigm — D-025) · Người phụ trách: *(tên bạn)* · Trạng thái: Đang áp dụng
 
 ---
 
@@ -146,7 +146,7 @@ Nguyên tắc: **mỗi việc có 1 AI làm chính, 1 AI phản biện, và bạ
 | File Excel `Bloomie - Kế hoạch dự án.xlsx` | Theo dõi task, giờ, tiến độ, rủi ro hằng ngày | Tất cả |
 | GitHub (repo `bloomie`) | Nguồn sự thật duy nhất: code + tài liệu Markdown + quyết định | Tất cả |
 | GitHub Projects hoặc Jira | Backlog, Epic, Story, Sprint, Bug (chọn 1, khuyên GitHub Projects cho gọn) | 4 trở đi |
-| draw.io (diagrams.net) | BPMN, use case, sequence, activity, state, context, kiến trúc | 2, 3, 5, 6 |
+| draw.io (diagrams.net) — **từ Day 03 thay bằng Visual Paradigm + Visual Paradigm AI cho BPMN, use case (D-025)** | BPMN, use case, sequence, activity, state, context, kiến trúc | 2, 3, 5, 6 |
 | dbdiagram.io | ERD | 5 |
 | Google Forms + Sheets | Khảo sát chủ shop/nhân viên (nếu làm) | 2 |
 | Claude Docs / Google Docs / Word | Tài liệu dài để người khác đọc (BRD, SRS, case study) | 3, 12 |
@@ -283,13 +283,13 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-04 | Stakeholder Register + Power/Interest | 2 | 1 | Markdown, draw.io | GPT / Claude | `docs/02-discovery/stakeholders.md` | 🟨 Nháp v1.0 (chưa phỏng vấn xác nhận) |
 | DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | 🟨 Nháp v1.0 (giả định) |
 | DOC-06 | Kế hoạch + bộ câu hỏi phỏng vấn | 2 | 1 | Markdown, Forms | GPT / Claude | `docs/02-discovery/interview-plan.md` | 🟨 Nháp v1.0 (chưa hẹn phỏng vấn) |
-| DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` | ⬜ |
-| DOC-08 | BPMN As-is | 2 | 1 | draw.io | Bạn vẽ / Claude review | `docs/02-discovery/bpmn/as-is-*.drawio` | ⬜ |
-| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | draw.io | Bạn vẽ / Claude review | `docs/02-discovery/bpmn/to-be-*.drawio` | ⬜ |
+| DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` (`pain-point-analysis.md`, `INT-0x_*.md`) | 🟨 Nháp v1.0 (chưa phỏng vấn — giả thuyết) |
+| DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm AI + Visual Paradigm (D-025) | VP AI sinh / Claude review / bạn nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 Đặc tả + prompt v1.0; sơ đồ VP chưa sinh |
+| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | Visual Paradigm AI + Visual Paradigm (D-025) | VP AI sinh / Claude review | `docs/02-discovery/bpmn/to-be/` | ⬜ |
 | DOC-10 | Business Glossary | 2 | 1 | Markdown | GPT / Claude | `docs/02-discovery/glossary.md` | 🟨 Nháp v1.0 (42 thuật ngữ) |
 | DOC-11 | BRD | 3 | 2 | Docs/Word | GPT / Claude | `docs/03-analysis/BRD.md` | ⬜ |
 | DOC-12 | Business Rules BR-xx | 3 | 1–2 | Markdown | Bạn chốt / Claude review | `docs/03-analysis/business-rules.md` | ✅ v1.1 — PO duyệt 14/12 (giả định chờ phỏng vấn) |
-| DOC-13 | Use Case Diagram | 3 | 1 | draw.io | Bạn vẽ / Claude review | `docs/03-analysis/use-case-diagram.drawio` | ⬜ |
+| DOC-13 | Use Case Diagram | 3 | 1 | Visual Paradigm (D-025) | Bạn / Claude review | `docs/03-analysis/` (ảnh + nguồn VP) | ⬜ |
 | DOC-14 | Use Case Specifications | 3 | 2 | Markdown | GPT / Claude | `docs/03-analysis/use-cases/UC-xx.md` | ⬜ |
 | DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | ⬜ |
 | DOC-16 | Permission Matrix | 3 | 1 | Excel | GPT / Claude | `docs/03-analysis/permission-matrix.xlsx` | ⬜ |

@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-05 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 15/12/2026 |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — Pending Validation** (chưa phỏng vấn người dùng thật) |
 | Nguồn | GPT soạn nháp → Claude chuẩn hóa, đối chiếu DOC-12 v1.1 · PO duyệt |
 | Liên quan | DOC-01 Vision & Scope (mục 3), DOC-04 Stakeholder (SH-01 → SH-04), DOC-06 Interview Plan, DOC-12 Business Rules v1.1, [validation-questions.md](validation-questions.md) |
@@ -187,12 +187,19 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PPH-16 | PS-03 | Không biết còn hàng bán được không | Tồn khả dụng ngay khi bán | GAP-02 | POS-01, INV-02 |
 | PPH-17 | PS-03 | Không biết hoa hồng được ghi nhận thế nào | Doanh số + hoa hồng tạm tính | GAP-09 | POS-04, PAY-04 |
 | PPH-18 | PS-03 | Khó phản hồi sai sót lương | Phiếu lương có phản hồi | GAP-10 | PAY-04 |
-| PPH-19 | PS-04 | Nhầm size/màu khi nhập | Biến thể có SKU riêng | GAP-03 | PRD-02 |
+| PPH-19 | PS-04 | Nhầm size/màu khi nhập | Biến thể có SKU riêng | GAP-13 | PRD-02 |
 | PPH-20 | PS-04 | Không biết lô nào sắp hết hạn | Cảnh báo theo lô | GAP-03 | INV-03 |
 | PPH-21 | PS-04 | Xuất nhầm lô hạn xa hơn | Gợi ý FEFO | GAP-03 | POS-01 (BR-03) |
 | PPH-22 | PS-04 | Nhầm tồn thực với tồn có thể bán | Tách 3 loại tồn | GAP-02 | INV-02 (BR-06) |
 | PPH-23 | PS-04 | Bỏ sót đơn online cần đóng gói | Danh sách đơn chờ xử lý | GAP-01 | ORD-02 |
 | PPH-24 | PS-04 | Khó tìm nguyên nhân lệch kho | Lịch sử biến động hàng | GAP-02 | INV-02, SYS-05 (*Should*) |
+| PPH-25 | PS-01, PS-02 | Sổ bán / đơn không ghi người tư vấn, người chốt đơn | Mỗi đơn có người tư vấn / chốt đơn | GAP-08 | POS-04, ORD-01 |
+| PPH-26 | PS-02 | Hoa hồng cộng tay từ nhiều sổ, dễ sai | Hoa hồng tính từ đơn đã gắn người | GAP-09 | PAY-03 (BR-11, BR-16) |
+| PPH-27 | PS-01, PS-02 | Nhiều phiên bản file lương, khó biết bản cuối | Một bảng lương duy nhất, duyệt rồi khóa | GAP-10 | PAY-03 (BR-14) |
+| PPH-28 | PS-03, PS-04 | Nhầm size/màu khi bán hoặc đóng gói | Chọn đúng biến thể có SKU riêng | GAP-13 | PRD-02, POS-01 (BR-01) |
+| PPH-29 | PS-03 | Tin nhắn đặt hàng bị trôi, sót trên Facebook/Zalo | Mọi đơn online nằm trong một danh sách có trạng thái | GAP-01 | ORD-01, ORD-02 |
+
+> PPH-25 → PPH-29 thêm 16/12/2026 từ mô hình hóa As-is ([DOC-07](interview-notes/pain-point-analysis.md), D-026). Vẫn là **giả thuyết**, chờ phỏng vấn.
 
 ## 4. Ma trận Persona × Phân hệ (mức độ sử dụng)
 
@@ -235,10 +242,11 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 ## 6. Kết quả
 
-4 persona · 24 pain point giả thuyết (PPH) · 4 JTBD · 4 empathy map · 10 giả định cần xác thực · ma trận persona × phân hệ.
+4 persona · 29 pain point giả thuyết (PPH) · 4 JTBD · 4 empathy map · 10 giả định cần xác thực · ma trận persona × phân hệ.
 
 ## 7. Lịch sử phiên bản
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude chuẩn hóa mã PPH, đối chiếu DOC-12 v1.1 và DOC-06 |
+| v1.1 | 16/12/2026 | Thêm PPH-25 → PPH-29 từ phân tích As-is Day 03 (D-026 PO duyệt); PPH-19 đổi GAP-03 → GAP-13 |

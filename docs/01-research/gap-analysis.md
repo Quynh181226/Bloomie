@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-03 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 15/12/2026 |
+| Phiên bản | v1.1 |
+| Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Nháp — Pending Validation** |
 | Liên quan | DOC-01 Vision & Scope, DOC-02 [competitors.md](competitors.md) + [feature-matrix.xlsx](feature-matrix.xlsx), DOC-05 [personas.md](../02-discovery/personas.md), DOC-12 Business Rules v1.1 |
 
@@ -41,6 +41,9 @@
 | GAP-10 | Tính lương bằng Excel 1–2 ngày | Lương từ bảng công đã chốt + doanh số; duyệt, khóa | Cao | PS-01, PS-02 | QT-08 | PAY-01 → PAY-04 | BR-12 → BR-14, BR-17 → BR-19, BR-22 |
 | GAP-11 | Lệch két không truy được | Mọi chênh lệch gắn 1 ca + 1 thu ngân; mọi khoản thiếu mở hồ sơ | Cao | PS-01, PS-02, PS-03 | QT-06 | CSH-01 | BR-07, BR-15, BR-20 |
 | GAP-12 | Báo cáo gom từ nhiều nguồn | Dashboard tập trung, truy xuống giao dịch | Trung bình | PS-01, PS-02 | Xuyên phân hệ | RPT-01, RPT-02 | — |
+| GAP-13 | Biến thể size/màu không có mã riêng, ghi tay → nhầm khi nhập, bán, đóng gói | Mỗi biến thể có SKU riêng, chọn biến thể khi bán và soạn đơn | Trung bình | PS-03, PS-04 | QT-01, QT-02 | PRD-02, POS-01 | BR-01 |
+
+> GAP-13 thêm 16/12/2026 (PO-2, DOC-07 mục 10): nền là PPH-19, PPH-28; không thêm chức năng mới — PRD-02, POS-01 đã là Must.
 
 Mỗi GAP sẽ là một dòng gốc trong RTM (DOC-18): GAP → yêu cầu → use case → màn hình → test case.
 
@@ -189,7 +192,7 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 - **Không thêm chức năng Must nào** từ benchmark (D-019). Các tính năng thấy ở đối thủ (AI, sàn TMĐT, hóa đơn điện tử, BHXH/TNCN, tích điểm) giữ nguyên Could/Won't như DOC-01.
 - Chức năng **INV-07 Tester (Should)** đã thêm ở Day 01 (D-011).
 - **RPT-04 Dashboard chủ trên app: Could → Must** (D-020) — quyết định của PO khi xử lý mâu thuẫn R2-03, không phải do benchmark; MVP thành 35 Must.
-- 12 GAP đều trỏ về chức năng Must đã có; không GAP nào đòi chức năng mới.
+- 13 GAP đều trỏ về chức năng Must đã có; không GAP nào đòi chức năng mới (GAP-13 thêm 16/12/2026).
 
 ## 12. Giả định và câu hỏi cho PO
 
@@ -202,3 +205,4 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude thêm Market Gap theo nguồn, root cause, đối chiếu DOC-12 v1.1, đổi mã rủi ro theo Master Plan |
+| v1.1 | 16/12/2026 | Thêm GAP-13 (biến thể size/màu) theo PO-2 Day 03 |

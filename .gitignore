@@ -13,3 +13,9 @@ Thumbs.db
 
 # Env
 .env
+.env.*
+!.env.example
+
+# Agent and Expo session output
+.env.eas-simulator
+agent-output/
