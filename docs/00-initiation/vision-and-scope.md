@@ -31,9 +31,9 @@ Một hệ thống duy nhất để chủ cửa hàng thời trang – mỹ ph�
 
 ## 4. Phạm vi
 
-**Trong phạm vi (bản đầu, 35 chức năng Must):** bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/HSD; nhập kho, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
+**Trong phạm vi (bản đầu, 37 chức năng Must):** bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/HSD; nhà cung cấp, đặt hàng NCC, nhận hàng theo đơn (D-031), tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
 
-**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI; livestream.
+**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI; livestream; ASN, mã kiện/SSCC, pallet, máy PDA, đối chiếu 3 chiều đơn đặt–phiếu nhận–hóa đơn (D-031).
 
 ## 5. Người dùng
 
@@ -48,8 +48,8 @@ Chi tiết: [DOC-05 personas.md](../02-discovery/personas.md) · [DOC-04 stakeho
 
 ## 6. Quy trình To-be (QT-01 → QT-08)
 
-QT-01 Bán tại quầy · QT-02 Đơn online · QT-03 Nhập hàng · QT-04 Xếp ca · QT-05 Chấm công · QT-06 Ca thu ngân · QT-07 Việc theo ca · QT-08 Tính lương tháng. Mô tả chữ ở bản gốc mục 5; sơ đồ BPMN làm ở Day 04–05.
+QT-01 Bán tại quầy · QT-02 Đơn online · QT-03 Đặt hàng & nhận hàng (D-031) · QT-04 Xếp ca · QT-05 Chấm công · QT-06 Ca thu ngân · QT-07 Việc theo ca · QT-08 Tính lương tháng. Mô tả chữ ở bản gốc mục 5; sơ đồ BPMN làm ở Day 04–05.
 
 ## 7. Danh sách chức năng
 
-52 chức năng theo MoSCoW (34 Must) ở bản gốc mục 6, cộng **INV-07 Quản lý tester (Should)** thêm ngày 14/12/2026 (D-011). **RPT-04 Dashboard rút gọn cho chủ trên app: Could → Must** (D-020, 15/12/2026) → tổng 35 Must.
+52 chức năng theo MoSCoW (34 Must) ở bản gốc mục 6, cộng **INV-07 Quản lý tester (Should)** thêm ngày 14/12/2026 (D-011). **RPT-04 Dashboard rút gọn cho chủ trên app: Could → Must** (D-020, 15/12/2026) → 35 Must. **D-031 (16/12/2026):** thêm **PUR-01 Danh mục nhà cung cấp (Must)**, **PUR-02 Đơn đặt hàng NCC (Must)**, **INV-08 Trả hàng NCC (Should)**; INV-01 đổi thành *Phiếu nhận hàng (theo đơn đặt hoặc không có đơn)* → **tổng 37 Must**.

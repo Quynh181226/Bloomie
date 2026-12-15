@@ -146,7 +146,7 @@ Nguyên tắc: **mỗi việc có 1 AI làm chính, 1 AI phản biện, và bạ
 | File Excel `Bloomie - Kế hoạch dự án.xlsx` | Theo dõi task, giờ, tiến độ, rủi ro hằng ngày | Tất cả |
 | GitHub (repo `bloomie`) | Nguồn sự thật duy nhất: code + tài liệu Markdown + quyết định | Tất cả |
 | GitHub Projects hoặc Jira | Backlog, Epic, Story, Sprint, Bug (chọn 1, khuyên GitHub Projects cho gọn) | 4 trở đi |
-| draw.io (diagrams.net) — **từ Day 03 thay bằng Visual Paradigm + Visual Paradigm AI cho BPMN, use case (D-025)** | BPMN, use case, sequence, activity, state, context, kiến trúc | 2, 3, 5, 6 |
+| draw.io (diagrams.net) — **từ Day 03 thay bằng Visual Paradigm cho BPMN, use case (D-025); PO vẽ tay theo hình tham chiếu, không dùng VP AI (D-030)** | BPMN, use case, sequence, activity, state, context, kiến trúc | 2, 3, 5, 6 |
 | dbdiagram.io | ERD | 5 |
 | Google Forms + Sheets | Khảo sát chủ shop/nhân viên (nếu làm) | 2 |
 | Claude Docs / Google Docs / Word | Tài liệu dài để người khác đọc (BRD, SRS, case study) | 3, 12 |
@@ -278,7 +278,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | Mã | Tài liệu | Phase | Tuần | Công cụ | AI làm / review | Lưu tại | TT |
 |---|---|---|---|---|---|---|---|
 | DOC-01 | Vision & Scope + chức năng MoSCoW + BR v1 | 0 | 0 | Claude Docs | Claude / bạn | `docs/00-initiation/` (link Claude Doc) | ✅ |
-| DOC-02 | Benchmark & Feature Matrix | 1 | 1 | Excel | GPT / Claude | `docs/01-research/feature-matrix.xlsx` | 🟨 Nháp v1.0 (25/40 tiêu chí có nguồn) |
+| DOC-02 | Benchmark & Feature Matrix | 1 | 1 | Excel | GPT / Claude | `docs/01-research/feature-matrix.xlsx` | 🟨 Nháp v1.1 (29/45 tiêu chí có nguồn; thêm nhóm Mua hàng 16/12, D-031) |
 | DOC-03 | Gap Analysis & Value Proposition | 1 | 1 | Markdown | GPT / Claude | `docs/01-research/gap-analysis.md` | 🟨 Nháp v1.0 |
 | DOC-04 | Stakeholder Register + Power/Interest | 2 | 1 | Markdown, draw.io | GPT / Claude | `docs/02-discovery/stakeholders.md` | 🟨 Nháp v1.0 (chưa phỏng vấn xác nhận) |
 | DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | 🟨 Nháp v1.0 (giả định) |
@@ -341,7 +341,7 @@ Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 gi
 | 3 | 28/12–3/1 | SRS + System Analysis + Planning | DOC-17 SRS, DOC-19, DOC-24 → DOC-28, DOC-18 RTM v1, DOC-34 Backlog | GPT + Claude, dbdiagram, FigJam | |
 | 4 | 4–10/1 | UI/UX + Kiến trúc | DOC-20 → DOC-23, DOC-29 → DOC-33, DOC-35 → DOC-37 | Stitch → Figma, Claude review | **Gate 1** |
 | 5 | 11–17/1 | Setup + Nền tảng | Repo, CI, Docker; auth, RBAC, chi nhánh, nhân viên, audit log; DOC-39 | Codex + Claude | |
-| 6 | 18–24/1 | Hàng hóa & kho | Biến thể, lô/hạn dùng, nhập kho, tồn, cảnh báo, khách hàng | Codex | |
+| 6 | 18–24/1 | Hàng hóa & kho | Biến thể, lô/hạn dùng, nhà cung cấp + đơn đặt hàng NCC, nhận hàng theo đơn (D-031), tồn, cảnh báo, khách hàng | Codex | +~2 ngày cho PUR-01/02 (ước lượng) |
 | 7 | 25–31/1 | Bán tại quầy + ca thu ngân | POS, giảm giá + PIN, thanh toán QR, in hóa đơn, mở/đóng ca | Codex + Claude | |
 | 8 | 1–7/2 | Đơn online + ca làm | Đơn online + giữ tồn, danh mục ca, lưới xếp ca *(làm đến khoảng 4/2, sau đó nghỉ Tết)* | Codex | |
 | 9 | 8–14/2 | **Tết** — nhẹ | Review tài liệu, cập nhật RTM, test thủ công những gì đã có | Bạn | |
@@ -384,7 +384,7 @@ Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 gi
 |---|---|---|---|---|
 | 1,0 | Phỏng vấn chủ shop #1 (ghi âm nếu được đồng ý) | Ghi âm/ghi chép | Bạn | Đủ câu hỏi chính |
 | 1,0 | Viết biên bản + rút Pain Points (đánh dấu rõ: thực tế / giả định) | DOC-07 | Bạn viết, GPT gom nhóm pain point | Mỗi pain point gắn 1 chức năng xử lý |
-| 4,0 | BPMN As-is: (1) bán tại quầy + đơn Facebook, (2) xếp ca + chấm công sổ, (3) tính lương cuối tháng bằng Excel | DOC-08 (3 sơ đồ) | draw.io, Claude review | Có swimlane theo vai trò, điểm đau đánh dấu đỏ |
+| 4,0 | BPMN As-is: (1) bán tại quầy + đơn Facebook, (2) xếp ca + chấm công sổ, (3) tính lương cuối tháng bằng Excel | DOC-08 (3 sơ đồ) | Visual Paradigm (D-025, D-030), Claude review | Có swimlane theo vai trò, điểm đau đánh dấu đỏ |
 
 > Không phỏng vấn được hôm nay → đổi sang Thứ 6 hoặc Thứ 7, làm BPMN trước.
 
@@ -392,22 +392,22 @@ Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 gi
 
 | Giờ | Việc | Đầu ra | Công cụ / AI | Xong khi |
 |---|---|---|---|---|
-| 4,0 | To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Nhập hàng, QT-04 Xếp ca | DOC-09 (4 sơ đồ) | draw.io | Có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn |
+| 4,0 | To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Đặt hàng & nhận hàng (D-031), QT-04 Xếp ca | DOC-09 (4 sơ đồ) | Visual Paradigm (D-025, D-030) | Có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn, nhận thiếu/thừa/hỏng, nhập không có đơn |
 | 1,0 | Claude review 4 sơ đồ với BR-01 → BR-15 | Danh sách lỗi | Claude | Lỗi phân loại Critical/Major/Minor |
-| 1,0 | Sửa theo review, commit | DOC-09 v1 | draw.io | Không còn lỗi Critical |
+| 1,0 | Sửa theo review, commit | DOC-09 v1 | Visual Paradigm | Không còn lỗi Critical |
 
 ### Thứ 6 — 18/12 · BPMN To-be (2) + bức tranh hệ thống (6 giờ)
 
 | Giờ | Việc | Đầu ra | Công cụ / AI | Xong khi |
 |---|---|---|---|---|
-| 4,0 | To-be QT-05 Chấm công, QT-06 Ca thu ngân, QT-07 Việc theo ca, QT-08 Tính lương | DOC-09 (4 sơ đồ còn lại) | draw.io, Claude review | Có ngoại lệ: quên chấm, ngoài bán kính, lệch két > 200k, bảng lương đã khóa |
+| 4,0 | To-be QT-05 Chấm công, QT-06 Ca thu ngân, QT-07 Việc theo ca, QT-08 Tính lương | DOC-09 (4 sơ đồ còn lại) | Visual Paradigm, Claude review | Có ngoại lệ: quên chấm, ngoài bán kính, lệch két > 200k, bảng lương đã khóa |
 | 2,0 | Module Catalog + sơ đồ phân hệ liên kết qua "ca làm" (bản nháp context) | Nháp DOC-24 | draw.io, GPT | Mỗi module ghi dữ liệu sở hữu + dữ liệu dùng chung |
 
 ### Thứ 7 — 19/12 · Use case + phân quyền (7 giờ)
 
 | Giờ | Việc | Đầu ra | Công cụ / AI | Xong khi |
 |---|---|---|---|---|
-| 2,0 | Use Case Diagram tổng (4 actor, ~30 use case, include/extend) | DOC-13 | draw.io, Claude review | Mọi chức năng Bắt buộc có use case tương ứng |
+| 2,0 | Use Case Diagram tổng (4 actor, ~30 use case, include/extend) | DOC-13 | Visual Paradigm (D-025), Claude review | Mọi chức năng Bắt buộc có use case tương ứng |
 | 2,0 | Permission Matrix: 4 vai trò × ~50 quyền (xem/thêm/sửa/xóa/duyệt) | DOC-16 | Excel, GPT nháp, Claude review | Khớp BR và phần phân quyền trong tài liệu phân tích |
 | 3,0 | Đặc tả 2 use case mẫu chuẩn: UC Bán tại quầy, UC Đóng ca thu ngân (luồng chính, luồng thay thế, ngoại lệ, tiền/hậu điều kiện, BR liên quan) | DOC-14 (2 UC đầu) | GPT soạn, Claude review | Dùng làm khuôn cho các UC còn lại ở Tuần 2 |
 

@@ -49,13 +49,13 @@ Dự án portfolio cho vị trí **Business Analyst** (trọng tâm), làm như 
 | Chủ cửa hàng (Owner) | Chị Lan, 34 | Xem doanh thu/lợi nhuận, cài giá, chính sách lương, duyệt bảng lương |
 | Quản lý (Manager) | Anh Huy, 28 | Xếp ca, duyệt đơn từ, giao việc, nhập hàng, kiểm kho, chốt công |
 | Thu ngân/Bán hàng (Staff) | Bạn Vy, 21, part-time | Chấm công, mở/đóng ca thu ngân, bán hàng, tạo đơn online, checklist |
-| Nhân viên kho (Warehouse) | Anh Tân, 30 | Nhận hàng, nhập kho theo lô, đóng gói đơn online, kiểm kê |
+| Nhân viên kho (Warehouse) | Anh Tân, 30 | Nhận hàng theo đơn đặt (kiểm đếm, ghi thiếu/hỏng), nhập kho theo lô, đóng gói đơn online, kiểm kê |
 
 Bên liên quan gián tiếp: khách hàng, nhà cung cấp, đơn vị vận chuyển. Một người có thể có nhiều vai trò.
 
 ## 7. Phạm vi
 
-**Trong phạm vi (bản đầu):** 35 chức năng Must — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhập kho, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
+**Trong phạm vi (bản đầu):** 37 chức năng Must (D-031) — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhà cung cấp, đặt hàng NCC, nhận hàng theo đơn, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
 
 **Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI (chỉ ở Mức 3); livestream.
 
@@ -69,7 +69,7 @@ Expo (React Native + TS) cho web + iOS + Android (D-023) · Java 21 + Spring Boo
 |---|---|---|
 | Gate 1 — Tài liệu & thiết kế | 10/01/2027 | Bộ BA + SA + prototype qua review, không còn lỗi Critical |
 | Gate 2 — Mức 1 | 07/03/2027 | Luồng xương sống chạy end-to-end trên bản deploy, có video |
-| Gate 3 — Mức 2 | 21/03/2027 | Đủ 35 chức năng Must, UAT ≥ 90% |
+| Gate 3 — Mức 2 | 21/03/2027 | Đủ 37 chức năng Must (D-031), UAT ≥ 90% |
 | Gate 4 — v1.0 | 04/04/2027 | Portfolio hoàn chỉnh |
 
 ## 10. Nguyên tắc làm việc

@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-12 |
-| Phiên bản | **v1.1** |
-| Ngày cập nhật | 14/12/2026 |
-| Trạng thái | **Đã chốt v1.1** — PO duyệt D-006 → D-011 ngày 14/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
+| Phiên bản | **v1.2** |
+| Ngày cập nhật | 16/12/2026 |
+| Trạng thái | **Đã chốt v1.1** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
 | Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 |
 | Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở) |
 | Liên quan | DECISION_LOG (D-006 → D-011), Glossary DOC-10 |
@@ -40,6 +40,8 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 | BR-16 → BR-22 | Quy tắc mới từ 6 câu hỏi mở | D-006 → D-013 |
 | PAY-01 | Đổi "mức phạt muộn" thành "ngưỡng đi muộn + thưởng chuyên cần" | D-009 |
 | INV-07 (mới, Should) | Quản lý hàng tester | D-011 |
+| BR-23 → BR-28 (v1.2) | Quy tắc đặt hàng + nhận hàng theo đơn: không ghi đè SL đặt, nhận thừa/ngoài đơn, SL nhập kho, ngưỡng HSD khi nhận, khóa phiếu nhận, nhập không có đơn | D-031 |
+| PUR-01, PUR-02 (mới, Must); INV-08 (mới, Should); INV-01 (sửa) | Danh mục NCC, đơn đặt hàng NCC, trả hàng NCC; INV-01 thành phiếu nhận hàng | D-031 |
 
 ---
 
@@ -96,6 +98,14 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | BR-04 | Lô còn dưới **60 ngày** hạn dùng hiện cảnh báo; ngưỡng chỉnh được trong cài đặt. | INV-03 | ✅ |
 | BR-06 | **Tồn khả dụng = Tồn thực − Tồn đang giữ** cho đơn online; màn bán hàng chỉ cho bán tối đa tồn khả dụng. Tồn tester không thuộc tồn thực của hàng bán. | ORD-01, POS-01 | ✏️ (làm rõ tester) |
 | BR-21 | **Tester:** hàng tester ở vị trí tồn "Tester" riêng; không hiện trên POS, không tính vào tồn khả dụng, không bán. Chuyển hàng bán → tester bằng *phiếu xuất dùng tester* (người tạo, lý do, số lượng, lô) do Quản lý tạo; ghi chi phí = giá vốn bình quân tại thời điểm chuyển. Tester được ghi **ngày mở**; hết hàng/hết hạn → *phiếu xuất hủy tester*. Hàng tặng từ nhà cung cấp nhập thẳng vào tester với giá vốn 0. | INV-07 (mới), INV-05 | 🆕 |
+| BR-23 | **Không ghi đè số lượng đặt:** số lượng trên đơn đặt hàng NCC không bị sửa khi nhận; mỗi lần nhận tạo một phiếu nhận ghi **SL thực nhận**. Đơn còn thiếu ở trạng thái *Nhận một phần* cho tới khi nhận đủ hoặc Quản lý đóng đơn có lý do. | PUR-02, INV-01 | 🆕 |
+| BR-24 | Nhận **thừa** so với đơn hoặc nhận **hàng ngoài đơn** cần Quản lý xác nhận (nhận hay trả lại, quyết từng lần) và ghi lý do. | INV-01 | 🆕 |
+| BR-25 | **SL nhập kho = SL thực nhận − SL hỏng/từ chối.** Chỉ SL nhập kho được tăng tồn và tính giá vốn bình quân (K-05); mỗi dòng từ chối (hỏng, sai mẫu/size/màu, sai hàng) bắt buộc có lý do. | INV-01, INV-02 | 🆕 |
+| BR-26 | Mỹ phẩm có hạn dùng còn dưới **ngưỡng nhận hàng** (mặc định 60 ngày, cài đặt riêng với ngưỡng cảnh báo BR-04) → hệ thống cảnh báo, Quản lý quyết nhận hay từ chối. | INV-01 | 🆕 |
+| BR-27 | Phiếu nhận **đã xác nhận không sửa được**; sai sót phát hiện sau đó xử lý bằng điều chỉnh tồn có lý do (INV-04) hoặc phiếu trả hàng NCC (INV-08). Giá nhập trên phiếu nhận là giá thực tế; khác giá đặt thì hệ thống đánh dấu lệch giá. | INV-01, INV-04, INV-08 | 🆕 |
+| BR-28 | Nhập hàng **không có đơn đặt** được phép (mua gấp, hàng ký gửi…) nhưng phải ghi lý do và cần Quản lý duyệt trước khi xác nhận. | INV-01 | 🆕 |
+
+> BR-23 → BR-28 thêm 16/12/2026 theo **D-031** (mô hình nhận hàng theo đơn đặt, xem [review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)). Ngưỡng 60 ngày ở BR-26 là **giả định**, kiểm chứng qua V-17, V-18.
 
 ### 4.2 Bán hàng và đơn online
 
@@ -167,6 +177,8 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | A-05 | Mỗi đơn tại quầy có đúng 1 người tư vấn | DOC-06 câu O-10, S-04 |
 | A-06 | Cửa hàng không làm ca qua 22:00 | DOC-06 câu O-11 |
 | A-07 | Shop có dùng tester và hiện chưa theo dõi chi phí tester | DOC-06 câu O-06 |
+| A-08 | Shop đặt hàng trước với nhà cung cấp (Zalo, điện thoại) và hàng có thể về thiếu, thừa, hỏng hoặc về nhiều đợt (D-031) | V-16 → V-19 |
+| A-09 | Nhà cung cấp của shop nhỏ không gửi dữ liệu giao hàng điện tử (ASN); dữ liệu dự kiến nhận lấy từ đơn đặt do cửa hàng tạo | V-17, V-20 |
 
 ## 7. Câu hỏi còn mở (chuyển sang phỏng vấn)
 
@@ -185,3 +197,4 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | v1.0 | 13/12/2026 | 15 BR đầu tiên trong DOC-01 | BA |
 | v1.1 | 14/12/2026 | Giải quyết 6 câu hỏi mở; thêm BR-16 → BR-22; thêm Constraints, Assumptions; BR-20 không có ngưỡng tự đóng (D-012); thưởng chuyên cần mặc định tắt (D-013) | BA soạn · PO duyệt 14/12/2026 |
 | v1.1 | 15/12/2026 | Bổ sung 3 hình minh họa (giờ công BR-10, lệch két BR-20, thành phần lương) — **nội dung quy tắc không đổi** | BA |
+| v1.2 | 16/12/2026 | Thêm BR-23 → BR-28 (đặt hàng + nhận hàng theo đơn), giả định A-08, A-09 — D-031 PO duyệt | BA (Claude) |
