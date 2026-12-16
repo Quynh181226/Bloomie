@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="980" viewBox="0 0 1300 980" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D4B5C"/></marker></defs>
+<rect width="1300" height="980" fill="#F5F6F8"/>
+<text x="40" y="44" font-size="24" font-weight="700" fill="#1B365D">Bloomie — Sơ đồ liên kết phân hệ (DOC-24 nháp)</text>
+<text x="40" y="70" font-size="13" fill="#5B6573">Ca làm là trục: lịch → chấm công → việc theo ca, ca thu ngân → lương. Số trên mũi tên = luồng dữ liệu F-xx trong module-catalog.md. Bản nghiệp vụ, chưa phải ranh giới service (DOC-29).</text>
+<rect x="40" y="96" width="1220" height="52" rx="8" fill="#E8F5F1" stroke="#2E8B74"/>
+<text x="650" y="118" font-size="14" font-weight="700" text-anchor="middle" fill="#0E6B5C">M01 Nền tảng — tài khoản, vai trò, quyền theo chi nhánh, cửa hàng, cài đặt, nhật ký (SYS-01 → 03)</text>
+<text x="650" y="138" font-size="12" text-anchor="middle" fill="#0E6B5C">Mọi phân hệ dùng định danh người dùng, chi nhánh và quyền từ đây</text>
+<rect x="340" y="170" width="280" height="610" rx="12" fill="#FFF4DC" stroke="#E0A43A" stroke-dasharray="6 4"/>
+<text x="480" y="188" font-size="12" font-weight="700" text-anchor="middle" fill="#9A6512">TRỤC CA LÀM</text>
+<path d="M280 242 L360 242" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M480 284 L480 360" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M360 402 L280 402" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M480 444 L480 520" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<path d="M600 548 L700 548" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700 576 L600 576" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M360 428 L330 428 L330 736 L360 736" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M280 270 L305 270 L305 708 L360 708" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M780 604 L780 722 L600 722" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1120 604 L1120 754 L600 754" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M820 520 L820 444" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1060 520 L1060 482 L900 482 L900 444" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M820 284 L820 360" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1000 402 L940 402" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1240 242 L1270 242 L1270 562 L1240 562" fill="none" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="200" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="54" y="226" font-size="15" font-weight="700" fill="#1B365D">M02 Nhân sự</text>
+<text x="54" y="248" font-size="11.5" fill="#344054">Hồ sơ NV, loại hình, mức lương</text>
+<text x="54" y="270" font-size="11" fill="#0E6B5C" font-weight="600">HR-01</text>
+<rect x="40" y="360" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="54" y="386" font-size="15" font-weight="700" fill="#1B365D">M12 Công việc</text>
+<text x="54" y="408" font-size="11.5" fill="#344054">Checklist mẫu, checklist ca, việc lẻ, ảnh</text>
+<text x="54" y="430" font-size="11" fill="#0E6B5C" font-weight="600">TSK-01, 02</text>
+<rect x="40" y="520" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="54" y="546" font-size="15" font-weight="700" fill="#1B365D">M15 Thông báo</text>
+<text x="54" y="568" font-size="11.5" fill="#344054">Hàng đợi và lịch sử thông báo đẩy</text>
+<text x="54" y="590" font-size="11" fill="#0E6B5C" font-weight="600">SYS-04</text>
+<rect x="360" y="200" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#E0A43A" stroke-width="2"/>
+<text x="374" y="226" font-size="15" font-weight="700" fill="#1B365D">M10 Ca làm</text>
+<text x="374" y="248" font-size="11.5" fill="#344054">Ca mẫu, định mức, đăng ký rảnh, lịch tuần</text>
+<text x="374" y="270" font-size="11" fill="#0E6B5C" font-weight="600">SHF-01 → 04</text>
+<rect x="360" y="360" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#E0A43A" stroke-width="2"/>
+<text x="374" y="386" font-size="15" font-weight="700" fill="#1B365D">M11 Chấm công</text>
+<text x="374" y="408" font-size="11.5" fill="#344054">Lượt vào/ra, chỉnh công, bảng công</text>
+<text x="374" y="430" font-size="11" fill="#0E6B5C" font-weight="600">ATT-01 → 05</text>
+<rect x="360" y="520" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#E0A43A" stroke-width="2"/>
+<text x="374" y="546" font-size="15" font-weight="700" fill="#1B365D">M09 Ca thu ngân</text>
+<text x="374" y="568" font-size="11.5" fill="#344054">Ca theo máy, két, đếm tiền, hồ sơ lệch</text>
+<text x="374" y="590" font-size="11" fill="#0E6B5C" font-weight="600">CSH-01, 02</text>
+<rect x="360" y="680" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#E0A43A" stroke-width="2"/>
+<text x="374" y="706" font-size="15" font-weight="700" fill="#1B365D">M13 Lương</text>
+<text x="374" y="728" font-size="11.5" fill="#344054">Chính sách, tạm ứng, bảng lương, phiếu</text>
+<text x="374" y="750" font-size="11" fill="#0E6B5C" font-weight="600">PAY-01 → 04</text>
+<rect x="700" y="200" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="714" y="226" font-size="15" font-weight="700" fill="#1B365D">M03 Hàng hóa</text>
+<text x="714" y="248" font-size="11.5" fill="#344054">Sản phẩm, SKU biến thể, mã vạch, giá</text>
+<text x="714" y="270" font-size="11" fill="#0E6B5C" font-weight="600">PRD</text>
+<rect x="700" y="360" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="714" y="386" font-size="15" font-weight="700" fill="#1B365D">M05 Kho</text>
+<text x="714" y="408" font-size="11.5" fill="#344054">Tồn thực/giữ, lô-HSD, phiếu nhận, giá vốn</text>
+<text x="714" y="430" font-size="11" fill="#0E6B5C" font-weight="600">INV-01 → 08</text>
+<rect x="700" y="520" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="714" y="546" font-size="15" font-weight="700" fill="#1B365D">M07 Bán tại quầy</text>
+<text x="714" y="568" font-size="11.5" fill="#344054">Đơn quầy, giảm giá, thanh toán, NV tư vấn</text>
+<text x="714" y="590" font-size="11" fill="#0E6B5C" font-weight="600">POS-01 → 05</text>
+<rect x="1000" y="200" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="1014" y="226" font-size="15" font-weight="700" fill="#1B365D">M06 Khách hàng</text>
+<text x="1014" y="248" font-size="11.5" fill="#344054">Khách, lịch sử mua</text>
+<text x="1014" y="270" font-size="11" fill="#0E6B5C" font-weight="600">CUS-01</text>
+<rect x="1000" y="360" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="1014" y="386" font-size="15" font-weight="700" fill="#1B365D">M04 Mua hàng</text>
+<text x="1014" y="408" font-size="11.5" fill="#344054">Nhà cung cấp, đơn đặt hàng</text>
+<text x="1014" y="430" font-size="11" fill="#0E6B5C" font-weight="600">PUR-01, 02</text>
+<rect x="1000" y="520" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+<text x="1014" y="546" font-size="15" font-weight="700" fill="#1B365D">M08 Đơn online</text>
+<text x="1014" y="568" font-size="11.5" fill="#344054">Đơn FB/Zalo, giao vận, hoàn</text>
+<text x="1014" y="590" font-size="11" fill="#0E6B5C" font-weight="600">ORD-01 → 04</text>
+<rect x="303" y="232" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="320" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F01</text>
+<rect x="463" y="312" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="480" y="326" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F02</text>
+<rect x="303" y="392" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="320" y="406" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F03</text>
+<rect x="463" y="472" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="480" y="486" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F04</text>
+<rect x="633" y="538" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="650" y="552" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F05</text>
+<rect x="633" y="566" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="650" y="580" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F06</text>
+<rect x="313" y="572" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="330" y="586" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F07</text>
+<rect x="288" y="479" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="305" y="493" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F08</text>
+<rect x="673" y="712" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="690" y="726" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F09</text>
+<rect x="843" y="744" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="860" y="758" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F10</text>
+<rect x="803" y="472" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="820" y="486" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F11</text>
+<rect x="883" y="453" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="900" y="467" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F12</text>
+<rect x="803" y="312" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="820" y="326" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F13</text>
+<rect x="953" y="392" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="970" y="406" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F14</text>
+<rect x="1253" y="392" width="34" height="20" rx="10" fill="#0E6B5C"/><text x="1270" y="406" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">F15</text>
+<rect x="40" y="820" width="1220" height="56" rx="8" fill="#EEF0F3" stroke="#5B6573"/>
+<text x="650" y="843" font-size="14" font-weight="700" text-anchor="middle" fill="#1B365D">M14 Báo cáo (RPT-01 → 04) — chỉ đọc, không sở hữu dữ liệu nghiệp vụ</text>
+<text x="650" y="864" font-size="12" text-anchor="middle" fill="#5B6573">F16: doanh thu theo ngày / kênh (Bán tại quầy, Đơn online) · doanh số theo NV · chi phí lương (Lương) · giá vốn, lợi nhuận gộp (Kho) · lệch két (Ca thu ngân)</text>
+<rect x="40" y="900" width="26" height="16" rx="4" fill="#fff" stroke="#E0A43A" stroke-width="2"/><text x="74" y="913" font-size="12" fill="#344054">Phân hệ trên trục ca làm</text>
+<rect x="250" y="900" width="26" height="16" rx="4" fill="#fff" stroke="#1B365D"/><text x="284" y="913" font-size="12" fill="#344054">Phân hệ nghiệp vụ khác</text>
+<line x1="460" y1="908" x2="500" y2="908" stroke="#3D4B5C" stroke-width="1.6" marker-end="url(#a)"/><text x="508" y="913" font-size="12" fill="#344054">Dữ liệu đi từ phân hệ sở hữu sang phân hệ dùng</text>
+<line x1="800" y1="908" x2="840" y2="908" stroke="#3D4B5C" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/><text x="848" y="913" font-size="12" fill="#344054">Phụ thuộc chờ PO quyết (F04 — PO-11)</text>
+<text x="40" y="950" font-size="11.5" fill="#5B6573">M15 Thông báo nhận yêu cầu gửi từ Ca làm, Chấm công, Công việc, Ca thu ngân, Lương (không vẽ mũi tên cho gọn). Số liệu, tên module là nháp, chốt ở DOC-24 Tuần 3 và DOC-29 Tuần 4 (D-022).</text>
+</svg>

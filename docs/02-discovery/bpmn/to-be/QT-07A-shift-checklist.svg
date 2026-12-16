@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="616" viewBox="0 0 1380 616" role="img" aria-label="QT-07A — Checklist tự giao khi vào ca (To-be)">
+<title>QT-07A — Checklist tự giao khi vào ca (To-be)</title>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.w{fill:#fff}.b{font-weight:700}.sb{font-weight:600}.i{font-style:italic}</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475467"/></marker>
+<marker id="mend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fff" stroke="#667085" stroke-width="1.2"/></marker>
+<marker id="mstart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><circle cx="5" cy="5" r="4" fill="#fff" stroke="#667085" stroke-width="1.4"/></marker>
+<filter id="sh" x="-2%" y="-2%" width="104%" height="106%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity="0.07"/></filter></defs>
+<rect width="1380" height="616" fill="#F5F6F8"/>
+<text x="30" y="46" font-size="24" class="b">QT-07A — Checklist tự giao khi vào ca (To-be)</text>
+<text x="30" y="72" font-size="13.5" class="s">Vào ca thành công (QT-05A) → Bloomie giao checklist mẫu của ca; nhân viên tích từng việc, chụp ảnh nếu việc yêu cầu; hết ca chốt trạng thái</text>
+<rect x="30" y="84" width="56" height="4" rx="2" fill="#0E7C6B"/>
+<rect x="790" y="28" width="560" height="28" rx="14" fill="#E6F4F1" stroke="#0E7C6B"/>
+<text x="1070" y="43" font-size="12" text-anchor="middle" dominant-baseline="middle" style="fill:#0E6B5C" class="sb">TO-BE · DOC-09 v1.3 · Sơ đồ chính thức — ảnh của file .bpmn cùng tên</text>
+<rect x="30" y="92" width="1320" height="448" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="30" y="92" width="28" height="448" fill="#1E3A5F"/>
+<text transform="translate(44 316) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<rect x="58" y="92" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 148) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Nhân viên</text>
+<rect x="86" y="204" width="1264" height="224" fill="#E6F4F1" opacity="0.55"/>
+<rect x="58" y="204" width="28" height="224" fill="#D3EEE8" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 316) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#0E6B5C">Bloomie</text>
+<line x1="58" y1="204" x2="1350" y2="204" stroke="#1E3A5F" stroke-width="0.8"/>
+<rect x="58" y="428" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 484) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
+<line x1="58" y1="428" x2="1350" y2="428" stroke="#1E3A5F" stroke-width="0.8"/>
+<line x1="576" y1="260" x2="346" y2="175" stroke="#DC6803" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="296" y1="260" x2="256" y2="423" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M173.0 260.0 L234.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M358.0 260.0 L413.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M436.0 283.0 L436.0 355.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="442" y="295" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M459.0 260.0 L514.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="465" y="251" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M638.0 260.0 L716.0 260.0 L716.0 188.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M778.0 148.0 L856.0 148.0 L856.0 220.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M918.0 260.0 L979.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M756.0 202.0 L756.0 332.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="764" y="326" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Còn việc chưa tích</text></g>
+<path d="M818.0 372.0 L856.0 372.0 L856.0 444.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M918.0 484.0 L979.0 484.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="156" cy="260" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<g transform="translate(149 255)"><rect width="14" height="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/><path d="M0 0 L7 5.5 L14 0" fill="none" stroke="#1E3A5F" stroke-width="1.1"/></g>
+<text x="156" y="288" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">NV vào ca thành</text>
+<text x="156" y="300.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">công (QT-05A)</text>
+<rect x="234" y="220" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="240" y="231" font-size="9.5" class="b" style="fill:#0E7C6B">V01</text>
+<text x="296.0" y="244.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Tìm checklist mẫu</text>
+<text x="296.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle">gắn với ca mẫu của</text>
+<text x="296.0" y="271.5" font-size="11" text-anchor="middle" dominant-baseline="middle">ca này</text>
+<text x="296" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-01</text>
+<g transform="translate(343 229)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<path d="M436 237 L459 260 L436 283 L413 260 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M429 253 L443 267 M443 253 L429 267" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="436" y="265" font-size="0"> </text>
+<text x="436" y="231" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G01 · Có mẫu?</text>
+<circle cx="436" cy="372" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="436" y="400" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Không có checklist</text>
+<text x="436" y="412.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">tự giao</text>
+<rect x="514" y="220" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="520" y="231" font-size="9.5" class="b" style="fill:#0E7C6B">V02</text>
+<text x="576.0" y="237.8" font-size="11" text-anchor="middle" dominant-baseline="middle">Tạo checklist của</text>
+<text x="576.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">ca nếu chưa có,</text>
+<text x="576.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">giao cho NV, thông</text>
+<text x="576.0" y="278.3" font-size="11" text-anchor="middle" dominant-baseline="middle">báo</text>
+<text x="576" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-01 · BR-33</text>
+<g transform="translate(623 229)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<rect x="654" y="108" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="660" y="119" font-size="9.5" class="b" style="fill:#1E3A5F">V03</text>
+<text x="716.0" y="132.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Làm và tích từng</text>
+<text x="716.0" y="146.0" font-size="11" text-anchor="middle" dominant-baseline="middle">việc; chụp ảnh nếu</text>
+<text x="716.0" y="159.5" font-size="11" text-anchor="middle" dominant-baseline="middle">việc yêu cầu</text>
+<text x="716" y="180" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-01 · TSK-02</text>
+<g transform="translate(761 171)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<rect x="794" y="220" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="800" y="231" font-size="9.5" class="b" style="fill:#0E7C6B">V04</text>
+<text x="856.0" y="244.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Ghi người, giờ,</text>
+<text x="856.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle">ảnh từng việc; đủ</text>
+<text x="856.0" y="271.5" font-size="11" text-anchor="middle" dominant-baseline="middle">việc → Hoàn thành</text>
+<text x="856" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-01</text>
+<g transform="translate(903 229)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<circle cx="996" cy="260" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="996" y="288" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Checklist hoàn</text>
+<text x="996" y="300.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">thành</text>
+<rect x="694" y="332" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="700" y="343" font-size="9.5" class="b" style="fill:#0E7C6B">V05</text>
+<text x="756.0" y="356.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Đánh dấu việc chưa</text>
+<text x="756.0" y="370.0" font-size="11" text-anchor="middle" dominant-baseline="middle">tích là Chưa hoàn</text>
+<text x="756.0" y="383.5" font-size="11" text-anchor="middle" dominant-baseline="middle">thành</text>
+<text x="756" y="404" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-01</text>
+<g transform="translate(803 341)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<rect x="794" y="444" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="800" y="455" font-size="9.5" class="b" style="fill:#1E3A5F">V06</text>
+<text x="856.0" y="461.8" font-size="11" text-anchor="middle" dominant-baseline="middle">Xem việc chưa</text>
+<text x="856.0" y="475.3" font-size="11" text-anchor="middle" dominant-baseline="middle">xong; giao lại</text>
+<text x="856.0" y="488.8" font-size="11" text-anchor="middle" dominant-baseline="middle">thành việc lẻ nếu</text>
+<text x="856.0" y="502.3" font-size="11" text-anchor="middle" dominant-baseline="middle">cần</text>
+<text x="856" y="516" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">TSK-02</text>
+<g transform="translate(901 507)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<circle cx="996" cy="484" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="996" y="512" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Checklist đóng,</text>
+<text x="996" y="524.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">còn việc chưa xong</text>
+<circle cx="756" cy="188" r="14" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="756" cy="188" r="10.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<circle cx="756" cy="188" r="7" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/><path d="M756 182 L756 188 L760 190" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="756" y="213" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Hết giờ ca</text>
+<rect x="196" y="121" width="300" height="54" rx="6" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/><text x="204.0" y="135.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">Quyết định PO (D-041, BR-33): một checklist dùng</text>
+<text x="204.0" y="149.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">chung cho cả ca, mỗi việc ghi người tích; người vào</text>
+<text x="204.0" y="163.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">sau thấy cùng checklist, không tạo bản thứ hai.</text>
+<rect x="146" y="423" width="220" height="54" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="154.0" y="437.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">Mẫu do Quản lý tạo và gắn với ca mẫu</text>
+<text x="154.0" y="451.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">(TSK-01, SHF-01) — cấu hình, ngoài</text>
+<text x="154.0" y="465.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">quy trình.</text>
+
+<text x="30" y="584" font-size="11.5" class="sb" style="fill:#1E3A5F">Chú thích</text>
+<rect x="100" y="572" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#1E3A5F"/><text x="140" y="584" font-size="11" dominant-baseline="middle">Việc của người (User Task)</text>
+<rect x="320" y="572" width="34" height="22" rx="5" fill="#F2FBF9" stroke="#0E7C6B"/><text x="360" y="584" font-size="11" dominant-baseline="middle">Việc Bloomie tự làm (Service Task)</text>
+<rect x="575" y="572" width="34" height="22" rx="5" fill="#FEF0C7" stroke="#DC6803"/><text x="615" y="584" font-size="11" dominant-baseline="middle">Quyết định PO / đề xuất chờ PO</text>
+<rect x="780" y="572" width="34" height="22" rx="5" fill="#EEF4FF" stroke="#6172F3"/><text x="820" y="584" font-size="11" dominant-baseline="middle">Ghi chú / đặc tả sau</text>
+<line x1="970" y1="583" x2="1015" y2="583" stroke="#667085" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/><text x="1023" y="584" font-size="11" dominant-baseline="middle">Message Flow</text>
+<text x="1130" y="584" font-size="11" dominant-baseline="middle" style="fill:#0E7C6B" class="sb">BR-xx</text><text x="1175" y="584" font-size="11" dominant-baseline="middle">= quy tắc DOC-12 v1.4 áp dụng</text>
+</svg>

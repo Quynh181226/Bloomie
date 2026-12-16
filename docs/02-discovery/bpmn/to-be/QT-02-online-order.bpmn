@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT02" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
+  <bpmn:documentation>QT-02 — Đơn online Facebook/Zalo (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
+  <bpmn:message id="QT02_Msg" name="Thông điệp" />
+  <bpmn:collaboration id="Collab_QT02">
+    <bpmn:participant id="Participant_QT02" name="LAM Boutique" processRef="Process_QT02" />
+    <bpmn:participant id="Participant_QT02_Top" name="Khách hàng" />
+    <bpmn:participant id="Participant_QT02_Bot" name="Đơn vị vận chuyển" />
+    <bpmn:messageFlow id="QT02_MsgFlow_1" name="Chốt đơn" sourceRef="Participant_QT02_Top" targetRef="QT02_SE" />
+    <bpmn:messageFlow id="QT02_MsgFlow_2" name="Báo thiếu hàng, đề nghị đổi" sourceRef="QT02_O03" targetRef="Participant_QT02_Top" />
+    <bpmn:messageFlow id="QT02_MsgFlow_3" name="Kiện hàng + mã vận đơn" sourceRef="QT02_O06" targetRef="Participant_QT02_Bot" />
+    <bpmn:messageFlow id="QT02_MsgFlow_4" name="Kết quả giao" sourceRef="Participant_QT02_Bot" targetRef="QT02_O09" />
+    <bpmn:messageFlow id="QT02_MsgFlow_5" name="Hàng hoàn" sourceRef="Participant_QT02_Bot" targetRef="QT02_O13" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_QT02" name="QT-02 — Đơn online Facebook/Zalo (To-be)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_QT02">
+      <bpmn:lane id="QT02_Lane_bh" name="NV bán hàng">
+        <bpmn:flowNodeRef>QT02_SE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_G02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_LA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_G03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O10</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QT02_Lane_bl" name="Bloomie">
+        <bpmn:flowNodeRef>QT02_O02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_G01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_E02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_LTA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_E03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O15</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_E04</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QT02_Lane_kho" name="Nhân viên kho">
+        <bpmn:flowNodeRef>QT02_O05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_O14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_B1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT02_B2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="QT02_SE" name="Khách chốt đơn qua Facebook/Zalo">
+      <bpmn:outgoing>QT02_Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT02_SE_Def" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="QT02_O01" name="O01 Nhập đơn: khách, địa chỉ, SKU/SL, phí ship, kênh, thanh toán, người chốt">
+      <bpmn:documentation>ORD-01 · BR-16</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT02_O02" name="O02 Kiểm tra tồn khả dụng">
+      <bpmn:documentation>BR-06 · BR-21</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_2</bpmn:incoming>
+      <bpmn:incoming>QT02_Flow_6</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="QT02_G01" name="G01 Đủ tồn khả dụng?">
+      <bpmn:incoming>QT02_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>QT02_Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="QT02_O03" name="O03 Trao đổi với khách, sửa đơn">
+      <bpmn:incoming>QT02_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="QT02_G02" name="G02 Khách vẫn đặt?">
+      <bpmn:incoming>QT02_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>QT02_Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="QT02_E01" name="Không tạo đơn">
+      <bpmn:incoming>QT02_Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="QT02_O04" name="O04 Tạo đơn Mới, giữ tồn (tồn thực chưa đổi)">
+      <bpmn:documentation>BR-06 · ORD-01</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="QT02_O05" name="O05 Lấy hàng, đóng gói, cập nhật Đóng gói">
+      <bpmn:documentation>ORD-02</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_9</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="QT02_O06" name="O06 Bàn giao vận chuyển, nhập mã vận đơn">
+      <bpmn:documentation>ORD-02</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT02_O07" name="O07 Chuyển Hủy, trả phần tồn giữ">
+      <bpmn:documentation>BR-06</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_12</bpmn:incoming>
+      <bpmn:incoming>QT02_Flow_13</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="QT02_E02" name="Đơn hủy trước giao">
+      <bpmn:incoming>QT02_Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="QT02_O08" name="O08 Chuyển Đang giao: trừ tồn thực và giải phóng tồn giữ trong cùng một lần ghi">
+      <bpmn:documentation>BR-06</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="QT02_LTA" name="Sang phần 2 (A)">
+      <bpmn:incoming>QT02_Flow_15</bpmn:incoming>
+      <bpmn:linkEventDefinition id="QT02_LTA_Def" name="A" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="QT02_LA" name="Từ phần 1 (A)">
+      <bpmn:outgoing>QT02_Flow_16</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="QT02_LA_Def" name="A" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="QT02_O09" name="Nhận kết quả giao hàng">
+      <bpmn:incoming>QT02_Flow_16</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_17</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT02_O09_Def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="QT02_G03" name="G03 Giao thành công?">
+      <bpmn:incoming>QT02_Flow_17</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>QT02_Flow_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="QT02_O10" name="O10 Đối soát tiền COD / chuyển khoản, xác nhận giao xong">
+      <bpmn:incoming>QT02_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_19</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT02_O11" name="O11 Chuyển Hoàn thành; ghi doanh thu (không gồm phí ship); ghi doanh số người chốt đơn">
+      <bpmn:documentation>BR-16 · A-01</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_19</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_20</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="QT02_E03" name="Đơn hoàn thành">
+      <bpmn:incoming>QT02_Flow_20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="QT02_O12" name="O12 Chuyển Hoàn hàng (tồn thực chưa cộng)">
+      <bpmn:documentation>ORD-02</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_21</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="QT02_O13" name="Hàng hoàn về tới kho">
+      <bpmn:incoming>QT02_Flow_22</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_23</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT02_O13_Def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="QT02_O14" name="O14 Kiểm số lượng, tình trạng hàng hoàn">
+      <bpmn:incoming>QT02_Flow_23</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT02_O15" name="O15 Ghi nhập hoàn: cộng tồn thực phần còn bán được">
+      <bpmn:documentation>INV-02</bpmn:documentation>
+      <bpmn:incoming>QT02_Flow_24</bpmn:incoming>
+      <bpmn:outgoing>QT02_Flow_25</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="QT02_E04" name="Đơn hoàn đã nhập kho">
+      <bpmn:incoming>QT02_Flow_25</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="QT02_B1" name="Khách hủy đơn" attachedToRef="QT02_O05" cancelActivity="true">
+      <bpmn:outgoing>QT02_Flow_12</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT02_B1_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="QT02_B2" name="Khách hủy đơn" attachedToRef="QT02_O06" cancelActivity="true">
+      <bpmn:outgoing>QT02_Flow_13</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT02_B2_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="QT02_Flow_1" sourceRef="QT02_SE" targetRef="QT02_O01" />
+    <bpmn:sequenceFlow id="QT02_Flow_2" sourceRef="QT02_O01" targetRef="QT02_O02" />
+    <bpmn:sequenceFlow id="QT02_Flow_3" sourceRef="QT02_O02" targetRef="QT02_G01" />
+    <bpmn:sequenceFlow id="QT02_Flow_4" name="Không" sourceRef="QT02_G01" targetRef="QT02_O03" />
+    <bpmn:sequenceFlow id="QT02_Flow_5" sourceRef="QT02_O03" targetRef="QT02_G02" />
+    <bpmn:sequenceFlow id="QT02_Flow_6" name="Có, đã sửa" sourceRef="QT02_G02" targetRef="QT02_O02" />
+    <bpmn:sequenceFlow id="QT02_Flow_7" name="Không" sourceRef="QT02_G02" targetRef="QT02_E01" />
+    <bpmn:sequenceFlow id="QT02_Flow_8" name="Có" sourceRef="QT02_G01" targetRef="QT02_O04" />
+    <bpmn:sequenceFlow id="QT02_Flow_9" sourceRef="QT02_O04" targetRef="QT02_O05" />
+    <bpmn:sequenceFlow id="QT02_Flow_10" sourceRef="QT02_O05" targetRef="QT02_O06" />
+    <bpmn:sequenceFlow id="QT02_Flow_11" sourceRef="QT02_O06" targetRef="QT02_O08" />
+    <bpmn:sequenceFlow id="QT02_Flow_12" name="Khách hủy" sourceRef="QT02_B1" targetRef="QT02_O07" />
+    <bpmn:sequenceFlow id="QT02_Flow_13" name="Khách hủy" sourceRef="QT02_B2" targetRef="QT02_O07" />
+    <bpmn:sequenceFlow id="QT02_Flow_14" sourceRef="QT02_O07" targetRef="QT02_E02" />
+    <bpmn:sequenceFlow id="QT02_Flow_15" sourceRef="QT02_O08" targetRef="QT02_LTA" />
+    <bpmn:sequenceFlow id="QT02_Flow_16" sourceRef="QT02_LA" targetRef="QT02_O09" />
+    <bpmn:sequenceFlow id="QT02_Flow_17" sourceRef="QT02_O09" targetRef="QT02_G03" />
+    <bpmn:sequenceFlow id="QT02_Flow_18" name="Có" sourceRef="QT02_G03" targetRef="QT02_O10" />
+    <bpmn:sequenceFlow id="QT02_Flow_19" sourceRef="QT02_O10" targetRef="QT02_O11" />
+    <bpmn:sequenceFlow id="QT02_Flow_20" sourceRef="QT02_O11" targetRef="QT02_E03" />
+    <bpmn:sequenceFlow id="QT02_Flow_21" name="Không" sourceRef="QT02_G03" targetRef="QT02_O12" />
+    <bpmn:sequenceFlow id="QT02_Flow_22" sourceRef="QT02_O12" targetRef="QT02_O13" />
+    <bpmn:sequenceFlow id="QT02_Flow_23" sourceRef="QT02_O13" targetRef="QT02_O14" />
+    <bpmn:sequenceFlow id="QT02_Flow_24" sourceRef="QT02_O14" targetRef="QT02_O15" />
+    <bpmn:sequenceFlow id="QT02_Flow_25" sourceRef="QT02_O15" targetRef="QT02_E04" />
+    <bpmn:textAnnotation id="QT02_Note_1"><bpmn:text>Ví dụ: tồn thực 10, giữ 3 → tồn khả dụng 7.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT02_Assoc_1" sourceRef="QT02_O04" targetRef="QT02_Note_1" />
+    <bpmn:textAnnotation id="QT02_Note_2"><bpmn:text>Hủy chỉ khi đơn còn Mới / Đóng gói. Hoàn tiền đơn đã chuyển khoản: đặc tả sau.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT02_Assoc_2" sourceRef="QT02_O07" targetRef="QT02_Note_2" />
+    <bpmn:textAnnotation id="QT02_Note_3"><bpmn:text>Hàng hoàn hỏng / không bán được, hoàn một phần: đặc tả sau (xuất hủy INV-05 là Should).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT02_Assoc_3" sourceRef="QT02_O15" targetRef="QT02_Note_3" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_QT02" name="QT-02 — Đơn online Facebook/Zalo (To-be)">
+    <bpmndi:BPMNPlane id="Plane_QT02" bpmnElement="Collab_QT02">
+      <bpmndi:BPMNShape id="Participant_QT02_di" bpmnElement="Participant_QT02" isHorizontal="true"><dc:Bounds x="30" y="152" width="2866" height="560" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_Lane_bh_di" bpmnElement="QT02_Lane_bh" isHorizontal="true"><dc:Bounds x="60" y="152" width="2836" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_Lane_bl_di" bpmnElement="QT02_Lane_bl" isHorizontal="true"><dc:Bounds x="60" y="376" width="2836" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_Lane_kho_di" bpmnElement="QT02_Lane_kho" isHorizontal="true"><dc:Bounds x="60" y="600" width="2836" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_QT02_Top_di" bpmnElement="Participant_QT02_Top" isHorizontal="true"><dc:Bounds x="30" y="92" width="2866" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_QT02_Bot_di" bpmnElement="Participant_QT02_Bot" isHorizontal="true"><dc:Bounds x="30" y="728" width="2866" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_SE_di" bpmnElement="QT02_SE"><dc:Bounds x="138" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O01_di" bpmnElement="QT02_O01"><dc:Bounds x="236" y="160" width="140" height="96" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O02_di" bpmnElement="QT02_O02"><dc:Bounds x="394" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_G01_di" bpmnElement="QT02_G01" isMarkerVisible="true"><dc:Bounds x="581" y="407" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O03_di" bpmnElement="QT02_O03"><dc:Bounds x="544" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_G02_di" bpmnElement="QT02_G02" isMarkerVisible="true"><dc:Bounds x="431" y="295" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_E01_di" bpmnElement="QT02_E01"><dc:Bounds x="438" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O04_di" bpmnElement="QT02_O04"><dc:Bounds x="694" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O05_di" bpmnElement="QT02_O05"><dc:Bounds x="844" y="616" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O06_di" bpmnElement="QT02_O06"><dc:Bounds x="994" y="616" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O07_di" bpmnElement="QT02_O07"><dc:Bounds x="994" y="504" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_E02_di" bpmnElement="QT02_E02"><dc:Bounds x="1188" y="526" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O08_di" bpmnElement="QT02_O08"><dc:Bounds x="1281" y="389" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_LTA_di" bpmnElement="QT02_LTA"><dc:Bounds x="1488" y="414" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_LA_di" bpmnElement="QT02_LA"><dc:Bounds x="1788" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O09_di" bpmnElement="QT02_O09"><dc:Bounds x="1938" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_G03_di" bpmnElement="QT02_G03" isMarkerVisible="true"><dc:Bounds x="2081" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O10_di" bpmnElement="QT02_O10"><dc:Bounds x="2194" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O11_di" bpmnElement="QT02_O11"><dc:Bounds x="2328" y="387" width="156" height="90" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_E03_di" bpmnElement="QT02_E03"><dc:Bounds x="2538" y="414" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O12_di" bpmnElement="QT02_O12"><dc:Bounds x="2044" y="504" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O13_di" bpmnElement="QT02_O13"><dc:Bounds x="2238" y="638" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O14_di" bpmnElement="QT02_O14"><dc:Bounds x="2344" y="616" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_O15_di" bpmnElement="QT02_O15"><dc:Bounds x="2494" y="504" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_E04_di" bpmnElement="QT02_E04"><dc:Bounds x="2688" y="526" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_B1_di" bpmnElement="QT02_B1"><dc:Bounds x="928" y="598" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT02_B2_di" bpmnElement="QT02_B2"><dc:Bounds x="1078" y="598" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT02_Flow_1_di" bpmnElement="QT02_Flow_1"><di:waypoint x="173" y="208" /><di:waypoint x="236" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_2_di" bpmnElement="QT02_Flow_2"><di:waypoint x="306" y="256" /><di:waypoint x="306" y="432" /><di:waypoint x="394" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_3_di" bpmnElement="QT02_Flow_3"><di:waypoint x="518" y="432" /><di:waypoint x="583" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_4_di" bpmnElement="QT02_Flow_4"><di:waypoint x="606" y="409" /><di:waypoint x="606" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_5_di" bpmnElement="QT02_Flow_5"><di:waypoint x="544" y="320" /><di:waypoint x="479" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_6_di" bpmnElement="QT02_Flow_6"><di:waypoint x="456" y="343" /><di:waypoint x="456" y="392" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_7_di" bpmnElement="QT02_Flow_7"><di:waypoint x="456" y="297" /><di:waypoint x="456" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_8_di" bpmnElement="QT02_Flow_8"><di:waypoint x="629" y="432" /><di:waypoint x="694" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_9_di" bpmnElement="QT02_Flow_9"><di:waypoint x="818" y="432" /><di:waypoint x="906" y="432" /><di:waypoint x="906" y="616" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_10_di" bpmnElement="QT02_Flow_10"><di:waypoint x="968" y="656" /><di:waypoint x="994" y="656" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_11_di" bpmnElement="QT02_Flow_11"><di:waypoint x="1118" y="656" /><di:waypoint x="1356" y="656" /><di:waypoint x="1356" y="475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_12_di" bpmnElement="QT02_Flow_12"><di:waypoint x="946" y="602" /><di:waypoint x="946" y="544" /><di:waypoint x="994" y="544" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_13_di" bpmnElement="QT02_Flow_13"><di:waypoint x="1096" y="602" /><di:waypoint x="1096" y="584" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_14_di" bpmnElement="QT02_Flow_14"><di:waypoint x="1118" y="544" /><di:waypoint x="1189" y="544" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_15_di" bpmnElement="QT02_Flow_15"><di:waypoint x="1431" y="432" /><di:waypoint x="1489" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_16_di" bpmnElement="QT02_Flow_16"><di:waypoint x="1823" y="208" /><di:waypoint x="1939" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_17_di" bpmnElement="QT02_Flow_17"><di:waypoint x="1973" y="208" /><di:waypoint x="2083" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_18_di" bpmnElement="QT02_Flow_18"><di:waypoint x="2129" y="208" /><di:waypoint x="2194" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_19_di" bpmnElement="QT02_Flow_19"><di:waypoint x="2318" y="208" /><di:waypoint x="2406" y="208" /><di:waypoint x="2406" y="387" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_20_di" bpmnElement="QT02_Flow_20"><di:waypoint x="2484" y="432" /><di:waypoint x="2539" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_21_di" bpmnElement="QT02_Flow_21"><di:waypoint x="2106" y="231" /><di:waypoint x="2106" y="504" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_22_di" bpmnElement="QT02_Flow_22"><di:waypoint x="2168" y="544" /><di:waypoint x="2256" y="544" /><di:waypoint x="2256" y="639" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_23_di" bpmnElement="QT02_Flow_23"><di:waypoint x="2273" y="656" /><di:waypoint x="2344" y="656" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_24_di" bpmnElement="QT02_Flow_24"><di:waypoint x="2468" y="656" /><di:waypoint x="2556" y="656" /><di:waypoint x="2556" y="584" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_Flow_25_di" bpmnElement="QT02_Flow_25"><di:waypoint x="2618" y="544" /><di:waypoint x="2689" y="544" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_MsgFlow_1_di" bpmnElement="QT02_MsgFlow_1"><di:waypoint x="156" y="152" /><di:waypoint x="156" y="191" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_MsgFlow_2_di" bpmnElement="QT02_MsgFlow_2"><di:waypoint x="606" y="280" /><di:waypoint x="606" y="152" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_MsgFlow_3_di" bpmnElement="QT02_MsgFlow_3"><di:waypoint x="1056" y="696" /><di:waypoint x="1056" y="728" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_MsgFlow_4_di" bpmnElement="QT02_MsgFlow_4"><di:waypoint x="1956" y="728" /><di:waypoint x="1956" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT02_MsgFlow_5_di" bpmnElement="QT02_MsgFlow_5"><di:waypoint x="2256" y="728" /><di:waypoint x="2256" y="673" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT02_Note_1_di" bpmnElement="QT02_Note_1"><dc:Bounds x="672" y="300" width="168" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT02_Assoc_1_di" bpmnElement="QT02_Assoc_1"><di:waypoint x="756" y="432" /><di:waypoint x="756" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT02_Note_2_di" bpmnElement="QT02_Note_2"><dc:Bounds x="991" y="405" width="210" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT02_Assoc_2_di" bpmnElement="QT02_Assoc_2"><di:waypoint x="1056" y="544" /><di:waypoint x="1096" y="459" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT02_Note_3_di" bpmnElement="QT02_Note_3"><dc:Bounds x="2641" y="625" width="230" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT02_Assoc_3_di" bpmnElement="QT02_Assoc_3"><di:waypoint x="2556" y="544" /><di:waypoint x="2756" y="625" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

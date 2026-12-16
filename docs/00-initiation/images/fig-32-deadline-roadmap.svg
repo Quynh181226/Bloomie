@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-label="Lộ trình Bloomie từ 17/12/2026 đến 15/01/2027">
+<title>Lộ trình Bloomie từ 17/12/2026 đến 15/01/2027</title>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.w{fill:#fff}.b{font-weight:700}.sb{font-weight:600}</style>
+<rect width="1280" height="600" fill="#F5F6F8"/>
+<text x="40" y="52" font-size="26" class="b">Lộ trình đến hạn chốt 15/01/2027 (D-043)</text>
+<text x="40" y="80" font-size="14" class="s">Ngày thật, mỗi ngày nhiều task · giữ thứ tự tài liệu → DB → giao diện → code → deploy → portfolio · PostgreSQL</text>
+<rect x="40" y="92" width="56" height="4" rx="2" fill="#E4572E"/>
+
+<!-- axis: x = 120 + 36*dayIndex, day 0 = 17/12 -->
+<line x1="120" y1="140" x2="1200" y2="140" stroke="#D0D5DD" stroke-width="2"/>
+<g stroke="#D0D5DD"><line x1="120" y1="134" x2="120" y2="146"/><line x1="408" y1="134" x2="408" y2="146"/><line x1="624" y1="134" x2="624" y2="146"/><line x1="768" y1="134" x2="768" y2="146"/><line x1="1092" y1="134" x2="1092" y2="146"/><line x1="1200" y1="134" x2="1200" y2="146"/></g>
+<g font-size="12">
+<text x="120" y="126" class="s">17/12</text>
+<text x="408" y="126" class="s">25/12</text>
+<text x="624" y="126" class="s">31/12</text>
+<text x="768" y="126" class="s">04/01</text>
+<text x="1092" y="126" text-anchor="middle" class="s">13/01</text>
+<text x="1200" y="126" text-anchor="end" class="s">15/01</text>
+</g>
+
+<!-- phases -->
+<rect x="120" y="160" width="286" height="70" rx="8" fill="#1E3A5F"/>
+<text x="134" y="188" font-size="16" class="w b">Tài liệu + DB + giao diện</text>
+<text x="134" y="212" font-size="13" class="w">17 → 24/12 · 8 ngày</text>
+
+<rect x="410" y="160" width="212" height="70" rx="8" fill="#E4572E"/>
+<text x="424" y="188" font-size="16" class="w b">Code: nền tảng, kho</text>
+<text x="424" y="212" font-size="13" class="w">25 → 30/12 · 6 ngày</text>
+
+<rect x="626" y="160" width="140" height="70" rx="8" fill="#C2410C"/>
+<text x="638" y="188" font-size="16" class="w b">Code: bán hàng</text>
+<text x="638" y="212" font-size="13" class="w">31/12 → 03/01</text>
+
+<rect x="770" y="160" width="320" height="70" rx="8" fill="#E4572E"/>
+<text x="784" y="188" font-size="16" class="w b">Code: ca, chấm công, lương + deploy</text>
+<text x="784" y="212" font-size="13" class="w">04 → 12/01 · 9 ngày</text>
+
+<rect x="1094" y="160" width="106" height="70" rx="8" fill="#2E90FA"/>
+<text x="1104" y="188" font-size="16" class="w b">Portfolio</text>
+<text x="1104" y="212" font-size="13" class="w">13 → 15/01</text>
+
+<!-- outputs -->
+<g font-size="12.5">
+<text x="124" y="262">• As-is .bpmn, Use Case, phân quyền</text>
+<text x="124" y="282">• Đặc tả UC, User Story + AC (37 Must)</text>
+<text x="124" y="302">• BRD, SRS, RTM v1</text>
+<text x="124" y="322" class="b">• ERD + Data Dictionary (PostgreSQL)</text>
+<text x="124" y="342">• State, sequence, kiến trúc, ADR</text>
+<text x="124" y="362">• Wireframe → Stitch → prototype</text>
+<text x="124" y="382" class="b" style="fill:#E4572E">• Phỏng vấn thật: hạn 23/12</text>
+
+<text x="414" y="262">• Repo, CI, CSDL + migration</text>
+<text x="414" y="282">• Đăng nhập, phân quyền</text>
+<text x="414" y="302">• Cửa hàng, nhân viên</text>
+<text x="414" y="322">• Sản phẩm biến thể, lô/HSD</text>
+<text x="414" y="342">• Đặt hàng NCC, nhận hàng</text>
+<text x="414" y="362">• Tồn, cảnh báo, khách hàng</text>
+
+<text x="630" y="262">• Bán tại quầy, FEFO</text>
+<text x="630" y="282">• Giảm giá + PIN</text>
+<text x="630" y="302">• Thanh toán</text>
+<text x="630" y="322">• Ca thu ngân</text>
+<text x="630" y="342">• Đơn online</text>
+
+<text x="774" y="262">• Xếp ca, app lịch ca</text>
+<text x="774" y="282">• Chấm công wifi/GPS, giờ công</text>
+<text x="774" y="302">• Bảng công, việc theo ca</text>
+<text x="774" y="322">• Engine lương + unit test</text>
+<text x="774" y="342">• Bảng lương, phiếu lương app</text>
+<text x="774" y="362">• Deploy, build app, video</text>
+
+<text x="1098" y="262">• Case study</text>
+<text x="1098" y="282">• README, CV</text>
+<text x="1098" y="302">• Slide</text>
+<text x="1098" y="322">• Tập dượt</text>
+</g>
+
+<!-- milestones -->
+<line x1="120" y1="440" x2="1200" y2="440" stroke="#E4E7EC" stroke-width="2"/>
+<text x="40" y="445" font-size="13" class="sb">Mốc</text>
+
+<line x1="408" y1="232" x2="408" y2="426" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M408,426 l14,14 l-14,14 l-14,-14z" fill="#1E3A5F"/>
+<text x="408" y="476" font-size="13" text-anchor="middle" class="b">Gate 1 · 24/12</text>
+<text x="408" y="494" font-size="12" text-anchor="middle" class="s">BA + SA + prototype</text>
+
+<line x1="660" y1="392" x2="660" y2="426" stroke="#F79009" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M660,426 l14,14 l-14,14 l-14,-14z" fill="#F79009"/>
+<text x="660" y="476" font-size="13" text-anchor="middle" class="b">CP2 · 31/12</text>
+<text x="660" y="494" font-size="12" text-anchor="middle" class="s">đo tốc độ code</text>
+
+<line x1="1092" y1="232" x2="1092" y2="426" stroke="#E4572E" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M1092,426 l14,14 l-14,14 l-14,-14z" fill="#E4572E"/>
+<text x="1080" y="476" font-size="13" text-anchor="end" class="b">Gate 2 · 12/01</text>
+<text x="1080" y="494" font-size="12" text-anchor="end" class="s">Mức 1 chạy end-to-end</text>
+
+<path d="M1200,422 l18,18 l-18,18 l-18,-18z" fill="#E4572E"/>
+<text x="1200" y="476" font-size="14" text-anchor="end" class="b" style="fill:#E4572E">NỘP</text>
+<text x="1200" y="494" font-size="12" text-anchor="end" class="s">15/01</text>
+
+<!-- fallback -->
+<rect x="560" y="520" width="640" height="48" rx="8" fill="#fff" stroke="#F79009" stroke-width="1.5"/>
+<text x="574" y="540" font-size="13" class="b">Nếu CP2 chưa đạt → thu về lát cắt demo</text>
+<text x="574" y="559" font-size="12" class="s">Bán tại quầy → đóng ca → doanh số, hoa hồng; ca – công – lương trình bày bằng tài liệu + prototype</text>
+<text x="40" y="590" font-size="12" class="s">Sau 15/01 (nếu tiếp tục): báo cáo, UAT, nhóm Nên có.</text>
+</svg>

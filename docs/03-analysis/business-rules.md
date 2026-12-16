@@ -3,12 +3,12 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-12 |
-| Phiên bản | **v1.2** |
-| Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
-| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2) |
-| Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở); BR-23 → BR-28 từ rà soát QT-03 ([review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)) |
-| Liên quan | DECISION_LOG (D-006 → D-011, D-031), Glossary DOC-10 v1.1 |
+| Phiên bản | **v1.4** |
+| Ngày cập nhật | 18/12/2026 |
+| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026, D-032 → D-034 (BR-29, BR-30, làm rõ BR-08) ngày 17/12/2026, D-038 → D-042 (BR-31 → BR-33, làm rõ BR-07, BR-13) ngày 18/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
+| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2), 17/12/2026 (v1.3), 18/12/2026 (v1.4) |
+| Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở); BR-23 → BR-28 từ rà soát QT-03 ([review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)); BR-29 → BR-33 từ câu hỏi PO-5, PO-6, PO-9, PO-10, PO-12 của DOC-09 ([process-specifications.md](../02-discovery/bpmn/to-be/process-specifications.md)) |
+| Liên quan | DECISION_LOG (D-006 → D-011, D-031 → D-034, D-038 → D-042), Glossary DOC-10 v1.1, DOC-09 BPMN To-be |
 
 ---
 
@@ -42,6 +42,9 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 | INV-07 (mới, Should) | Quản lý hàng tester | D-011 |
 | BR-23 → BR-28 (v1.2) | Quy tắc đặt hàng + nhận hàng theo đơn: không ghi đè SL đặt, nhận thừa/ngoài đơn, SL nhập kho, ngưỡng HSD khi nhận, khóa phiếu nhận, nhập không có đơn | D-031 |
 | PUR-01, PUR-02 (mới, Must); INV-08 (mới, Should); INV-01 (sửa) | Danh mục NCC, đơn đặt hàng NCC, trả hàng NCC; INV-01 thành phiếu nhận hàng | D-031 |
+| BR-08 (v1.3) | Làm rõ hiệu lực phê duyệt khi giỏ hoặc mức giảm thay đổi | D-034 |
+| BR-29, BR-30 (v1.3) | Lô đã hết hạn khi nhận bị từ chối; công bố lịch thiếu người phải ghi lý do | D-032, D-033 |
+| BR-31 → BR-33, BR-07, BR-13 (v1.4) | Không có ca thì không chấm công; không chỉnh công sau chốt; checklist dùng chung; mở ca thu ngân phải đã vào ca làm; tạm ứng cộng dồn | D-038 → D-042 |
 
 ---
 
@@ -84,7 +87,7 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 
 ---
 
-## 4. Danh sách Business Rules v1.2
+## 4. Danh sách Business Rules v1.4
 
 Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 mới.
 
@@ -101,10 +104,13 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | BR-23 | **Không ghi đè số lượng đặt:** số lượng trên đơn đặt hàng NCC không bị sửa khi nhận; mỗi lần nhận tạo một phiếu nhận ghi **SL thực nhận**. Đơn còn thiếu ở trạng thái *Nhận một phần* cho tới khi nhận đủ hoặc Quản lý đóng đơn có lý do. | PUR-02, INV-01 | 🆕 |
 | BR-24 | Nhận **thừa** so với đơn hoặc nhận **hàng ngoài đơn** cần Quản lý xác nhận (nhận hay trả lại, quyết từng lần) và ghi lý do. | INV-01 | 🆕 |
 | BR-25 | **SL nhập kho = SL thực nhận − SL hỏng/từ chối.** Chỉ SL nhập kho được tăng tồn và tính giá vốn bình quân (K-05); mỗi dòng từ chối (hỏng, sai mẫu/size/màu, sai hàng) bắt buộc có lý do. | INV-01, INV-02 | 🆕 |
-| BR-26 | Mỹ phẩm có hạn dùng còn dưới **ngưỡng nhận hàng** (mặc định 60 ngày, cài đặt riêng với ngưỡng cảnh báo BR-04) → hệ thống cảnh báo, Quản lý quyết nhận hay từ chối. | INV-01 | 🆕 |
+| BR-26 | Mỹ phẩm **còn hạn** nhưng hạn dùng còn dưới **ngưỡng nhận hàng** (mặc định 60 ngày, cài đặt riêng với ngưỡng cảnh báo BR-04) → hệ thống cảnh báo, Quản lý quyết nhận hay từ chối. | INV-01 | 🆕 (v1.3 làm rõ: lô đã hết hạn theo BR-29) |
 | BR-27 | Phiếu nhận **đã xác nhận không sửa được**; sai sót phát hiện sau đó xử lý bằng điều chỉnh tồn có lý do (INV-04) hoặc phiếu trả hàng NCC (INV-08). Giá nhập trên phiếu nhận là giá thực tế; khác giá đặt thì hệ thống đánh dấu lệch giá. | INV-01, INV-04, INV-08 | 🆕 |
 | BR-28 | Nhập hàng **không có đơn đặt** được phép (mua gấp, hàng ký gửi…) nhưng phải ghi lý do và cần Quản lý duyệt trước khi xác nhận. | INV-01 | 🆕 |
+| BR-29 | Lô mỹ phẩm **đã hết hạn** (HSD trước hoặc bằng ngày nhận) **bắt buộc bị từ chối** khi nhận hàng: hệ thống không cho chọn "nhận", dòng đó tính vào SL từ chối với lý do "hết hạn" và không vào tồn. | INV-01 | 🆕 (D-032) |
 
+> BR-29 thêm 17/12/2026 theo **D-032** (DOC-09 PO-5).
+>
 > BR-23 → BR-28 thêm 16/12/2026 theo **D-031** (mô hình nhận hàng theo đơn đặt, xem [review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)). Ngưỡng 60 ngày ở BR-26 là **giả định**, kiểm chứng qua V-17, V-18.
 
 ### 4.2 Bán hàng và đơn online
@@ -112,10 +118,16 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
 | BR-05 | Mỹ phẩm đã mở nắp không được đổi trả; quần áo đổi trong 7 ngày, còn tem mác, không hoàn tiền mặt (chỉ đổi hàng). | POS-05 | ✅ |
-| BR-07 | Thu ngân phải có **ca thu ngân đang mở** mới bán được; mỗi máy bán hàng chỉ mở 1 ca tại một thời điểm. Đổi người đứng két giữa chừng phải đóng ca cũ và mở ca mới. | CSH-01 | ✏️ (bổ sung bàn giao két) |
-| BR-08 | Giảm giá trên **10%** giá trị đơn (hoặc ngưỡng cài đặt) cần Quản lý nhập PIN duyệt. | POS-02 | ✅ |
+| BR-07 | Thu ngân phải có **ca thu ngân đang mở** mới bán được; mỗi máy bán hàng chỉ mở 1 ca tại một thời điểm. Đổi người đứng két giữa chừng phải đóng ca cũ và mở ca mới. **Chỉ mở được ca thu ngân khi người mở đã chấm vào ca làm hôm đó** (D-040). | CSH-01, ATT-01 | ✏️ (bàn giao két; D-040) |
+| BR-08 | Giảm giá trên **10%** giá trị đơn (hoặc ngưỡng cài đặt) cần Quản lý nhập PIN duyệt. Phê duyệt gắn với giỏ và mức giảm lúc duyệt: giỏ hoặc mức giảm đổi sau đó → hệ thống tính lại, vẫn vượt ngưỡng thì phải duyệt lại. | POS-02 | ✏️ (v1.3, D-034) |
 
-### 4.3 Chấm công
+### 4.3 Xếp ca
+
+| Mã | Quy tắc | Áp dụng | TT |
+|---|---|---|---|
+| BR-30 | Lịch tuần có ca dưới **định mức người** vẫn được Quản lý công bố, nhưng **bắt buộc ghi lý do**; cảnh báo thiếu người vẫn hiển thị trên lịch đã công bố. | SHF-01, SHF-02 | 🆕 (D-033) |
+
+### 4.4 Chấm công
 
 ![BR-10 cách tính giờ công](images/fig-15-worked-hours.svg)
 
@@ -124,9 +136,12 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 |---|---|---|---|
 | BR-09 | Chấm công hợp lệ khi điện thoại nối wifi cửa hàng hoặc ở trong bán kính **100m**; cho phép vào ca sớm tối đa **30 phút**. | ATT-01 | ✅ |
 | BR-10 | **Đi muộn** khi vào ca trễ quá **5 phút** ân hạn (cài đặt được). **Giờ công** = từ *max(giờ bắt đầu ca, giờ vào thực tế)* đến *min(giờ kết thúc ca, giờ ra thực tế)*, tính theo phút. Vào trong ân hạn được tính từ giờ bắt đầu ca. Không tính phần vào sớm hoặc ra muộn, trừ giờ làm thêm đã được duyệt (BR-17). **Về sớm** tính tương tự. | ATT-02 | ✏️ |
+| BR-31 | Nhân viên chỉ chấm vào được khi có **ca được phân** trong lịch đã công bố của ngày đó. Không có ca → từ chối chấm; làm đột xuất thì Quản lý thêm ca vào lịch trước, nhân viên chấm sau. | ATT-01, SHF-02 | 🆕 (D-038) |
+| BR-32 | Kỳ công **đã chốt** không nhận yêu cầu chỉnh công. Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; bảng lương đã khóa → điều chỉnh ở kỳ sau theo BR-14. | ATT-03, ATT-05, PAY-03 | 🆕 (D-039) |
+| BR-33 | Checklist của một ca là **một bản dùng chung** cho mọi nhân viên trong ca; tạo khi người đầu tiên vào ca, người vào sau thấy cùng bản. Mỗi việc ghi người tích và thời điểm tích. | TSK-01 | 🆕 (D-041) |
 | BR-18 | Hệ thống ghi nhận cho mỗi ca: **số phút muộn**, **số phút về sớm**, và **số lần** đi muộn/về sớm trong tháng. Khi một nhân viên đạt **3 lần** đi muộn trong tháng (cài đặt được), hệ thống gửi cảnh báo cho Quản lý. Hệ thống **không** tạo khoản phạt tiền nào. | ATT-02, SYS-04 | 🆕 |
 
-### 4.4 Ca thu ngân
+### 4.5 Ca thu ngân
 
 ![BR-20 xử lý lệch két](images/fig-16-cash-discrepancy.svg)
 
@@ -136,7 +151,7 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | BR-15 | Mọi chênh lệch tiền khi đóng ca phải ghi lý do; lệch quá **200.000đ** cần Quản lý xác nhận ngay khi đóng ca. Mọi chênh lệch gắn với 1 ca và 1 thu ngân mở ca. | CSH-01 | ✏️ |
 | BR-20 | **Xử lý lệch két:** (1) *Thừa tiền* → ghi vào thu khác của cửa hàng, không trả cho nhân viên. (2) *Thiếu tiền* → **mọi khoản thiếu, không phân biệt số tiền** (không có ngưỡng tự đóng — D-012), đều tạo hồ sơ chênh lệch trạng thái "Chờ xử lý"; Quản lý kiểm tra giao dịch ca và ghi kết luận: *Không xác định được lỗi* / *Lỗi hệ thống hoặc nhầm lẫn đã tìm ra* / *Xác định lỗi của nhân viên*. Chỉ trường hợp cuối mới có thể dẫn tới bồi thường, và phải qua quy trình xử lý bồi thường có biên bản (ngoài phần mềm). Hệ thống **không tự động trừ lương** vì lệch két. (3) Nhân viên có từ **3 lần** lệch trong tháng → cảnh báo Chủ. | CSH-01, PAY-03 | 🆕 (D-010, D-012) |
 
-### 4.5 Hoa hồng và lương
+### 4.6 Hoa hồng và lương
 
 ![Thành phần lương và hoa hồng](images/fig-17-payroll-composition.svg)
 
@@ -148,7 +163,7 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | BR-17 | **Hệ số lương đặc biệt** (mặc định = mức tối thiểu theo BLLĐ 2019, không cho đặt thấp hơn): giờ làm **thêm** đã duyệt ngày thường ≥ **150%**, ngày nghỉ hằng tuần ≥ **200%**, ngày lễ/Tết ≥ **300%**; giờ làm trong khung **22:00–06:00** cộng thêm ≥ **30%**. Danh mục ngày lễ do Chủ/Quản lý khai báo hằng năm. Giờ làm ngoài ca chỉ được tính khi Quản lý duyệt. *Cần đối chiếu văn bản pháp luật hiện hành trước khi viết user story PAY (Tuần 2).* | PAY-01, PAY-03, ATT-02 | 🆕 |
 | BR-19 | **Thưởng chuyên cần** (tùy chọn, cấu hình trong chính sách lương; **mặc định tắt — 0đ**, Chủ bật và đặt mức nếu áp dụng, D-013): cộng thêm một khoản cố định khi trong tháng nhân viên **không** có lần đi muộn/về sớm vượt ân hạn và **không** nghỉ không phép. Không đủ điều kiện → không nhận khoản thưởng này; không phát sinh khoản trừ. | PAY-01, PAY-03 | 🆕 (D-009, D-013) |
 | BR-12 | **Lương thực nhận** = lương theo công + phụ cấp + hoa hồng + thưởng (gồm thưởng chuyên cần, thưởng khác) − **khấu trừ hợp lệ** (tạm ứng, bồi thường theo BR-22). | PAY-03 | ✏️ |
-| BR-13 | Tạm ứng tối đa **50%** lương theo công đã làm trong tháng tính đến ngày ứng. | PAY-02 | ✅ |
+| BR-13 | Tạm ứng tối đa **50%** lương theo công đã làm trong tháng tính đến ngày ứng, **tính cộng dồn**: tổng các lần ứng trong tháng ≤ 50% (D-042). Ví dụ: công tới 15/12 = 1.200.000đ → trần 600.000đ; đã ứng 400.000đ → lần sau tối đa 200.000đ. | PAY-02 | ✏️ (D-042) |
 | BR-22 | **Khấu trừ hợp lệ:** bảng lương chỉ có 2 loại khấu trừ: (a) tạm ứng đã nhận; (b) bồi thường thiệt hại do Chủ nhập thủ công, **bắt buộc** kèm số biên bản, lý do, và hệ thống chặn nếu tổng khấu trừ bồi thường vượt **30%** tiền lương thực trả tháng đó (Điều 102 BLLĐ 2019). Không có loại "phạt". | PAY-03 | 🆕 |
 | BR-14 | Bảng lương đã khóa không sửa được; mọi điều chỉnh sau đó đưa vào kỳ sau. | PAY-03 | ✅ |
 
@@ -198,3 +213,5 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | v1.1 | 14/12/2026 | Giải quyết 6 câu hỏi mở; thêm BR-16 → BR-22; thêm Constraints, Assumptions; BR-20 không có ngưỡng tự đóng (D-012); thưởng chuyên cần mặc định tắt (D-013) | BA soạn · PO duyệt 14/12/2026 |
 | v1.1 | 15/12/2026 | Bổ sung 3 hình minh họa (giờ công BR-10, lệch két BR-20, thành phần lương) — **nội dung quy tắc không đổi** | BA |
 | v1.2 | 16/12/2026 | Thêm BR-23 → BR-28 (đặt hàng + nhận hàng theo đơn), giả định A-08, A-09 — D-031 PO duyệt | BA (Claude) |
+| v1.3 | 17/12/2026 | Thêm BR-29 (lô hết hạn khi nhận), BR-30 (công bố lịch thiếu người); làm rõ BR-08 (hiệu lực duyệt), BR-26 (chỉ lô còn hạn) — D-032 → D-034 PO duyệt (DOC-09 PO-5 → PO-7) | BA (Claude) |
+| v1.4 | 18/12/2026 | Thêm BR-31 (không có ca không chấm công), BR-32 (không chỉnh công sau chốt), BR-33 (checklist dùng chung); làm rõ BR-07 (mở ca thu ngân phải đã vào ca làm), BR-13 (tạm ứng cộng dồn) — D-038 → D-042 PO duyệt (DOC-09 PO-9 → PO-13) | BA (Claude) |

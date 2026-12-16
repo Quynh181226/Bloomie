@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT08B" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
+  <bpmn:documentation>QT-08B — Phiếu lương của một nhân viên: xác nhận hoặc phản hồi (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
+  <bpmn:collaboration id="Collab_QT08B">
+    <bpmn:participant id="Participant_QT08B" name="LAM Boutique" processRef="Process_QT08B" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_QT08B" name="QT-08B — Phiếu lương của một nhân viên: xác nhận hoặc phản hồi (To-be)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_QT08B">
+      <bpmn:lane id="QT08B_Lane_nv" name="Nhân viên">
+        <bpmn:flowNodeRef>QT08B_SE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_R01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_G01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_R03</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QT08B_Lane_bl" name="Bloomie">
+        <bpmn:flowNodeRef>QT08B_R02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_R04</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QT08B_Lane_ch" name="Chủ cửa hàng">
+        <bpmn:flowNodeRef>QT08B_R05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_G02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_R06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_E02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT08B_E03</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="QT08B_SE" name="Nhận thông báo phiếu lương">
+      <bpmn:outgoing>QT08B_Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="QT08B_SE_Def" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="QT08B_R01" name="R01 Xem phiếu lương của mình">
+      <bpmn:documentation>PAY-04 · SYS-02</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="QT08B_G01" name="G01 Phiếu đúng?">
+      <bpmn:incoming>QT08B_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>QT08B_Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="QT08B_R02" name="R02 Ghi Đã xác nhận">
+      <bpmn:documentation>PAY-04</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="QT08B_E01" name="Phiếu đã xác nhận">
+      <bpmn:incoming>QT08B_Flow_4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="QT08B_R03" name="R03 Gửi phản hồi: khoản sai, lý do">
+      <bpmn:documentation>PAY-04</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT08B_R04" name="R04 Lưu phản hồi, báo Chủ">
+      <bpmn:documentation>SYS-04</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_6</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="QT08B_R05" name="R05 Đối chiếu, trả lời NV trên app">
+      <bpmn:documentation>PAY-04</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="QT08B_G02" name="G02 Sai thật?">
+      <bpmn:incoming>QT08B_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>QT08B_Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="QT08B_R06" name="R06 Tạo khoản điều chỉnh cho kỳ sau">
+      <bpmn:documentation>BR-14 · PAY-03</bpmn:documentation>
+      <bpmn:incoming>QT08B_Flow_9</bpmn:incoming>
+      <bpmn:outgoing>QT08B_Flow_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="QT08B_E02" name="Đã điều chỉnh kỳ sau">
+      <bpmn:incoming>QT08B_Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="QT08B_E03" name="Đã trả lời, phiếu giữ nguyên">
+      <bpmn:incoming>QT08B_Flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="QT08B_Flow_1" sourceRef="QT08B_SE" targetRef="QT08B_R01" />
+    <bpmn:sequenceFlow id="QT08B_Flow_2" sourceRef="QT08B_R01" targetRef="QT08B_G01" />
+    <bpmn:sequenceFlow id="QT08B_Flow_3" name="Đúng" sourceRef="QT08B_G01" targetRef="QT08B_R02" />
+    <bpmn:sequenceFlow id="QT08B_Flow_4" sourceRef="QT08B_R02" targetRef="QT08B_E01" />
+    <bpmn:sequenceFlow id="QT08B_Flow_5" name="Sai" sourceRef="QT08B_G01" targetRef="QT08B_R03" />
+    <bpmn:sequenceFlow id="QT08B_Flow_6" sourceRef="QT08B_R03" targetRef="QT08B_R04" />
+    <bpmn:sequenceFlow id="QT08B_Flow_7" sourceRef="QT08B_R04" targetRef="QT08B_R05" />
+    <bpmn:sequenceFlow id="QT08B_Flow_8" sourceRef="QT08B_R05" targetRef="QT08B_G02" />
+    <bpmn:sequenceFlow id="QT08B_Flow_9" name="Có" sourceRef="QT08B_G02" targetRef="QT08B_R06" />
+    <bpmn:sequenceFlow id="QT08B_Flow_10" name="Không" sourceRef="QT08B_G02" targetRef="QT08B_E03" />
+    <bpmn:sequenceFlow id="QT08B_Flow_11" sourceRef="QT08B_R06" targetRef="QT08B_E02" />
+    <bpmn:textAnnotation id="QT08B_Note_1"><bpmn:text>Phiếu đã khóa không sửa; khoản điều chỉnh hiện ở phiếu kỳ sau (BR-14).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT08B_Assoc_1" sourceRef="QT08B_R06" targetRef="QT08B_Note_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_QT08B" name="QT-08B — Phiếu lương của một nhân viên: xác nhận hoặc phản hồi (To-be)">
+    <bpmndi:BPMNPlane id="Plane_QT08B" bpmnElement="Collab_QT08B">
+      <bpmndi:BPMNShape id="Participant_QT08B_di" bpmnElement="Participant_QT08B" isHorizontal="true"><dc:Bounds x="30" y="92" width="1576" height="448" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_Lane_nv_di" bpmnElement="QT08B_Lane_nv" isHorizontal="true"><dc:Bounds x="60" y="92" width="1546" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_Lane_bl_di" bpmnElement="QT08B_Lane_bl" isHorizontal="true"><dc:Bounds x="60" y="204" width="1546" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_Lane_ch_di" bpmnElement="QT08B_Lane_ch" isHorizontal="true"><dc:Bounds x="60" y="316" width="1546" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_SE_di" bpmnElement="QT08B_SE"><dc:Bounds x="138" y="130" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R01_di" bpmnElement="QT08B_R01"><dc:Bounds x="234" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_G01_di" bpmnElement="QT08B_G01" isMarkerVisible="true"><dc:Bounds x="411" y="123" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R02_di" bpmnElement="QT08B_R02"><dc:Bounds x="374" y="220" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_E01_di" bpmnElement="QT08B_E01"><dc:Bounds x="558" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R03_di" bpmnElement="QT08B_R03"><dc:Bounds x="654" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R04_di" bpmnElement="QT08B_R04"><dc:Bounds x="794" y="220" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R05_di" bpmnElement="QT08B_R05"><dc:Bounds x="934" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_G02_di" bpmnElement="QT08B_G02" isMarkerVisible="true"><dc:Bounds x="1111" y="347" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_R06_di" bpmnElement="QT08B_R06"><dc:Bounds x="1214" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_E02_di" bpmnElement="QT08B_E02"><dc:Bounds x="1398" y="354" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT08B_E03_di" bpmnElement="QT08B_E03"><dc:Bounds x="1118" y="466" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT08B_Flow_1_di" bpmnElement="QT08B_Flow_1"><di:waypoint x="173" y="148" /><di:waypoint x="234" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_2_di" bpmnElement="QT08B_Flow_2"><di:waypoint x="358" y="148" /><di:waypoint x="413" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_3_di" bpmnElement="QT08B_Flow_3"><di:waypoint x="436" y="171" /><di:waypoint x="436" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_4_di" bpmnElement="QT08B_Flow_4"><di:waypoint x="498" y="260" /><di:waypoint x="559" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_5_di" bpmnElement="QT08B_Flow_5"><di:waypoint x="459" y="148" /><di:waypoint x="654" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_6_di" bpmnElement="QT08B_Flow_6"><di:waypoint x="778" y="148" /><di:waypoint x="856" y="148" /><di:waypoint x="856" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_7_di" bpmnElement="QT08B_Flow_7"><di:waypoint x="918" y="260" /><di:waypoint x="996" y="260" /><di:waypoint x="996" y="332" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_8_di" bpmnElement="QT08B_Flow_8"><di:waypoint x="1058" y="372" /><di:waypoint x="1113" y="372" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_9_di" bpmnElement="QT08B_Flow_9"><di:waypoint x="1159" y="372" /><di:waypoint x="1214" y="372" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_10_di" bpmnElement="QT08B_Flow_10"><di:waypoint x="1136" y="395" /><di:waypoint x="1136" y="467" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT08B_Flow_11_di" bpmnElement="QT08B_Flow_11"><di:waypoint x="1338" y="372" /><di:waypoint x="1399" y="372" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT08B_Note_1_di" bpmnElement="QT08B_Note_1"><dc:Bounds x="1286" y="472" width="240" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT08B_Assoc_1_di" bpmnElement="QT08B_Assoc_1"><di:waypoint x="1276" y="372" /><di:waypoint x="1406" y="472" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

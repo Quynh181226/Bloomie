@@ -8,9 +8,61 @@
 | Hạng mục | Trạng thái |
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
-| Gate kế tiếp | Gate 1 — 10/01/2027 |
-| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.2 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + hình tham chiếu; sơ đồ VP chờ PO vẽ tay, D-030) |
+| Gate kế tiếp | Gate 1 — 24/12/2026 · hạn chốt dự án 15/01/2027 (D-043) |
+| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.4 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + hình tham chiếu; chưa có file `.bpmn` — sinh theo D-036) · **DOC-09 ✅ v1.3** (8 quy trình, 12 sơ đồ `.bpmn` + `.svg`, review không còn Critical; PO-5 → PO-13 đã chốt) · DOC-24 🟨 (Module Catalog v1.0 đã chốt, D-043; System Context Diagram làm Tuần 3) |
 | Phỏng vấn | 0 / 1–2 (chưa liên hệ) — dời sang 18–19/12 |
+
+---
+
+## Day 05 — Thứ 6, 18/12/2026 · BPMN To-be QT-05 → QT-08 + Module Catalog
+
+> Trạng thái: **Xong phần Claude.** DOC-09 đủ 8/8 quy trình (12 sơ đồ BPMN 2.0), review không còn lỗi Critical / Major; DOC-24 nháp có Module Catalog + sơ đồ liên kết phân hệ. PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4). **Còn:** duyệt D-037, đọc và chốt cách chia phân hệ; Excel; commit.
+
+### Đã làm (Claude review + hoàn thiện nháp GPT Day 05)
+
+| Nhóm | Kết quả | Đầu ra |
+|---|---|---|
+| Đối chiếu nháp GPT | 10 điểm lệch, nặng nhất: còn khoản **"phạt"** trong lương (trái C-01, BR-12, BR-22), coi xử lý lệch két (BR-20), giờ công khi muộn (BR-10), hoa hồng online (BR-16) là "cần chốt" dù đã chốt; thiếu BR-17, BR-19; ví dụ lương sai; Module Catalog thiếu Mua hàng (D-031) | DOC-09 README mục 5.2 |
+| DOC-09 đặc tả | QT-05A (20 phần tử) + QT-05B (13), QT-06 (25), QT-07A (12) + QT-07B (9), QT-08A (14) + QT-08B (12); bảng bước, kịch bản T05 → T08 có số; truy vết BR-09 → BR-22; câu hỏi PO-9 → PO-13 | `02-discovery/bpmn/to-be/process-specifications.md` v1.2 |
+| Sơ đồ | 7 sơ đồ BPMN 2.0 `.bpmn` + `.svg`, kiểm tra tự động + xem ảnh | `02-discovery/bpmn/to-be/QT-05A … QT-08B` |
+| Review | 12 sơ đồ × 15 tiêu chí; 6 lỗi Minor đã sửa, 3 Minor ghi nhận; rà nhất quán xuyên quy trình | `02-discovery/bpmn/to-be/review.md` |
+| DOC-24 Module Catalog | 15 phân hệ (PO chốt, D-043) (dữ liệu sở hữu / dùng), 16 luồng dữ liệu F01 → F16, kịch bản Vy – Minh, rà ranh giới, câu hỏi cho DOC-29 | `05-system/module-catalog.md`, `05-system/images/fig-31-module-map.svg` |
+| Quyết định | D-037 (QT-05, 07, 08 mỗi quy trình 2 sơ đồ) — đề xuất chờ PO | `DECISION_LOG.md` |
+
+### Chưa xong / cần PO làm
+
+- [x] PO chốt PO-9 → PO-13 theo đề xuất (18/12): D-038 / BR-31 không có ca không chấm công; D-039 / BR-32 không chỉnh công sau chốt; D-040 / BR-07 mở ca thu ngân phải đã vào ca làm; D-041 / BR-33 checklist dùng chung; D-042 / BR-13 tạm ứng cộng dồn. DOC-12 → v1.4, DOC-09 → v1.3, sinh lại 12 sơ đồ.
+- [x] PO chốt cách chia 15 phân hệ (D-043, Module Catalog v1.0).
+- [ ] Duyệt D-037.
+- [ ] Ghi giờ thực tế Day 04 (T010), Day 05 (T011) vào Excel.
+- [ ] Kiểm tra `git diff`, commit (gợi ý: `Day 5 - BPMN To-be QT-05 to QT-08 and Module Catalog [Docs] v5.0`).
+
+### Việc tiếp theo — Thứ 5, 17/12/2026 (lịch D-043)
+
+Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-deadline-2027-01-15.md`). Ngày 17/12: sinh 6 file `.bpmn` As-is (T009), Use Case Diagram DOC-13 (T012), Permission Matrix DOC-16 (T098); làm được thêm thì sang đặc tả use case (T013, T014).
+
+---
+
+## Day 04 — Thứ 5, 17/12/2026 · BPMN To-be QT-01 → QT-04
+
+> Trạng thái: **Xong.** Đặc tả + 5 sơ đồ BPMN 2.0 do Claude sinh (D-036 — PO không vẽ tay), review không còn lỗi Critical. PO chốt PO-5 → PO-8 (D-032 → D-035).
+
+### Đã làm (Claude review + hoàn thiện nháp GPT)
+
+| Nhóm | Kết quả | Đầu ra |
+|---|---|---|
+| Đối chiếu nháp GPT | 10 điểm lệch: QT-03 còn mô hình cũ (trái D-031), dùng draw.io (trái D-025, D-030), sai thư mục, chỉ đối chiếu BR-01 → BR-15, coi BR-16 là chưa chốt, kiểm tra ca thu ngân quá muộn, hủy đơn bằng gateway, mẫu commit sai | DOC-09 README mục 6 |
+| DOC-09 đặc tả | QT-01 (35 phần tử), QT-02 (27), QT-03A (8) + QT-03B (22) phủ BR-23 → BR-28 và E-01 → E-11, QT-04 (14); mỗi quy trình có bảng bước, kịch bản kiểm thử; truy vết BR → bước; liên kết As-is → To-be | `02-discovery/bpmn/to-be/process-specifications.md` |
+| Hình minh họa | 4 SVG swimlane tham chiếu To-be (bảng tồn thực / giữ / khả dụng cho QT-02, mô hình số lượng cho QT-03) | `02-discovery/images/fig-27 → fig-30` |
+| Hướng dẫn | Ký pháp To-be, checklist 15 tiêu chí, mức lỗi Critical / Major / Minor, prompt review, lịch làm việc | `02-discovery/bpmn/to-be/README.md` |
+
+### Chưa xong / cần PO làm
+
+- [x] PO trả lời PO-5 → PO-8 (17/12): lô đã hết hạn khi nhận bắt buộc từ chối (D-032, BR-29); công bố lịch thiếu người phải ghi lý do (D-033, BR-30); duyệt giảm giá mất hiệu lực khi giỏ đổi (D-034, BR-08); QT-03 tách 03A/03B (D-035). DOC-12 → v1.3; DOC-09 → v1.1; hình fig-27 → fig-30 cập nhật.
+- [x] ~~Vẽ tay 5 sơ đồ trong VP~~ → D-036 (17/12): Claude sinh 5 sơ đồ `.bpmn` + `.svg` (QT-01, 02, 03A, 03B, 04), đọc được bằng `bpmn-moddle`, 0 cảnh báo.
+- [x] Review theo 15 tiêu chí (`bpmn/to-be/review.md`): không còn Critical → DOC-09 v1.
+- [ ] Ghi giờ thực tế Day 04 vào Excel (T010).
+- [ ] Việc treo từ Day 03: sơ đồ As-is (DOC-08) chưa có file `.bpmn` — sinh theo D-036; hẹn phỏng vấn.
 
 ---
 
@@ -47,10 +99,6 @@
 
 - R04 (nghiệp vụ dựa trên giả định) tăng: 3 ngày chưa có phỏng vấn. Day 04–05 vẫn làm To-be theo giả định; sau INT-01 phải quay lại sửa As-is.
 - Visual Paradigm CE/Online hiện không đáp ứng luồng AI đã dự kiến; theo D-030, PO vẽ tay trong BPMN editor dựa trên hình tham chiếu fig-19 → fig-23.
-
-### Day 04 — Thứ 5, 17/12/2026
-
-BPMN To-be QT-01 Bán tại quầy, QT-02 Đơn online, QT-03 Nhập hàng, QT-04 Xếp ca (Visual Paradigm, PO vẽ theo hình tham chiếu — D-025, D-030). **QT-03 Đặt hàng & nhận hàng theo đơn (D-031 đã duyệt)** — vẽ theo hình fig-26 + 11 ngoại lệ E-01 → E-11 ở `02-discovery/review-qt03-receiving.md` mục 5, có nhánh ngoại lệ: hết tồn, lô hết hạn, giảm giá vượt ngưỡng, hủy đơn. Dùng bảng "Liên kết As-is → To-be" cuối `process-specifications.md`.
 
 ---
 

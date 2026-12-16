@@ -2,7 +2,7 @@
 
 > Phần mềm quản lý bán hàng, kho, ca làm, chấm công, lương và công việc cho cửa hàng **thời trang + mỹ phẩm** (web quản lý + máy bán hàng tại quầy + app điện thoại cho nhân viên).
 >
-> Phiên bản: 1.2 · Ngày lập: 13/12/2026 · Cập nhật: 16/12/2026 (Document Register sau Day 03; công cụ mô hình hóa đổi sang Visual Paradigm — D-025) · Người phụ trách: *(tên bạn)* · Trạng thái: Đang áp dụng
+> Phiên bản: 1.3 · Ngày lập: 13/12/2026 · Cập nhật: 16/12/2026 (Document Register sau Day 03; Visual Paradigm — D-025; hạn chốt 15/01/2027 — D-043) · Người phụ trách: *(tên bạn)* · Trạng thái: Đang áp dụng
 
 ---
 
@@ -98,7 +98,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 | Gate 3 — Mức 2 | Cuối Tuần 14 (21/3/2027) | Đủ 37 chức năng Bắt buộc (D-031), UAT đạt ≥ 90% test case |
 | Gate 4 — v1.0 | Cuối Tuần 16 (4/4/2027) | Portfolio hoàn chỉnh, demo trơn tru |
 
-> **Ngày bảo vệ / nộp:** ……/……/………… *(điền khi có)*. Nếu hạn sớm hơn 7/3/2027: cắt Mức 2–3, dồn toàn lực cho Mức 1.
+> **Ngày nộp (hạn chốt): 15/01/2027** (D-043, PO chốt 16/12/2026). Mục tiêu đến hạn là Mức 1: Gate 1 24/12/2026, Gate 2 12/01/2027. Mức 2–3 làm sau 15/01 nếu tiếp tục. Lịch theo ngày: `docs/00-initiation/replan-deadline-2027-01-15.md`.
 
 ---
 
@@ -114,7 +114,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 | Tết Nguyên Đán | Mùng 1 Tết rơi vào 6/2/2027: cuối Tuần 8 nghỉ, Tuần 9 (8–14/2) chỉ đặt 6–8 giờ việc nhẹ; không đặt Gate quanh Tết |
 | Khi trễ | Trễ ≤ 1 ngày: bù vào Chủ nhật. Trễ > 3 ngày: cắt việc "Nên có" của giai đoạn đó, **không** dời Gate 2 |
 
-> Nếu thực tế bạn chỉ có ~20 giờ/tuần, dùng lịch 26 tuần trong file Excel hiện tại; tài liệu này là lịch tăng tốc.
+> Từ 16/12/2026 (D-043): lịch theo ngày thật, mỗi ngày làm nhiều task, không đặt ngày nghỉ; hạn 15/01/2027 nằm trước Tết nên dòng Tết ở trên không còn áp dụng.
 
 ---
 
@@ -285,7 +285,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-06 | Kế hoạch + bộ câu hỏi phỏng vấn | 2 | 1 | Markdown, Forms | GPT / Claude | `docs/02-discovery/interview-plan.md` | 🟨 Nháp v1.0 (chưa hẹn phỏng vấn) |
 | DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` (`pain-point-analysis.md`, `INT-0x_*.md`) | 🟨 Nháp v1.0 (chưa phỏng vấn — giả thuyết) |
 | DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ, nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 Đặc tả + prompt v1.0; sơ đồ VP chưa sinh |
-| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ / Claude review | `docs/02-discovery/bpmn/to-be/` | ⬜ |
+| DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | BPMN 2.0 `.bpmn` + `.svg` do Claude sinh, mở bằng Visual Paradigm (D-025, D-036) | Claude đặc tả + sinh sơ đồ + review / PO duyệt | `docs/02-discovery/bpmn/to-be/` | ✅ v1.3 (18/12): 8 quy trình, 12 sơ đồ, review không còn Critical; PO-5 → PO-13 đã chốt |
 | DOC-10 | Business Glossary | 2 | 1 | Markdown | GPT / Claude | `docs/02-discovery/glossary.md` | 🟨 Nháp v1.0 (42 thuật ngữ) |
 | DOC-11 | BRD | 3 | 2 | Docs/Word | GPT / Claude | `docs/03-analysis/BRD.md` | ⬜ |
 | DOC-12 | Business Rules BR-xx | 3 | 1–2 | Markdown | Bạn chốt / Claude review | `docs/03-analysis/business-rules.md` | ✅ v1.1 — PO duyệt 14/12 (giả định chờ phỏng vấn) |
@@ -300,7 +300,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-21 | Design System Bloomie | 4 | 4 | Figma, Markdown | Claude / bạn | Figma + `docs/04-ui-ux/design-system.md` | 🟨 |
 | DOC-22 | Giao diện hi-fi + Prototype | 4 | 4 | Stitch → Figma | Stitch / Claude review | Figma | ⬜ |
 | DOC-23 | Ghi chú usability test | 4 | 4 | Markdown | Bạn | `docs/04-ui-ux/usability.md` | ⬜ |
-| DOC-24 | System Context Diagram | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/context.drawio` | ⬜ |
+| DOC-24 | System Context Diagram | 5 | 3 | SVG (Claude sinh) | GPT / Claude | `docs/05-system/` | 🟨 Module Catalog v1.0 đã chốt (D-043, 18/12) + fig-31; System Context Diagram Tuần 3 |
 | DOC-25 | ERD + Data Dictionary | 5 | 3 | dbdiagram.io | GPT / Claude | `docs/05-system/erd.dbml`, `data-dictionary.md` | ⬜ |
 | DOC-26 | State Machine Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/state-*.drawio` | ⬜ |
 | DOC-27 | Sequence Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/seq-*.drawio` | ⬜ |
@@ -331,6 +331,8 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 ---
 
 ## 8. Lộ trình 16 tuần
+
+> **Đã thay bằng D-043 (16/12/2026):** lịch theo ngày thật đến hạn chốt 15/01/2027, xem `docs/00-initiation/replan-deadline-2027-01-15.md`. Bảng dưới giữ để tham chiếu thứ tự và nội dung công việc.
 
 Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 giờ/tuần.
 
@@ -677,4 +679,4 @@ Trạng thái đặc biệt: [trống / lỗi / quá hạn…].
 |---|---|---|
 | Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2) | Vision & Scope, vai trò, sơ đồ vòng đời ca làm, 8 quy trình To-be dạng chữ, 52 chức năng MoSCoW, 15 quy tắc nghiệp vụ, NFR, lộ trình, câu hỏi mở | Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
 | Phân tích 4 phân hệ MISA AMIS và bộ prompt Stitch | Chức năng tham khảo từ MISA (Công việc, Chấm công, Tiền lương, eShop), design system Bloomie, 10 prompt màn hình | Claude Doc: https://claude.ai/artifact/D82yV3VPcMrCyJKRsxmSDW |
-| Bloomie - Kế hoạch dự án.xlsx | Tổng quan, 55 tính năng, task theo tuần, kế hoạch tuần, nhật ký, rủi ro, tài nguyên | File Excel (bản 26 tuần × 20 giờ; cần cập nhật theo lịch 16 tuần ở mục 8) |
+| Bloomie - Kế hoạch dự án.xlsx | Tổng quan, 57 tính năng, task theo tuần, kế hoạch tuần, nhật ký, rủi ro, tài nguyên | File Excel — cập nhật 16/12/2026 theo D-043: 6 tuần (07/12/2026 → 15/01/2027), 57 tính năng, 102 task |

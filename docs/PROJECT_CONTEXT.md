@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — Bloomie
 
-> Phiên bản 1.0 · Cập nhật 14/12/2026 · Trạng thái: Đang áp dụng
+> Phiên bản 1.1 · Cập nhật 16/12/2026 (mốc theo D-043) · Trạng thái: Đang áp dụng
 > **Dán file này vào đầu mỗi phiên làm việc với GPT / Claude / Codex.**
 
 ## 1. Sản phẩm
@@ -67,10 +67,12 @@ Expo (React Native + TS) cho web + iOS + Android (D-023) · Java 21 + Spring Boo
 
 | Gate | Hạn | Điều kiện |
 |---|---|---|
-| Gate 1 — Tài liệu & thiết kế | 10/01/2027 | Bộ BA + SA + prototype qua review, không còn lỗi Critical |
-| Gate 2 — Mức 1 | 07/03/2027 | Luồng xương sống chạy end-to-end trên bản deploy, có video |
-| Gate 3 — Mức 2 | 21/03/2027 | Đủ 37 chức năng Must (D-031), UAT ≥ 90% |
-| Gate 4 — v1.0 | 04/04/2027 | Portfolio hoàn chỉnh |
+| Gate 1 — Tài liệu & thiết kế | 24/12/2026 | Bộ BA + SA + prototype qua review, không còn lỗi Critical |
+| CP2 — Đo tốc độ code | 31/12/2026 | Xong nền tảng + hàng hóa + kho; chưa đạt → thu về lát cắt demo |
+| Gate 2 — Mức 1 | 12/01/2027 | Luồng xương sống chạy end-to-end trên bản deploy, có video |
+| **Nộp — hạn chốt** | **15/01/2027** | Portfolio hoàn chỉnh (README, case study, slide, video) |
+
+Lịch theo ngày thật, mỗi ngày nhiều task (D-043, thay D-003): `docs/00-initiation/replan-deadline-2027-01-15.md`. Mức 2 (đủ 37 Must + UAT) và Mức 3 làm sau 15/01 nếu tiếp tục.
 
 ## 10. Nguyên tắc làm việc
 
@@ -87,6 +89,6 @@ Expo (React Native + TS) cho web + iOS + Android (D-023) · Java 21 + Spring Boo
 | Master Plan | `docs/00-initiation/master-plan.md` (bản làm việc) · bản gốc: `docs/_legacy-do-not-touch/Bloomie - Master Plan.md` |
 | DOC-01 Phân tích nghiệp vụ giai đoạn 0–2 | `docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx` · Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
 | Phân tích MISA AMIS + prompt Stitch | `docs/_legacy-do-not-touch/Phân tích 4 phân hệ MISA AMIS và bộ prompt Stitch.docx` · Claude Doc: https://claude.ai/artifact/D82yV3VPcMrCyJKRsxmSDW |
-| Business Rules v1.2 (BR-01 → BR-28) | `docs/03-analysis/business-rules.md` |
+| Business Rules v1.4 (BR-01 → BR-33) | `docs/03-analysis/business-rules.md` |
 | Glossary | `docs/02-discovery/glossary.md` |
 | Kế hoạch Excel | `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |

@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1790" height="1274" viewBox="0 0 1790 1274" role="img" aria-label="QT-01 — Bán hàng tại quầy (To-be)">
+<title>QT-01 — Bán hàng tại quầy (To-be)</title>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.w{fill:#fff}.b{font-weight:700}.sb{font-weight:600}.i{font-style:italic}</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475467"/></marker>
+<marker id="mend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fff" stroke="#667085" stroke-width="1.2"/></marker>
+<marker id="mstart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><circle cx="5" cy="5" r="4" fill="#fff" stroke="#667085" stroke-width="1.4"/></marker>
+<filter id="sh" x="-2%" y="-2%" width="104%" height="106%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity="0.07"/></filter></defs>
+<rect width="1790" height="1274" fill="#F5F6F8"/>
+<text x="30" y="46" font-size="24" class="b">QT-01 — Bán hàng tại quầy (To-be)</text>
+<text x="30" y="72" font-size="13.5" class="s">Thu ngân bán trên Bloomie: kiểm tra ca thu ngân, SKU theo biến thể, tồn khả dụng + FEFO, duyệt giảm giá vượt ngưỡng, xác nhận tiền rồi mới ghi đơn</text>
+<rect x="30" y="84" width="56" height="4" rx="2" fill="#0E7C6B"/>
+<rect x="1200" y="28" width="560" height="28" rx="14" fill="#E6F4F1" stroke="#0E7C6B"/>
+<text x="1480" y="43" font-size="12" text-anchor="middle" dominant-baseline="middle" style="fill:#0E6B5C" class="sb">TO-BE · DOC-09 v1.1 · Sơ đồ tham chiếu logic, không phải file BPMN chính thức</text>
+<text x="30" y="110" font-size="14" class="sb" style="fill:#1E3A5F">Phần 1 — Ca thu ngân, chọn hàng, tồn, giảm giá</text>
+<rect x="30" y="124" width="1730" height="44" fill="#EEF0F3" stroke="#667085" stroke-width="1.2"/>
+<text x="895" y="146" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Khách hàng (pool thu gọn)</text>
+<rect x="30" y="184" width="1730" height="560" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="30" y="184" width="28" height="560" fill="#1E3A5F"/>
+<text transform="translate(44 464) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<rect x="58" y="184" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 240) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
+<rect x="58" y="296" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 408) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Thu ngân</text>
+<line x1="58" y1="296" x2="1760" y2="296" stroke="#1E3A5F" stroke-width="0.8"/>
+<rect x="86" y="520" width="1674" height="224" fill="#E6F4F1" opacity="0.55"/>
+<rect x="58" y="520" width="28" height="224" fill="#D3EEE8" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 632) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#0E6B5C">Bloomie</text>
+<line x1="58" y1="520" x2="1760" y2="520" stroke="#1E3A5F" stroke-width="0.8"/>
+<line x1="1056" y1="352" x2="891" y2="267" stroke="#DC6803" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M156 168 L156 335" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
+<text x="162.0" y="188.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Yêu cầu mua</text>
+<path d="M173.0 352.0 L306.0 352.0 L306.0 536.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M368.0 576.0 L433.0 576.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M456.0 599.0 L456.0 671.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="462" y="611" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Chưa mở</text></g>
+<path d="M479.0 576.0 L531.0 576.0 L531.0 352.0 L544.0 352.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="485" y="567" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M606.0 392.0 L606.0 576.0 L694.0 576.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M623.0 688.0 L756.0 688.0 L756.0 616.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M818.0 576.0 L883.0 576.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M906.0 553.0 L906.0 504.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="912" y="541" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M844.0 464.0 L779.0 464.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M756.0 487.0 L756.0 536.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="762" y="499" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có, đã sửa giỏ</text></g>
+<path d="M756.0 441.0 L756.0 369.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="762" y="429" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M929.0 576.0 L981.0 576.0 L981.0 352.0 L994.0 352.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="935" y="567" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M1056.0 392.0 L1056.0 576.0 L1183.0 576.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1206.0 553.0 L1206.0 280.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1212" y="541" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M1229.0 576.0 L1339.0 576.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1235" y="567" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M1268.0 240.0 L1333.0 240.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1379.0 240.0 L1489.0 240.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1385" y="231" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M1356.0 263.0 L1356.0 424.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1362" y="275" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Từ chối</text></g>
+<path d="M1418.0 464.0 L1483.0 464.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1529.0 464.0 L1639.0 464.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1535" y="455" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M1506.0 487.0 L1506.0 688.0 L1206.0 688.0 L1206.0 599.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1512" y="499" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có — kiểm tra lại</text></g>
+<circle cx="156" cy="352" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<g transform="translate(149 347)"><rect width="14" height="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/><path d="M0 0 L7 5.5 L14 0" fill="none" stroke="#1E3A5F" stroke-width="1.1"/></g>
+<text x="156" y="380" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Khách mang hàng</text>
+<text x="156" y="392.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">tới quầy</text>
+<rect x="244" y="536" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="250" y="547" font-size="9.5" class="b" style="fill:#0E7C6B">S01</text>
+<text x="306.0" y="567.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Kiểm tra máy có ca</text>
+<text x="306.0" y="580.8" font-size="11" text-anchor="middle" dominant-baseline="middle">thu ngân đang mở</text>
+<text x="306" y="608" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-07</text>
+<g transform="translate(353 545)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<path d="M456 553 L479 576 L456 599 L433 576 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M449 569 L463 583 M463 569 L449 583" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="456" y="581" font-size="0"> </text>
+<text x="456" y="534.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G01 · Ca thu ngân đang</text>
+<text x="456" y="547" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">mở?</text>
+<circle cx="456" cy="688" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="456" y="716" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Dừng: mở ca theo</text>
+<text x="456" y="728.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">QT-06</text>
+<rect x="544" y="312" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="550" y="323" font-size="9.5" class="b" style="fill:#1E3A5F">S02</text>
+<text x="606.0" y="336.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Quét mã vạch / tìm</text>
+<text x="606.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle">hàng, chọn SKU và</text>
+<text x="606.0" y="363.5" font-size="11" text-anchor="middle" dominant-baseline="middle">số lượng</text>
+<text x="606" y="384" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-01</text>
+<g transform="translate(651 375)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<rect x="694" y="536" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="700" y="547" font-size="9.5" class="b" style="fill:#0E7C6B">S03</text>
+<text x="756.0" y="560.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Tính tồn khả dụng,</text>
+<text x="756.0" y="574.0" font-size="11" text-anchor="middle" dominant-baseline="middle">chọn lô FEFO, loại</text>
+<text x="756.0" y="587.5" font-size="11" text-anchor="middle" dominant-baseline="middle">lô hết hạn</text>
+<text x="756" y="608" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-03 · BR-06 · BR-21</text>
+<g transform="translate(803 545)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<path d="M906 553 L929 576 L906 599 L883 576 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M899 569 L913 583 M913 569 L899 583" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="906" y="581" font-size="0"> </text>
+<text x="906" y="609" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G02 · Đủ tồn bán hợp</text>
+<text x="906" y="621.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">lệ?</text>
+<rect x="844" y="424" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="850" y="435" font-size="9.5" class="b" style="fill:#1E3A5F">S04</text>
+<text x="906.0" y="455.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Báo khách số lượng</text>
+<text x="906.0" y="469.0" font-size="11" text-anchor="middle" dominant-baseline="middle">còn bán được, sửa</text>
+<text x="906.0" y="482.5" font-size="11" text-anchor="middle" dominant-baseline="middle">giỏ</text>
+<g transform="translate(951 487)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M756 441 L779 464 L756 487 L733 464 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M749 457 L763 471 M763 457 L749 471" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="756" y="469" font-size="0"> </text>
+<text x="694" y="497" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G03 · Khách vẫn mua?</text>
+<circle cx="756" cy="352" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="756" y="329" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Khách không mua</text>
+<rect x="994" y="312" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1000" y="323" font-size="9.5" class="b" style="fill:#1E3A5F">S05</text>
+<text x="1056.0" y="336.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Gắn khách (SĐT),</text>
+<text x="1056.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle">chọn NV tư vấn,</text>
+<text x="1056.0" y="363.5" font-size="11" text-anchor="middle" dominant-baseline="middle">nhập giảm giá</text>
+<text x="1056" y="384" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-11 · POS-02/04</text>
+<g transform="translate(1101 375)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M1206 553 L1229 576 L1206 599 L1183 576 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M1199 569 L1213 583 M1213 569 L1199 583" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="1206" y="581" font-size="0"> </text>
+<text x="1134" y="609" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G04 · Tổng giảm</text>
+<text x="1134" y="621.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">&gt; 10% giá trị</text>
+<text x="1134" y="634" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">đơn?</text>
+<rect x="1144" y="200" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1150" y="211" font-size="9.5" class="b" style="fill:#1E3A5F">S06</text>
+<text x="1206.0" y="224.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Xem mức giảm, nhập</text>
+<text x="1206.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle">PIN duyệt hoặc từ</text>
+<text x="1206.0" y="251.5" font-size="11" text-anchor="middle" dominant-baseline="middle">chối</text>
+<text x="1206" y="272" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-08</text>
+<g transform="translate(1251 263)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M1356 217 L1379 240 L1356 263 L1333 240 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M1349 233 L1363 247 M1363 233 L1349 247" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="1356" y="245" font-size="0"> </text>
+<text x="1356" y="211" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G05 · Quản lý duyệt?</text>
+<circle cx="1506" cy="240" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="1506" cy="240" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M1499 237 L1507 237 L1507 233 L1514 240 L1507 247 L1507 243 L1499 243 Z" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="1506" y="268" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Sang phần 2 (A)</text>
+<circle cx="1356" cy="576" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="1356" cy="576" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M1349 573 L1357 573 L1357 569 L1364 576 L1357 583 L1357 579 L1349 579 Z" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="1356" y="604" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Sang phần 2 (A)</text>
+<rect x="1294" y="424" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1300" y="435" font-size="9.5" class="b" style="fill:#1E3A5F">S07</text>
+<text x="1356.0" y="462.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Báo khách, sửa</text>
+<text x="1356.0" y="475.8" font-size="11" text-anchor="middle" dominant-baseline="middle">hoặc bỏ giảm giá</text>
+<g transform="translate(1401 487)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M1506 441 L1529 464 L1506 487 L1483 464 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M1499 457 L1513 471 M1513 457 L1499 471" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="1506" y="469" font-size="0"> </text>
+<text x="1506" y="435" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G06 · Khách đồng ý?</text>
+<circle cx="1656" cy="464" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="1656" y="492" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Khách không mua</text>
+<circle cx="606" cy="688" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="606" cy="688" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M599 685 L607 685 L607 681 L614 688 L607 695 L607 691 L599 691 Z" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="606" y="716" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Từ phần 2 (B)</text>
+<rect x="766" y="213" width="250" height="54" rx="6" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/><text x="774.0" y="227.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">D-034 (BR-08): phê duyệt gắn với giỏ lúc</text>
+<text x="774.0" y="241.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">duyệt. Giỏ hoặc mức giảm đổi → quay lại</text>
+<text x="774.0" y="255.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">G04; vẫn vượt ngưỡng thì duyệt lại.</text>
+<text x="30" y="788" font-size="14" class="sb" style="fill:#1E3A5F">Phần 2 — Soát tồn, thanh toán, ghi đơn</text>
+<rect x="30" y="802" width="1730" height="44" fill="#EEF0F3" stroke="#667085" stroke-width="1.2"/>
+<text x="895" y="824" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Khách hàng (pool thu gọn)</text>
+<rect x="30" y="862" width="1730" height="336" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="30" y="862" width="28" height="336" fill="#1E3A5F"/>
+<text transform="translate(44 1030) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<rect x="58" y="862" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 974) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Thu ngân</text>
+<rect x="86" y="1086" width="1674" height="112" fill="#E6F4F1" opacity="0.55"/>
+<rect x="58" y="1086" width="28" height="112" fill="#D3EEE8" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 1142) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#0E6B5C">Bloomie</text>
+<line x1="58" y1="1086" x2="1760" y2="1086" stroke="#1E3A5F" stroke-width="0.8"/>
+<line x1="776" y1="918" x2="991" y2="948" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1266" y1="1142" x2="1436" y2="1115" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M576 846 L576 878" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
+<text x="582.0" y="866.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Tiền mặt / chuyển khoản</text>
+<path d="M1356 878 L1356 846" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
+<text x="1362.0" y="866.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Hóa đơn, hàng</text>
+<path d="M173.0 1142.0 L244.0 1142.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M368.0 1142.0 L433.0 1142.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M456.0 1119.0 L456.0 1070.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="462" y="1107" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M394.0 1030.0 L329.0 1030.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M283.0 1030.0 L173.0 1030.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="277" y="1021" font-size="10.5" text-anchor="end" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có, sửa giỏ</text></g>
+<path d="M306.0 1007.0 L306.0 935.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="312" y="995" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M479.0 1142.0 L531.0 1142.0 L531.0 918.0 L544.0 918.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="485" y="1133" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M668.0 918.0 L733.0 918.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M756.0 941.0 L756.0 1007.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="762" y="953" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Chưa</text></g>
+<path d="M733.0 1030.0 L606.0 1030.0 L606.0 958.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="727" y="1021" font-size="10.5" text-anchor="end" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M779.0 1030.0 L844.0 1030.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="785" y="1021" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M968.0 1030.0 L1039.0 1030.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M779.0 918.0 L1206.0 918.0 L1206.0 1097.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="785" y="909" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Đủ</text></g>
+<path d="M1290.0 1142.0 L1356.0 1142.0 L1356.0 958.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1418.0 918.0 L1489.0 918.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="156" cy="1142" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="156" cy="1142" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M149 1139 L157 1139 L157 1135 L164 1142 L157 1149 L157 1145 L149 1145 Z" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="156" y="1170" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Từ phần 1 (A)</text>
+<rect x="244" y="1102" width="124" height="80" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="250" y="1113" font-size="9.5" class="b" style="fill:#0E7C6B">S08</text>
+<text x="306.0" y="1126.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Tính tổng tiền,</text>
+<text x="306.0" y="1140.0" font-size="11" text-anchor="middle" dominant-baseline="middle">soát lại tồn khả</text>
+<text x="306.0" y="1153.5" font-size="11" text-anchor="middle" dominant-baseline="middle">dụng</text>
+<text x="306" y="1174" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-06</text>
+<g transform="translate(353 1111)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<path d="M456 1119 L479 1142 L456 1165 L433 1142 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M449 1135 L463 1149 M463 1135 L449 1149" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="456" y="1147" font-size="0"> </text>
+<text x="456" y="1175" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G07 · Tồn vẫn đủ?</text>
+<rect x="394" y="990" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="400" y="1001" font-size="9.5" class="b" style="fill:#1E3A5F">S09</text>
+<text x="456.0" y="1028.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Báo khách, bớt số</text>
+<text x="456.0" y="1041.8" font-size="11" text-anchor="middle" dominant-baseline="middle">lượng hoặc bỏ dòng</text>
+<g transform="translate(501 1053)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M306 1007 L329 1030 L306 1053 L283 1030 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M299 1023 L313 1037 M313 1023 L299 1037" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="306" y="1035" font-size="0"> </text>
+<text x="306" y="1063" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G08 · Khách vẫn mua?</text>
+<circle cx="156" cy="1030" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="156" cy="1030" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M149 1027 L157 1027 L157 1023 L164 1030 L157 1037 L157 1033 L149 1033 Z" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="156" y="1058" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Về phần 1 (B)</text>
+<circle cx="306" cy="918" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="306" y="895" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Khách không mua</text>
+<rect x="544" y="878" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="550" y="889" font-size="9.5" class="b" style="fill:#1E3A5F">S10</text>
+<text x="606.0" y="902.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Chọn tiền mặt / QR</text>
+<text x="606.0" y="916.0" font-size="11" text-anchor="middle" dominant-baseline="middle">chuyển khoản / kết</text>
+<text x="606.0" y="929.5" font-size="11" text-anchor="middle" dominant-baseline="middle">hợp, nhận tiền</text>
+<text x="606" y="950" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">POS-03</text>
+<g transform="translate(651 941)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<path d="M756 895 L779 918 L756 941 L733 918 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M749 911 L763 925 M763 911 L749 925" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="756" y="923" font-size="0"> </text>
+<text x="756" y="889" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G09 · Đã nhận đủ tiền?</text>
+<path d="M756 1007 L779 1030 L756 1053 L733 1030 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M749 1023 L763 1037 M763 1023 L749 1037" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="756" y="1035" font-size="0"> </text>
+<text x="756" y="1063" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G10 · Khách thanh toán</text>
+<text x="756" y="1075.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">lại?</text>
+<rect x="844" y="990" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="850" y="1001" font-size="9.5" class="b" style="fill:#1E3A5F">S11</text>
+<text x="906.0" y="1028.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Hoàn khoản đã nhận</text>
+<text x="906.0" y="1041.8" font-size="11" text-anchor="middle" dominant-baseline="middle">một phần (nếu có)</text>
+<g transform="translate(951 1053)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<circle cx="1056" cy="1030" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="1056" y="1058" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Hủy giao dịch,</text>
+<text x="1056" y="1070.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">không trừ tồn</text>
+<rect x="1122" y="1097" width="168" height="90" rx="9" fill="#F2FBF9" stroke="#0E7C6B" stroke-width="1.3"/>
+<text x="1128" y="1108" font-size="9.5" class="b" style="fill:#0E7C6B">S12</text>
+<text x="1206.0" y="1119.8" font-size="11" text-anchor="middle" dominant-baseline="middle">Ghi đơn; trừ tồn đúng</text>
+<text x="1206.0" y="1133.3" font-size="11" text-anchor="middle" dominant-baseline="middle">SKU/lô; ghi doanh số NV</text>
+<text x="1206.0" y="1146.8" font-size="11" text-anchor="middle" dominant-baseline="middle">tư vấn; gắn khoản thu vào</text>
+<text x="1206.0" y="1160.3" font-size="11" text-anchor="middle" dominant-baseline="middle">ca</text>
+<text x="1206" y="1179" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">BR-03 · BR-07 · BR-11</text>
+<g transform="translate(1275 1106)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
+<rect x="1294" y="878" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1300" y="889" font-size="9.5" class="b" style="fill:#1E3A5F">S13</text>
+<text x="1356.0" y="909.3" font-size="11" text-anchor="middle" dominant-baseline="middle">In hóa đơn, giao</text>
+<text x="1356.0" y="922.8" font-size="11" text-anchor="middle" dominant-baseline="middle">hàng cho khách</text>
+<text x="1356" y="950" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">POS-03</text>
+<g transform="translate(1401 941)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
+<circle cx="1506" cy="918" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="1506" y="946" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Bán hoàn tất</text>
+<rect x="883.5" y="948" width="215" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="891.5" y="962.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">QR đã hiện nhưng tiền chưa xác nhận</text>
+<text x="891.5" y="976.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">→ đơn chưa hoàn tất, chưa trừ tồn.</text>
+<rect x="1328.5" y="1115" width="215" height="54" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="1336.5" y="1129.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">Đặc tả sau: giữ tồn trong lúc thanh</text>
+<text x="1336.5" y="1143.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">toán; ghi đơn lỗi sau khi đã nhận</text>
+<text x="1336.5" y="1157.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">tiền; in hóa đơn lỗi.</text>
+
+<text x="30" y="1242" font-size="11.5" class="sb" style="fill:#1E3A5F">Chú thích</text>
+<rect x="100" y="1230" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#1E3A5F"/><text x="140" y="1242" font-size="11" dominant-baseline="middle">Việc của người (User Task)</text>
+<rect x="320" y="1230" width="34" height="22" rx="5" fill="#F2FBF9" stroke="#0E7C6B"/><text x="360" y="1242" font-size="11" dominant-baseline="middle">Việc Bloomie tự làm (Service Task)</text>
+<rect x="575" y="1230" width="34" height="22" rx="5" fill="#FEF0C7" stroke="#DC6803"/><text x="615" y="1242" font-size="11" dominant-baseline="middle">Quyết định PO Day 04</text>
+<rect x="780" y="1230" width="34" height="22" rx="5" fill="#EEF4FF" stroke="#6172F3"/><text x="820" y="1242" font-size="11" dominant-baseline="middle">Ghi chú / đặc tả sau</text>
+<line x1="970" y1="1241" x2="1015" y2="1241" stroke="#667085" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/><text x="1023" y="1242" font-size="11" dominant-baseline="middle">Message Flow</text>
+<text x="1130" y="1242" font-size="11" dominant-baseline="middle" style="fill:#0E7C6B" class="sb">BR-xx</text><text x="1175" y="1242" font-size="11" dominant-baseline="middle">= quy tắc DOC-12 v1.3 áp dụng</text>
+</svg>
