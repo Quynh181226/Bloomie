@@ -70,7 +70,7 @@
 |---|---|---|---|---|---|
 | C-01 | **Shift (Shift Template)** | Ca làm / Ca mẫu | Khung giờ làm việc được định nghĩa sẵn, có giờ bắt đầu, giờ kết thúc và định mức số người. | Ca Sáng 8:30–15:00, cần 3 người | — |
 | C-02 | **Shift Schedule** | Lịch ca / Xếp ca | Bảng phân công nhân viên × ngày × ca cho một tuần, do Quản lý lập và **công bố**; chỉ lịch đã công bố mới dùng để chấm công. | Tuần 21–27/12: Vy làm Sáng T2, T4, T6 | — |
-| C-03 | **Check-in** | Vào ca | Thao tác chấm công đầu ca trên app; hợp lệ khi nối wifi cửa hàng hoặc ở trong bán kính 100m, kèm ảnh selfie; sớm tối đa 30 phút. | Vy vào ca 8:27 | BR-09 |
+| C-03 | **Check-in** | Vào ca | Thao tác chấm công đầu ca **tại máy chấm công ở quầy** (máy đã đăng ký) bằng mã PIN cá nhân, webcam tự chụp ảnh; sớm tối đa 30 phút. Không chấm trên điện thoại (D-044). | Vy vào ca 8:27 | BR-09 |
 | C-04 | **Check-out** | Ra ca | Thao tác chấm công cuối ca, cùng điều kiện như vào ca. Quên ra ca → gửi yêu cầu chỉnh công. | Vy ra ca 15:02 | BR-09 |
 | C-05 | **Late Arrival** | Đi muộn | Vào ca trễ hơn giờ bắt đầu ca quá số phút ân hạn (mặc định 5). Được ghi nhận số phút và số lần; **không** phát sinh tiền phạt. | Ca 8:30, vào 8:42 → muộn 12 phút | BR-10, BR-18 |
 | C-06 | **Worked Hours** | Giờ công | Thời gian làm việc được tính lương trong ca = từ max(giờ bắt đầu ca, giờ vào) đến min(giờ kết thúc ca, giờ ra), tính theo phút; vào trong ân hạn tính từ giờ bắt đầu ca. | Ca 8:30–15:00, vào 8:42 → 6 giờ 18 phút | BR-10 |

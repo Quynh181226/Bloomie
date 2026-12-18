@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-08 |
-| Phiên bản | v1.0 |
+| Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Nháp — Hypothetical AS-IS, chờ kiểm chứng.** Đặc tả + hình tham chiếu fig-19 → fig-23 xong; **sơ đồ Visual Paradigm chưa vẽ — PO vẽ tay (D-030)** |
-| Công cụ | Visual Paradigm (PO vẽ tay theo hình tham chiếu, D-030) — thay draw.io (D-025); prompt AI chỉ để tham khảo |
+| Trạng thái | **Hypothetical AS-IS, chờ kiểm chứng.** 6 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh từ đặc tả (D-036), review không còn lỗi Critical / Major ([review.md](review.md)). Chưa phỏng vấn |
+| Công cụ | Claude sinh file BPMN 2.0 có tọa độ + ảnh `.svg` (D-036, thay D-030). Mở / sửa được bằng Visual Paradigm (Import BPMN), Camunda Modeler, bpmn.io; prompt VP AI chỉ để tham khảo |
 | Liên quan | DOC-07 Pain Points, DOC-05 Personas, DOC-12 Business Rules v1.2, DOC-09 BPMN To-be (Day 04–05) |
 
 ## 1. Bộ file
@@ -15,22 +15,23 @@
 |---|---|
 | [process-specifications.md](process-specifications.md) | Đặc tả 3 quy trình / 6 sơ đồ: participant, từng bước, gateway, dữ liệu, ngoại lệ, PPH — **nguồn nghiệp vụ duy nhất** |
 | [visual-paradigm-prompts.md](visual-paradigm-prompts.md) | Prompt sinh 6 sơ đồ + prompt kiểm tra/sửa |
-| `ASIS-xx-*.png` / `.svg` | Ảnh xuất từ Visual Paradigm (**chưa có**) |
-| `ASIS-xx-*.vpp` hoặc `.bpmn` | Nguồn chỉnh sửa được (**chưa có**) — xem mục 4 |
-| `../../images/fig-19 → fig-24` | Hình **tham chiếu logic** do Claude vẽ để kiểm tra sơ đồ AI; không thay thế file BPMN chính thức |
+| `ASIS-xx-*.bpmn` | **Sơ đồ chính thức** BPMN 2.0 XML, có tọa độ (D-036) |
+| `ASIS-xx-*.svg` | Ảnh của file `.bpmn` cùng tên, xem trực tiếp trên GitHub |
+| [review.md](review.md) | Kết quả review 6 sơ đồ theo 14 tiêu chí |
+| `../../images/fig-19 → fig-24` | Hình tham chiếu đã dùng trước D-036; nay chỉ để đọc tài liệu |
 
 ## 2. Ba quy trình, sáu sơ đồ
 
 ![Phụ thuộc giữa ba quy trình AS-IS](../../images/fig-24-cross-process-payroll.svg)
 
-| Quy trình | Sơ đồ | Tên | Lane | Số phần tử trong đặc tả | Hình tham chiếu | Sơ đồ VP |
+| Quy trình | Sơ đồ | Tên | Lane | Số phần tử trong đặc tả | Hình tham chiếu | Sơ đồ BPMN |
 |---|---|---|---|---|---|---|
-| ASIS-01 Bán hàng | ASIS-01A | Bán tại quầy | Quản lý · Bán hàng/Thu ngân · Kho (+ pool Khách) | 23 | fig-19 | ⬜ |
-| | ASIS-01B | Đơn Facebook/Zalo | Bán hàng online · Kho (+ pool Khách, Vận chuyển) | 29 | fig-20 | ⬜ |
-| ASIS-02 Ca & công | ASIS-02A | Xếp ca tuần | Quản lý · Nhân viên | 18 | fig-21 | ⬜ |
-| | ASIS-02B | Chấm công một ca | Nhân viên · Quản lý | 17 | fig-22 | ⬜ |
-| | ASIS-02C | Chốt bảng công tháng | Quản lý · Nhân viên | 10 | fig-22 | ⬜ |
-| ASIS-03 Lương | ASIS-03 | Tính lương bằng Excel | Chủ · Quản lý · Nhân viên | 28 | fig-23 | ⬜ |
+| ASIS-01 Bán hàng | ASIS-01A | Bán tại quầy | Quản lý · Bán hàng/Thu ngân · Kho (+ pool Khách) | 23 | fig-19 | ✅ [ASIS-01A-in-store.svg](ASIS-01A-in-store.svg) |
+| | ASIS-01B | Đơn Facebook/Zalo | Bán hàng online · Kho (+ pool Khách, Vận chuyển) | 29 | fig-20 | ✅ [ASIS-01B-online-order.svg](ASIS-01B-online-order.svg) |
+| ASIS-02 Ca & công | ASIS-02A | Xếp ca tuần | Quản lý · Nhân viên | 18 | fig-21 | ✅ [ASIS-02A-shift-scheduling.svg](ASIS-02A-shift-scheduling.svg) |
+| | ASIS-02B | Chấm công một ca | Nhân viên · Quản lý | 17 | fig-22 | ✅ [ASIS-02B-attendance.svg](ASIS-02B-attendance.svg) |
+| | ASIS-02C | Chốt bảng công tháng | Quản lý · Nhân viên | 10 | fig-22 | ✅ [ASIS-02C-monthly-timesheet.svg](ASIS-02C-monthly-timesheet.svg) |
+| ASIS-03 Lương | ASIS-03 | Tính lương bằng Excel | Chủ · Quản lý · Nhân viên | 28 | fig-23 | ✅ [ASIS-03-payroll.svg](ASIS-03-payroll.svg) |
 
 Hình tham chiếu đầy đủ: [fig-19](../../images/fig-19-asis-01a-in-store.svg) · [fig-20](../../images/fig-20-asis-01b-online-order.svg) · [fig-21](../../images/fig-21-asis-02a-shift-scheduling.svg) · [fig-22](../../images/fig-22-asis-02bc-attendance.svg) · [fig-23](../../images/fig-23-asis-03-payroll.svg) · [fig-24 phụ thuộc giữa 3 quy trình](../../images/fig-24-cross-process-payroll.svg)
 
@@ -65,15 +66,17 @@ Không dùng Parallel Gateway ở As-is: chưa có căn cứ việc nào chạy 
 
 Nhãn tiếng Việt, giữ thuật ngữ BPMN tiếng Anh trong tài liệu · luồng trái → phải · màu trắng / navy / xám nhạt, pain point đỏ · mỗi sơ đồ ghi "Hypothetical AS-IS – Pending Validation".
 
-### 4.3 Lưu file (D-028 — đã chốt)
+### 4.3 Lưu file (D-028, cập nhật theo D-036)
 
-| Định dạng | Bắt buộc | Ghi chú |
-|---|---|---|
-| `.png` (hoặc `.svg` nếu VP xuất được) | ✅ | Để xem trên GitHub. Tên: `ASIS-01A-in-store.png`, `ASIS-01B-online-order.png`, `ASIS-02A-shift-scheduling.png`, `ASIS-02B-attendance.png`, `ASIS-02C-timesheet.png`, `ASIS-03-payroll.png` |
-| `.vpp` (VP Desktop) **hoặc** `.bpmn` (BPMN XML) | ✅ một trong hai | Nguồn chỉnh sửa được. Nếu chỉ dùng VP Online và không xuất được file → ghi link workspace (không chứa token) vào bảng mục 2 |
-| Prompt đã dùng | ✅ | Giữ trong visual-paradigm-prompts.md; nếu sửa prompt khi chạy → cập nhật file và lịch sử phiên bản |
+| Định dạng | Ghi chú |
+|---|---|
+| `.bpmn` | Nguồn chính thức, chỉnh sửa được. Tên: `ASIS-01A-in-store`, `ASIS-01B-online-order`, `ASIS-02A-shift-scheduling`, `ASIS-02B-attendance`, `ASIS-02C-monthly-timesheet`, `ASIS-03-payroll` |
+| `.svg` | Ảnh cùng tên, sinh cùng lúc với `.bpmn` |
+| Đặc tả | Sửa [process-specifications.md](process-specifications.md) trước, rồi sinh lại sơ đồ — không sửa tay file `.bpmn` rồi để đặc tả lệch |
 
-Không commit file chứa thông tin đăng nhập hay link chia sẻ công khai có quyền sửa.
+Kiểm tra tự động mỗi lần sinh: đọc được bằng `bpmn-moddle` với 0 cảnh báo; đúng 1 Start; mọi phần tử đi tới được từ Start và tới được một End; mọi nhánh gateway có nhãn.
+
+**Ghi chú ký pháp:** dữ liệu / công cụ (sổ, Excel, Zalo) ghi ở dòng chữ xanh dưới tên task và trong `documentation` của task, **không** vẽ thành phần tử Data Object để sơ đồ đỡ rối (xem review.md, Minor m-01).
 
 ## 5. Checklist nghiệm thu (mỗi sơ đồ)
 
@@ -81,20 +84,22 @@ Không commit file chứa thông tin đăng nhập hay link chia sẻ công khai
 
 | # | Tiêu chí | 01A | 01B | 02A | 02B | 02C | 03 |
 |---|---|---|---|---|---|---|---|
-| 1 | Là BPMN 2.0 (pool, lane, gateway ×), không phải flowchart | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Đủ mọi bước trong đặc tả, đúng nhãn, không thêm bước | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | Mỗi task/gateway nằm đúng lane | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | Start Event đúng loại (thường / timer / message) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 5 | Mọi nhánh kết thúc bằng End Event có tên | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 6 | Gateway có câu hỏi; mọi nhánh có nhãn điều kiện | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 7 | Đủ nhánh ngoại lệ trong đặc tả | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 8 | Sequence Flow không đi ra ngoài pool | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 9 | Message Flow đúng chỗ; pool ngoài thu gọn | ⬜ | ⬜ | — | — | — | — |
-| 10 | Data Object gắn đúng task | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 11 | Pain point đỏ, đúng mã PPH, đúng task | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 12 | Không có tự động hóa / business rule To-be | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 13 | Bố cục dễ đọc, không chồng chữ; có nhãn "Hypothetical AS-IS" | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 14 | Đã lưu ảnh + nguồn chỉnh sửa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Là BPMN 2.0 (pool, lane, gateway ×), không phải flowchart | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 2 | Đủ mọi bước trong đặc tả, đúng nhãn, không thêm bước | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | Mỗi task/gateway nằm đúng lane | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | Start Event đúng loại (thường / timer / message) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | Mọi nhánh kết thúc bằng End Event có tên | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 6 | Gateway có câu hỏi; mọi nhánh có nhãn điều kiện | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 7 | Đủ nhánh ngoại lệ trong đặc tả | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 8 | Sequence Flow không đi ra ngoài pool | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 9 | Message Flow đúng chỗ; pool ngoài thu gọn | ✅ | ✅ | — | — | — | — |
+| 10 | Data Object gắn đúng task | 🟨 | 🟨 | 🟨 | 🟨 | 🟨 | 🟨 |
+| 11 | Pain point đỏ, đúng mã PPH, đúng task | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 12 | Không có tự động hóa / business rule To-be | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 13 | Bố cục dễ đọc, không chồng chữ; có nhãn "Hypothetical AS-IS" | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 14 | Đã lưu ảnh + nguồn chỉnh sửa | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+🟨 = dữ liệu ghi bằng chữ trên task, không phải phần tử Data Object (Minor m-01, chấp nhận). Chi tiết: [review.md](review.md).
 
 ## 6. Quy trình làm việc
 
@@ -102,14 +107,14 @@ Không commit file chứa thông tin đăng nhập hay link chia sẻ công khai
 |---|---|---|---|
 | 1 | Claude | Review nháp GPT, viết đặc tả + prompt + hình tham chiếu | ✅ Bộ file này |
 | 2 | PO | Duyệt đặc tả và D-025 → D-029 | ✅ 16/12/2026 |
-| 3 | PO | Vẽ tay 6 sơ đồ trong Visual Paradigm (Web Diagram Studio › Business Process Diagram), bám hình tham chiếu fig-19 → fig-23 và bảng bước trong đặc tả (D-030) | ⬜ |
-| 4 | GPT hoặc Claude | Review sơ đồ theo checklist mục 5; viết prompt R-02 cho từng lỗi | ⬜ |
-| 5 | PO | Chỉnh tay trong VP theo kết quả review; xuất file | ⬜ |
-| 6 | Codex | Đưa ảnh + nguồn vào thư mục này, cập nhật bảng mục 2 | ⬜ |
+| 3 | ~~PO vẽ tay trong VP (D-030)~~ → Claude sinh 6 file `.bpmn` + `.svg` từ đặc tả (D-036) | ✅ 16/12/2026 (T009) |
+| 4 | Claude | Kiểm tra tự động + review 14 tiêu chí ([review.md](review.md)) | ✅ |
+| 5 | PO | Mở thử 1–2 file `.bpmn` trong VP / bpmn.io, nghiệm thu | ⬜ |
+| 6 | — | (bỏ — file đã nằm trong thư mục này) | — |
 | 7 | PO | Kiểm tra `git diff`, commit, push | ⬜ |
 | 8 | PO | Sau phỏng vấn INT-01: sửa đặc tả → sinh lại sơ đồ khác thực tế | ⬜ |
 
-**Đã kiểm tra 16/12/2026 (D-030):** VP CE 17.2 không có AI, khóa Business Process Diagram (cần Modeler Edition). AI Chatbot VP Online cần gói Deluxe trở lên. Web Diagram Studio (gói hiện tại) có Business Process Diagram đủ ký pháp: pool/lane, task, timer/message start, gateway, data object, text annotation, message flow — nhưng không có AI. Menu Lab › Insert Diagram nhận mã BPMN 2.0 XML nhưng chỉ chèn dạng ảnh (không sửa được). Prompt trong `visual-paradigm-prompts.md` giữ làm mô tả bước khi vẽ tay.
+**Lịch sử công cụ — đã kiểm tra 16/12/2026 (D-030, nay thay bởi D-036):** VP CE 17.2 không có AI, khóa Business Process Diagram (cần Modeler Edition). AI Chatbot VP Online cần gói Deluxe trở lên. Web Diagram Studio (gói hiện tại) có Business Process Diagram đủ ký pháp: pool/lane, task, timer/message start, gateway, data object, text annotation, message flow — nhưng không có AI. Menu Lab › Insert Diagram nhận mã BPMN 2.0 XML nhưng chỉ chèn dạng ảnh (không sửa được). Prompt trong `visual-paradigm-prompts.md` giữ làm mô tả bước khi vẽ tay.
 
 **Mẹo vẽ tay trong VP Online:** kéo Pool rồi thả Lane vào trong; đặt kích thước chính xác ở tab *Arrange* (Width/Height/Left/Top, tọa độ con tính theo pool); chọn nhiều task rồi đặt Size một lần; double-click để sửa nhãn. Giữ mã bước (C01, G01…) trong nhãn để đối chiếu đặc tả.
 
@@ -119,3 +124,4 @@ Không commit file chứa thông tin đăng nhập hay link chia sẻ công khai
 |---|---|---|---|
 | v1.0 | 16/12/2026 | Bản đầu: đặc tả 6 sơ đồ, 6 prompt VP AI, checklist, 6 hình tham chiếu (fig-19 → fig-24) | BA (Claude, từ nháp GPT Day 03) |
 | v1.1 | 16/12/2026 | D-030: PO vẽ tay trong VP theo hình tham chiếu; ghi kết quả kiểm tra công cụ VP | BA (Claude) |
+| v1.2 | 16/12/2026 | D-036: Claude sinh 6 sơ đồ BPMN 2.0 `.bpmn` + `.svg` (T009); điền checklist; thêm review.md | BA (Claude) |

@@ -44,7 +44,7 @@
 | M08 | Đơn online | Đơn Facebook/Zalo, trạng thái Mới → Hoàn thành / Hủy / Hoàn hàng, giao vận, người chốt đơn | ORD-01 → ORD-04 | Đơn online, Dòng đơn, Vận đơn | M05 (giữ / xuất / nhập hoàn), M03, M06, M02 (người chốt đơn) |
 | M09 | Ca thu ngân | Mở / đóng ca theo máy, tiền đầu ca, đếm theo mệnh giá, chênh lệch, hồ sơ thiếu tiền, phiếu thu / chi | CSH-01, CSH-02 | Ca thu ngân, Bảng đếm, Hồ sơ chênh lệch, Phiếu thu chi | M07 (thanh toán), M11 (đã vào ca — D-040) |
 | M10 | Ca làm | Ca mẫu, định mức người, đăng ký ca rảnh, lịch tuần, công bố, đổi ca (Should) | SHF-01 → SHF-04 | Ca mẫu, Định mức, Đăng ký rảnh, Lịch tuần / phân công | M02 (nhân viên) |
-| M11 | Chấm công | Lượt vào / ra (Wi-Fi/GPS, selfie), muộn, về sớm, giờ công, yêu cầu chỉnh công, bảng công tháng, chốt công | ATT-01 → ATT-05 | Lượt chấm, Yêu cầu chỉnh công, Bảng công, Kỳ công | M10 (ca được phân), M01 (cài đặt bán kính, ân hạn) |
+| M11 | Chấm công | Lượt vào / ra (máy chấm công ở quầy, PIN + ảnh webcam — D-044), muộn, về sớm, giờ công, yêu cầu chỉnh công, bảng công tháng, chốt công | ATT-01 → ATT-05 | Lượt chấm, Yêu cầu chỉnh công, Bảng công, Kỳ công | M10 (ca được phân), M01 (cài đặt bán kính, ân hạn) |
 | M12 | Công việc | Checklist mẫu theo ca, checklist của ca, việc lẻ có hạn, ảnh xác nhận | TSK-01, TSK-02 | Checklist mẫu, Checklist ca, Việc lẻ, Ảnh | M11 (đã vào ca), M10 (ca mẫu) |
 | M13 | Lương | Chính sách lương, % hoa hồng, tạm ứng, bảng lương, khấu trừ hợp lệ, phiếu lương, phản hồi, trạng thái Đã trả | PAY-01 → PAY-04 | Chính sách lương, Tạm ứng, Bảng lương, Dòng lương, Phiếu lương, Phản hồi | M11 (bảng công đã chốt), M02 (mức lương, loại hình), M07 / M08 (doanh thu thuần theo người) |
 | M14 | Báo cáo | Dashboard doanh thu, doanh số theo NV, chi phí lương / doanh thu, lợi nhuận gộp, dashboard rút gọn cho chủ | RPT-01 → RPT-04 | Định nghĩa chỉ số, cấu hình báo cáo (không sở hữu dữ liệu nghiệp vụ) | M07, M08, M05, M09, M13 |
@@ -80,7 +80,7 @@
 | # | Việc | Phân hệ | Dữ liệu sinh ra |
 |---|---|---|---|
 | 1 | Lịch tuần công bố: Vy, Minh ca Sáng thứ Sáu | M10 | Phân công |
-| 2 | 08:20 Vy chấm vào (Wi-Fi cửa hàng, selfie) | M11 (F02) | Lượt vào 08:20; công tính từ 08:30 |
+| 2 | 08:20 Vy chấm vào tại máy quầy (PIN + ảnh webcam, D-044) | M11 (F02) | Lượt vào 08:20; công tính từ 08:30 |
 | 3 | Checklist "Mở cửa" 5 việc giao cho ca | M12 (F03) | Checklist ca |
 | 4 | Vy mở ca thu ngân máy POS-01, tiền đầu ca 500.000đ | M09 (F04 — đã chấm vào ở bước 2) | Ca thu ngân đang mở |
 | 5 | Minh tư vấn, Vy thu 1.000.000đ tiền mặt, chọn Minh là người tư vấn | M07 (F05) | Đơn quầy; trừ tồn (F11); thanh toán vào ca (F06) |

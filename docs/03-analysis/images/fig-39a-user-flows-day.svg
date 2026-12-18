@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="652" viewBox="0 0 1180 652" role="img" aria-label="Hình 39a — User flow trong ngày tại máy quầy: chấm công, mở két, bán, đóng két"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475467"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker></defs><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style>
+<rect width="1180" height="652" fill="#F5F6F8"/><text x="30" y="40" font-size="20" font-weight="700" fill="#1E3A5F">Hình 39a — User flow trong ngày tại máy quầy: chấm công, mở két, bán, đóng két</text><text x="30" y="64" font-size="12.5" fill="#667085">Ô viền xanh = màn (mã sitemap) · Thoi = quyết định · Ô nét đứt = hệ thống tự làm · Đỏ = nhánh lỗi / chặn, nét đứt đỏ = quay lại</text>
+<g transform="translate(0,0)"><text x="30" y="100" font-size="14" font-weight="700" fill="#0E7C6B">UF-01 Vào ca tại máy quầy (web toàn màn hình)</text><text x="1150" y="100" font-size="11" text-anchor="end" fill="#667085">UC-19 · US-ATT-01/02 · BR-09 v1.5, BR-31 · D-044</text>
+<rect x="40" y="118" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="101" y="132" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-02</text>
+<text x="101" y="147" font-size="10.5" text-anchor="middle" fill="#101828">Màn chờ máy quầy</text>
+<text x="101" y="160" font-size="10.5" text-anchor="middle" fill="#101828">bấm Chấm công</text>
+<path d="M162 147 L194 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="196" y="118" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="257" y="132" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-03</text>
+<text x="257" y="147" font-size="10.5" text-anchor="middle" fill="#101828">Chọn tên,</text>
+<text x="257" y="160" font-size="10.5" text-anchor="middle" fill="#101828">nhập PIN</text>
+<path d="M318 147 L350 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M413 114 L474 147 L413 180 L352 147Z" fill="#FFFAEB" stroke="#DC6803"/>
+<text x="413" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Máy đã đăng ký,</text>
+<text x="413" y="157" font-size="10.5" text-anchor="middle" fill="#101828">PIN đúng?</text>
+<path d="M474 147 L506 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="491" y="141" font-size="9.5" text-anchor="middle" fill="#027A48">đúng</text>
+<rect x="508" y="118" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
+<text x="569" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Webcam tự</text>
+<text x="569" y="157" font-size="10.5" text-anchor="middle" fill="#101828">chụp ảnh</text>
+<path d="M630 147 L662 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M725 114 L786 147 L725 180 L664 147Z" fill="#FFFAEB" stroke="#DC6803"/>
+<text x="725" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Có ca, không</text>
+<text x="725" y="157" font-size="10.5" text-anchor="middle" fill="#101828">sớm > 30 phút?</text>
+<path d="M786 147 L818 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="803" y="141" font-size="9.5" text-anchor="middle" fill="#027A48">có</text>
+<rect x="820" y="118" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
+<text x="881" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Ghi giờ vào,</text>
+<text x="881" y="157" font-size="10.5" text-anchor="middle" fill="#101828">tính muộn</text>
+<path d="M942 147 L974 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="990" y="124" width="94" height="46" rx="23" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="1037" y="151" font-size="10.5" text-anchor="middle" fill="#101828">Đã vào ca</text>
+<path d="M413 180 L413 204" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="418" y="196" font-size="9.5" fill="#B42318">sai</text>
+<rect x="352" y="206" width="230" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="220" font-size="10" fill="#101828">Báo "PIN không đúng"; sai 5 lần → khóa</text><text x="360" y="233" font-size="10" fill="#101828">PIN 15 phút, báo Quản lý</text>
+<path d="M352 223 L257 223 L257 178" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>
+<path d="M725 180 L725 204" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="730" y="196" font-size="9.5" fill="#B42318">không</text>
+<rect x="664" y="206" width="230" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="672" y="220" font-size="10" fill="#101828">"Bạn không có ca hôm nay" / "Chưa tới</text><text x="672" y="233" font-size="10" fill="#101828">giờ vào ca" — Quản lý thêm ca nếu cần</text>
+<text x="30" y="284" font-size="14" font-weight="700" fill="#0E7C6B">UF-02 Mở ca thu ngân → bán tại quầy (web)</text><text x="1150" y="284" font-size="11" text-anchor="end" fill="#667085">UC-13, UC-09, UC-10 · US-POS-01..04, US-CSH-01</text>
+<rect x="40" y="302" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="101" y="316" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-11</text>
+<text x="101" y="331" font-size="10.5" text-anchor="middle" fill="#101828">Nhập tiền</text>
+<text x="101" y="344" font-size="10.5" text-anchor="middle" fill="#101828">đầu ca</text>
+<path d="M162 331 L194 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M257 298 L318 331 L257 364 L196 331Z" fill="#FFFAEB" stroke="#DC6803"/>
+<text x="257" y="328" font-size="10.5" text-anchor="middle" fill="#101828">Đã vào ca làm,</text>
+<text x="257" y="341" font-size="10.5" text-anchor="middle" fill="#101828">máy chưa có ca?</text>
+<path d="M318 331 L350 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="335" y="325" font-size="9.5" text-anchor="middle" fill="#027A48">đúng</text>
+<rect x="352" y="302" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="413" y="316" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-10</text>
+<text x="413" y="331" font-size="10.5" text-anchor="middle" fill="#101828">Quét / tìm hàng,</text>
+<text x="413" y="344" font-size="10.5" text-anchor="middle" fill="#101828">thêm vào giỏ</text>
+<path d="M474 331 L506 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M569 298 L630 331 L569 364 L508 331Z" fill="#FFFAEB" stroke="#DC6803"/>
+<text x="569" y="328" font-size="10.5" text-anchor="middle" fill="#101828">Giảm giá</text>
+<text x="569" y="341" font-size="10.5" text-anchor="middle" fill="#101828">> ngưỡng?</text>
+<path d="M630 331 L662 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="647" y="325" font-size="9.5" text-anchor="middle" fill="#027A48">không</text>
+<rect x="664" y="302" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="725" y="316" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-10</text>
+<text x="725" y="331" font-size="10.5" text-anchor="middle" fill="#101828">Chọn tư vấn,</text>
+<text x="725" y="344" font-size="10.5" text-anchor="middle" fill="#101828">thanh toán</text>
+<path d="M786 331 L818 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="820" y="302" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
+<text x="881" y="328" font-size="10.5" text-anchor="middle" fill="#101828">Trừ tồn FEFO,</text>
+<text x="881" y="341" font-size="10.5" text-anchor="middle" fill="#101828">ghi doanh số</text>
+<path d="M942 331 L974 331" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="990" y="308" width="94" height="46" rx="23" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="1037" y="335" font-size="10.5" text-anchor="middle" fill="#101828">In hóa đơn</text>
+<path d="M257 364 L257 388" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="262" y="380" font-size="9.5" fill="#B42318">sai</text>
+<rect x="196" y="390" width="200" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="204" y="404" font-size="10" fill="#101828">Chặn: "Chưa vào ca làm" hoặc</text><text x="204" y="417" font-size="10" fill="#101828">"Đóng ca cũ trước" (BR-07)</text>
+<path d="M569 364 L569 388" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="574" y="380" font-size="9.5" fill="#B42318">có</text>
+<rect x="508" y="390" width="200" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="516" y="404" font-size="10" fill="#101828">Quản lý nhập PIN duyệt (UC-10)</text><text x="516" y="417" font-size="10" fill="#101828">sửa giỏ thì duyệt lại (D-034)</text>
+<path d="M708 407 L725 407 L725 362" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>
+<text x="30" y="468" font-size="14" font-weight="700" fill="#0E7C6B">UF-03 Đóng ca thu ngân (web)</text><text x="1150" y="468" font-size="11" text-anchor="end" fill="#667085">UC-14 · US-CSH-01 · BR-15, BR-20</text>
+<rect x="40" y="486" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="101" y="500" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-12</text>
+<text x="101" y="515" font-size="10.5" text-anchor="middle" fill="#101828">Bấm Đóng ca,</text>
+<text x="101" y="528" font-size="10.5" text-anchor="middle" fill="#101828">đếm tiền</text>
+<path d="M162 515 L194 515" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="196" y="486" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
+<text x="257" y="512" font-size="10.5" text-anchor="middle" fill="#101828">So với tiền</text>
+<text x="257" y="525" font-size="10.5" text-anchor="middle" fill="#101828">dự kiến</text>
+<path d="M318 515 L350 515" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M413 482 L474 515 L413 548 L352 515Z" fill="#FFFAEB" stroke="#DC6803"/>
+<text x="413" y="512" font-size="10.5" text-anchor="middle" fill="#101828">Có chênh</text>
+<text x="413" y="525" font-size="10.5" text-anchor="middle" fill="#101828">lệch?</text>
+<path d="M474 515 L506 515" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="491" y="509" font-size="9.5" text-anchor="middle" fill="#027A48">không</text>
+<rect x="508" y="486" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
+<text x="569" y="512" font-size="10.5" text-anchor="middle" fill="#101828">Khóa ca,</text>
+<text x="569" y="525" font-size="10.5" text-anchor="middle" fill="#101828">in phiếu đóng ca</text>
+<path d="M630 515 L662 515" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="678" y="492" width="94" height="46" rx="23" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="725" y="519" font-size="10.5" text-anchor="middle" fill="#101828">Ca đã đóng</text>
+<path d="M413 548 L413 572" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="418" y="564" font-size="9.5" fill="#B42318">có</text>
+<rect x="352" y="574" width="260" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="588" font-size="10" fill="#101828">Bắt buộc lý do; thiếu → hồ sơ Chờ xử lý;</text><text x="360" y="601" font-size="10" fill="#101828">> 200.000đ hoặc thừa → Quản lý xác nhận</text>
+<path d="M569 574 L569 546" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/></g></svg>

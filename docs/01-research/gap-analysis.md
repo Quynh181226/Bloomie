@@ -33,7 +33,7 @@
 | GAP-02 | Bán không kiểm tra tồn khả dụng → bán trùng | Giữ tồn cho đơn online; POS chặn vượt tồn khả dụng | Cao | PS-03, PS-04 | QT-01, QT-02 | INV-02, ORD-01 | BR-06 |
 | GAP-03 | Theo dõi HSD thủ công | Lô + HSD, cảnh báo 60 ngày, FEFO, tester riêng | Cao | PS-01, PS-04 | QT-01, QT-03 | PRD-03, INV-03 | BR-02 → BR-04, BR-21 |
 | GAP-04 | Xếp ca qua tin nhắn | Lịch ca tập trung, đăng ký ca, cảnh báo thiếu người | Cao | PS-02, PS-03 | QT-04 | SHF-01 → SHF-03 | — |
-| GAP-05 | Chấm công bằng sổ | Chấm công trên app (wifi/GPS + selfie) | Cao | PS-02, PS-03 | QT-05 | ATT-01, ATT-02, ATT-05 | BR-09, BR-10 |
+| GAP-05 | Chấm công bằng sổ | Chấm công tại máy quầy bằng PIN + ảnh webcam (D-044; bản đầu đề xuất app wifi/GPS + selfie) | Cao | PS-02, PS-03 | QT-05 | ATT-01, ATT-02, ATT-05 | BR-09, BR-10 |
 | GAP-06 | Sửa công không có dấu vết | Yêu cầu chỉnh công có duyệt, có nhật ký | Cao | PS-02, PS-03 | QT-05 | ATT-03 | — |
 | GAP-07 | Giao việc bằng lời | Checklist tự giao khi vào ca + việc lẻ | Trung bình | PS-02, PS-03 | QT-07 | TSK-01, TSK-02 | — |
 | GAP-08 | Không rõ ai tư vấn đơn | Gắn nhân viên tư vấn/chốt đơn | Cao | PS-01, PS-03 | QT-01, QT-02 | POS-04 | BR-11, BR-16 |
@@ -149,10 +149,10 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 |---|---|---|
 | Business | Có tiềm năng, **chưa xác thực** | Bài toán hợp lý, nhưng đối thủ đã có nhiều mảnh (mục 4); cần phỏng vấn |
 | Technical | Khả thi có điều kiện | Giao dịch tồn kho/tiền đồng thời, engine lương cần test kỹ (TC-01 → TC-10); microservices (D-022) khiến TC-01 → TC-03 khó hơn nếu tồn kho và bán hàng tách service; Expo web (D-023) cần thử hiệu năng POS và bảng dữ liệu lớn |
-| Operational | Cần xác thực | Phụ thuộc nhân viên chịu chấm công app + selfie (PA-04, V-03) |
+| Operational | Cần xác thực | Phụ thuộc nhân viên chịu chấm công tại máy quầy bằng PIN + ảnh webcam (PA-04, V-03, D-044) |
 | Economic | Chưa đủ dữ liệu | Dự án portfolio; chưa tính chi phí/lợi ích thực |
 | Schedule | Có rủi ro | 1 người, 37 Must (D-031), 16 tuần (R01, R11) |
-| Legal | Cần rà soát | Lương/khấu trừ (đã xử lý ở DOC-12 C-01 → C-04); dữ liệu cá nhân: vị trí GPS, ảnh selfie, lương — cần đồng ý và giới hạn quyền xem (R14) |
+| Legal | Cần rà soát | Lương/khấu trừ (đã xử lý ở DOC-12 C-01 → C-04); dữ liệu cá nhân: ảnh webcam chấm công, lương (D-044 bỏ vị trí GPS) — cần đồng ý và giới hạn quyền xem (R14) |
 
 ### Vấn đề kỹ thuật cần ghi nhận (chưa chọn giải pháp)
 
@@ -184,7 +184,7 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 | R11 | Không kịp tiến độ (1 người, 16 tuần) | 4 | 4 | 16 | Ưu tiên luồng xương sống Mức 1 |
 | R12 | Lộ dữ liệu nhân viên (lương, vị trí, ảnh) | 3 | 5 | 15 | Phân quyền server, giới hạn dữ liệu |
 | R14 | Chính sách lương/dữ liệu cá nhân không phù hợp pháp luật | 3 | 5 | 15 | DOC-12 C-01 → C-04; rà soát trước Tuần 2 |
-| R13 | Nhân viên không muốn dùng app/selfie | 3 | 4 | 12 | Usability test; giải thích mục đích |
+| R13 | Nhân viên không muốn bị chụp ảnh khi chấm công | 3 | 4 | 12 | Usability test; giải thích mục đích |
 | R07 | AI tạo yêu cầu/kết luận không có căn cứ | 3 | 4 | 12 | Bắt buộc mã nguồn EV-xx; review chéo (đã áp dụng ở DOC-02) |
 | R15 | Mạng cửa hàng không ổn định | 3 | 4 | 12 | Kiểm chứng V-02; NFR-02 (Should) |
 | R16 | Kiến trúc microservices làm tăng độ phức tạp (giao dịch phân tán, triển khai nhiều service) với 1 người, 16 tuần | 4 | 4 | 16 | Giới hạn số service theo ranh giới nghiệp vụ; giữ giao dịch tiền + tồn trong cùng service hoặc dùng saga/outbox; Docker Compose cho dev (D-022, ADR Tuần 4) |

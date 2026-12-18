@@ -76,6 +76,8 @@ Chạy trên cả 12 file `.bpmn` sau lần sinh cuối:
 
 PO chốt PO-9 → PO-13 theo đề xuất ngày 18/12/2026 (D-038 → D-042, [đặc tả mục cuối](process-specifications.md#quyết-định-po-9--po-13-day-05)). Đã sửa: QT-06 K02 kiểm tra thêm "đã vào ca làm", G01 đổi thành "Đủ điều kiện mở ca?", thêm T06-11; annotation vàng ở QT-05A, 05B, 06, 07A đổi sang "Quyết định PO"; mã BR-31 → BR-33 gắn vào bước. Sinh lại 12 sơ đồ, kiểm tra tự động đạt, 0 cảnh báo.
 
+**16/12/2026 (D-044):** QT-05A sinh lại — chấm công tại máy chấm công ở quầy bằng PIN + ảnh webcam, bỏ Wi-Fi / GPS. Kiểm tra lại: 20 phần tử, 21 sequence flow, 4 end, `bpmn-moddle` 0 cảnh báo; ghi chú D-044 đặt ở lane Nhân viên, không đè nhãn.
+
 Một điểm cần xác nhận khi viết user story (không cần PO quyết ngay): BR-10 ghi "về sớm tính tương tự" — đặc tả hiểu là cùng ân hạn 5 phút như đi muộn (QT-05A C09).
 
 ## 4. Rà nhất quán xuyên quy trình

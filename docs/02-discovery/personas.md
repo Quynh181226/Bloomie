@@ -123,7 +123,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Usage Context | Trong ca, đứng quầy, khách đang chờ; đầu và cuối ca chấm công |
 | Key Features | POS-01 → POS-04, ORD-01, CSH-01, ATT-01, ATT-03, SHF-03, TSK-01, PAY-04 |
 | Decision Authority | Giới hạn trong quyền Staff; chỉ xem lương của mình (NFR-03) |
-| Adoption Barrier | POS chậm, app phức tạp, chấm công thất bại (mất GPS/wifi); lo bị "trừ tiền" vô lý — cần giải thích rõ: **không phạt tiền đi muộn, không tự trừ lương khi lệch két** (BR-18, BR-20) |
+| Adoption Barrier | POS chậm, app phức tạp, chấm công phiền (xếp hàng ở máy quầy, quên PIN); lo bị "trừ tiền" vô lý — cần giải thích rõ: **không phạt tiền đi muộn, không tự trừ lương khi lệch két** (BR-18, BR-20) |
 | Evidence | DOC-01 mục 3 (giả định) |
 | Validation Status | **Giả định** — kiểm chứng PA-03, PA-04, PA-05, PA-10 |
 
@@ -234,7 +234,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PA-01 | Chủ shop thường xem báo cáo từ xa | PS-01 | Phỏng vấn chủ shop | O-19 |
 | PA-02 | Quản lý đang xếp ca qua Zalo | PS-02 | Phỏng vấn, quan sát | O-09 |
 | PA-03 | Nhân viên đều có smartphone | PS-03, PS-04 | Phỏng vấn nhân viên | S-09 |
-| PA-04 | Nhân viên chấp nhận chấm công trên app (GPS/wifi + selfie) | PS-03 | Phỏng vấn | S-03, S-09 |
+| PA-04 | Nhân viên chấp nhận chấm công tại máy quầy bằng PIN + ảnh webcam (D-044; trước đây: app GPS/wifi + selfie) | PS-03 | Phỏng vấn | S-03, S-09 |
 | PA-05 | Nhân viên muốn theo dõi hoa hồng | PS-03 | Phỏng vấn | S-07 |
 | PA-06 | Kho đang gặp khó với hạn sử dụng | PS-04 | Quan sát nhập/xuất | O-06, O-08 |
 | PA-07 | Cửa hàng có máy quét mã vạch | PS-03, PS-04 | Kiểm tra thực tế | **Chưa có câu hỏi** → thêm vào [validation-questions.md](validation-questions.md) |

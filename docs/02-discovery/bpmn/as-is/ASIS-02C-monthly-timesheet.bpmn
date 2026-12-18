@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ASIS02C" targetNamespace="https://bloomie.local/bpmn/as-is" exporter="Bloomie DOC-08 generator" exporterVersion="1.1">
+  <bpmn:documentation>ASIS-02C — Chốt bảng công cuối tháng (hiện trạng) — DOC-08 v1.1. Hiện trạng giả định (chưa phỏng vấn). Nguồn nghiệp vụ: docs/02-discovery/bpmn/as-is/process-specifications.md.</bpmn:documentation>
+  <bpmn:collaboration id="Collab_ASIS02C">
+    <bpmn:participant id="Participant_ASIS02C" name="LAM Boutique" processRef="Process_ASIS02C" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ASIS02C" name="ASIS-02C — Chốt bảng công cuối tháng (hiện trạng)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_ASIS02C">
+      <bpmn:lane id="ASIS02C_Lane_ql" name="Quản lý">
+        <bpmn:flowNodeRef>ASIS02C_SE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_M1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_G01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_C07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS02C_EE</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="ASIS02C_Lane_nv" name="Nhân viên">
+        <bpmn:flowNodeRef>ASIS02C_C04</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ASIS02C_SE" name="Cuối tháng — kỳ chốt công">
+      <bpmn:outgoing>ASIS02C_Flow_1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="ASIS02C_SE_Def" />
+    </bpmn:startEvent>
+    <bpmn:task id="ASIS02C_C01" name="C01 Gom các trang sổ chấm công">
+      <bpmn:documentation>Sổ chấm công</bpmn:documentation>
+      <bpmn:incoming>ASIS02C_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS02C_C02" name="C02 Cộng giờ công từng người vào Excel">
+      <bpmn:documentation>Excel bảng công</bpmn:documentation>
+      <bpmn:incoming>ASIS02C_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS02C_M1" name="M1">
+      <bpmn:incoming>ASIS02C_Flow_3</bpmn:incoming>
+      <bpmn:incoming>ASIS02C_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="ASIS02C_G01" name="G01 Còn bản ghi thiếu / tranh chấp?">
+      <bpmn:incoming>ASIS02C_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_5</bpmn:outgoing>
+      <bpmn:outgoing>ASIS02C_Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS02C_C03" name="C03 Liên hệ nhân viên liên quan">
+      <bpmn:incoming>ASIS02C_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS02C_C04" name="C04 Xác nhận / giải trình giờ làm">
+      <bpmn:incoming>ASIS02C_Flow_6</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS02C_C05" name="C05 Kết luận, sửa bảng công">
+      <bpmn:documentation>Excel bảng công</bpmn:documentation>
+      <bpmn:incoming>ASIS02C_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS02C_C06" name="C06 Lập bảng công tháng">
+      <bpmn:documentation>Excel bảng công</bpmn:documentation>
+      <bpmn:incoming>ASIS02C_Flow_9</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS02C_C07" name="C07 Chuyển bảng công sang tính lương">
+      <bpmn:documentation>→ ASIS-03</bpmn:documentation>
+      <bpmn:incoming>ASIS02C_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>ASIS02C_Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ASIS02C_EE" name="Bảng công tháng xong">
+      <bpmn:incoming>ASIS02C_Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="ASIS02C_Flow_1" sourceRef="ASIS02C_SE" targetRef="ASIS02C_C01" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_2" sourceRef="ASIS02C_C01" targetRef="ASIS02C_C02" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_3" sourceRef="ASIS02C_C02" targetRef="ASIS02C_M1" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_4" sourceRef="ASIS02C_M1" targetRef="ASIS02C_G01" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_5" name="Có" sourceRef="ASIS02C_G01" targetRef="ASIS02C_C03" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_6" sourceRef="ASIS02C_C03" targetRef="ASIS02C_C04" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_7" sourceRef="ASIS02C_C04" targetRef="ASIS02C_C05" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_8" sourceRef="ASIS02C_C05" targetRef="ASIS02C_M1" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_9" name="Không" sourceRef="ASIS02C_G01" targetRef="ASIS02C_C06" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_10" sourceRef="ASIS02C_C06" targetRef="ASIS02C_C07" />
+    <bpmn:sequenceFlow id="ASIS02C_Flow_11" sourceRef="ASIS02C_C07" targetRef="ASIS02C_EE" />
+    <bpmn:textAnnotation id="ASIS02C_Note_1"><bpmn:text>PPH-11: mất 1–2 ngày chốt công</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS02C_Assoc_1" sourceRef="ASIS02C_C02" targetRef="ASIS02C_Note_1" />
+    <bpmn:textAnnotation id="ASIS02C_Note_2"><bpmn:text>PPH-09: sửa công không có dấu vết</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS02C_Assoc_2" sourceRef="ASIS02C_C05" targetRef="ASIS02C_Note_2" />
+    <bpmn:textAnnotation id="ASIS02C_Note_3"><bpmn:text>Bản ghi &quot;chờ xác minh&quot; từ ASIS-02B (B12) được giải quyết ở G01 trước khi chuyển lương.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS02C_Assoc_3" sourceRef="ASIS02C_C07" targetRef="ASIS02C_Note_3" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ASIS02C" name="ASIS-02C — Chốt bảng công cuối tháng (hiện trạng)">
+    <bpmndi:BPMNPlane id="Plane_ASIS02C" bpmnElement="Collab_ASIS02C">
+      <bpmndi:BPMNShape id="Participant_ASIS02C_di" bpmnElement="Participant_ASIS02C" isHorizontal="true"><dc:Bounds x="30" y="92" width="1366" height="336" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_Lane_ql_di" bpmnElement="ASIS02C_Lane_ql" isHorizontal="true"><dc:Bounds x="60" y="92" width="1336" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_Lane_nv_di" bpmnElement="ASIS02C_Lane_nv" isHorizontal="true"><dc:Bounds x="60" y="316" width="1336" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_SE_di" bpmnElement="ASIS02C_SE"><dc:Bounds x="138" y="130" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C01_di" bpmnElement="ASIS02C_C01"><dc:Bounds x="244" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C02_di" bpmnElement="ASIS02C_C02"><dc:Bounds x="394" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_M1_di" bpmnElement="ASIS02C_M1" isMarkerVisible="true"><dc:Bounds x="581" y="123" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_G01_di" bpmnElement="ASIS02C_G01" isMarkerVisible="true"><dc:Bounds x="731" y="123" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C03_di" bpmnElement="ASIS02C_C03"><dc:Bounds x="694" y="220" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C04_di" bpmnElement="ASIS02C_C04"><dc:Bounds x="844" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C05_di" bpmnElement="ASIS02C_C05"><dc:Bounds x="544" y="220" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C06_di" bpmnElement="ASIS02C_C06"><dc:Bounds x="844" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_C07_di" bpmnElement="ASIS02C_C07"><dc:Bounds x="994" y="108" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS02C_EE_di" bpmnElement="ASIS02C_EE"><dc:Bounds x="1188" y="130" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_1_di" bpmnElement="ASIS02C_Flow_1"><di:waypoint x="173" y="148" /><di:waypoint x="244" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_2_di" bpmnElement="ASIS02C_Flow_2"><di:waypoint x="368" y="148" /><di:waypoint x="394" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_3_di" bpmnElement="ASIS02C_Flow_3"><di:waypoint x="518" y="148" /><di:waypoint x="583" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_4_di" bpmnElement="ASIS02C_Flow_4"><di:waypoint x="629" y="148" /><di:waypoint x="733" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_5_di" bpmnElement="ASIS02C_Flow_5"><di:waypoint x="756" y="171" /><di:waypoint x="756" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_6_di" bpmnElement="ASIS02C_Flow_6"><di:waypoint x="818" y="260" /><di:waypoint x="906" y="260" /><di:waypoint x="906" y="332" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_7_di" bpmnElement="ASIS02C_Flow_7"><di:waypoint x="844" y="372" /><di:waypoint x="606" y="372" /><di:waypoint x="606" y="300" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_8_di" bpmnElement="ASIS02C_Flow_8"><di:waypoint x="606" y="220" /><di:waypoint x="606" y="171" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_9_di" bpmnElement="ASIS02C_Flow_9"><di:waypoint x="779" y="148" /><di:waypoint x="844" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_10_di" bpmnElement="ASIS02C_Flow_10"><di:waypoint x="968" y="148" /><di:waypoint x="994" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS02C_Flow_11_di" bpmnElement="ASIS02C_Flow_11"><di:waypoint x="1118" y="148" /><di:waypoint x="1189" y="148" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS02C_Note_1_di" bpmnElement="ASIS02C_Note_1"><dc:Bounds x="331" y="240" width="170" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS02C_Assoc_1_di" bpmnElement="ASIS02C_Assoc_1"><di:waypoint x="456" y="148" /><di:waypoint x="416" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS02C_Note_2_di" bpmnElement="ASIS02C_Note_2"><dc:Bounds x="376" y="341" width="160" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS02C_Assoc_2_di" bpmnElement="ASIS02C_Assoc_2"><di:waypoint x="606" y="260" /><di:waypoint x="456" y="341" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS02C_Note_3_di" bpmnElement="ASIS02C_Note_3"><dc:Bounds x="981" y="244" width="230" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS02C_Assoc_3_di" bpmnElement="ASIS02C_Assoc_3"><di:waypoint x="1056" y="148" /><di:waypoint x="1096" y="244" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

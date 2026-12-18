@@ -3,12 +3,12 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-12 |
-| Phiên bản | **v1.4** |
-| Ngày cập nhật | 18/12/2026 |
-| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026, D-032 → D-034 (BR-29, BR-30, làm rõ BR-08) ngày 17/12/2026, D-038 → D-042 (BR-31 → BR-33, làm rõ BR-07, BR-13) ngày 18/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
-| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2), 17/12/2026 (v1.3), 18/12/2026 (v1.4) |
+| Phiên bản | **v1.5** |
+| Ngày cập nhật | 16/12/2026 (ngày thật) |
+| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026, D-032 → D-034 (BR-29, BR-30, làm rõ BR-08) ngày 17/12/2026, D-038 → D-042 (BR-31 → BR-33, làm rõ BR-07, BR-13) ngày 18/12/2026, D-044 (BR-09 chấm công tại máy quầy) ngày 16/12/2026 (ngày thật); giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
+| Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2), 17/12/2026 (v1.3), 18/12/2026 (v1.4), 16/12/2026 (v1.5) |
 | Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở); BR-23 → BR-28 từ rà soát QT-03 ([review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)); BR-29 → BR-33 từ câu hỏi PO-5, PO-6, PO-9, PO-10, PO-12 của DOC-09 ([process-specifications.md](../02-discovery/bpmn/to-be/process-specifications.md)) |
-| Liên quan | DECISION_LOG (D-006 → D-011, D-031 → D-034, D-038 → D-042), Glossary DOC-10 v1.1, DOC-09 BPMN To-be |
+| Liên quan | DECISION_LOG (D-006 → D-011, D-031 → D-034, D-038 → D-042, D-044), Glossary DOC-10 v1.1, DOC-09 BPMN To-be |
 
 ---
 
@@ -134,7 +134,7 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
-| BR-09 | Chấm công hợp lệ khi điện thoại nối wifi cửa hàng hoặc ở trong bán kính **100m**; cho phép vào ca sớm tối đa **30 phút**. | ATT-01 | ✅ |
+| BR-09 | Chấm công **chỉ tại máy chấm công đã đăng ký** của chi nhánh (máy tính quầy), bằng **mã PIN cá nhân**; mỗi lượt tự chụp **ảnh webcam** (webcam lỗi: vẫn ghi lượt, gắn cờ "thiếu ảnh", báo Quản lý). Không chấm trên điện thoại. Cho phép vào ca sớm tối đa **30 phút**. *(v1.5, D-044 — thay quy tắc Wi-Fi / GPS 100 m)* | ATT-01 | ✅ |
 | BR-10 | **Đi muộn** khi vào ca trễ quá **5 phút** ân hạn (cài đặt được). **Giờ công** = từ *max(giờ bắt đầu ca, giờ vào thực tế)* đến *min(giờ kết thúc ca, giờ ra thực tế)*, tính theo phút. Vào trong ân hạn được tính từ giờ bắt đầu ca. Không tính phần vào sớm hoặc ra muộn, trừ giờ làm thêm đã được duyệt (BR-17). **Về sớm** tính tương tự. | ATT-02 | ✏️ |
 | BR-31 | Nhân viên chỉ chấm vào được khi có **ca được phân** trong lịch đã công bố của ngày đó. Không có ca → từ chối chấm; làm đột xuất thì Quản lý thêm ca vào lịch trước, nhân viên chấm sau. | ATT-01, SHF-02 | 🆕 (D-038) |
 | BR-32 | Kỳ công **đã chốt** không nhận yêu cầu chỉnh công. Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; bảng lương đã khóa → điều chỉnh ở kỳ sau theo BR-14. | ATT-03, ATT-05, PAY-03 | 🆕 (D-039) |
@@ -215,3 +215,4 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | v1.2 | 16/12/2026 | Thêm BR-23 → BR-28 (đặt hàng + nhận hàng theo đơn), giả định A-08, A-09 — D-031 PO duyệt | BA (Claude) |
 | v1.3 | 17/12/2026 | Thêm BR-29 (lô hết hạn khi nhận), BR-30 (công bố lịch thiếu người); làm rõ BR-08 (hiệu lực duyệt), BR-26 (chỉ lô còn hạn) — D-032 → D-034 PO duyệt (DOC-09 PO-5 → PO-7) | BA (Claude) |
 | v1.4 | 18/12/2026 | Thêm BR-31 (không có ca không chấm công), BR-32 (không chỉnh công sau chốt), BR-33 (checklist dùng chung); làm rõ BR-07 (mở ca thu ngân phải đã vào ca làm), BR-13 (tạm ứng cộng dồn) — D-038 → D-042 PO duyệt (DOC-09 PO-9 → PO-13) | BA (Claude) |
+| v1.5 | 16/12/2026 | Sửa BR-09: chấm công chỉ tại máy chấm công đã đăng ký ở quầy, PIN cá nhân + ảnh webcam; bỏ Wi-Fi / GPS 100 m — D-044 PO duyệt | BA (Claude) |

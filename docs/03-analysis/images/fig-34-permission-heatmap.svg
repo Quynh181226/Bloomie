@@ -1,0 +1,577 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="1530" viewBox="0 0 1012 1530" role="img" aria-label="Bản đồ quyền">
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.b{font-weight:700}</style>
+<rect width="1012" height="1530" fill="#F5F6F8"/>
+<text x="30" y="40" font-size="20" class="b" style="fill:#1E3A5F">Hình 34 — Bản đồ quyền theo vai trò</text>
+<text x="30" y="64" font-size="12.5" class="s">DOC-16 v1.0 · 59 dòng quyền × 4 vai trò · màu = mức quyền cao nhất trong ô · chữ = ký hiệu chi tiết · ⚑ = đề xuất chờ PO</text>
+<text x="559.0" y="112" font-size="12" text-anchor="middle" class="b" style="fill:#1E3A5F">Chủ cửa hàng</text>
+<text x="677.0" y="112" font-size="12" text-anchor="middle" class="b" style="fill:#1E3A5F">Quản lý</text>
+<text x="795.0" y="112" font-size="12" text-anchor="middle" class="b" style="fill:#1E3A5F">Thu ngân / Bán hàng</text>
+<text x="913.0" y="112" font-size="12" text-anchor="middle" class="b" style="fill:#1E3A5F">Nhân viên kho</text>
+<line x1="30" y1="120" x2="972" y2="120" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="135" font-size="11" class="b" style="fill:#0E7C6B">M01 Nền tảng</text>
+<text x="150" y="135" font-size="11">Tài khoản người dùng</text>
+<rect x="503" y="122" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="135" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="621" y="122" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="135" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="122" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="135" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="122" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="135" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="157" font-size="11">Gán vai trò theo chi nhánh</text>
+<rect x="503" y="144" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="157" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="621" y="144" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="157" font-size="10.5" text-anchor="middle">—</text>
+<rect x="739" y="144" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="157" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="144" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="157" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="179" font-size="11">Cửa hàng, chi nhánh, đăng ký máy chấm công</text>
+<rect x="503" y="166" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="179" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="621" y="166" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="179" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="166" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="179" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="166" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="179" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="201" font-size="11">Ngưỡng nghiệp vụ (10%, 60 ngày, 200.000đ, ân hạn…)</text>
+<rect x="503" y="188" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="201" font-size="10.5" text-anchor="middle">X S</text>
+<rect x="621" y="188" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="201" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="188" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="201" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="188" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="201" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="223" font-size="11">Mật khẩu của mình</text>
+<rect x="503" y="210" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="223" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="621" y="210" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="223" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="739" y="210" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="223" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="857" y="210" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="223" font-size="10.5" text-anchor="middle">S (m)</text>
+<line x1="30" y1="230" x2="972" y2="230" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="245" font-size="11" class="b" style="fill:#0E7C6B">M02 Nhân sự</text>
+<text x="150" y="245" font-size="11">Hồ sơ nhân viên (thông tin chung)</text>
+<rect x="503" y="232" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="245" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="621" y="232" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="245" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="739" y="232" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="245" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="232" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="245" font-size="10.5" text-anchor="middle">X (m)</text>
+<text x="150" y="267" font-size="11">Mức lương, loại hình</text>
+<rect x="503" y="254" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="267" font-size="10.5" text-anchor="middle">X S</text>
+<rect x="621" y="254" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="267" font-size="10.5" text-anchor="middle">— ⚑</text>
+<rect x="739" y="254" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="267" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="254" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="267" font-size="10.5" text-anchor="middle">X (m)</text>
+<line x1="30" y1="274" x2="972" y2="274" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="289" font-size="11" class="b" style="fill:#0E7C6B">M03 Hàng hóa</text>
+<text x="150" y="289" font-size="11">Nhóm hàng, thương hiệu</text>
+<rect x="503" y="276" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="289" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="621" y="276" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="289" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="276" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="289" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="276" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="289" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="311" font-size="11">Sản phẩm, biến thể, SKU, mã vạch, lô</text>
+<rect x="503" y="298" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="311" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="621" y="298" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="311" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="298" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="311" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="298" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="311" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="333" font-size="11">Giá bán</text>
+<rect x="503" y="320" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="333" font-size="10.5" text-anchor="middle">X S</text>
+<rect x="621" y="320" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="333" font-size="10.5" text-anchor="middle">X S</text>
+<rect x="739" y="320" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="333" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="320" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="333" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="355" font-size="11">Giá vốn bình quân</text>
+<rect x="503" y="342" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="355" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="342" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="355" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="342" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="355" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="342" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="355" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="362" x2="972" y2="362" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="377" font-size="11" class="b" style="fill:#0E7C6B">M04 Mua hàng</text>
+<text x="150" y="377" font-size="11">Nhà cung cấp</text>
+<rect x="503" y="364" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="377" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="364" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="377" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="364" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="377" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="364" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="377" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="399" font-size="11">Đơn đặt hàng NCC (lập, gửi)</text>
+<rect x="503" y="386" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="399" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="386" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="399" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="739" y="386" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="399" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="386" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="399" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="421" font-size="11">Đóng đơn đặt còn thiếu (ghi lý do)</text>
+<rect x="503" y="408" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="421" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="408" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="421" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="408" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="421" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="408" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="421" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="428" x2="972" y2="428" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="443" font-size="11" class="b" style="fill:#0E7C6B">M05 Kho</text>
+<text x="150" y="443" font-size="11">Phiếu nhận hàng: lập nháp, kiểm đếm</text>
+<rect x="503" y="430" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="443" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="430" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="443" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="739" y="430" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="443" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="430" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="443" font-size="10.5" text-anchor="middle">X T S</text>
+<text x="150" y="465" font-size="11">Quyết điểm cần duyệt (thừa, ngoài đơn, HSD dưới ngưỡng, không …</text>
+<rect x="503" y="452" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="465" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="452" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="465" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="452" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="465" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="452" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="465" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="487" font-size="11">Xác nhận phiếu nhận (tăng tồn)</text>
+<rect x="503" y="474" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="487" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="474" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="487" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="474" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="487" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="474" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="487" font-size="10.5" text-anchor="middle">— ⚑</text>
+<text x="150" y="509" font-size="11">Tồn kho theo SKU / lô, tồn giữ, tồn khả dụng</text>
+<rect x="503" y="496" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="509" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="496" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="509" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="496" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="509" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="496" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="509" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="531" font-size="11">Cảnh báo hết hàng, lô cận hạn</text>
+<rect x="503" y="518" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="531" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="518" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="531" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="518" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="531" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="518" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="531" font-size="10.5" text-anchor="middle">X</text>
+<line x1="30" y1="538" x2="972" y2="538" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="553" font-size="11" class="b" style="fill:#0E7C6B">M06 Khách hàng</text>
+<text x="150" y="553" font-size="11">Khách hàng, lịch sử mua</text>
+<rect x="503" y="540" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="553" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="540" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="553" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="739" y="540" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="553" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="857" y="540" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="553" font-size="10.5" text-anchor="middle">X</text>
+<line x1="30" y1="560" x2="972" y2="560" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="575" font-size="11" class="b" style="fill:#0E7C6B">M07 Bán tại quầy</text>
+<text x="150" y="575" font-size="11">Đơn bán tại quầy: tạo, thanh toán, in hóa đơn</text>
+<rect x="503" y="562" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="575" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="562" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="575" font-size="10.5" text-anchor="middle">X T</text>
+<rect x="739" y="562" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="575" font-size="10.5" text-anchor="middle">X T</text>
+<rect x="857" y="562" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="575" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="597" font-size="11">Chọn / đổi người tư vấn trước thanh toán</text>
+<rect x="503" y="584" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="597" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="584" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="597" font-size="10.5" text-anchor="middle">S</text>
+<rect x="739" y="584" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="597" font-size="10.5" text-anchor="middle">S</text>
+<rect x="857" y="584" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="597" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="619" font-size="11">Giảm giá đến ngưỡng</text>
+<rect x="503" y="606" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="619" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="606" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="619" font-size="10.5" text-anchor="middle">T</text>
+<rect x="739" y="606" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="619" font-size="10.5" text-anchor="middle">T</text>
+<rect x="857" y="606" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="619" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="641" font-size="11">Duyệt giảm giá vượt ngưỡng (PIN)</text>
+<rect x="503" y="628" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="641" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="621" y="628" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="641" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="628" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="641" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="628" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="641" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="663" font-size="11">Xem đơn đã bán</text>
+<rect x="503" y="650" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="663" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="650" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="663" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="650" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="663" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="650" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="663" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="670" x2="972" y2="670" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="685" font-size="11" class="b" style="fill:#0E7C6B">M08 Đơn online</text>
+<text x="150" y="685" font-size="11">Tạo đơn, sửa đơn Mới, gán người chốt</text>
+<rect x="503" y="672" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="685" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="672" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="685" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="739" y="672" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="685" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="857" y="672" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="685" font-size="10.5" text-anchor="middle">X</text>
+<text x="150" y="707" font-size="11">Cập nhật Đóng gói, Đang giao, mã vận đơn</text>
+<rect x="503" y="694" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="707" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="694" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="707" font-size="10.5" text-anchor="middle">S</text>
+<rect x="739" y="694" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="707" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="694" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="707" font-size="10.5" text-anchor="middle">S</text>
+<text x="150" y="729" font-size="11">Xác nhận Hoàn thành / Hoàn hàng</text>
+<rect x="503" y="716" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="729" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="716" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="729" font-size="10.5" text-anchor="middle">S</text>
+<rect x="739" y="716" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="729" font-size="10.5" text-anchor="middle">S</text>
+<rect x="857" y="716" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="729" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="751" font-size="11">Nhập hàng hoàn vào kho</text>
+<rect x="503" y="738" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="751" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="738" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="751" font-size="10.5" text-anchor="middle">S</text>
+<rect x="739" y="738" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="751" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="738" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="751" font-size="10.5" text-anchor="middle">S</text>
+<text x="150" y="773" font-size="11">Hủy đơn (Mới / Đóng gói)</text>
+<rect x="503" y="760" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="773" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="760" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="773" font-size="10.5" text-anchor="middle">S</text>
+<rect x="739" y="760" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="773" font-size="10.5" text-anchor="middle">S</text>
+<rect x="857" y="760" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="773" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="780" x2="972" y2="780" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="795" font-size="11" class="b" style="fill:#0E7C6B">M09 Ca thu ngân</text>
+<text x="150" y="795" font-size="11">Mở / đóng ca thu ngân, đếm tiền</text>
+<rect x="503" y="782" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="795" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="782" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="795" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="739" y="782" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="795" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="857" y="782" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="795" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="817" font-size="11">Xác nhận chênh lệch &gt; 200.000đ</text>
+<rect x="503" y="804" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="817" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="621" y="804" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="817" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="804" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="817" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="804" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="817" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="839" font-size="11">Kết luận hồ sơ thiếu tiền</text>
+<rect x="503" y="826" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="839" font-size="10.5" text-anchor="middle" class="b">X D</text>
+<rect x="621" y="826" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="839" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="826" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="839" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="826" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="839" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="861" font-size="11">Xem ca thu ngân, chênh lệch</text>
+<rect x="503" y="848" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="861" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="848" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="861" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="848" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="861" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="848" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="861" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="868" x2="972" y2="868" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="883" font-size="11" class="b" style="fill:#0E7C6B">M10 Ca làm</text>
+<text x="150" y="883" font-size="11">Ca mẫu, định mức người</text>
+<rect x="503" y="870" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="883" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="870" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="883" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="870" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="883" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="870" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="883" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="905" font-size="11">Lịch tuần: xếp, công bố (lý do nếu thiếu người)</text>
+<rect x="503" y="892" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="905" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="892" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="905" font-size="10.5" text-anchor="middle" class="b">X T S D</text>
+<rect x="739" y="892" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="905" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="892" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="905" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="927" font-size="11">Đăng ký ca rảnh</text>
+<rect x="503" y="914" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="927" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="914" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="927" font-size="10.5" text-anchor="middle">T S (m)</text>
+<rect x="739" y="914" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="927" font-size="10.5" text-anchor="middle">T S (m)</text>
+<rect x="857" y="914" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="927" font-size="10.5" text-anchor="middle">T S (m)</text>
+<text x="150" y="949" font-size="11">Xem lịch đã công bố</text>
+<rect x="503" y="936" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="949" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="936" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="949" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="936" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="949" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="936" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="949" font-size="10.5" text-anchor="middle">X (m)</text>
+<line x1="30" y1="956" x2="972" y2="956" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="971" font-size="11" class="b" style="fill:#0E7C6B">M11 Chấm công</text>
+<text x="150" y="971" font-size="11">Chấm vào / ra ca</text>
+<rect x="503" y="958" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="971" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="958" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="971" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="739" y="958" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="971" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="857" y="958" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="971" font-size="10.5" text-anchor="middle">T (m)</text>
+<text x="150" y="993" font-size="11">Lượt chấm, giờ công, muộn / về sớm</text>
+<rect x="503" y="980" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="993" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="980" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="993" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="980" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="993" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="980" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="993" font-size="10.5" text-anchor="middle">X (m)</text>
+<text x="150" y="1015" font-size="11">Gửi yêu cầu chỉnh công</text>
+<rect x="503" y="1002" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="1015" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="1002" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1015" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="739" y="1002" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="1015" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="857" y="1002" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="1015" font-size="10.5" text-anchor="middle">T (m)</text>
+<text x="150" y="1037" font-size="11">Duyệt / từ chối chỉnh công</text>
+<rect x="503" y="1024" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="1037" font-size="10.5" text-anchor="middle" class="b">X D ⚑</text>
+<rect x="621" y="1024" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="1037" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="739" y="1024" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1037" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1024" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1037" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1059" font-size="11">Bảng công tháng, chốt công, mở lại chốt</text>
+<rect x="503" y="1046" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1059" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1046" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="1059" font-size="10.5" text-anchor="middle" class="b">X D</text>
+<rect x="739" y="1046" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="1059" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="1046" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="1059" font-size="10.5" text-anchor="middle">X (m)</text>
+<line x1="30" y1="1066" x2="972" y2="1066" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="1081" font-size="11" class="b" style="fill:#0E7C6B">M12 Công việc</text>
+<text x="150" y="1081" font-size="11">Checklist mẫu theo ca</text>
+<rect x="503" y="1068" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1081" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1068" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1081" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="1068" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1081" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1068" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1081" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1103" font-size="11">Tích checklist của ca</text>
+<rect x="503" y="1090" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="1103" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="1090" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1103" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="739" y="1090" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="1103" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="857" y="1090" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="1103" font-size="10.5" text-anchor="middle">S (m)</text>
+<text x="150" y="1125" font-size="11">Việc lẻ: giao, sửa, hủy</text>
+<rect x="503" y="1112" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1125" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1112" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1125" font-size="10.5" text-anchor="middle">X T S Ẩ</text>
+<rect x="739" y="1112" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1125" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1112" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1125" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1147" font-size="11">Việc lẻ được giao: cập nhật xong, ảnh</text>
+<rect x="503" y="1134" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="1147" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="1134" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1147" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="739" y="1134" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="1147" font-size="10.5" text-anchor="middle">S (m)</text>
+<rect x="857" y="1134" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="1147" font-size="10.5" text-anchor="middle">S (m)</text>
+<line x1="30" y1="1154" x2="972" y2="1154" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="1169" font-size="11" class="b" style="fill:#0E7C6B">M13 Lương</text>
+<text x="150" y="1169" font-size="11">Chính sách lương, % hoa hồng, thưởng chuyên cần</text>
+<rect x="503" y="1156" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="1169" font-size="10.5" text-anchor="middle">X T S</text>
+<rect x="621" y="1156" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1169" font-size="10.5" text-anchor="middle">— ⚑</text>
+<rect x="739" y="1156" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="1169" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="1156" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="1169" font-size="10.5" text-anchor="middle">X (m)</text>
+<text x="150" y="1191" font-size="11">Xin tạm ứng</text>
+<rect x="503" y="1178" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="559.0" y="1191" font-size="10.5" text-anchor="middle">—</text>
+<rect x="621" y="1178" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="677.0" y="1191" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="739" y="1178" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="795.0" y="1191" font-size="10.5" text-anchor="middle">T (m)</text>
+<rect x="857" y="1178" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="913.0" y="1191" font-size="10.5" text-anchor="middle">T (m)</text>
+<text x="150" y="1213" font-size="11">Duyệt tạm ứng</text>
+<rect x="503" y="1200" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="1213" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="621" y="1200" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1213" font-size="10.5" text-anchor="middle">—</text>
+<rect x="739" y="1200" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1213" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1200" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1213" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1235" font-size="11">Bảng lương: xem nháp, điều chỉnh, bồi thường, duyệt, khóa</text>
+<rect x="503" y="1222" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="1235" font-size="10.5" text-anchor="middle" class="b">X S D</text>
+<rect x="621" y="1222" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1235" font-size="10.5" text-anchor="middle">— ⚑</text>
+<rect x="739" y="1222" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1235" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1222" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1235" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1257" font-size="11">Đánh dấu Đã trả</text>
+<rect x="503" y="1244" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="559.0" y="1257" font-size="10.5" text-anchor="middle" class="b">D</text>
+<rect x="621" y="1244" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1257" font-size="10.5" text-anchor="middle">—</text>
+<rect x="739" y="1244" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1257" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1244" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1257" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1279" font-size="11">Phiếu lương: xem, xác nhận, phản hồi</text>
+<rect x="503" y="1266" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1279" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1266" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="677.0" y="1279" font-size="10.5" text-anchor="middle" class="b">X D (m)</text>
+<rect x="739" y="1266" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="795.0" y="1279" font-size="10.5" text-anchor="middle" class="b">X D (m)</text>
+<rect x="857" y="1266" width="112" height="18" rx="4" fill="#F59E0B"/>
+<text x="913.0" y="1279" font-size="10.5" text-anchor="middle" class="b">X D (m)</text>
+<text x="150" y="1301" font-size="11">Trả lời phản hồi, điều chỉnh kỳ sau</text>
+<rect x="503" y="1288" width="112" height="18" rx="4" fill="#93C5FD"/>
+<text x="559.0" y="1301" font-size="10.5" text-anchor="middle">S</text>
+<rect x="621" y="1288" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1301" font-size="10.5" text-anchor="middle">—</text>
+<rect x="739" y="1288" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1301" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1288" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1301" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="1308" x2="972" y2="1308" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="1323" font-size="11" class="b" style="fill:#0E7C6B">M14 Báo cáo</text>
+<text x="150" y="1323" font-size="11">Dashboard bán hàng</text>
+<rect x="503" y="1310" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1323" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1310" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="1323" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="1310" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1323" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1310" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1323" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1345" font-size="11">Doanh số theo nhân viên</text>
+<rect x="503" y="1332" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1345" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1332" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="1345" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="1332" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="1345" font-size="10.5" text-anchor="middle">X (m)</text>
+<rect x="857" y="1332" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1345" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1367" font-size="11">Chi phí lương / doanh thu</text>
+<rect x="503" y="1354" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1367" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1354" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1367" font-size="10.5" text-anchor="middle">— ⚑</text>
+<rect x="739" y="1354" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1367" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1354" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1367" font-size="10.5" text-anchor="middle">—</text>
+<text x="150" y="1389" font-size="11">Dashboard rút gọn trên app</text>
+<rect x="503" y="1376" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1389" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1376" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="677.0" y="1389" font-size="10.5" text-anchor="middle">—</text>
+<rect x="739" y="1376" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="795.0" y="1389" font-size="10.5" text-anchor="middle">—</text>
+<rect x="857" y="1376" width="112" height="18" rx="4" fill="#F2F4F7"/>
+<text x="913.0" y="1389" font-size="10.5" text-anchor="middle">—</text>
+<line x1="30" y1="1396" x2="972" y2="1396" stroke="#1E3A5F" stroke-width="1"/>
+<text x="30" y="1411" font-size="11" class="b" style="fill:#0E7C6B">M15 Thông báo</text>
+<text x="150" y="1411" font-size="11">Thông báo đẩy của mình</text>
+<rect x="503" y="1398" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="559.0" y="1411" font-size="10.5" text-anchor="middle">X</text>
+<rect x="621" y="1398" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="677.0" y="1411" font-size="10.5" text-anchor="middle">X</text>
+<rect x="739" y="1398" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="795.0" y="1411" font-size="10.5" text-anchor="middle">X</text>
+<rect x="857" y="1398" width="112" height="18" rx="4" fill="#DBEAFE"/>
+<text x="913.0" y="1411" font-size="10.5" text-anchor="middle">X</text>
+<text x="30" y="1452" font-size="11.5" class="b" style="fill:#1E3A5F">Chú thích</text>
+<rect x="110" y="1439" width="26" height="16" rx="3" fill="#F2F4F7" stroke="#D0D5DD"/><text x="142" y="1452" font-size="11">Không</text>
+<rect x="280" y="1439" width="26" height="16" rx="3" fill="#DBEAFE" stroke="#D0D5DD"/><text x="312" y="1452" font-size="11">Chỉ xem</text>
+<rect x="450" y="1439" width="26" height="16" rx="3" fill="#93C5FD" stroke="#D0D5DD"/><text x="482" y="1452" font-size="11">Thêm / sửa</text>
+<rect x="620" y="1439" width="26" height="16" rx="3" fill="#F59E0B" stroke="#D0D5DD"/><text x="652" y="1452" font-size="11">Duyệt / xác nhận</text>
+<text x="30" y="1478" font-size="11" class="s">X xem · T thêm · S sửa · Ẩ xóa / ẩn · D duyệt / xác nhận · (m) chỉ dữ liệu của mình · — không có quyền</text>
+</svg>

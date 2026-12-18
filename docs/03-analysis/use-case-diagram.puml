@@ -1,0 +1,97 @@
+@startuml Bloomie-UseCase
+' DOC-13 v1.0 — nguồn sửa được. Sinh bởi Claude từ docs/03-analysis/use-case-diagram.md
+left to right direction
+skinparam packageStyle rectangle
+actor "Người dùng" as ALL
+actor "Nhân viên" as NV
+actor "Chủ cửa hàng" as CHU
+actor "Quản lý" as QL
+actor "Thu ngân / Bán hàng" as TN
+actor "Nhân viên kho" as KHO
+NV --|> ALL
+CHU --|> ALL
+TN --|> NV
+KHO --|> NV
+QL --|> NV
+rectangle "Bloomie" {
+  usecase "UC-01 Đăng nhập, đổi / quên mật khẩu\n(SYS-01)" as UC01
+  usecase "UC-02 Quản lý tài khoản, vai trò theo chi nhánh\n(SYS-02)" as UC02
+  usecase "UC-03 Cài đặt cửa hàng, chi nhánh, ngưỡng\n(SYS-03)" as UC03
+  usecase "UC-04 Quản lý hồ sơ nhân viên\n(HR-01)" as UC04
+  usecase "UC-05 Quản lý nhóm hàng, sản phẩm, biến thể\n(PRD-01 · PRD-02 · PRD-03)" as UC05
+  usecase "UC-06 Đặt hàng nhà cung cấp\n(PUR-01)" as UC06
+  usecase "UC-07 Nhận hàng theo đơn, nhập kho theo lô\n(PUR-02 · INV-01 · PRD-03)" as UC07
+  usecase "UC-08 Xem tồn kho, cảnh báo hết hàng / cận hạn\n(INV-02 · INV-03)" as UC08
+  usecase "UC-09 Bán hàng tại quầy\n(POS-01 · POS-03 · POS-04)" as UC09
+  usecase "UC-10 Duyệt giảm giá vượt ngưỡng (PIN)\n(POS-02)" as UC10
+  usecase "UC-11 Tra cứu, lưu khách hàng\n(CUS-01)" as UC11
+  usecase "UC-12 Tạo và xử lý đơn online\n(ORD-01 · ORD-02)" as UC12
+  usecase "UC-13 Mở ca thu ngân\n(CSH-01)" as UC13
+  usecase "UC-14 Đóng ca thu ngân\n(CSH-01)" as UC14
+  usecase "UC-15 Kết luận hồ sơ thiếu tiền\n(CSH-01 (BR-20))" as UC15
+  usecase "UC-16 Khai báo ca mẫu, định mức người\n(SHF-01)" as UC16
+  usecase "UC-17 Xếp và công bố lịch tuần\n(SHF-02)" as UC17
+  usecase "UC-18 Đăng ký ca rảnh, xem lịch của mình\n(SHF-03)" as UC18
+  usecase "UC-19 Chấm công vào / ra ca\n(ATT-01 · ATT-02)" as UC19
+  usecase "UC-20 Gửi yêu cầu chỉnh công\n(ATT-03)" as UC20
+  usecase "UC-21 Duyệt yêu cầu chỉnh công\n(ATT-03)" as UC21
+  usecase "UC-22 Xem và chốt bảng công tháng\n(ATT-05)" as UC22
+  usecase "UC-23 Làm checklist theo ca\n(TSK-01)" as UC23
+  usecase "UC-24 Giao và theo dõi việc lẻ có hạn\n(TSK-02)" as UC24
+  usecase "UC-25 Cài chính sách lương, % hoa hồng\n(PAY-01)" as UC25
+  usecase "UC-26 Xin và duyệt tạm ứng\n(PAY-02)" as UC26
+  usecase "UC-27 Tính, duyệt và khóa bảng lương\n(PAY-03)" as UC27
+  usecase "UC-28 Xem, xác nhận, phản hồi phiếu lương\n(PAY-04)" as UC28
+  usecase "UC-29 Xem dashboard, báo cáo doanh số – lương\n(RPT-01 · RPT-02 · RPT-04)" as UC29
+  usecase "UC-30 Nhận thông báo đẩy\n(SYS-04)" as UC30
+}
+ALL --> UC01
+CHU --> UC02
+CHU --> UC03
+QL --> UC04
+CHU --> UC04
+QL --> UC05
+QL --> UC06
+KHO --> UC07
+QL --> UC07
+QL --> UC08
+KHO --> UC08
+CHU --> UC08
+TN --> UC09
+QL --> UC10
+TN --> UC11
+QL --> UC11
+TN --> UC12
+KHO --> UC12
+TN --> UC13
+TN --> UC14
+QL --> UC14
+QL --> UC15
+QL --> UC16
+QL --> UC17
+NV --> UC18
+NV --> UC19
+NV --> UC20
+QL --> UC21
+QL --> UC22
+NV --> UC23
+QL --> UC24
+NV --> UC24
+CHU --> UC25
+NV --> UC26
+CHU --> UC26
+CHU --> UC27
+QL --> UC27
+NV --> UC28
+CHU --> UC28
+CHU --> UC29
+QL --> UC29
+ALL --> UC30
+UC10 .> UC09 : <<extend>>
+UC11 .> UC09 : <<extend>>
+UC11 .> UC12 : <<extend>>
+UC15 .> UC14 : <<extend>>
+UC27 .> UC22 : <<include>>
+UC17 .> UC30 : <<include>>
+UC07 .> UC08 : <<include>>
+@enduml

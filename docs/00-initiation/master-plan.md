@@ -79,7 +79,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 
 ### Mức 2 — Sản phẩm đầy đủ MVP (MỤC TIÊU CHÍNH, hạn 21/3/2027)
 
-- Đủ 37 chức năng Bắt buộc (D-031), gồm app điện thoại nhân viên (lịch ca, chấm công wifi/GPS, việc, phiếu lương, thông báo).
+- Đủ 37 chức năng Bắt buộc (D-031), gồm máy quầy cảm ứng (bán hàng, chấm công PIN + ảnh webcam — D-044) và app điện thoại nhân viên (lịch ca, việc, phiếu lương, thông báo).
 - Dashboard báo cáo, đơn online, checklist theo ca.
 - Kiểm thử UAT theo RTM, có Test Report.
 
@@ -168,7 +168,7 @@ Nguyên tắc: **mỗi việc có 1 AI làm chính, 1 AI phản biện, và bạ
 | Backend | Java 21 + Spring Boot 3 (Web, Security + JWT, Data JPA, Validation), kiến trúc **microservices** (D-022) — số service, API gateway, giao tiếp giữa service chốt ở DOC-29/ADR Tuần 4 | PO chọn microservices để thể hiện kỹ năng kiến trúc phân tán; ngôn ngữ backend giữ Java/Spring Boot cho tới khi PO đổi |
 | Database | **PostgreSQL** | Bán hàng, kho, lương là dữ liệu giao dịch cần ràng buộc chặt và giao dịch ACID (trừ tồn + ghi doanh số + cộng tiền ca phải cùng thành công); ERD quan hệ trình bày rõ khi bảo vệ BA/SA |
 | Cache/hàng đợi | Redis (giai đoạn sau, cho phiên đăng nhập và tác vụ nền) | Chỉ thêm khi cần |
-| Lưu ảnh | Local storage khi dev, S3-compatible (MinIO/Cloudflare R2) khi deploy | Ảnh selfie chấm công, ảnh sản phẩm |
+| Lưu ảnh | Local storage khi dev, S3-compatible (MinIO/Cloudflare R2) khi deploy | Ảnh webcam chấm công (D-044), ảnh sản phẩm |
 | API docs | OpenAPI/Swagger | Hợp đồng API giữa web/app và backend |
 | Kiểm thử | JUnit 5 + Mockito, Testcontainers, Vitest, Playwright, Postman | Unit, integration, E2E, API |
 | DevOps | Docker, Docker Compose, GitHub Actions, Nginx, VPS Linux, Let's Encrypt | Deploy demo thật |
@@ -284,24 +284,24 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-05 | 4 Persona | 2 | 1 | Figma/Markdown | GPT / Claude | `docs/02-discovery/personas.md` | 🟨 Nháp v1.0 (giả định) |
 | DOC-06 | Kế hoạch + bộ câu hỏi phỏng vấn | 2 | 1 | Markdown, Forms | GPT / Claude | `docs/02-discovery/interview-plan.md` | 🟨 Nháp v1.0 (chưa hẹn phỏng vấn) |
 | DOC-07 | Biên bản phỏng vấn + Pain Points | 2 | 1 | Markdown | Bạn / GPT tổng hợp | `docs/02-discovery/interview-notes/` (`pain-point-analysis.md`, `INT-0x_*.md`) | 🟨 Nháp v1.0 (chưa phỏng vấn — giả thuyết) |
-| DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ, nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 Đặc tả + prompt v1.0; sơ đồ VP chưa sinh |
+| DOC-08 | BPMN As-is | 2 | 1 | Visual Paradigm — PO vẽ tay theo hình tham chiếu (D-025, D-030) | Claude đặc tả + hình / bạn vẽ, nghiệm thu | `docs/02-discovery/bpmn/as-is/` | 🟨 v1.2: 6 sơ đồ `.bpmn` + `.svg` Claude sinh (D-036), chờ PO nghiệm thu |
 | DOC-09 | BPMN To-be QT-01 → QT-08 | 2 | 1 | BPMN 2.0 `.bpmn` + `.svg` do Claude sinh, mở bằng Visual Paradigm (D-025, D-036) | Claude đặc tả + sinh sơ đồ + review / PO duyệt | `docs/02-discovery/bpmn/to-be/` | ✅ v1.3 (18/12): 8 quy trình, 12 sơ đồ, review không còn Critical; PO-5 → PO-13 đã chốt |
 | DOC-10 | Business Glossary | 2 | 1 | Markdown | GPT / Claude | `docs/02-discovery/glossary.md` | 🟨 Nháp v1.0 (42 thuật ngữ) |
-| DOC-11 | BRD | 3 | 2 | Docs/Word | GPT / Claude | `docs/03-analysis/BRD.md` | ⬜ |
+| DOC-11 | BRD | 3 | 2 | Docs/Word | GPT / Claude | `docs/03-analysis/BRD.md` | 🟨 v1.0 nháp (16/12) |
 | DOC-12 | Business Rules BR-xx | 3 | 1–2 | Markdown | Bạn chốt / Claude review | `docs/03-analysis/business-rules.md` | ✅ v1.1 — PO duyệt 14/12 (giả định chờ phỏng vấn) |
-| DOC-13 | Use Case Diagram | 3 | 1 | Visual Paradigm (D-025) | Bạn / Claude review | `docs/03-analysis/` (ảnh + nguồn VP) | ⬜ |
-| DOC-14 | Use Case Specifications | 3 | 2 | Markdown | GPT / Claude | `docs/03-analysis/use-cases/UC-xx.md` | ⬜ |
-| DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | ⬜ |
-| DOC-16 | Permission Matrix | 3 | 1 | Excel | GPT / Claude | `docs/03-analysis/permission-matrix.xlsx` | ⬜ |
+| DOC-13 | Use Case Diagram | 3 | 1 | Visual Paradigm (D-025) | Bạn / Claude review | `docs/03-analysis/` (ảnh + nguồn VP) | 🟨 v1.0 nháp: `use-case-diagram.md` + `.puml`, 30 UC (16/12) |
+| DOC-14 | Use Case Specifications | 3 | 2 | Markdown | GPT / Claude | `docs/03-analysis/use-cases/UC-xx.md` | 🟨 v1.0 nháp: 8 UC lõi (16/12) |
+| DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | 🟨 v1.0 nháp: 37 story, 122 AC (16/12) |
+| DOC-16 | Permission Matrix | 3 | 1 | Excel | GPT / Claude | `docs/03-analysis/permission-matrix.xlsx` | 🟨 v1.0 nháp, chờ PO-14 → PO-16 (16/12) |
 | DOC-17 | SRS | 3 | 3 | Docs/Word | GPT / Claude | `docs/03-analysis/SRS.md` | ⬜ |
 | DOC-18 | RTM | 3, 10 | 3 → 15 | Excel | Claude / bạn | `docs/03-analysis/RTM.xlsx` | ⬜ |
-| DOC-19 | Sitemap + User Flow | 4 | 3 | FigJam | GPT / Claude | Figma + `docs/04-ui-ux/` | ⬜ |
+| DOC-19 | Sitemap + User Flow | 4 | 3 | FigJam | GPT / Claude | Figma + `docs/04-ui-ux/` | 🟨 v1.0 nháp: `sitemap.md`, `user-flows.md` (16/12) |
 | DOC-20 | Wireframe | 4 | 4 | Figma | Bạn / Claude | Figma | ⬜ |
 | DOC-21 | Design System Bloomie | 4 | 4 | Figma, Markdown | Claude / bạn | Figma + `docs/04-ui-ux/design-system.md` | 🟨 |
 | DOC-22 | Giao diện hi-fi + Prototype | 4 | 4 | Stitch → Figma | Stitch / Claude review | Figma | ⬜ |
 | DOC-23 | Ghi chú usability test | 4 | 4 | Markdown | Bạn | `docs/04-ui-ux/usability.md` | ⬜ |
 | DOC-24 | System Context Diagram | 5 | 3 | SVG (Claude sinh) | GPT / Claude | `docs/05-system/` | 🟨 Module Catalog v1.0 đã chốt (D-043, 18/12) + fig-31; System Context Diagram Tuần 3 |
-| DOC-25 | ERD + Data Dictionary | 5 | 3 | dbdiagram.io | GPT / Claude | `docs/05-system/erd.dbml`, `data-dictionary.md` | ⬜ |
+| DOC-25 | ERD + Data Dictionary | 5 | 3 | dbdiagram.io | GPT / Claude | `docs/05-system/erd.dbml`, `data-dictionary.md` | 🟨 v1.0 nháp: 49 bảng (16/12) |
 | DOC-26 | State Machine Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/state-*.drawio` | ⬜ |
 | DOC-27 | Sequence Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/seq-*.drawio` | ⬜ |
 | DOC-28 | Activity Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/act-*.drawio` | ⬜ |
@@ -347,7 +347,7 @@ Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 gi
 | 7 | 25–31/1 | Bán tại quầy + ca thu ngân | POS, giảm giá + PIN, thanh toán QR, in hóa đơn, mở/đóng ca | Codex + Claude | |
 | 8 | 1–7/2 | Đơn online + ca làm | Đơn online + giữ tồn, danh mục ca, lưới xếp ca *(làm đến khoảng 4/2, sau đó nghỉ Tết)* | Codex | |
 | 9 | 8–14/2 | **Tết** — nhẹ | Review tài liệu, cập nhật RTM, test thủ công những gì đã có | Bạn | |
-| 10 | 15–21/2 | App nhân viên + chấm công | App: đăng nhập, lịch ca, đăng ký ca, vào/ra ca wifi/GPS + selfie; tính muộn/giờ công | Codex | |
+| 10 | 15–21/2 | App nhân viên + chấm công | App: đăng nhập, lịch ca, đăng ký ca; máy quầy: vào/ra ca bằng PIN + ảnh webcam (D-044); tính muộn/giờ công | Codex | |
 | 11 | 22–28/2 | Bảng công + việc + lương (1) | Chỉnh công, bảng công tháng, checklist/giao việc, chính sách lương, tạm ứng | Codex | |
 | 12 | 1–7/3 | Lương (2) + deploy staging | Engine tính lương + test, bảng lương duyệt/khóa, phiếu lương app, thông báo; deploy staging; video Mức 1 | Codex + Claude | **Gate 2 (Mức 1)** |
 | 13 | 8–14/3 | Báo cáo + hoàn thiện MVP | Dashboard, doanh số NV, lợi nhuận gộp; seed data; dọn lỗi | Codex | |
@@ -648,7 +648,7 @@ Trạng thái đặc biệt: [trống / lỗi / quá hạn…].
 | Mã | Rủi ro | Mức | Phương án |
 |---|---|---|---|
 | R01 | Phạm vi lớn so với 1 người | Cao | Giữ đúng 3 mức hoàn thành; Mức 1 trước tiên; mọi ý tưởng mới ghi "Để sau" |
-| R02 | Chưa quen app điện thoại, kiểm tra wifi/GPS | Cao | Làm thử nhỏ (spike) chấm công ngay Tuần 5 khi dựng khung app |
+| R02 | Chưa quen app điện thoại; webcam / in K80 trên máy quầy | Trung bình | Bỏ wifi/GPS (D-044); spike nhỏ webcam + in K80 trên trình duyệt khi dựng khung |
 | R03 | Tính lương/hoa hồng sai | Trung bình | 5 trường hợp tính tay trước khi code; unit test bắt buộc |
 | R04 | Nghiệp vụ dựa trên giả định | Trung bình | Phỏng vấn 1–2 chủ shop thật Tuần 1; ghi rõ giả định |
 | R05 | Giao diện Stitch thiếu nhất quán | Thấp | Dán design system trước; chuẩn hóa trên Figma |

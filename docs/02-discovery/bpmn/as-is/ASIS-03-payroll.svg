@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4291" height="728" viewBox="0 0 4291 728" role="img" aria-label="ASIS-03 — Tính lương tháng bằng Excel (hiện trạng)">
+<title>ASIS-03 — Tính lương tháng bằng Excel (hiện trạng)</title>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.w{fill:#fff}.b{font-weight:700}.sb{font-weight:600}.i{font-style:italic}</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475467"/></marker>
+<marker id="mend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fff" stroke="#667085" stroke-width="1.2"/></marker>
+<marker id="mstart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><circle cx="5" cy="5" r="4" fill="#fff" stroke="#667085" stroke-width="1.4"/></marker>
+<filter id="sh" x="-2%" y="-2%" width="104%" height="106%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity="0.07"/></filter></defs>
+<rect width="4291" height="728" fill="#F5F6F8"/>
+<text x="30" y="46" font-size="24" class="b">ASIS-03 — Tính lương tháng bằng Excel (hiện trạng)</text>
+<text x="30" y="72" font-size="13.5" class="s">Quản lý gom công, doanh số, tạm ứng; tính lương + hoa hồng bằng tay; Chủ kiểm tra; nhân viên phản hồi qua Zalo; nhiều phiên bản file</text>
+<rect x="30" y="84" width="56" height="4" rx="2" fill="#0E7C6B"/>
+<rect x="3701" y="28" width="560" height="28" rx="14" fill="#E6F4F1" stroke="#0E7C6B"/>
+<text x="3981" y="43" font-size="12" text-anchor="middle" dominant-baseline="middle" style="fill:#0E6B5C" class="sb">AS-IS · DOC-08 v1.1 · Giả định, chờ phỏng vấn — ảnh của file .bpmn cùng tên</text>
+<rect x="30" y="92" width="4231" height="560" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="30" y="92" width="28" height="560" fill="#1E3A5F"/>
+<text transform="translate(44 372) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<rect x="58" y="92" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 148) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Chủ cửa hàng</text>
+<rect x="58" y="204" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 316) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
+<line x1="58" y1="204" x2="4261" y2="204" stroke="#1E3A5F" stroke-width="0.8"/>
+<rect x="58" y="428" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
+<text transform="translate(72 540) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Nhân viên</text>
+<line x1="58" y1="428" x2="4261" y2="428" stroke="#1E3A5F" stroke-width="0.8"/>
+<line x1="446" y1="260" x2="446" y2="363.20000000000005" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1171" y1="260" x2="1171" y2="352" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1461" y1="260" x2="1461" y2="352" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1751" y1="260" x2="1751" y2="352" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="2186" y1="148" x2="1996" y2="128" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="2186" y1="372" x2="2186" y2="469.6" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="2476" y1="260" x2="2536" y2="172" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="2911" y1="484" x2="2941" y2="581.6" stroke="#D92D20" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1606" y1="260" x2="1606" y2="485" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M173.0 260.0 L239.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M363.0 260.0 L384.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M508.0 260.0 L529.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M653.0 260.0 L713.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M759.0 260.0 L819.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M943.0 260.0 L1003.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1026.0 283.0 L1026.0 332.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1032" y="295" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M964.0 372.0 L881.0 372.0 L881.0 444.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M819.0 484.0 L736.0 484.0 L736.0 283.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1049.0 260.0 L1109.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="1055" y="251" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M1233.0 260.0 L1254.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1378.0 260.0 L1399.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1523.0 260.0 L1544.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1668.0 260.0 L1689.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1813.0 260.0 L1873.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1919.0 260.0 L1979.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2103.0 260.0 L2186.0 260.0 L2186.0 188.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2248.0 148.0 L2308.0 148.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2331.0 171.0 L2331.0 349.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="2337" y="183" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M2459.0 372.0 L2354.0 372.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2308.0 372.0 L2248.0 372.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2124.0 372.0 L1896.0 372.0 L1896.0 283.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2354.0 148.0 L2476.0 148.0 L2476.0 220.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="2360" y="139" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M2538.0 260.0 L2621.0 260.0 L2621.0 444.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2683.0 484.0 L2743.0 484.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M2766.0 507.0 L2766.0 579.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="2772" y="519" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M2789.0 484.0 L2849.0 484.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="2795" y="475" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M2973.0 484.0 L3056.0 484.0 L3056.0 412.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3118.0 372.0 L3178.0 372.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3224.0 372.0 L3329.0 372.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="3230" y="363" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Có</text></g>
+<path d="M3201.0 349.0 L3201.0 300.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<g><text x="3207" y="337" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="sb" style="fill:#344054;paint-order:stroke;stroke:#fff;stroke-width:3px">Không</text></g>
+<path d="M3263.0 260.0 L3468.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3491.0 355.0 L3491.0 283.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3514.0 260.0 L3636.0 260.0 L3636.0 188.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3698.0 148.0 L3719.0 148.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3843.0 148.0 L3926.0 148.0 L3926.0 220.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M3988.0 260.0 L4054.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="156" cy="260" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="156" cy="260" r="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/><path d="M156 254 L156 260 L160 262" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="156" y="288" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Đến kỳ tính lương</text>
+<rect x="239" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="245" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P01</text>
+<text x="301.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Lấy bảng công</text>
+<text x="301.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">tháng (ASIS-02C)</text>
+<text x="301" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng công</text>
+<rect x="384" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="390" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P02</text>
+<text x="446.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Tổng hợp doanh số</text>
+<text x="446.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">theo nhân viên</text>
+<text x="446" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Sổ bán, Excel đơn</text>
+<rect x="529" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="535" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P03</text>
+<text x="591.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Gom phụ cấp, sổ</text>
+<text x="591.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">tạm ứng</text>
+<text x="591" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Sổ tạm ứng</text>
+<path d="M736 237 L759 260 L736 283 L713 260 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M729 253 L743 267 M743 253 L729 267" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="736" y="265" font-size="0"> </text>
+<rect x="819" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="825" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P04</text>
+<text x="881.0" y="244.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Đối chiếu chính</text>
+<text x="881.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle">sách lương, % hoa</text>
+<text x="881.0" y="271.5" font-size="11" text-anchor="middle" dominant-baseline="middle">hồng</text>
+<text x="881" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Chính sách (miệng?)</text>
+<path d="M1026 237 L1049 260 L1026 283 L1003 260 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M1019 253 L1033 267 M1033 253 L1019 267" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="1026" y="265" font-size="0"> </text>
+<text x="1026" y="231" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G01 · Dữ liệu đầy đủ?</text>
+<rect x="964" y="332" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="970" y="343" font-size="9.5" class="b" style="fill:#1E3A5F">P05</text>
+<text x="1026.0" y="363.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Hỏi bổ sung qua</text>
+<text x="1026.0" y="376.8" font-size="11" text-anchor="middle" dominant-baseline="middle">Zalo</text>
+<text x="1026" y="404" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Zalo</text>
+<rect x="819" y="444" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="825" y="455" font-size="9.5" class="b" style="fill:#1E3A5F">E01</text>
+<text x="881.0" y="482.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Cung cấp thông tin</text>
+<text x="881.0" y="495.8" font-size="11" text-anchor="middle" dominant-baseline="middle">bổ sung</text>
+<rect x="1109" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1115" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P06</text>
+<text x="1171.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Ghép dữ liệu vào</text>
+<text x="1171.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">file Excel lương</text>
+<text x="1171" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<rect x="1254" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1260" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P07</text>
+<text x="1316.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Tính lương theo</text>
+<text x="1316.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">công</text>
+<text x="1316" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<rect x="1399" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1405" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P08</text>
+<text x="1461.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Tính hoa hồng thủ</text>
+<text x="1461.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">công</text>
+<text x="1461" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<rect x="1544" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1550" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P09</text>
+<text x="1606.0" y="244.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Cộng phụ cấp,</text>
+<text x="1606.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle">thưởng; trừ tạm</text>
+<text x="1606.0" y="271.5" font-size="11" text-anchor="middle" dominant-baseline="middle">ứng</text>
+<text x="1606" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<rect x="1689" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1695" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P10</text>
+<text x="1751.0" y="244.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Lưu file bảng</text>
+<text x="1751.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle">lương (phiên bản</text>
+<text x="1751.0" y="271.5" font-size="11" text-anchor="middle" dominant-baseline="middle">mới)</text>
+<text x="1751" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<path d="M1896 237 L1919 260 L1896 283 L1873 260 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M1889 253 L1903 267 M1903 253 L1889 267" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="1896" y="265" font-size="0"> </text>
+<rect x="1979" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="1985" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P11</text>
+<text x="2041.0" y="258.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Gửi bảng lương cho</text>
+<text x="2041.0" y="271.8" font-size="11" text-anchor="middle" dominant-baseline="middle">Chủ</text>
+<rect x="2124" y="108" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="2130" y="119" font-size="9.5" class="b" style="fill:#1E3A5F">P12</text>
+<text x="2186.0" y="139.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Kiểm tra bảng</text>
+<text x="2186.0" y="152.8" font-size="11" text-anchor="middle" dominant-baseline="middle">lương</text>
+<text x="2186" y="180" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<path d="M2331 125 L2354 148 L2331 171 L2308 148 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M2324 141 L2338 155 M2338 141 L2324 155" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="2331" y="153" font-size="0"> </text>
+<text x="2331" y="119" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G02 · Hợp lý?</text>
+<path d="M2331 349 L2354 372 L2331 395 L2308 372 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M2324 365 L2338 379 M2338 365 L2324 379" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="2331" y="377" font-size="0"> </text>
+<rect x="2124" y="332" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="2130" y="343" font-size="9.5" class="b" style="fill:#1E3A5F">P13</text>
+<text x="2186.0" y="363.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Sửa số liệu, lưu</text>
+<text x="2186.0" y="376.8" font-size="11" text-anchor="middle" dominant-baseline="middle">phiên bản mới</text>
+<text x="2186" y="404" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<circle cx="2476" cy="372" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="2476" cy="372" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M2469 369 L2477 369 L2477 365 L2484 372 L2477 379 L2477 375 L2469 375 Z" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="2476" y="400" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Sửa lại (C)</text>
+<rect x="2414" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="2420" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P14</text>
+<text x="2476.0" y="251.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Nhắn lương từng</text>
+<text x="2476.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle">người</text>
+<text x="2476" y="292" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Zalo, giấy</text>
+<rect x="2559" y="444" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="2565" y="455" font-size="9.5" class="b" style="fill:#1E3A5F">E02</text>
+<text x="2621.0" y="482.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Kiểm tra lương,</text>
+<text x="2621.0" y="495.8" font-size="11" text-anchor="middle" dominant-baseline="middle">hoa hồng</text>
+<path d="M2766 461 L2789 484 L2766 507 L2743 484 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M2759 477 L2773 491 M2773 477 L2759 491" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="2766" y="489" font-size="0"> </text>
+<text x="2766" y="455" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G03 · Có thắc mắc?</text>
+<circle cx="2766" cy="596" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="2766" cy="596" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M2759 593 L2767 593 L2767 589 L2774 596 L2767 603 L2767 599 L2759 599 Z" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="2766" y="624" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Sang chốt (D)</text>
+<rect x="2849" y="444" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="2855" y="455" font-size="9.5" class="b" style="fill:#1E3A5F">E03</text>
+<text x="2911.0" y="482.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Gửi phản hồi (Zalo</text>
+<text x="2911.0" y="495.8" font-size="11" text-anchor="middle" dominant-baseline="middle">/ gặp trực tiếp)</text>
+<rect x="2994" y="332" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="3000" y="343" font-size="9.5" class="b" style="fill:#1E3A5F">P15</text>
+<text x="3056.0" y="363.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Đối chiếu sổ công,</text>
+<text x="3056.0" y="376.8" font-size="11" text-anchor="middle" dominant-baseline="middle">sổ bán, bảng lương</text>
+<text x="3056" y="404" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Sổ, Excel</text>
+<path d="M3201 349 L3224 372 L3201 395 L3178 372 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M3194 365 L3208 379 M3208 365 L3194 379" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="3201" y="377" font-size="0"> </text>
+<text x="3201" y="405" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F;paint-order:stroke;stroke:#fff;stroke-width:3px">G04 · Sai sót thật?</text>
+<circle cx="3346" cy="372" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="3346" cy="372" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M3339 369 L3347 369 L3347 365 L3354 372 L3347 379 L3347 375 L3339 375 Z" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="3346" y="400" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Về sửa (C)</text>
+<rect x="3139" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="3145" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P16</text>
+<text x="3201.0" y="258.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Giải thích cho</text>
+<text x="3201.0" y="271.8" font-size="11" text-anchor="middle" dominant-baseline="middle">nhân viên</text>
+<circle cx="3491" cy="372" r="17" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<circle cx="3491" cy="372" r="13.5" fill="none" stroke="#1E3A5F" stroke-width="1.1"/>
+<path d="M3484 369 L3492 369 L3492 365 L3499 372 L3492 379 L3492 375 L3484 375 Z" fill="#fff" stroke="#1E3A5F" stroke-width="1.1"/>
+<text x="3491" y="400" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Từ phản hồi (D)</text>
+<path d="M3491 237 L3514 260 L3491 283 L3468 260 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>
+<path d="M3484 253 L3498 267 M3498 253 L3484 267" stroke="#1E3A5F" stroke-width="2.2"/>
+<text x="3491" y="265" font-size="0"> </text>
+<rect x="3574" y="108" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="3580" y="119" font-size="9.5" class="b" style="fill:#1E3A5F">P17</text>
+<text x="3636.0" y="139.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Chốt bảng lương</text>
+<text x="3636.0" y="152.8" font-size="11" text-anchor="middle" dominant-baseline="middle">cuối cùng</text>
+<text x="3636" y="180" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Excel bảng lương</text>
+<rect x="3719" y="108" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="3725" y="119" font-size="9.5" class="b" style="fill:#1E3A5F">P18</text>
+<text x="3781.0" y="139.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Chi trả lương</text>
+<text x="3781.0" y="152.8" font-size="11" text-anchor="middle" dominant-baseline="middle">(tiền mặt / CK)</text>
+<text x="3781" y="180" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">Chứng từ chi trả</text>
+<rect x="3864" y="220" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="3870" y="231" font-size="9.5" class="b" style="fill:#1E3A5F">P19</text>
+<text x="3926.0" y="258.3" font-size="11" text-anchor="middle" dominant-baseline="middle">Lưu bảng lương,</text>
+<text x="3926.0" y="271.8" font-size="11" text-anchor="middle" dominant-baseline="middle">chứng từ chi trả</text>
+<circle cx="4071" cy="260" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
+<text x="4071" y="288" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Hoàn thành kỳ</text>
+<text x="4071" y="300.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">lương</text>
+<rect x="351" y="363.20000000000005" width="190" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="359.0" y="377.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-25: sổ bán không ghi người</text>
+<text x="359.0" y="391.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">tư vấn / chốt đơn</text>
+<rect x="1086" y="352" width="170" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="1094.0" y="366.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-11: ghép nhiều nguồn,</text>
+<text x="1094.0" y="380.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">mất thời gian</text>
+<rect x="1376" y="352" width="170" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="1384.0" y="366.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-26: hoa hồng cộng tay từ</text>
+<text x="1384.0" y="380.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">nhiều sổ, dễ sai</text>
+<rect x="1661" y="352" width="180" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="1669.0" y="366.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-27: nhiều phiên bản file</text>
+<text x="1669.0" y="380.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">lương, khó biết bản cuối</text>
+<rect x="1896" y="128" width="200" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="1904.0" y="142.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-03: Chủ mất 1–2 ngày kiểm tra</text>
+<text x="1904.0" y="156.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">bảng lương</text>
+<rect x="2101" y="469.6" width="170" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="2109.0" y="484.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-27: thêm một phiên bản</text>
+<text x="2109.0" y="498.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">file</text>
+<rect x="2436" y="132" width="200" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="2444.0" y="146.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-17: NV không biết hoa hồng</text>
+<text x="2444.0" y="160.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">được ghi nhận thế nào</text>
+<rect x="2856" y="581.6" width="170" height="40" rx="6" fill="#FEE4E2" stroke="#D92D20" stroke-width="1"/><text x="2864.0" y="596.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">PPH-18: khó phản hồi sai sót</text>
+<text x="2864.0" y="610.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#912018">lương</text>
+<rect x="1456" y="485" width="300" height="54" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="1464.0" y="499.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">Không có "phạt", không trừ lệch két trong As-is</text>
+<text x="1464.0" y="513.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">(C-01, C-02). Nếu phỏng vấn thấy có → ghi dữ kiện +</text>
+<text x="1464.0" y="527.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">cảnh báo pháp lý.</text>
+
+<text x="30" y="696" font-size="11.5" class="sb" style="fill:#1E3A5F">Chú thích</text>
+<rect x="100" y="684" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#1E3A5F"/><text x="140" y="696" font-size="11" dominant-baseline="middle">Việc làm tay (Task)</text>
+<rect x="290" y="684" width="34" height="22" rx="5" fill="#FEE4E2" stroke="#D92D20"/><text x="330" y="696" font-size="11" dominant-baseline="middle">Pain point giả thuyết PPH-xx (DOC-07)</text>
+<rect x="590" y="684" width="34" height="22" rx="5" fill="#EEF4FF" stroke="#6172F3"/><text x="630" y="696" font-size="11" dominant-baseline="middle">Ghi chú / giả định cần kiểm chứng</text>
+<line x1="870" y1="695" x2="915" y2="695" stroke="#667085" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/><text x="923" y="696" font-size="11" dominant-baseline="middle">Message Flow</text>
+<text x="1030" y="696" font-size="11" dominant-baseline="middle" style="fill:#0E7C6B" class="sb">Excel, sổ…</text><text x="1102" y="696" font-size="11" dominant-baseline="middle">= dữ liệu / công cụ dùng ở bước</text>
+</svg>

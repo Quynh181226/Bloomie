@@ -7,7 +7,7 @@
 
 **Bloomie** — phần mềm quản lý trọn gói cho cửa hàng bán lẻ **thời trang (quần áo, phụ kiện) + mỹ phẩm/chăm sóc da**: bán tại quầy và online, kho, nhân viên, ca làm, chấm công, lương, công việc hằng ngày trên cùng một dữ liệu.
 
-- **Nền tảng:** Web (quản lý + POS tại quầy) · App điện thoại riêng cho nhân viên.
+- **Nền tảng:** Máy tính cảm ứng ở quầy chạy bản web toàn màn hình (bán hàng, ca thu ngân, **chấm công bằng PIN + ảnh webcam**, quản trị) · App điện thoại cho nhân viên (lịch, lương, yêu cầu, thông báo; không bán hàng, không chấm công) — D-002, D-044.
 - **Quy mô:** dữ liệu thiết kế sẵn đa chi nhánh; giao diện bản đầu cho 1 cửa hàng.
 - **Điểm khác biệt:** *Ca làm là trục nối các phân hệ* — chấm công → ca thu ngân → bán hàng ghi doanh số theo người → đóng ca đối chiếu tiền → bảng công + doanh số → bảng lương có hoa hồng.
 

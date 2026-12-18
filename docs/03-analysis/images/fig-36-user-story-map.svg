@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="870" viewBox="0 0 1180 870" role="img" aria-label="Bản đồ user story"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style>
+<rect width="1180" height="870" fill="#F5F6F8"/>
+<text x="30" y="40" font-size="20" font-weight="700" fill="#1E3A5F">Hình 36 — Bản đồ 37 user story theo phân hệ</text>
+<text x="30" y="64" font-size="12.5" fill="#667085">Cam = luồng xương sống Mức 1 (25 story, làm trước, đề xuất theo D-043) · Xanh = Must làm trong Mức 2 (12 story)</text>
+<text x="30" y="125" font-size="12" font-weight="700" fill="#0E7C6B">M01 Nền tảng</text>
+<rect x="200" y="104" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="120" font-size="10.5" font-weight="700" fill="#101828">US-SYS-01</text><text x="210" y="136" font-size="11" fill="#101828">Đăng nhập, đổi / quên mật khẩu</text>
+<rect x="442" y="104" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="120" font-size="10.5" font-weight="700" fill="#101828">US-SYS-02</text><text x="452" y="136" font-size="11" fill="#101828">Vai trò và phân quyền theo ch…</text>
+<rect x="684" y="104" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="120" font-size="10.5" font-weight="700" fill="#101828">US-SYS-03</text><text x="694" y="136" font-size="11" fill="#101828">Cửa hàng, chi nhánh, cài đặt …</text>
+<rect x="926" y="104" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="936" y="120" font-size="10.5" font-weight="700" fill="#101828">US-SYS-04</text><text x="936" y="136" font-size="11" fill="#101828">Thông báo đẩy</text>
+<text x="30" y="175" font-size="12" font-weight="700" fill="#0E7C6B">M02 Nhân sự</text>
+<rect x="200" y="154" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="170" font-size="10.5" font-weight="700" fill="#101828">US-HR-01</text><text x="210" y="186" font-size="11" fill="#101828">Hồ sơ nhân viên</text>
+<text x="30" y="225" font-size="12" font-weight="700" fill="#0E7C6B">M03 Hàng hóa</text>
+<rect x="200" y="204" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="220" font-size="10.5" font-weight="700" fill="#101828">US-PRD-01</text><text x="210" y="236" font-size="11" fill="#101828">Nhóm hàng, thương hiệu</text>
+<rect x="442" y="204" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="220" font-size="10.5" font-weight="700" fill="#101828">US-PRD-02</text><text x="452" y="236" font-size="11" fill="#101828">Sản phẩm có biến thể size / m…</text>
+<rect x="684" y="204" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="220" font-size="10.5" font-weight="700" fill="#101828">US-PRD-03</text><text x="694" y="236" font-size="11" fill="#101828">Mỹ phẩm theo lô + hạn sử dụng</text>
+<text x="30" y="275" font-size="12" font-weight="700" fill="#0E7C6B">M04 Mua hàng</text>
+<rect x="200" y="254" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="210" y="270" font-size="10.5" font-weight="700" fill="#101828">US-PUR-01</text><text x="210" y="286" font-size="11" fill="#101828">Đặt hàng nhà cung cấp</text>
+<rect x="442" y="254" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="452" y="270" font-size="10.5" font-weight="700" fill="#101828">US-PUR-02</text><text x="452" y="286" font-size="11" fill="#101828">Nhận hàng theo đơn đặt</text>
+<text x="30" y="325" font-size="12" font-weight="700" fill="#0E7C6B">M05 Kho</text>
+<rect x="200" y="304" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="210" y="320" font-size="10.5" font-weight="700" fill="#101828">US-INV-01</text><text x="210" y="336" font-size="11" fill="#101828">Phiếu nhập hàng (xác nhận, gi…</text>
+<rect x="442" y="304" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="320" font-size="10.5" font-weight="700" fill="#101828">US-INV-02</text><text x="452" y="336" font-size="11" fill="#101828">Tồn theo biến thể / lô, tồn t…</text>
+<rect x="684" y="304" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="694" y="320" font-size="10.5" font-weight="700" fill="#101828">US-INV-03</text><text x="694" y="336" font-size="11" fill="#101828">Cảnh báo sắp hết hàng, lô cận…</text>
+<text x="30" y="375" font-size="12" font-weight="700" fill="#0E7C6B">M06 Khách hàng</text>
+<rect x="200" y="354" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="210" y="370" font-size="10.5" font-weight="700" fill="#101828">US-CUS-01</text><text x="210" y="386" font-size="11" fill="#101828">Khách hàng, lịch sử mua</text>
+<text x="30" y="425" font-size="12" font-weight="700" fill="#0E7C6B">M07 Bán tại quầy</text>
+<rect x="200" y="404" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="420" font-size="10.5" font-weight="700" fill="#101828">US-POS-01</text><text x="210" y="436" font-size="11" fill="#101828">Màn bán tại quầy</text>
+<rect x="442" y="404" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="420" font-size="10.5" font-weight="700" fill="#101828">US-POS-02</text><text x="452" y="436" font-size="11" fill="#101828">Giảm giá, duyệt khi vượt ngưỡ…</text>
+<rect x="684" y="404" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="420" font-size="10.5" font-weight="700" fill="#101828">US-POS-03</text><text x="694" y="436" font-size="11" fill="#101828">Thanh toán và in hóa đơn</text>
+<rect x="926" y="404" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="936" y="420" font-size="10.5" font-weight="700" fill="#101828">US-POS-04</text><text x="936" y="436" font-size="11" fill="#101828">Gắn nhân viên tư vấn</text>
+<text x="30" y="475" font-size="12" font-weight="700" fill="#0E7C6B">M08 Đơn online</text>
+<rect x="200" y="454" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="210" y="470" font-size="10.5" font-weight="700" fill="#101828">US-ORD-01</text><text x="210" y="486" font-size="11" fill="#101828">Tạo đơn online, giữ tồn</text>
+<rect x="442" y="454" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="452" y="470" font-size="10.5" font-weight="700" fill="#101828">US-ORD-02</text><text x="452" y="486" font-size="11" fill="#101828">Trạng thái đơn online</text>
+<text x="30" y="525" font-size="12" font-weight="700" fill="#0E7C6B">M09 Ca thu ngân</text>
+<rect x="200" y="504" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="520" font-size="10.5" font-weight="700" fill="#101828">US-CSH-01</text><text x="210" y="536" font-size="11" fill="#101828">Mở / đóng ca thu ngân</text>
+<text x="30" y="575" font-size="12" font-weight="700" fill="#0E7C6B">M10 Ca làm</text>
+<rect x="200" y="554" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="570" font-size="10.5" font-weight="700" fill="#101828">US-SHF-01</text><text x="210" y="586" font-size="11" fill="#101828">Danh mục ca mẫu</text>
+<rect x="442" y="554" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="570" font-size="10.5" font-weight="700" fill="#101828">US-SHF-02</text><text x="452" y="586" font-size="11" fill="#101828">Xếp ca tuần</text>
+<rect x="684" y="554" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="570" font-size="10.5" font-weight="700" fill="#101828">US-SHF-03</text><text x="694" y="586" font-size="11" fill="#101828">Đăng ký ca rảnh, xem lịch (ap…</text>
+<text x="30" y="625" font-size="12" font-weight="700" fill="#0E7C6B">M11 Chấm công</text>
+<rect x="200" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-01</text><text x="210" y="636" font-size="11" fill="#101828">Vào / ra ca bằng app</text>
+<rect x="442" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="452" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-02</text><text x="452" y="636" font-size="11" fill="#101828">Tính đi muộn, về sớm, giờ công</text>
+<rect x="684" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-03</text><text x="694" y="636" font-size="11" fill="#101828">Yêu cầu chỉnh công</text>
+<rect x="926" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="936" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-05</text><text x="936" y="636" font-size="11" fill="#101828">Bảng công tháng, chốt công</text>
+<text x="30" y="675" font-size="12" font-weight="700" fill="#0E7C6B">M12 Công việc</text>
+<rect x="200" y="654" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="210" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-01</text><text x="210" y="686" font-size="11" fill="#101828">Checklist theo ca</text>
+<rect x="442" y="654" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="452" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-02</text><text x="452" y="686" font-size="11" fill="#101828">Giao việc lẻ có hạn</text>
+<text x="30" y="725" font-size="12" font-weight="700" fill="#0E7C6B">M13 Lương</text>
+<rect x="200" y="704" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="720" font-size="10.5" font-weight="700" fill="#101828">US-PAY-01</text><text x="210" y="736" font-size="11" fill="#101828">Chính sách lương</text>
+<rect x="442" y="704" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="452" y="720" font-size="10.5" font-weight="700" fill="#101828">US-PAY-02</text><text x="452" y="736" font-size="11" fill="#101828">Tạm ứng</text>
+<rect x="684" y="704" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="694" y="720" font-size="10.5" font-weight="700" fill="#101828">US-PAY-03</text><text x="694" y="736" font-size="11" fill="#101828">Tính, duyệt và khóa bảng lương</text>
+<rect x="926" y="704" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="936" y="720" font-size="10.5" font-weight="700" fill="#101828">US-PAY-04</text><text x="936" y="736" font-size="11" fill="#101828">Phiếu lương trên app</text>
+<text x="30" y="775" font-size="12" font-weight="700" fill="#0E7C6B">M14 Báo cáo</text>
+<rect x="200" y="754" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
+<text x="210" y="770" font-size="10.5" font-weight="700" fill="#101828">US-RPT-01</text><text x="210" y="786" font-size="11" fill="#101828">Dashboard bán hàng</text>
+<rect x="442" y="754" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="452" y="770" font-size="10.5" font-weight="700" fill="#101828">US-RPT-02</text><text x="452" y="786" font-size="11" fill="#101828">Doanh số theo nhân viên, chi …</text>
+<rect x="684" y="754" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
+<text x="694" y="770" font-size="10.5" font-weight="700" fill="#101828">US-RPT-04</text><text x="694" y="786" font-size="11" fill="#101828">Dashboard rút gọn trên app chủ</text>
+<text x="30" y="845" font-size="11.5" fill="#667085">Tổng 37 story · Mức 1: 25 · Tự sinh từ user-stories.md</text>
+</svg>

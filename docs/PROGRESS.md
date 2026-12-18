@@ -9,14 +9,48 @@
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
 | Gate kế tiếp | Gate 1 — 24/12/2026 · hạn chốt dự án 15/01/2027 (D-043) |
-| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.4 ✅ · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 (đặc tả + hình tham chiếu; chưa có file `.bpmn` — sinh theo D-036) · **DOC-09 ✅ v1.3** (8 quy trình, 12 sơ đồ `.bpmn` + `.svg`, review không còn Critical; PO-5 → PO-13 đã chốt) · DOC-24 🟨 (Module Catalog v1.0 đã chốt, D-043; System Context Diagram làm Tuần 3) |
-| Phỏng vấn | 0 / 1–2 (chưa liên hệ) — dời sang 18–19/12 |
+| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.5 ✅ · **DOC-09 ✅ v1.4** · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 v1.2 (6 sơ đồ `.bpmn` đã sinh, chờ nghiệm thu) · DOC-24 🟨 (Module Catalog v1.0 chốt, D-043) · **Mới 16/12, nháp chờ PO duyệt:** DOC-11 BRD, DOC-13 Use Case Diagram, DOC-14 (8 UC lõi), DOC-15 (37 user story), DOC-16 Permission Matrix, DOC-19 Sitemap + User Flow, DOC-25 ERD + Data Dictionary |
+| Phỏng vấn | 0 / 1–2 (chưa liên hệ) — hạn 23/12 (T006) |
+
+---
+
+## Thứ 4, 16/12/2026 (ngày thật, lịch D-043) · Làm trước toàn bộ task 17 → 20/12
+
+> Trạng thái: **Xong phần Claude cho 10 task** (T009, T012 → T018, T098, T099), hạn gốc 17 → 20/12. Mọi tài liệu mới là **nháp chờ PO duyệt**. Cuối ngày PO chốt **D-044** (chấm công tại máy quầy) và tài liệu đã sửa theo. **Còn:** PO duyệt, trả lời PO-14 → PO-16, ghi giờ thực tế, commit.
+
+### Đã làm
+
+| Task | Kết quả | Đầu ra |
+|---|---|---|
+| T009 DOC-08 | 6 sơ đồ As-is BPMN 2.0 (`.bpmn` + `.svg`) sinh từ đặc tả (D-036); kiểm tra cấu trúc + `bpmn-moddle` 0 cảnh báo; review 15 tiêu chí: 14 ✅, 1 🟨 (Minor m-01: dữ liệu ghi bằng chữ, chưa dùng Data Object) | `02-discovery/bpmn/as-is/ASIS-*.bpmn/.svg`, `review.md`, README v1.2, đặc tả v1.1 |
+| T012 DOC-13 | 6 actor, 30 use case UC-01 → UC-30, include / extend, phủ đủ 37 Must | `03-analysis/use-case-diagram.md` + `.puml`, fig-33, 33a → 33d |
+| T098 DOC-16 | 59 dòng quyền × 4 vai trò, quy tắc Q1 → Q6, heatmap; câu hỏi **PO-14 → PO-16** | `03-analysis/permission-matrix.md` + `.xlsx`, fig-34 |
+| T013 + T014 DOC-14 | 8 use case lõi: UC-09 bán quầy, UC-12 đơn online, UC-07 nhận hàng theo đơn (thay "Nhập hàng" theo D-031), UC-17 xếp lịch, UC-19 chấm công, UC-14 đóng ca thu ngân, UC-27 lương, UC-21 duyệt chỉnh công; ví dụ khớp kịch bản DOC-09 | `03-analysis/use-cases/`, fig-35 |
+| T015 DOC-15 | 37 user story, 122 AC Given / When / Then; đề xuất 25 story Mức 1 (xương sống D-043) | `03-analysis/user-stories.md`, fig-36 |
+| T099 DOC-11 | 6 vấn đề, 5 mục tiêu (O1 → O5), 13 yêu cầu nghiệp vụ BRQ phủ đủ 37 Must, NFR mức nghiệp vụ, tiêu chí chấp nhận | `03-analysis/BRD.md`, fig-37 |
+| T016 + T017 DOC-19 | Sitemap 45 màn (web 32, app 13; 30 màn Mức 1); 6 user flow Mức 1 + trạng thái màn cho wireframe | `04-ui-ux/sitemap.md`, `user-flows.md`, fig-38, 39a, 39b |
+| T018 DOC-25 | 49 bảng PostgreSQL theo 10 nhóm phân hệ, 90 khóa ngoại (kiểm tra tự động không lỗi), 11 bất biến dữ liệu, câu hỏi DQ-1 → DQ-3 | `05-system/erd.dbml`, `data-dictionary.md`, fig-40 |
+| Rà chéo | Mã kịch bản T0x-y, mã US, BR-xx, link giữa tài liệu đều khớp; không còn "phạt" ngoài câu phủ định | — |
+| **D-044** (PO duyệt 16/12) | Máy tính cảm ứng ở quầy chạy web toàn màn hình: bán hàng, **chấm công bằng PIN + ảnh webcam**, checklist, quản trị; app điện thoại không có thu ngân, không chấm công. BR-09 → v1.5 (bỏ Wi-Fi / GPS); QT-05A sinh lại (0 cảnh báo); sửa UC-19, US-ATT-01, US-SYS-03, sitemap v1.1 (thêm W-02 → W-04, 47 màn), UF-01, ERD (+ `store_terminal`, PIN; 50 bảng), DOC-16, BRD v1.1, PROJECT_CONTEXT, glossary, personas, module-catalog, master-plan, Excel (T039, T064, ATT-01, SYS-03) | `DECISION_LOG.md`, `business-rules.md` v1.5 … |
+| Excel | 10 task → Hoàn thành + ghi chú; sửa sheet *Tính năng* PAY-01, PAY-03 bỏ "phạt" (trái C-01, BR-12) | `00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |
+
+### Chưa xong / cần PO làm
+
+- [ ] Trả lời **PO-14 → PO-16** (DOC-16 mục câu hỏi): Quản lý không xem lương; Kho không tự xác nhận phiếu nhận; Chủ là người duyệt dự phòng.
+- [ ] Duyệt nháp DOC-11, 13, 14, 15, 16, 19, 25; nghiệm thu 6 sơ đồ As-is (mở bằng Visual Paradigm / bpmn.io).
+- [ ] Quyết các điểm *đề xuất* trong tài liệu: phân lát 25 story Mức 1 (DOC-15 mục 4); PIN Quản lý trên máy quầy (sitemap mục 3; thu ngân bán trên web là D-002 đã chốt); ẩn số dự kiến khi đếm két (UF-03); DQ-1 → DQ-3 (data dictionary).
+- [ ] Ghi giờ thực tế các task trên vào Excel.
+- [ ] Commit (đề xuất ở HANDOFF).
+
+### Việc tiếp theo — Thứ 5, 17/12/2026
+
+Task hạn 17 → 20/12 đã xong sớm. Theo Excel, kế tiếp: **21/12** T019 state machine + sequence, T027 SRS · **22/12** T028 RTM v1, T029 kiến trúc + ADR, T030 backlog · **23/12** T020 – T022 wireframe + design system, **T006 phỏng vấn** · **24/12** T023 – T026 Stitch + prototype, Gate 1.
 
 ---
 
 ## Day 05 — Thứ 6, 18/12/2026 · BPMN To-be QT-05 → QT-08 + Module Catalog
 
-> Trạng thái: **Xong phần Claude.** DOC-09 đủ 8/8 quy trình (12 sơ đồ BPMN 2.0), review không còn lỗi Critical / Major; DOC-24 nháp có Module Catalog + sơ đồ liên kết phân hệ. PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4). **Còn:** duyệt D-037, đọc và chốt cách chia phân hệ; Excel; commit.
+> Trạng thái: **Xong phần Claude.** DOC-09 đủ 8/8 quy trình (12 sơ đồ BPMN 2.0), review không còn lỗi Critical / Major; DOC-24 nháp có Module Catalog + sơ đồ liên kết phân hệ. PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4). **Còn:** Excel. (D-037 PO duyệt 16/12; phân hệ đã chốt D-043; đã commit.)
 
 ### Đã làm (Claude review + hoàn thiện nháp GPT Day 05)
 
@@ -27,15 +61,15 @@
 | Sơ đồ | 7 sơ đồ BPMN 2.0 `.bpmn` + `.svg`, kiểm tra tự động + xem ảnh | `02-discovery/bpmn/to-be/QT-05A … QT-08B` |
 | Review | 12 sơ đồ × 15 tiêu chí; 6 lỗi Minor đã sửa, 3 Minor ghi nhận; rà nhất quán xuyên quy trình | `02-discovery/bpmn/to-be/review.md` |
 | DOC-24 Module Catalog | 15 phân hệ (PO chốt, D-043) (dữ liệu sở hữu / dùng), 16 luồng dữ liệu F01 → F16, kịch bản Vy – Minh, rà ranh giới, câu hỏi cho DOC-29 | `05-system/module-catalog.md`, `05-system/images/fig-31-module-map.svg` |
-| Quyết định | D-037 (QT-05, 07, 08 mỗi quy trình 2 sơ đồ) — đề xuất chờ PO | `DECISION_LOG.md` |
+| Quyết định | D-037 (QT-05, 07, 08 mỗi quy trình 2 sơ đồ) — PO duyệt 16/12 | `DECISION_LOG.md` |
 
 ### Chưa xong / cần PO làm
 
 - [x] PO chốt PO-9 → PO-13 theo đề xuất (18/12): D-038 / BR-31 không có ca không chấm công; D-039 / BR-32 không chỉnh công sau chốt; D-040 / BR-07 mở ca thu ngân phải đã vào ca làm; D-041 / BR-33 checklist dùng chung; D-042 / BR-13 tạm ứng cộng dồn. DOC-12 → v1.4, DOC-09 → v1.3, sinh lại 12 sơ đồ.
 - [x] PO chốt cách chia 15 phân hệ (D-043, Module Catalog v1.0).
-- [ ] Duyệt D-037.
+- [x] PO duyệt D-037 (16/12): QT-05, QT-07, QT-08 mỗi quy trình 2 sơ đồ; DOC-09 giữ 12 sơ đồ, không phải sinh lại.
 - [ ] Ghi giờ thực tế Day 04 (T010), Day 05 (T011) vào Excel.
-- [ ] Kiểm tra `git diff`, commit (gợi ý: `Day 5 - BPMN To-be QT-05 to QT-08 and Module Catalog [Docs] v5.0`).
+- [x] PO commit (16/12): `Day 4+5 - BPMN To-be QT-01 to QT-08 & Module Catalog (D-032..D-043) [Docs] v5.0`.
 
 ### Việc tiếp theo — Thứ 5, 17/12/2026 (lịch D-043)
 

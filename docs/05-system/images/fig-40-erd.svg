@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="730" viewBox="0 0 1400 730" role="img" aria-label="ERD Bloomie"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><rect width="1400" height="730" fill="#F5F6F8"/>
+<text x="20" y="40" font-size="20" font-weight="700" fill="#1E3A5F">Hình 40 — ERD Bloomie: 50 bảng theo phân hệ (PostgreSQL)</text>
+<text x="20" y="64" font-size="12.5" fill="#667085">Đường = khóa ngoại, chấm tròn ở phía "một" (bảng được tham chiếu). Viền đậm = bảng trung tâm. Số nhỏ = số cột. Không vẽ khóa ngoại tới branch / store và các cột người duyệt / người làm (*_by) cho đỡ rối.</text>
+<text x="20" y="82" font-size="12.5" fill="#667085">Tự sinh từ erd.dbml (57 quan hệ được vẽ / 94 khóa ngoại). Chi tiết cột: data-dictionary.md hoặc dán erd.dbml vào dbdiagram.io.</text>
+<rect x="20" y="100" width="528" height="184" rx="10" fill="#1E3A5F" fill-opacity=".07" stroke="#1E3A5F" stroke-opacity=".6"/><text x="32" y="120" font-size="12" font-weight="700" fill="#1E3A5F">M01 Nền tảng</text>
+<rect x="560" y="100" width="184" height="76" rx="10" fill="#0E7C6B" fill-opacity=".07" stroke="#0E7C6B" stroke-opacity=".6"/><text x="572" y="120" font-size="12" font-weight="700" fill="#0E7C6B">M02 Nhân sự</text>
+<rect x="760" y="100" width="356" height="184" rx="10" fill="#027A48" fill-opacity=".07" stroke="#027A48" stroke-opacity=".6"/><text x="772" y="120" font-size="12" font-weight="700" fill="#027A48">M10–M11 Ca làm, chấm công</text>
+<rect x="1130" y="100" width="184" height="220" rx="10" fill="#7A5AF8" fill-opacity=".07" stroke="#7A5AF8" stroke-opacity=".6"/><text x="1142" y="120" font-size="12" font-weight="700" fill="#7A5AF8">M12 Công việc</text>
+<rect x="20" y="360" width="356" height="148" rx="10" fill="#C11574" fill-opacity=".07" stroke="#C11574" stroke-opacity=".6"/><text x="32" y="380" font-size="12" font-weight="700" fill="#C11574">M04 Mua hàng</text>
+<rect x="380" y="360" width="356" height="148" rx="10" fill="#DC6803" fill-opacity=".07" stroke="#DC6803" stroke-opacity=".6"/><text x="392" y="380" font-size="12" font-weight="700" fill="#DC6803">M03 Hàng hóa</text>
+<rect x="740" y="360" width="184" height="148" rx="10" fill="#6172F3" fill-opacity=".07" stroke="#6172F3" stroke-opacity=".6"/><text x="752" y="380" font-size="12" font-weight="700" fill="#6172F3">M05 Kho</text>
+<rect x="920" y="360" width="184" height="76" rx="10" fill="#475467" fill-opacity=".07" stroke="#475467" stroke-opacity=".6"/><text x="932" y="380" font-size="12" font-weight="700" fill="#475467">M06 Khách hàng</text>
+<rect x="1100" y="360" width="184" height="256" rx="10" fill="#B54708" fill-opacity=".07" stroke="#B54708" stroke-opacity=".6"/><text x="1112" y="380" font-size="12" font-weight="700" fill="#B54708">M13 Lương</text>
+<rect x="380" y="560" width="528" height="148" rx="10" fill="#B42318" fill-opacity=".07" stroke="#B42318" stroke-opacity=".6"/><text x="392" y="580" font-size="12" font-weight="700" fill="#B42318">M07–M09 Bán hàng, đơn online, ca thu ngân</text>
+<path d="M376 179 L364 179" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="364" cy="179" r="2.6" fill="#475467"/>
+<path d="M112 202 L112 192" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="112" cy="192" r="2.6" fill="#475467"/>
+<path d="M112 202 L284 192" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="284" cy="192" r="2.6" fill="#475467"/>
+<path d="M376 215 L192 179" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="192" cy="179" r="2.6" fill="#475467"/>
+<path d="M112 238 L112 192" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="112" cy="192" r="2.6" fill="#475467"/>
+<path d="M572 143 L192 179" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="192" cy="179" r="2.6" fill="#475467"/>
+<path d="M564 403 L552 403" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="552" cy="403" r="2.6" fill="#475467"/>
+<path d="M644 426 L472 416" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="472" cy="416" r="2.6" fill="#475467"/>
+<path d="M564 439 L552 439" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="552" cy="439" r="2.6" fill="#475467"/>
+<path d="M472 462 L644 452" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="644" cy="452" r="2.6" fill="#475467"/>
+<path d="M832 416 L472 462" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="472" cy="462" r="2.6" fill="#475467"/>
+<path d="M752 439 L552 475" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="552" cy="475" r="2.6" fill="#475467"/>
+<path d="M832 426 L832 416" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="832" cy="416" r="2.6" fill="#475467"/>
+<path d="M832 462 L832 452" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="832" cy="452" r="2.6" fill="#475467"/>
+<path d="M204 403 L192 403" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="192" cy="403" r="2.6" fill="#475467"/>
+<path d="M112 426 L284 416" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="284" cy="416" r="2.6" fill="#475467"/>
+<path d="M192 439 L392 475" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="392" cy="475" r="2.6" fill="#475467"/>
+<path d="M284 426 L284 416" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="284" cy="416" r="2.6" fill="#475467"/>
+<path d="M284 426 L112 416" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="112" cy="416" r="2.6" fill="#475467"/>
+<path d="M112 462 L284 452" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="284" cy="452" r="2.6" fill="#475467"/>
+<path d="M112 462 L112 452" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="112" cy="452" r="2.6" fill="#475467"/>
+<path d="M192 475 L392 475" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="392" cy="475" r="2.6" fill="#475467"/>
+<path d="M472 590 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M472 590 L852 228" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="852" cy="228" r="2.6" fill="#475467"/>
+<path d="M564 603 L552 603" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="552" cy="603" r="2.6" fill="#475467"/>
+<path d="M816 590 L1012 416" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="1012" cy="416" r="2.6" fill="#475467"/>
+<path d="M736 603 L552 603" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="552" cy="603" r="2.6" fill="#475467"/>
+<path d="M816 590 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M552 639 L736 603" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="736" cy="603" r="2.6" fill="#475467"/>
+<path d="M472 626 L472 488" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="472" cy="488" r="2.6" fill="#475467"/>
+<path d="M472 626 L832 416" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="832" cy="416" r="2.6" fill="#475467"/>
+<path d="M644 626 L816 616" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="816" cy="616" r="2.6" fill="#475467"/>
+<path d="M644 626 L472 616" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="472" cy="616" r="2.6" fill="#475467"/>
+<path d="M816 626 L816 616" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="816" cy="616" r="2.6" fill="#475467"/>
+<path d="M552 675 L736 639" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="736" cy="639" r="2.6" fill="#475467"/>
+<path d="M472 662 L472 652" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="472" cy="652" r="2.6" fill="#475467"/>
+<path d="M852 166 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M852 166 L852 156" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="852" cy="156" r="2.6" fill="#475467"/>
+<path d="M1024 166 L1024 156" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1024" cy="156" r="2.6" fill="#475467"/>
+<path d="M944 179 L732 143" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="732" cy="143" r="2.6" fill="#475467"/>
+<path d="M1024 166 L852 156" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="852" cy="156" r="2.6" fill="#475467"/>
+<path d="M852 202 L1024 192" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1024" cy="192" r="2.6" fill="#475467"/>
+<path d="M852 202 L456 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="456" cy="156" r="2.6" fill="#475467"/>
+<path d="M944 215 L932 215" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="932" cy="215" r="2.6" fill="#475467"/>
+<path d="M1142 143 L932 143" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="932" cy="143" r="2.6" fill="#475467"/>
+<path d="M1222 166 L1222 156" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1222" cy="156" r="2.6" fill="#475467"/>
+<path d="M1222 202 L852 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="852" cy="156" r="2.6" fill="#475467"/>
+<path d="M1222 238 L1222 228" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1222" cy="228" r="2.6" fill="#475467"/>
+<path d="M1222 238 L1222 192" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1222" cy="192" r="2.6" fill="#475467"/>
+<path d="M1222 274 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M1192 390 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M1192 426 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M1192 462 L852 264" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="852" cy="264" r="2.6" fill="#475467"/>
+<path d="M1192 498 L1192 488" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1192" cy="488" r="2.6" fill="#475467"/>
+<path d="M1192 498 L652 156" stroke="#98A2B3" stroke-opacity="0.45" stroke-width="1" fill="none"/><circle cx="652" cy="156" r="2.6" fill="#475467"/>
+<path d="M1192 534 L1192 524" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1192" cy="524" r="2.6" fill="#475467"/>
+<path d="M1192 570 L1192 524" stroke="#475467" stroke-opacity="0.8" stroke-width="1" fill="none"/><circle cx="1192" cy="524" r="2.6" fill="#475467"/>
+<rect x="32" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="40" y="147" font-size="11"  fill="#101828">store</text><text x="186" y="147" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="204" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="212" y="147" font-size="11"  fill="#101828">branch</text><text x="358" y="147" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="376" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="2.2"/><text x="384" y="147" font-size="11" font-weight="700" fill="#101828">store_terminal</text><text x="530" y="147" font-size="9" text-anchor="end" fill="#98A2B3">8</text>
+<rect x="32" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="2.2"/><text x="40" y="183" font-size="11" font-weight="700" fill="#101828">app_user</text><text x="186" y="183" font-size="9" text-anchor="end" fill="#98A2B3">8</text>
+<rect x="204" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="212" y="183" font-size="11"  fill="#101828">role</text><text x="358" y="183" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="376" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="384" y="183" font-size="11"  fill="#101828">role_permission</text><text x="530" y="183" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="32" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="40" y="219" font-size="11"  fill="#101828">user_role</text><text x="186" y="219" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="204" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="212" y="219" font-size="11"  fill="#101828">setting</text><text x="358" y="219" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="376" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="384" y="219" font-size="11"  fill="#101828">audit_log</text><text x="530" y="219" font-size="9" text-anchor="end" fill="#98A2B3">10</text>
+<rect x="32" y="238" width="160" height="26" rx="5" fill="#fff" stroke="#1E3A5F" stroke-width="1"/><text x="40" y="255" font-size="11"  fill="#101828">notification</text><text x="186" y="255" font-size="9" text-anchor="end" fill="#98A2B3">7</text>
+<rect x="572" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#0E7C6B" stroke-width="2.2"/><text x="580" y="147" font-size="11" font-weight="700" fill="#101828">employee</text><text x="726" y="147" font-size="9" text-anchor="end" fill="#98A2B3">10</text>
+<rect x="772" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="780" y="147" font-size="11"  fill="#101828">shift_template</text><text x="926" y="147" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="944" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="952" y="147" font-size="11"  fill="#101828">weekly_schedule</text><text x="1098" y="147" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="772" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="780" y="183" font-size="11"  fill="#101828">shift_availability</text><text x="926" y="183" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="944" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="952" y="183" font-size="11"  fill="#101828">shift_assignment</text><text x="1098" y="183" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="772" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="780" y="219" font-size="11"  fill="#101828">attendance_record</text><text x="926" y="219" font-size="9" text-anchor="end" fill="#98A2B3">13</text>
+<rect x="944" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="952" y="219" font-size="11"  fill="#101828">attendance_adjustment</text><text x="1098" y="219" font-size="9" text-anchor="end" fill="#98A2B3">11</text>
+<rect x="772" y="238" width="160" height="26" rx="5" fill="#fff" stroke="#027A48" stroke-width="1"/><text x="780" y="255" font-size="11"  fill="#101828">timesheet_period</text><text x="926" y="255" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="1142" y="130" width="160" height="26" rx="5" fill="#fff" stroke="#7A5AF8" stroke-width="1"/><text x="1150" y="147" font-size="11"  fill="#101828">checklist_template</text><text x="1296" y="147" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="1142" y="166" width="160" height="26" rx="5" fill="#fff" stroke="#7A5AF8" stroke-width="1"/><text x="1150" y="183" font-size="11"  fill="#101828">checklist_template_item</text><text x="1296" y="183" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="1142" y="202" width="160" height="26" rx="5" fill="#fff" stroke="#7A5AF8" stroke-width="1"/><text x="1150" y="219" font-size="11"  fill="#101828">shift_checklist</text><text x="1296" y="219" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="1142" y="238" width="160" height="26" rx="5" fill="#fff" stroke="#7A5AF8" stroke-width="1"/><text x="1150" y="255" font-size="11"  fill="#101828">shift_checklist_item</text><text x="1296" y="255" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="1142" y="274" width="160" height="26" rx="5" fill="#fff" stroke="#7A5AF8" stroke-width="1"/><text x="1150" y="291" font-size="11"  fill="#101828">task</text><text x="1296" y="291" font-size="9" text-anchor="end" fill="#98A2B3">9</text>
+<rect x="32" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#C11574" stroke-width="1"/><text x="40" y="407" font-size="11"  fill="#101828">supplier</text><text x="186" y="407" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="204" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#C11574" stroke-width="1"/><text x="212" y="407" font-size="11"  fill="#101828">purchase_order</text><text x="358" y="407" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="32" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#C11574" stroke-width="1"/><text x="40" y="443" font-size="11"  fill="#101828">purchase_order_line</text><text x="186" y="443" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="204" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#C11574" stroke-width="1"/><text x="212" y="443" font-size="11"  fill="#101828">goods_receipt</text><text x="358" y="443" font-size="9" text-anchor="end" fill="#98A2B3">9</text>
+<rect x="32" y="462" width="160" height="26" rx="5" fill="#fff" stroke="#C11574" stroke-width="1"/><text x="40" y="479" font-size="11"  fill="#101828">goods_receipt_line</text><text x="186" y="479" font-size="9" text-anchor="end" fill="#98A2B3">12</text>
+<rect x="392" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#DC6803" stroke-width="1"/><text x="400" y="407" font-size="11"  fill="#101828">category</text><text x="546" y="407" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="564" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#DC6803" stroke-width="1"/><text x="572" y="407" font-size="11"  fill="#101828">category_commission</text><text x="718" y="407" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="392" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#DC6803" stroke-width="1"/><text x="400" y="443" font-size="11"  fill="#101828">brand</text><text x="546" y="443" font-size="9" text-anchor="end" fill="#98A2B3">3</text>
+<rect x="564" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#DC6803" stroke-width="1"/><text x="572" y="443" font-size="11"  fill="#101828">product</text><text x="718" y="443" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="392" y="462" width="160" height="26" rx="5" fill="#fff" stroke="#DC6803" stroke-width="2.2"/><text x="400" y="479" font-size="11" font-weight="700" fill="#101828">product_variant</text><text x="546" y="479" font-size="9" text-anchor="end" fill="#98A2B3">10</text>
+<rect x="752" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#6172F3" stroke-width="1"/><text x="760" y="407" font-size="11"  fill="#101828">stock_lot</text><text x="906" y="407" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="752" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#6172F3" stroke-width="1"/><text x="760" y="443" font-size="11"  fill="#101828">stock_balance</text><text x="906" y="443" font-size="9" text-anchor="end" fill="#98A2B3">8</text>
+<rect x="752" y="462" width="160" height="26" rx="5" fill="#fff" stroke="#6172F3" stroke-width="1"/><text x="760" y="479" font-size="11"  fill="#101828">stock_movement</text><text x="906" y="479" font-size="9" text-anchor="end" fill="#98A2B3">7</text>
+<rect x="932" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#475467" stroke-width="1"/><text x="940" y="407" font-size="11"  fill="#101828">customer</text><text x="1086" y="407" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="1112" y="390" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="407" font-size="11"  fill="#101828">salary_policy</text><text x="1266" y="407" font-size="9" text-anchor="end" fill="#98A2B3">10</text>
+<rect x="1112" y="426" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="443" font-size="11"  fill="#101828">advance_request</text><text x="1266" y="443" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="1112" y="462" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="479" font-size="11"  fill="#101828">payroll_run</text><text x="1266" y="479" font-size="9" text-anchor="end" fill="#98A2B3">7</text>
+<rect x="1112" y="498" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="515" font-size="11"  fill="#101828">payslip</text><text x="1266" y="515" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="1112" y="534" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="551" font-size="11"  fill="#101828">payslip_item</text><text x="1266" y="551" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="1112" y="570" width="160" height="26" rx="5" fill="#fff" stroke="#B54708" stroke-width="1"/><text x="1120" y="587" font-size="11"  fill="#101828">payslip_feedback</text><text x="1266" y="587" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="392" y="590" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="400" y="607" font-size="11"  fill="#101828">cash_shift</text><text x="546" y="607" font-size="9" text-anchor="end" fill="#98A2B3">14</text>
+<rect x="564" y="590" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="572" y="607" font-size="11"  fill="#101828">cash_shortage_case</text><text x="718" y="607" font-size="9" text-anchor="end" fill="#98A2B3">5</text>
+<rect x="736" y="590" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="2.2"/><text x="744" y="607" font-size="11" font-weight="700" fill="#101828">sales_order</text><text x="890" y="607" font-size="9" text-anchor="end" fill="#98A2B3">16</text>
+<rect x="392" y="626" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="400" y="643" font-size="11"  fill="#101828">sales_order_line</text><text x="546" y="643" font-size="9" text-anchor="end" fill="#98A2B3">8</text>
+<rect x="564" y="626" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="572" y="643" font-size="11"  fill="#101828">payment</text><text x="718" y="643" font-size="9" text-anchor="end" fill="#98A2B3">6</text>
+<rect x="736" y="626" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="744" y="643" font-size="11"  fill="#101828">sales_return</text><text x="890" y="643" font-size="9" text-anchor="end" fill="#98A2B3">4</text>
+<rect x="392" y="662" width="160" height="26" rx="5" fill="#fff" stroke="#B42318" stroke-width="1"/><text x="400" y="679" font-size="11"  fill="#101828">sales_return_line</text><text x="546" y="679" font-size="9" text-anchor="end" fill="#98A2B3">5</text></svg>

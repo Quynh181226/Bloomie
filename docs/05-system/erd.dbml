@@ -1,0 +1,601 @@
+// DOC-25 ERD Bloomie v1.0 (16/12/2026, T018) — PostgreSQL
+// Mở bằng dbdiagram.io (dán toàn bộ file). Giải thích: data-dictionary.md
+// Quy ước: khóa chính uuid; tiền là bigint (đồng, không số lẻ); thời điểm timestamptz;
+// mọi bảng nghiệp vụ có branch_id (sẵn đa chi nhánh, NFR-B6), created_at, created_by.
+// Đây là mô hình logic để duyệt; kiểu chi tiết, index, partition chốt ở DOC-28 / ADR.
+
+Project bloomie {
+  database_type: 'PostgreSQL'
+  Note: 'Bloomie retail — mô hình dữ liệu logic v1.0. Bám DOC-12 v1.4 (BR-01 → BR-33).'
+}
+
+// ───────── M01 Nền tảng ─────────
+TableGroup platform [color: #1E3A5F] {
+  store
+  branch
+  store_terminal
+  app_user
+  role
+  role_permission
+  user_role
+  setting
+  audit_log
+  notification
+}
+
+Table store {
+  id uuid [pk]
+  name varchar(120) [not null]
+  created_at timestamptz [not null]
+}
+
+Table branch {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  name varchar(120) [not null]
+  address text
+  is_active boolean [not null, default: true]
+}
+
+Table store_terminal {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  name varchar(60) [not null, note: 'Vd: Máy quầy 1']
+  device_token_hash text [not null, unique, note: 'Mã thiết bị cấp khi Chủ / Quản lý đăng ký máy']
+  can_clock_in boolean [not null, default: true, note: 'Máy chấm công (BR-09, D-044)']
+  registered_by uuid [not null, ref: > app_user.id]
+  registered_at timestamptz [not null]
+  revoked_at timestamptz [note: 'Thu hồi khi máy hỏng / mất']
+  Note: 'Máy tính cảm ứng ở quầy chạy bản web toàn màn hình (D-044). Chỉ máy đã đăng ký mới chấm công được'
+}
+
+Table app_user {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  phone varchar(15) [not null, unique]
+  email varchar(120) [unique]
+  password_hash text [not null, note: 'Băm, không lưu bản rõ (US-SYS-01)']
+  failed_login_count smallint [not null, default: 0]
+  locked_until timestamptz [note: 'Khóa tạm 15 phút sau 5 lần sai']
+  status varchar(20) [not null, note: 'active | locked | disabled']
+}
+
+Table role {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  code varchar(30) [not null, note: 'OWNER | MANAGER | CASHIER | WAREHOUSE | custom']
+  name varchar(60) [not null]
+  is_system boolean [not null, default: false]
+  indexes { (store_id, code) [unique] }
+}
+
+Table role_permission {
+  role_id uuid [ref: > role.id]
+  permission_code varchar(60) [note: 'Mã dòng DOC-16, vd POS.SELL, PAY.APPROVE']
+  scope varchar(10) [not null, note: 'ALL | OWN (Q2)']
+  indexes { (role_id, permission_code) [pk] }
+}
+
+Table user_role {
+  user_id uuid [ref: > app_user.id]
+  role_id uuid [ref: > role.id]
+  branch_id uuid [ref: > branch.id]
+  indexes { (user_id, role_id, branch_id) [pk] }
+  Note: 'Một người nhiều vai trò: quyền là hợp (Q3)'
+}
+
+Table setting {
+  branch_id uuid [ref: > branch.id]
+  key varchar(60) [note: 'discount_threshold_pct, near_expiry_days, receiving_min_days, cash_diff_threshold, late_grace_min, late_alert_count, early_checkin_min, advance_cap_pct, ot_weekday_pct …']
+  value jsonb [not null]
+  updated_by uuid [ref: > app_user.id]
+  updated_at timestamptz [not null]
+  indexes { (branch_id, key) [pk] }
+}
+
+Table audit_log {
+  id bigserial [pk]
+  branch_id uuid [ref: > branch.id]
+  actor_id uuid [ref: > app_user.id]
+  entity varchar(40) [not null]
+  entity_id uuid [not null]
+  action varchar(30) [not null]
+  old_value jsonb
+  new_value jsonb
+  reason text
+  at timestamptz [not null]
+  Note: 'Chỉ thêm, không sửa / xóa (NFR-B4)'
+}
+
+Table notification {
+  id uuid [pk]
+  user_id uuid [not null, ref: > app_user.id]
+  type varchar(40) [not null]
+  title varchar(160) [not null]
+  deep_link varchar(200) [note: 'Màn mở khi bấm (sitemap N3)']
+  read_at timestamptz
+  created_at timestamptz [not null]
+}
+
+// ───────── M02 Nhân sự ─────────
+TableGroup hr [color: #0E7C6B] {
+  employee
+}
+
+Table employee {
+  id uuid [pk]
+  user_id uuid [unique, ref: - app_user.id]
+  branch_id uuid [not null, ref: > branch.id]
+  full_name varchar(120) [not null]
+  employment_type varchar(10) [not null, note: 'FULL_TIME | PART_TIME (A-02)']
+  start_date date [not null]
+  status varchar(15) [not null, note: 'working | left']
+  pin_hash text [note: 'Mã PIN chấm công / vào nhanh máy quầy, lưu băm (D-044)']
+  pin_failed_count smallint [not null, default: 0]
+  pin_locked_until timestamptz [note: 'Sai 5 lần liên tiếp khóa 15 phút']
+}
+
+// ───────── M03 Hàng hóa ─────────
+TableGroup product [color: #DC6803] {
+  category
+  category_commission
+  brand
+  product
+  product_variant
+}
+
+Table category {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  industry varchar(10) [not null, note: 'FASHION | COSMETIC — COSMETIC bắt buộc lô / HSD (BR-02)']
+  name varchar(80) [not null]
+  is_hidden boolean [not null, default: false, note: 'Không xóa cứng khi đã có sản phẩm']
+}
+
+Table category_commission {
+  category_id uuid [ref: > category.id]
+  effective_from date
+  rate_pct numeric(5,2) [not null, note: 'BR-11']
+  indexes { (category_id, effective_from) [pk] }
+}
+
+Table brand {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  name varchar(80) [not null]
+}
+
+Table product {
+  id uuid [pk]
+  category_id uuid [not null, ref: > category.id]
+  brand_id uuid [ref: > brand.id]
+  name varchar(160) [not null]
+  status varchar(15) [not null, note: 'active | hidden']
+}
+
+Table product_variant {
+  id uuid [pk]
+  product_id uuid [not null, ref: > product.id]
+  sku varchar(40) [not null, unique, note: 'BR-01']
+  barcode varchar(40) [unique]
+  size varchar(10)
+  color varchar(30)
+  volume varchar(20) [note: 'Mỹ phẩm: 30 ml, 50 ml']
+  sale_price bigint [not null, note: '> 0']
+  avg_cost bigint [not null, default: 0, note: 'Giá vốn bình quân gia quyền (T03-5)']
+  min_stock int [default: 0, note: 'Ngưỡng sắp hết (INV-03)']
+}
+
+// ───────── M05 Kho ─────────
+TableGroup inventory [color: #6172F3] {
+  stock_lot
+  stock_balance
+  stock_movement
+}
+
+Table stock_lot {
+  id uuid [pk]
+  variant_id uuid [not null, ref: > product_variant.id]
+  lot_no varchar(40) [not null]
+  expiry_date date [not null]
+  indexes { (variant_id, lot_no) [unique] }
+  Note: 'Chỉ cho hàng COSMETIC (BR-02). FEFO chọn lô expiry_date nhỏ nhất còn hạn (BR-03)'
+}
+
+Table stock_balance {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  variant_id uuid [not null, ref: > product_variant.id]
+  lot_id uuid [ref: > stock_lot.id]
+  location varchar(10) [not null, note: 'SALE | TESTER (BR-21: tester không cộng vào khả dụng)']
+  on_hand int [not null, default: 0, note: 'Tồn thực, ≥ 0']
+  reserved int [not null, default: 0, note: 'Giữ cho đơn online (BR-06)']
+  version int [not null, default: 0, note: 'Khóa lạc quan chống bán trùng (NFR-B3)']
+  indexes { (branch_id, variant_id, lot_id, location) [unique] }
+  Note: 'Khả dụng = on_hand − reserved (chỉ location SALE, lô còn hạn)'
+}
+
+Table stock_movement {
+  id bigserial [pk]
+  balance_id uuid [not null, ref: > stock_balance.id]
+  type varchar(20) [not null, note: 'RECEIVE | SALE | ONLINE_SHIP | RETURN | ADJUST | TO_TESTER']
+  qty int [not null, note: '+ nhập, − xuất']
+  ref_type varchar(30)
+  ref_id uuid
+  at timestamptz [not null]
+  Note: 'Sổ cái tồn: chỉ thêm; on_hand luôn bằng tổng qty'
+}
+
+// ───────── M04 Mua hàng ─────────
+TableGroup purchasing [color: #C11574] {
+  supplier
+  purchase_order
+  purchase_order_line
+  goods_receipt
+  goods_receipt_line
+}
+
+Table supplier {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  name varchar(160) [not null]
+  phone varchar(15)
+}
+
+Table purchase_order {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  supplier_id uuid [not null, ref: > supplier.id]
+  code varchar(20) [not null, unique]
+  status varchar(20) [not null, note: 'DRAFT | SENT | PARTIAL | RECEIVED | CLOSED (BR-23)']
+  close_reason text
+}
+
+Table purchase_order_line {
+  id uuid [pk]
+  po_id uuid [not null, ref: > purchase_order.id]
+  variant_id uuid [not null, ref: > product_variant.id]
+  ordered_qty int [not null, note: 'Không sửa khi nhận (BR-23)']
+  received_qty int [not null, default: 0]
+  unit_price bigint [not null]
+}
+
+Table goods_receipt {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  po_id uuid [ref: > purchase_order.id, note: 'NULL = nhận không có đơn, cần duyệt (BR-28)']
+  supplier_id uuid [not null, ref: > supplier.id]
+  status varchar(15) [not null, note: 'DRAFT | CONFIRMED (khóa, BR-27)']
+  no_po_reason text
+  counted_by uuid [ref: > employee.id]
+  confirmed_by uuid [ref: > employee.id]
+  confirmed_at timestamptz
+}
+
+Table goods_receipt_line {
+  id uuid [pk]
+  receipt_id uuid [not null, ref: > goods_receipt.id]
+  po_line_id uuid [ref: > purchase_order_line.id]
+  variant_id uuid [not null, ref: > product_variant.id]
+  lot_no varchar(40)
+  expiry_date date
+  received_qty int [not null]
+  rejected_qty int [not null, default: 0, note: '≤ received_qty']
+  reject_reason varchar(20) [note: 'DAMAGED | WRONG_ITEM | EXPIRED | NEAR_EXPIRY | OVER_ORDER']
+  unit_cost bigint [not null]
+  price_diff boolean [not null, default: false, note: 'BR-27: đánh dấu, không chặn']
+  decision varchar(10) [note: 'ACCEPT | REJECT cho điểm cần Quản lý quyết (BR-24, BR-26)']
+  Note: 'SL nhập kho = received_qty − rejected_qty (BR-25). Lô hết hạn: rejected tự động (BR-29)'
+}
+
+// ───────── M06 Khách hàng ─────────
+TableGroup customer_g [color: #475467] {
+  customer
+}
+
+Table customer {
+  id uuid [pk]
+  store_id uuid [not null, ref: > store.id]
+  phone varchar(15) [unique]
+  name varchar(120)
+}
+
+// ───────── M07 · M08 · M09 Bán hàng, đơn online, ca thu ngân ─────────
+TableGroup sales [color: #B42318] {
+  cash_shift
+  cash_shortage_case
+  sales_order
+  sales_order_line
+  payment
+  sales_return
+  sales_return_line
+}
+
+Table cash_shift {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  register_code varchar(20) [not null, note: '1 máy / 1 ca mở (A-04)']
+  cashier_id uuid [not null, ref: > employee.id]
+  attendance_id uuid [not null, ref: > attendance_record.id, note: 'Phải đã vào ca làm (BR-07, D-040)']
+  opened_at timestamptz [not null]
+  opening_cash bigint [not null]
+  closed_at timestamptz
+  expected_cash bigint
+  counted_cash bigint
+  difference bigint [note: 'counted − expected']
+  diff_reason text [note: 'Bắt buộc khi ≠ 0 (BR-15)']
+  confirmed_by uuid [ref: > employee.id, note: 'Thiếu > ngưỡng hoặc thừa']
+  status varchar(10) [not null, note: 'OPEN | CLOSED']
+}
+
+Table cash_shortage_case {
+  id uuid [pk]
+  cash_shift_id uuid [not null, unique, ref: - cash_shift.id]
+  amount bigint [not null]
+  status varchar(15) [not null, note: 'PENDING | RESOLVED — không tự trừ lương (BR-20)']
+  resolution_note text
+}
+
+Table sales_order {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  code varchar(20) [not null, unique]
+  channel varchar(10) [not null, note: 'POS | FACEBOOK | ZALO | OTHER']
+  status varchar(15) [not null, note: 'POS: HELD | PAID · Online: NEW | PACKING | SHIPPING | COMPLETED | CANCELLED | RETURNED']
+  customer_id uuid [ref: > customer.id]
+  cash_shift_id uuid [ref: > cash_shift.id, note: 'Bắt buộc với POS']
+  sales_employee_id uuid [not null, ref: > employee.id, note: 'Người tư vấn (POS) / chốt đơn (online) — BR-11, BR-16']
+  subtotal bigint [not null]
+  discount bigint [not null, default: 0]
+  discount_approved_by uuid [ref: > employee.id, note: 'Khi > ngưỡng (BR-08); mất hiệu lực khi giỏ đổi (D-034)']
+  shipping_fee bigint [default: 0, note: 'Không tính doanh thu (A-01)']
+  total bigint [not null]
+  ship_address text
+  tracking_no varchar(40)
+  completed_at timestamptz [note: 'Mốc ghi doanh thu / hoa hồng']
+}
+
+Table sales_order_line {
+  id uuid [pk]
+  order_id uuid [not null, ref: > sales_order.id]
+  variant_id uuid [not null, ref: > product_variant.id]
+  lot_id uuid [ref: > stock_lot.id, note: 'Lô FEFO đã xuất']
+  qty int [not null]
+  unit_price bigint [not null]
+  line_discount bigint [not null, default: 0]
+  unit_cost bigint [not null, note: 'Giá vốn tại thời điểm bán']
+}
+
+Table payment {
+  id uuid [pk]
+  order_id uuid [not null, ref: > sales_order.id]
+  cash_shift_id uuid [ref: > cash_shift.id]
+  method varchar(10) [not null, note: 'CASH | QR | COD']
+  amount bigint [not null]
+  status varchar(10) [not null, note: 'PENDING | CONFIRMED — QR chưa báo có không hoàn tất đơn']
+}
+
+Table sales_return {
+  id uuid [pk]
+  order_id uuid [not null, ref: > sales_order.id]
+  returned_at timestamptz [not null, note: 'Kỳ trả quyết kỳ giảm hoa hồng (BR-11)']
+  amount bigint [not null]
+}
+
+Table sales_return_line {
+  id uuid [pk]
+  return_id uuid [not null, ref: > sales_return.id]
+  order_line_id uuid [not null, ref: > sales_order_line.id]
+  qty int [not null]
+  restock boolean [not null]
+}
+
+// ───────── M10 · M11 Ca làm, chấm công ─────────
+TableGroup workforce [color: #027A48] {
+  shift_template
+  weekly_schedule
+  shift_availability
+  shift_assignment
+  attendance_record
+  attendance_adjustment
+  timesheet_period
+}
+
+Table shift_template {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  name varchar(30) [not null, note: 'Sáng | Chiều | Full']
+  start_time time [not null]
+  end_time time [not null, note: '> start_time, ≤ 22:00 (A-06)']
+  headcount smallint [not null, note: '≥ 1']
+}
+
+Table weekly_schedule {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  week_start date [not null]
+  status varchar(12) [not null, note: 'DRAFT | PUBLISHED']
+  understaff_reason text [note: 'Bắt buộc khi công bố còn ca thiếu (BR-30)']
+  published_at timestamptz
+  indexes { (branch_id, week_start) [unique] }
+}
+
+Table shift_availability {
+  id uuid [pk]
+  employee_id uuid [not null, ref: > employee.id]
+  work_date date [not null]
+  template_id uuid [not null, ref: > shift_template.id]
+}
+
+Table shift_assignment {
+  id uuid [pk]
+  schedule_id uuid [not null, ref: > weekly_schedule.id]
+  employee_id uuid [not null, ref: > employee.id]
+  work_date date [not null]
+  template_id uuid [not null, ref: > shift_template.id]
+  Note: 'Không chồng giờ cho cùng nhân viên (US-SHF-02 AC3)'
+}
+
+Table attendance_record {
+  id uuid [pk]
+  assignment_id uuid [not null, unique, ref: - shift_assignment.id, note: 'Phải có ca đã công bố (BR-31)']
+  check_in_at timestamptz
+  check_in_terminal_id uuid [ref: > store_terminal.id, note: 'Máy chấm công đã đăng ký (BR-09)']
+  check_in_photo_url text [note: 'Ảnh webcam; NULL = thiếu ảnh']
+  check_out_at timestamptz
+  check_out_terminal_id uuid [ref: > store_terminal.id]
+  check_out_photo_url text
+  photo_missing boolean [not null, default: false, note: 'Webcam lỗi → gắn cờ, báo Quản lý (D-044)']
+  late_min int [default: 0]
+  early_leave_min int [default: 0]
+  worked_min int [note: 'BR-10, theo phút']
+  approved_ot_min int [default: 0, note: 'Làm thêm đã duyệt (BR-17)']
+}
+
+Table attendance_adjustment {
+  id uuid [pk]
+  attendance_id uuid [not null, ref: > attendance_record.id]
+  requested_by uuid [not null, ref: > employee.id]
+  field varchar(10) [not null, note: 'CHECK_IN | CHECK_OUT']
+  old_value timestamptz
+  new_value timestamptz [not null]
+  reason text [not null]
+  status varchar(12) [not null, note: 'PENDING | APPROVED | REJECTED']
+  reviewed_by uuid [ref: > employee.id, note: '≠ requested_by (Q4)']
+  review_note text
+  reviewed_at timestamptz
+}
+
+Table timesheet_period {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  month date [not null, note: 'Ngày 1 của tháng']
+  status varchar(10) [not null, note: 'OPEN | CLOSED (BR-32)']
+  closed_by uuid [ref: > employee.id]
+  closed_at timestamptz
+  indexes { (branch_id, month) [unique] }
+}
+
+// ───────── M12 Công việc ─────────
+TableGroup tasks [color: #7A5AF8] {
+  checklist_template
+  checklist_template_item
+  shift_checklist
+  shift_checklist_item
+  task
+}
+
+Table checklist_template {
+  id uuid [pk]
+  shift_template_id uuid [not null, ref: > shift_template.id]
+  name varchar(80) [not null]
+}
+
+Table checklist_template_item {
+  id uuid [pk]
+  template_id uuid [not null, ref: > checklist_template.id]
+  content varchar(200) [not null]
+  photo_required boolean [not null, default: false]
+  sort smallint
+}
+
+Table shift_checklist {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  work_date date [not null]
+  shift_template_id uuid [not null, ref: > shift_template.id]
+  Note: 'Một checklist / ca / ngày, tạo khi người đầu tiên vào ca (BR-33)'
+  indexes { (branch_id, work_date, shift_template_id) [unique] }
+}
+
+Table shift_checklist_item {
+  id uuid [pk]
+  checklist_id uuid [not null, ref: > shift_checklist.id]
+  template_item_id uuid [not null, ref: > checklist_template_item.id]
+  done_by uuid [ref: > employee.id]
+  done_at timestamptz
+  photo_url text
+}
+
+Table task {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  assignee_id uuid [not null, ref: > employee.id]
+  title varchar(160) [not null]
+  due_at timestamptz [not null]
+  photo_required boolean [not null, default: false]
+  status varchar(10) [not null, note: 'OPEN | DONE']
+  done_at timestamptz
+  photo_url text
+}
+
+// ───────── M13 Lương ─────────
+TableGroup payroll [color: #B54708] {
+  salary_policy
+  advance_request
+  payroll_run
+  payslip
+  payslip_item
+  payslip_feedback
+}
+
+Table salary_policy {
+  id uuid [pk]
+  employee_id uuid [not null, ref: > employee.id]
+  effective_from date [not null]
+  pay_type varchar(10) [not null, note: 'HOURLY | DAILY | MONTHLY (A-02)']
+  rate bigint [not null]
+  allowance bigint [not null, default: 0]
+  ot_weekday_pct smallint [not null, default: 150, note: '≥ 150 (BR-17)']
+  ot_weekend_pct smallint [not null, default: 200]
+  ot_holiday_pct smallint [not null, default: 300]
+  attendance_bonus bigint [not null, default: 0, note: 'Mặc định tắt (BR-19)']
+  Note: 'Không có cột phạt (C-01)'
+}
+
+Table advance_request {
+  id uuid [pk]
+  employee_id uuid [not null, ref: > employee.id]
+  month date [not null]
+  amount bigint [not null, note: 'Cộng dồn ≤ trần % công đã làm (BR-13, D-042)']
+  status varchar(10) [not null, note: 'PENDING | APPROVED | REJECTED | PAID']
+  approved_by uuid [ref: > employee.id]
+}
+
+Table payroll_run {
+  id uuid [pk]
+  branch_id uuid [not null, ref: > branch.id]
+  timesheet_period_id uuid [not null, unique, ref: - timesheet_period.id, note: 'Chỉ tạo khi kỳ công CLOSED']
+  status varchar(10) [not null, note: 'DRAFT | LOCKED | PAID (BR-14)']
+  locked_by uuid [ref: > employee.id]
+  locked_at timestamptz
+  paid_at timestamptz
+}
+
+Table payslip {
+  id uuid [pk]
+  payroll_run_id uuid [not null, ref: > payroll_run.id]
+  employee_id uuid [not null, ref: > employee.id]
+  worked_min int [not null]
+  net_pay bigint [not null, note: 'BR-12']
+  status varchar(12) [not null, note: 'ISSUED | CONFIRMED | DISPUTED']
+  indexes { (payroll_run_id, employee_id) [unique] }
+}
+
+Table payslip_item {
+  id uuid [pk]
+  payslip_id uuid [not null, ref: > payslip.id]
+  kind varchar(15) [not null, note: 'BASE | OVERTIME | ALLOWANCE | COMMISSION | BONUS | ADVANCE | COMPENSATION | ADJUSTMENT — không có PENALTY (C-01)']
+  amount bigint [not null, note: 'Khấu trừ là số âm']
+  doc_no varchar(40) [note: 'Bắt buộc với COMPENSATION (BR-22)']
+  note text
+  Note: 'Tổng COMPENSATION ≤ 30% lương thực trả (C-02)'
+}
+
+Table payslip_feedback {
+  id uuid [pk]
+  payslip_id uuid [not null, ref: > payslip.id]
+  message text [not null]
+  reply text
+  replied_by uuid [ref: > employee.id]
+}

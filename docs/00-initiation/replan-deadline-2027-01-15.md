@@ -35,7 +35,7 @@
 | 25 → 27/12 | Repo, CI, CSDL PostgreSQL, đăng nhập, phân quyền, cài đặt, nhân viên, khung app + spike chấm công (T031 → T039) | |
 | 28 → 30/12 | Sản phẩm biến thể, lô/HSD, đặt hàng NCC, nhận hàng theo đơn, phiếu nhập, tồn, cảnh báo, khách hàng (T041 → T048, T100, T101) | |
 | 31/12 → 03/01 | Bán tại quầy, FEFO, giảm giá + PIN, thanh toán, ca thu ngân, đơn online (T049 → T058) | **CP2 — 31/12** |
-| 04 → 08/01 | Xếp ca, app lịch ca, chấm công wifi/GPS, giờ công, chỉnh công, bảng công, việc theo ca (T060 → T069) | |
+| 04 → 08/01 | Xếp ca, app lịch ca, chấm công máy quầy (PIN + webcam, D-044), giờ công, chỉnh công, bảng công, việc theo ca (T060 → T069) | |
 | 09 → 11/01 | Chính sách lương, tạm ứng, engine lương + unit test, bảng lương, phiếu lương, thông báo, cập nhật RTM (T070 → T076, T040) | |
 | 12/01 | Deploy web, build app, video demo (T092, T094) | **Gate 2 (Mức 1)** |
 | 13 → 15/01 | Hướng dẫn sử dụng, case study, README + CV, slide + tập dượt, retrospective (T093, T095 → T097, T102) | **Nộp 15/01** |

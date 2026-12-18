@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Thuộc | DOC-09 BPMN To-be — xem [README.md](README.md) |
-| Phiên bản | v1.3 (QT-01 → QT-04 Day 04; QT-05 → QT-08 Day 05) |
-| Ngày cập nhật | 18/12/2026 |
-| Trạng thái | **Đủ 8 quy trình, 12 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh (D-036).** Bám DOC-12 v1.4, D-001 → D-042. PO-5 → PO-8 đã quyết (D-032 → D-035); PO-9 → PO-13 đã quyết (D-038 → D-042, mục cuối) |
+| Phiên bản | v1.4 (QT-01 → QT-04 Day 04; QT-05 → QT-08 Day 05; QT-05A sửa theo D-044) |
+| Ngày cập nhật | 16/12/2026 (ngày thật) |
+| Trạng thái | **Đủ 8 quy trình, 12 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh (D-036).** Bám DOC-12 v1.5, D-001 → D-044. PO-5 → PO-8 đã quyết (D-032 → D-035); PO-9 → PO-13 đã quyết (D-038 → D-042, mục cuối) |
 | Dùng để | (1) Nguồn nghiệp vụ duy nhất của 12 sơ đồ — sửa đặc tả trước rồi sinh lại sơ đồ (D-036); (2) Tiêu chí review; (3) Đầu vào use case DOC-13, user story, DOC-24 |
 
 > Mọi số liệu (ngưỡng 10%, 60 ngày, giờ ca, ví dụ tồn) là **giá trị mặc định giả định**, chỉnh trong Cài đặt (DOC-12 mục 1). Chưa phỏng vấn người thật (dời 18–19/12): sau INT-01, các bước có ghi *Giả định* có thể phải sửa.
@@ -380,7 +380,7 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | Thay cho As-is | ASIS-02B (chấm công bằng sổ), phần sửa công của ASIS-02C |
 | Sơ đồ | **QT-05A** chấm công một ca (mỗi ca, mỗi nhân viên một lần chạy) · **QT-05B** yêu cầu chỉnh công (mỗi yêu cầu một lần chạy) — tách theo nguyên tắc D-027 / D-035 |
 | Output | Lượt vào / ra hợp lệ; số phút muộn, về sớm, giờ công của ca; sự kiện "đã vào ca" cho QT-07A; dữ liệu cho bảng công (QT-08A) |
-| Chức năng | ATT-01 (vào/ra bằng app, Wi-Fi hoặc GPS + selfie), ATT-02 (tự tính muộn, về sớm, giờ công), ATT-03 (yêu cầu chỉnh công), ATT-05 (bảng công, chốt công), SHF-02 (lịch đã công bố), SYS-04 |
+| Chức năng | ATT-01 (vào/ra tại máy chấm công ở quầy, PIN + ảnh webcam — D-044), ATT-02 (tự tính muộn, về sớm, giờ công), ATT-03 (yêu cầu chỉnh công), ATT-05 (bảng công, chốt công), SHF-02 (lịch đã công bố), SYS-04 |
 | Quy tắc | BR-09, BR-10, BR-17 (giờ ngoài ca chỉ tính khi làm thêm đã duyệt), BR-18; ràng buộc C-01 (không phạt tiền) |
 | Giải quyết PPH | PPH-09, PPH-14 |
 
@@ -388,8 +388,8 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Nhân viên | Lane | Bấm Vào ca / Ra ca kèm selfie; gửi yêu cầu chỉnh công |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Đối chiếu ca được phân, vị trí, selfie, giờ; tính muộn, về sớm, giờ công; thông báo |
+| LAM Boutique › Nhân viên | Lane | Chấm Vào ca / Ra ca tại máy quầy bằng PIN; gửi yêu cầu chỉnh công (trên app) |
+| LAM Boutique › Bloomie | Lane (hệ thống) | Đối chiếu ca được phân, máy + PIN, ảnh webcam, giờ; tính muộn, về sớm, giờ công; thông báo |
 | LAM Boutique › Quản lý | Lane | Duyệt hoặc từ chối yêu cầu chỉnh công (QT-05B) |
 
 ### QT-05A — Chấm công một ca
@@ -399,21 +399,21 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | ID | Lane | Loại | Hoạt động | Dữ liệu | Quy tắc / chức năng |
 |---|---|---|---|---|---|
 | SE | Nhân viên | Start | Tới giờ vào ca | | |
-| C01 | Nhân viên | User Task | Bấm Vào ca, chụp selfie | Lượt chấm | ATT-01 |
+| C01 | Nhân viên | User Task | Tại máy quầy: bấm Chấm công, nhập mã PIN cá nhân | Lượt chấm | ATT-01 |
 | C02 | Bloomie | Service Task | Tìm ca đã công bố của nhân viên trong ngày | Lịch tuần | SHF-02 |
 | G01 | Bloomie | Gateway | Có ca được phân? Không → E01 · Có → C03 | | |
 | E01 | Bloomie | End Event | Từ chối: không có ca được phân | | BR-31 (D-038) |
-| C03 | Bloomie | Service Task | Kiểm tra điện thoại nối **Wi-Fi cửa hàng hoặc GPS trong 100 m**, và có selfie | Lượt chấm | BR-09, ATT-01 |
-| G02 | Bloomie | Gateway | Vị trí + selfie hợp lệ? Không → E02 · Có → G03 | | BR-09 |
-| E02 | Bloomie | End Event | Từ chối: sai vị trí hoặc thiếu selfie — báo lý do; nhân viên thử lại là một lần chạy mới | | |
+| C03 | Bloomie | Service Task | Kiểm tra **máy chấm công đã đăng ký** của chi nhánh và **PIN đúng**; tự chụp **ảnh webcam** (webcam lỗi: vẫn ghi, gắn cờ "thiếu ảnh", báo Quản lý) | Lượt chấm | BR-09, ATT-01 |
+| G02 | Bloomie | Gateway | Máy + PIN hợp lệ? Không → E02 · Có → G03 | | BR-09 |
+| E02 | Bloomie | End Event | Từ chối: sai PIN (sai 5 lần khóa PIN 15 phút) hoặc máy chưa đăng ký — báo lý do; thử lại là một lần chạy mới | | D-044 |
 | G03 | Bloomie | Gateway | Bấm sớm hơn giờ bắt đầu ca **quá 30 phút**? Có → E03 · Không → C04 | | BR-09 |
 | E03 | Bloomie | End Event | Từ chối: chưa tới giờ vào ca | | |
 | C04 | Bloomie | Service Task | Ghi giờ vào thực tế; trễ **quá 5 phút** ân hạn → đánh dấu đi muộn và số phút muộn; báo QT-07A "đã vào ca" | Lượt chấm, Ca làm | BR-10, BR-18, TSK-01 |
 | G04 | Bloomie | Gateway | Lần muộn này là lần thứ **3** trong tháng? Có → C05 · Không → M01 | | BR-18 |
 | C05 | Bloomie | Service Task | Gửi cảnh báo cho Quản lý — **không** tạo khoản phạt tiền | Thông báo | BR-18, SYS-04, C-01 |
 | M01 | Bloomie | Gateway (gộp) | Gộp nhánh | | |
-| C06 | Nhân viên | User Task | Hết ca: bấm Ra ca, chụp selfie | Lượt chấm | ATT-01 |
-| C07 | Bloomie | Service Task | Kiểm tra Wi-Fi / GPS + selfie như C03 | | BR-09 |
+| C06 | Nhân viên | User Task | Hết ca: tại máy quầy bấm Chấm công, nhập PIN | Lượt chấm | ATT-01 |
+| C07 | Bloomie | Service Task | Kiểm tra máy + PIN, chụp ảnh webcam như C03 | | BR-09 |
 | G05 | Bloomie | Gateway | Hợp lệ? Không → C08 · Có → C09 | | |
 | C08 | Bloomie | Service Task | Báo lý do, chưa ghi giờ ra → nhân viên chấm lại (C06) | | ATT-01 |
 | C09 | Bloomie | Service Task | Ghi giờ ra; tính về sớm; **giờ công = từ max(giờ bắt đầu ca, giờ vào) tới min(giờ kết thúc ca, giờ ra)**, theo phút; phần ngoài ca chỉ tính khi có làm thêm đã duyệt | Ca làm | BR-10, BR-17, ATT-02 |
@@ -448,9 +448,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | T05-1 | Bấm Vào ca 07:59 | G03 | Sớm 31 phút → E03, chưa ghi lượt vào |
 | T05-2 | Bấm Vào ca 08:00 | G03 → C04 | Hợp lệ; lưu giờ vào 08:00, giờ công tính từ 08:30 |
 | T05-3 | Vào 08:35 / 08:36 | C04 | 08:35 không muộn, công từ 08:30; 08:36 muộn 6 phút, công từ 08:36 |
-| T05-4 | GPS 130 m, nối Wi-Fi cửa hàng, có selfie | C03 → G02 | Hợp lệ (Wi-Fi đủ thay GPS) |
-| T05-5 | GPS 130 m, Wi-Fi khác, có selfie | G02 | E02, dữ liệu công không đổi |
-| T05-6 | GPS 50 m, không chụp selfie | G02 | E02 |
+| T05-4 | Vy chấm ở máy quầy đã đăng ký, PIN đúng | C03 → G02 | Hợp lệ; lượt chấm có ảnh webcam |
+| T05-5 | Nhập sai PIN (lần thứ 5 liên tiếp: khóa PIN 15 phút); hoặc mở trang chấm công trên điện thoại / máy chưa đăng ký | G02 | E02, dữ liệu công không đổi |
+| T05-6 | PIN đúng nhưng webcam lỗi | C03 | Vẫn ghi lượt, gắn cờ "thiếu ảnh"; Quản lý nhận thông báo |
 | T05-7 | Vào 08:30, ra 14:50 | C09 | Về sớm 10 phút; giờ công 380 phút (6 giờ 20) |
 | T05-8 | Vào 08:30, ra 15:20, không có làm thêm đã duyệt | C09 | Giờ công tính tới 15:00 (390 phút) |
 | T05-9 | Lần muộn thứ 3 trong tháng | G04 → C05 | Quản lý nhận cảnh báo; không phát sinh khoản trừ |
@@ -722,7 +722,7 @@ Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển kho�
 | BR-06 | Tồn khả dụng = tồn thực − tồn giữ | QT-01 S03, S08; QT-02 O02, O04, O07, O08 |
 | BR-07 | Phải có ca thu ngân đang mở | QT-01 S01, G01, S12 |
 | BR-08 | Giảm > 10% cần PIN Quản lý; giỏ đổi thì duyệt lại | QT-01 G04, S06, G06, Link B |
-| BR-09 | Wi-Fi hoặc GPS ≤ 100 m; vào sớm ≤ 30 phút | QT-05A C03, G02, G03, C07 |
+| BR-09 | Máy chấm công đã đăng ký + PIN + ảnh webcam; vào sớm ≤ 30 phút (v1.5, D-044) | QT-05A C03, G02, G03, C07 |
 | BR-10 | Muộn quá 5 phút; giờ công theo phút | QT-05A C04, C09; QT-05B K05; QT-08A P04 |
 | BR-11 | NV tư vấn trên đơn tại quầy; hoa hồng, trả hàng | QT-01 S05, S12; QT-08A P04 |
 | BR-12 | Công thức thực nhận, không có phạt | QT-08A P04, P06 |
@@ -803,3 +803,4 @@ PO chốt cả 5 câu theo phương án đề xuất ngày 18/12/2026 → D-038 
 | v1.1 | 17/12/2026 | Áp dụng quyết định PO-5 → PO-8 (D-032 → D-035, DOC-12 v1.3): BR-29 ở QT-03B N04, BR-30 ở QT-04 G02/L07, BR-08 duyệt lại khi giỏ đổi; thêm T01-9, T03-8, T04-6 | BA (Claude) |
 | v1.2 | 18/12/2026 | Day 05: thêm QT-05 → QT-08 (7 sơ đồ 05A, 05B, 06, 07A, 07B, 08A, 08B), kịch bản T05 → T08, truy vết BR-09 → BR-22, câu hỏi PO-9 → PO-13; danh sách 12 sơ đồ chính thức `.bpmn` + `.svg` (D-036) | BA (Claude) |
 | v1.3 | 18/12/2026 | PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4): BR-31 ở QT-05A, BR-32 ở QT-05B, BR-07 ở QT-06 K02, BR-33 ở QT-07A, BR-13 cộng dồn; sinh lại 05A, 05B, 06, 07A | BA (Claude) |
+| v1.4 | 16/12/2026 | QT-05A theo D-044 (BR-09 v1.5): chấm công tại máy chấm công đã đăng ký ở quầy bằng PIN + ảnh webcam, bỏ Wi-Fi / GPS; sửa C01, C03, G02, E02, C06, C07, kịch bản T05-4 → T05-6; sinh lại QT-05A | BA (Claude) |

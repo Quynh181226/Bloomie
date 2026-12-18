@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-09 |
-| Phiên bản | v1.3 — đủ 8 quy trình QT-01 → QT-08, 12 sơ đồ |
+| Phiên bản | v1.4 — đủ 8 quy trình QT-01 → QT-08, 12 sơ đồ (QT-05A sửa theo D-044) |
 | Ngày cập nhật | 18/12/2026 |
 | Trạng thái | **Sơ đồ BPMN 2.0 xong (Claude sinh, D-036), review không còn lỗi Critical** ([review.md](review.md)). PO-5 → PO-8 (D-032 → D-035) và PO-9 → PO-13 (D-038 → D-042) đã chốt; không còn câu hỏi PO mở |
 | Công cụ | Claude sinh file `.bpmn` (BPMN 2.0 XML, có tọa độ) + ảnh `.svg` từ đặc tả (D-036). Mở / sửa được bằng Visual Paradigm (Import BPMN), Camunda Modeler, bpmn.io |
@@ -73,11 +73,11 @@ Giữ toàn bộ ký pháp DOC-08 README mục 4.1, thêm:
 | Gateway (×) không câu hỏi | Gộp nhánh trước một việc chung | QT-03B M01, QT-05A M01, QT-06 M01 |
 | Text Annotation **vàng** | Quyết định PO mới (hoặc đề xuất chờ PO khi còn câu hỏi mở) | "Quyết định PO (D-040, BR-07): …" |
 | Text Annotation xanh dương | Ghi chú, ví dụ số, phần đặc tả sau | "Ca 08:30: vào 08:36 muộn 6 phút" |
-| Mã BR / chức năng dưới tên việc | Quy tắc DOC-12 v1.4 hoặc mã chức năng áp dụng tại bước | `BR-15 · BR-20` |
+| Mã BR / chức năng dưới tên việc | Quy tắc DOC-12 v1.5 hoặc mã chức năng áp dụng tại bước | `BR-15 · BR-20` |
 
 ### 3.2 Nguyên tắc nội dung
 
-1. **Chỉ dùng quy tắc đã chốt** (DOC-12 v1.4, D-001 → D-042). Thiếu quy tắc → ghi *Đề xuất*, đưa vào câu hỏi PO, không tự đặt.
+1. **Chỉ dùng quy tắc đã chốt** (DOC-12 v1.5, D-001 → D-044). Thiếu quy tắc → ghi *Đề xuất*, đưa vào câu hỏi PO, không tự đặt.
 2. Mỗi sơ đồ một trigger (D-027); một pool LAM Boutique, đọc trái → phải; quy trình dài dùng Link Event.
 3. Ca làm (Shift, QT-04, QT-05) ≠ Ca thu ngân (Cashier Shift, QT-06).
 4. Tồn: tồn thực chỉ đổi khi hàng thực sự ra / vào kho; đơn online chỉ đổi tồn giữ cho tới lúc bàn giao.
@@ -153,3 +153,4 @@ Giữ nguyên từ nháp GPT: các ngưỡng 30 phút / 5 phút / 100 m / 200.00
 | v1.1 | 17/12/2026 | PO chốt PO-5 → PO-8 (D-032 → D-035); cập nhật đặc tả, hình fig-27, fig-29, fig-30 | BA (Claude) |
 | v1.2 | 18/12/2026 | D-036: Claude sinh 12 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) thay cho PO vẽ tay; thêm QT-05 → QT-08 (Day 05); review 12 sơ đồ; đối chiếu nháp GPT Day 05 | BA (Claude) |
 | v1.3 | 18/12/2026 | PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4); QT-06 K02/G01 kiểm tra thêm "đã vào ca làm"; sinh lại 12 sơ đồ (nhãn phiên bản, annotation "Quyết định PO") | BA (Claude) |
+| v1.4 | 16/12/2026 | QT-05A sinh lại theo D-044 (chấm công tại máy quầy, PIN + ảnh webcam; BR-09 v1.5). 11 sơ đồ khác giữ nguyên | BA (Claude) |

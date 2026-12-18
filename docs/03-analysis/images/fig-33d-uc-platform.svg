@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="630" viewBox="0 0 1180 630" role="img" aria-label="Hình 33d — Nền tảng, nhân sự, thông báo">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6172F3"/></marker></defs>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.b{font-weight:700}.sb{font-weight:600}</style>
+<rect x="0" y="0" width="1180" height="630" fill="#F5F6F8"/>
+<text x="30" y="40" font-size="20" class="b" style="fill:#1E3A5F">Hình 33d — Nền tảng, nhân sự, thông báo</text>
+<text x="30" y="64" font-size="12.5" class="s">DOC-13 Use Case Diagram v1.0 · ★ = use case lõi có đặc tả DOC-14 · mã chức năng ghi dưới tên</text>
+<rect x="370" y="110" width="440" height="420" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<text x="590" y="130" font-size="12.5" text-anchor="middle" class="b" style="fill:#1E3A5F">Hệ thống Bloomie</text>
+<line x1="142" y1="307" x2="440" y2="167" stroke="#475467" stroke-width="1.3"/>
+<line x1="142" y1="307" x2="440" y2="243" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="375.3333333333333" x2="740" y2="319" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="375.3333333333333" x2="740" y2="395" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="238.66666666666666" x2="740" y2="471" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="375.3333333333333" x2="740" y2="471" stroke="#98A2B3" stroke-width="1" stroke-dasharray="1 0"/>
+<ellipse cx="590" cy="167" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="161" font-size="12" text-anchor="middle" class="sb">UC-01 Đăng nhập, đổi / quên mật khẩu</text>
+<text x="590" y="179" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-01</text>
+<ellipse cx="590" cy="243" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="237" font-size="12" text-anchor="middle" class="sb">UC-30 Nhận thông báo đẩy</text>
+<text x="590" y="255" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-04</text>
+<ellipse cx="590" cy="319" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="313" font-size="12" text-anchor="middle" class="sb">UC-02 Quản lý tài khoản, vai trò theo chi nhánh</text>
+<text x="590" y="331" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-02</text>
+<ellipse cx="590" cy="395" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="389" font-size="12" text-anchor="middle" class="sb">UC-03 Cài đặt cửa hàng, chi nhánh, ngưỡng</text>
+<text x="590" y="407" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-03</text>
+<ellipse cx="590" cy="471" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="465" font-size="12" text-anchor="middle" class="sb">UC-04 Quản lý hồ sơ nhân viên</text>
+<text x="590" y="483" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">HR-01</text>
+<g><circle cx="120" cy="285" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="296" x2="120" y2="323" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="104" y1="305" x2="136" y2="305" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="323" x2="107" y2="343" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="323" x2="133" y2="343" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="120" y="361" font-size="12.5" text-anchor="middle" class="b" font-style="italic">Người dùng</text></g>
+<g><circle cx="1060" cy="216.66666666666666" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="227.66666666666666" x2="1060" y2="254.66666666666666" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1044" y1="236.66666666666666" x2="1076" y2="236.66666666666666" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="254.66666666666666" x2="1047" y2="274.66666666666663" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="254.66666666666666" x2="1073" y2="274.66666666666663" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="1060" y="292.66666666666663" font-size="12.5" text-anchor="middle" class="b">Quản lý</text></g>
+<g><circle cx="1060" cy="353.3333333333333" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="364.3333333333333" x2="1060" y2="391.3333333333333" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1044" y1="373.3333333333333" x2="1076" y2="373.3333333333333" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="391.3333333333333" x2="1047" y2="411.3333333333333" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="391.3333333333333" x2="1073" y2="411.3333333333333" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="1060" y="429.3333333333333" font-size="12.5" text-anchor="middle" class="b">Chủ cửa hàng</text></g>
+<text x="30" y="588" font-size="11.5" class="b" style="fill:#1E3A5F">Chú thích</text>
+<ellipse cx="135" cy="584" rx="26" ry="11" fill="#FEF0C7" stroke="#DC6803"/><text x="168" y="588" font-size="11">Use case lõi (DOC-14)</text>
+<line x1="320" y1="584" x2="360" y2="584" stroke="#475467" stroke-width="1.3"/><text x="368" y="588" font-size="11">Actor chính</text>
+<line x1="460" y1="584" x2="500" y2="584" stroke="#98A2B3"/><text x="508" y="588" font-size="11">Actor tham gia</text>
+<line x1="620" y1="584" x2="660" y2="584" stroke="#6172F3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="668" y="588" font-size="11">«include» / «extend»</text>
+<text x="830" y="588" font-size="11" font-style="italic">Nhân viên = Thu ngân, Kho, Quản lý (có ca làm)</text>
+</svg>

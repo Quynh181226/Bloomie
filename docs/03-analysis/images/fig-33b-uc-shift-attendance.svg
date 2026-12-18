@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="934" viewBox="0 0 1180 934" role="img" aria-label="Hình 33b — Ca làm, chấm công, việc theo ca">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6172F3"/></marker></defs>
+<style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;fill:#101828}.s{fill:#667085}.b{font-weight:700}.sb{font-weight:600}</style>
+<rect x="0" y="0" width="1180" height="934" fill="#F5F6F8"/>
+<text x="30" y="40" font-size="20" class="b" style="fill:#1E3A5F">Hình 33b — Ca làm, chấm công, việc theo ca</text>
+<text x="30" y="64" font-size="12.5" class="s">DOC-13 Use Case Diagram v1.0 · ★ = use case lõi có đặc tả DOC-14 · mã chức năng ghi dưới tên</text>
+<rect x="370" y="110" width="440" height="724" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<text x="590" y="130" font-size="12.5" text-anchor="middle" class="b" style="fill:#1E3A5F">Hệ thống Bloomie</text>
+<line x1="142" y1="459" x2="440" y2="167" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="459" x2="740" y2="243" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="459" x2="740" y2="319" stroke="#475467" stroke-width="1.3"/>
+<line x1="142" y1="459" x2="440" y2="395" stroke="#475467" stroke-width="1.3"/>
+<line x1="142" y1="459" x2="440" y2="471" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="459" x2="740" y2="547" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="459" x2="740" y2="623" stroke="#475467" stroke-width="1.3"/>
+<line x1="142" y1="459" x2="440" y2="699" stroke="#475467" stroke-width="1.3"/>
+<line x1="1038" y1="459" x2="740" y2="775" stroke="#475467" stroke-width="1.3"/>
+<line x1="142" y1="459" x2="440" y2="775" stroke="#98A2B3" stroke-width="1" stroke-dasharray="1 0"/>
+<ellipse cx="590" cy="167" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="161" font-size="12" text-anchor="middle" class="sb">UC-18 Đăng ký ca rảnh, xem lịch của mình</text>
+<text x="590" y="179" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SHF-03</text>
+<ellipse cx="590" cy="243" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="237" font-size="12" text-anchor="middle" class="sb">UC-16 Khai báo ca mẫu, định mức người</text>
+<text x="590" y="255" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SHF-01</text>
+<ellipse cx="590" cy="319" rx="150" ry="27" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
+<text x="590" y="313" font-size="12" text-anchor="middle" class="sb">★ UC-17 Xếp và công bố lịch tuần</text>
+<text x="590" y="331" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SHF-02</text>
+<ellipse cx="590" cy="395" rx="150" ry="27" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
+<text x="590" y="389" font-size="12" text-anchor="middle" class="sb">★ UC-19 Chấm công vào / ra ca</text>
+<text x="590" y="407" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">ATT-01 · ATT-02</text>
+<ellipse cx="590" cy="471" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="465" font-size="12" text-anchor="middle" class="sb">UC-20 Gửi yêu cầu chỉnh công</text>
+<text x="590" y="483" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">ATT-03</text>
+<ellipse cx="590" cy="547" rx="150" ry="27" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
+<text x="590" y="541" font-size="12" text-anchor="middle" class="sb">★ UC-21 Duyệt yêu cầu chỉnh công</text>
+<text x="590" y="559" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">ATT-03</text>
+<ellipse cx="590" cy="623" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="617" font-size="12" text-anchor="middle" class="sb">UC-22 Xem và chốt bảng công tháng</text>
+<text x="590" y="635" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">ATT-05</text>
+<ellipse cx="590" cy="699" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="693" font-size="12" text-anchor="middle" class="sb">UC-23 Làm checklist theo ca</text>
+<text x="590" y="711" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">TSK-01</text>
+<ellipse cx="590" cy="775" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="590" y="769" font-size="12" text-anchor="middle" class="sb">UC-24 Giao và theo dõi việc lẻ có hạn</text>
+<text x="590" y="787" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">TSK-02</text>
+<g><circle cx="120" cy="437" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="448" x2="120" y2="475" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="104" y1="457" x2="136" y2="457" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="475" x2="107" y2="495" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="120" y1="475" x2="133" y2="495" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="120" y="513" font-size="12.5" text-anchor="middle" class="b" font-style="italic">Nhân viên</text></g>
+<g><circle cx="1060" cy="437" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="448" x2="1060" y2="475" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1044" y1="457" x2="1076" y2="457" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="475" x2="1047" y2="495" stroke="#1E3A5F" stroke-width="1.6"/>
+<line x1="1060" y1="475" x2="1073" y2="495" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="1060" y="513" font-size="12.5" text-anchor="middle" class="b">Quản lý</text></g>
+<text x="30" y="892" font-size="11.5" class="b" style="fill:#1E3A5F">Chú thích</text>
+<ellipse cx="135" cy="888" rx="26" ry="11" fill="#FEF0C7" stroke="#DC6803"/><text x="168" y="892" font-size="11">Use case lõi (DOC-14)</text>
+<line x1="320" y1="888" x2="360" y2="888" stroke="#475467" stroke-width="1.3"/><text x="368" y="892" font-size="11">Actor chính</text>
+<line x1="460" y1="888" x2="500" y2="888" stroke="#98A2B3"/><text x="508" y="892" font-size="11">Actor tham gia</text>
+<line x1="620" y1="888" x2="660" y2="888" stroke="#6172F3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="668" y="892" font-size="11">«include» / «extend»</text>
+<text x="830" y="892" font-size="11" font-style="italic">Nhân viên = Thu ngân, Kho, Quản lý (có ca làm)</text>
+</svg>

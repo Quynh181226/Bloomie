@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ASIS01B" targetNamespace="https://bloomie.local/bpmn/as-is" exporter="Bloomie DOC-08 generator" exporterVersion="1.1">
+  <bpmn:documentation>ASIS-01B — Đơn Facebook/Zalo (hiện trạng) — DOC-08 v1.1. Hiện trạng giả định (chưa phỏng vấn). Nguồn nghiệp vụ: docs/02-discovery/bpmn/as-is/process-specifications.md.</bpmn:documentation>
+  <bpmn:message id="ASIS01B_Msg" name="Thông điệp" />
+  <bpmn:collaboration id="Collab_ASIS01B">
+    <bpmn:participant id="Participant_ASIS01B" name="LAM Boutique" processRef="Process_ASIS01B" />
+    <bpmn:participant id="Participant_ASIS01B_Top" name="Khách hàng" />
+    <bpmn:participant id="Participant_ASIS01B_Bot" name="Đơn vị vận chuyển" />
+    <bpmn:messageFlow id="ASIS01B_MsgFlow_1" name="Tin nhắn" sourceRef="Participant_ASIS01B_Top" targetRef="ASIS01B_SE" />
+    <bpmn:messageFlow id="ASIS01B_MsgFlow_2" name="Báo giá" sourceRef="ASIS01B_O04" targetRef="Participant_ASIS01B_Top" />
+    <bpmn:messageFlow id="ASIS01B_MsgFlow_3" name="Kiện hàng" sourceRef="ASIS01B_O10" targetRef="Participant_ASIS01B_Bot" />
+    <bpmn:messageFlow id="ASIS01B_MsgFlow_4" name="Kết quả giao" sourceRef="Participant_ASIS01B_Bot" targetRef="ASIS01B_O12" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ASIS01B" name="ASIS-01B — Đơn Facebook/Zalo (hiện trạng)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_ASIS01B">
+      <bpmn:lane id="ASIS01B_Lane_bh" name="Bán hàng">
+        <bpmn:flowNodeRef>ASIS01B_SE</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_X01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_E02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_X02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_X03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_X04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_E03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_E04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O17</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_E05</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="ASIS01B_Lane_kho" name="Nhân viên kho">
+        <bpmn:flowNodeRef>ASIS01B_O08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_G05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_LTB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_LCB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O15</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ASIS01B_O16</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ASIS01B_SE" name="Khách nhắn hỏi hàng">
+      <bpmn:outgoing>ASIS01B_Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="ASIS01B_SE_Def" />
+    </bpmn:startEvent>
+    <bpmn:task id="ASIS01B_O01" name="O01 Đọc, trả lời tin nhắn">
+      <bpmn:documentation>Facebook, Zalo</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O02" name="O02 Hỏi mẫu, size, màu, số lượng, địa chỉ">
+      <bpmn:incoming>ASIS01B_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O03" name="O03 Kiểm tra tồn (Excel hoặc nhắn hỏi kho)">
+      <bpmn:documentation>Excel tồn kho</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G01" name="G01 Còn hàng?">
+      <bpmn:incoming>ASIS01B_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_5</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_X01" name="X01 Báo khách hết hàng">
+      <bpmn:incoming>ASIS01B_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ASIS01B_E01" name="Không phát sinh đơn">
+      <bpmn:incoming>ASIS01B_Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="ASIS01B_O04" name="O04 Báo giá, phí ship, cách thanh toán">
+      <bpmn:incoming>ASIS01B_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G02" name="G02 Khách chốt đặt?">
+      <bpmn:incoming>ASIS01B_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="ASIS01B_E02" name="Khách không đặt">
+      <bpmn:incoming>ASIS01B_Flow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="ASIS01B_O05" name="O05 Ghi đơn vào sổ / Excel — hàng không được giữ riêng">
+      <bpmn:documentation>Excel đơn hàng</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G03" name="G03 Chuyển khoản trước?">
+      <bpmn:incoming>ASIS01B_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_12</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_O06" name="O06 Đối chiếu tiền trên app ngân hàng">
+      <bpmn:documentation>App ngân hàng</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_12</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G04" name="G04">
+      <bpmn:incoming>ASIS01B_Flow_13</bpmn:incoming>
+      <bpmn:incoming>ASIS01B_Flow_14</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_O07" name="O07 Gửi đơn cho kho">
+      <bpmn:documentation>Zalo, giấy</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_15</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O08" name="O08 Tìm, lấy hàng theo đơn">
+      <bpmn:incoming>ASIS01B_Flow_16</bpmn:incoming>
+      <bpmn:incoming>ASIS01B_Flow_23</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G05" name="G05 Đủ hàng thực tế?">
+      <bpmn:incoming>ASIS01B_Flow_17</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_X02" name="X02 Liên hệ khách: đổi mẫu hoặc hủy">
+      <bpmn:incoming>ASIS01B_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ASIS01B_G06" name="G06 Khách đổi mẫu?">
+      <bpmn:incoming>ASIS01B_Flow_20</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_21</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_X03" name="X03 Sửa đơn, báo lại kho">
+      <bpmn:incoming>ASIS01B_Flow_21</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_X04" name="X04 Hủy đơn, hoàn tiền nếu đã chuyển khoản">
+      <bpmn:incoming>ASIS01B_Flow_22</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ASIS01B_E03" name="Đơn bị hủy">
+      <bpmn:incoming>ASIS01B_Flow_24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="ASIS01B_O09" name="O09 Đóng gói đơn">
+      <bpmn:incoming>ASIS01B_Flow_19</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O10" name="O10 Gọi shipper, bàn giao, ghi mã vận đơn">
+      <bpmn:documentation>Mã vận đơn</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_25</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_26</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O11" name="O11 Trừ tồn trên Excel">
+      <bpmn:documentation>Excel tồn kho</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_26</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_27</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateThrowEvent id="ASIS01B_LTB" name="Sang phần 2 (B)">
+      <bpmn:incoming>ASIS01B_Flow_27</bpmn:incoming>
+      <bpmn:linkEventDefinition id="ASIS01B_LTB_Def" name="B" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="ASIS01B_LCB" name="Từ phần 1 (B)">
+      <bpmn:outgoing>ASIS01B_Flow_28</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="ASIS01B_LCB_Def" name="B" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="ASIS01B_O12" name="Nhận kết quả giao hàng">
+      <bpmn:incoming>ASIS01B_Flow_28</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_29</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="ASIS01B_O12_Def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="ASIS01B_G07" name="G07 Giao thành công?">
+      <bpmn:incoming>ASIS01B_Flow_29</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_30</bpmn:outgoing>
+      <bpmn:outgoing>ASIS01B_Flow_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ASIS01B_O13" name="O13 Đối chiếu tiền COD / CK, ghi doanh thu">
+      <bpmn:documentation>Excel doanh số</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_30</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O14" name="O14 Đánh dấu đơn xong trong sổ">
+      <bpmn:documentation>Excel đơn hàng</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_31</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_32</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ASIS01B_E04" name="Đơn hoàn thành">
+      <bpmn:incoming>ASIS01B_Flow_32</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="ASIS01B_O15" name="O15 Nhận hàng hoàn, kiểm tra tình trạng">
+      <bpmn:incoming>ASIS01B_Flow_33</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O16" name="O16 Cộng lại tồn trên Excel">
+      <bpmn:documentation>Excel tồn kho</bpmn:documentation>
+      <bpmn:incoming>ASIS01B_Flow_34</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_35</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ASIS01B_O17" name="O17 Xử lý tiền với khách (hoàn CK nếu có)">
+      <bpmn:incoming>ASIS01B_Flow_35</bpmn:incoming>
+      <bpmn:outgoing>ASIS01B_Flow_36</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ASIS01B_E05" name="Đơn giao thất bại đã xử lý">
+      <bpmn:incoming>ASIS01B_Flow_36</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="ASIS01B_Flow_1" sourceRef="ASIS01B_SE" targetRef="ASIS01B_O01" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_2" sourceRef="ASIS01B_O01" targetRef="ASIS01B_O02" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_3" sourceRef="ASIS01B_O02" targetRef="ASIS01B_O03" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_4" sourceRef="ASIS01B_O03" targetRef="ASIS01B_G01" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_5" name="Không" sourceRef="ASIS01B_G01" targetRef="ASIS01B_X01" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_6" sourceRef="ASIS01B_X01" targetRef="ASIS01B_E01" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_7" name="Có" sourceRef="ASIS01B_G01" targetRef="ASIS01B_O04" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_8" sourceRef="ASIS01B_O04" targetRef="ASIS01B_G02" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_9" name="Không" sourceRef="ASIS01B_G02" targetRef="ASIS01B_E02" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_10" name="Có" sourceRef="ASIS01B_G02" targetRef="ASIS01B_O05" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_11" sourceRef="ASIS01B_O05" targetRef="ASIS01B_G03" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_12" name="Có" sourceRef="ASIS01B_G03" targetRef="ASIS01B_O06" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_13" name="Không (COD)" sourceRef="ASIS01B_G03" targetRef="ASIS01B_G04" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_14" sourceRef="ASIS01B_O06" targetRef="ASIS01B_G04" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_15" sourceRef="ASIS01B_G04" targetRef="ASIS01B_O07" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_16" sourceRef="ASIS01B_O07" targetRef="ASIS01B_O08" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_17" sourceRef="ASIS01B_O08" targetRef="ASIS01B_G05" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_18" name="Không" sourceRef="ASIS01B_G05" targetRef="ASIS01B_X02" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_19" name="Có" sourceRef="ASIS01B_G05" targetRef="ASIS01B_O09" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_20" sourceRef="ASIS01B_X02" targetRef="ASIS01B_G06" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_21" name="Có" sourceRef="ASIS01B_G06" targetRef="ASIS01B_X03" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_22" name="Không" sourceRef="ASIS01B_G06" targetRef="ASIS01B_X04" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_23" sourceRef="ASIS01B_X03" targetRef="ASIS01B_O08" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_24" sourceRef="ASIS01B_X04" targetRef="ASIS01B_E03" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_25" sourceRef="ASIS01B_O09" targetRef="ASIS01B_O10" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_26" sourceRef="ASIS01B_O10" targetRef="ASIS01B_O11" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_27" sourceRef="ASIS01B_O11" targetRef="ASIS01B_LTB" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_28" sourceRef="ASIS01B_LCB" targetRef="ASIS01B_O12" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_29" sourceRef="ASIS01B_O12" targetRef="ASIS01B_G07" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_30" name="Có" sourceRef="ASIS01B_G07" targetRef="ASIS01B_O13" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_31" sourceRef="ASIS01B_O13" targetRef="ASIS01B_O14" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_32" sourceRef="ASIS01B_O14" targetRef="ASIS01B_E04" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_33" name="Không" sourceRef="ASIS01B_G07" targetRef="ASIS01B_O15" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_34" sourceRef="ASIS01B_O15" targetRef="ASIS01B_O16" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_35" sourceRef="ASIS01B_O16" targetRef="ASIS01B_O17" />
+    <bpmn:sequenceFlow id="ASIS01B_Flow_36" sourceRef="ASIS01B_O17" targetRef="ASIS01B_E05" />
+    <bpmn:textAnnotation id="ASIS01B_Note_1"><bpmn:text>PPH-29: tin nhắn đặt hàng bị trôi, sót</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_1" sourceRef="ASIS01B_O01" targetRef="ASIS01B_Note_1" />
+    <bpmn:textAnnotation id="ASIS01B_Note_2"><bpmn:text>PPH-16: không biết còn hàng bán được không</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_2" sourceRef="ASIS01B_O03" targetRef="ASIS01B_Note_2" />
+    <bpmn:textAnnotation id="ASIS01B_Note_3"><bpmn:text>PPH-25 · PPH-22: không ghi người chốt đơn; hàng chưa giữ nên có thể bán trùng</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_3" sourceRef="ASIS01B_O05" targetRef="ASIS01B_Note_3" />
+    <bpmn:textAnnotation id="ASIS01B_Note_4"><bpmn:text>PPH-23: bỏ sót đơn cần đóng gói</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_4" sourceRef="ASIS01B_O07" targetRef="ASIS01B_Note_4" />
+    <bpmn:textAnnotation id="ASIS01B_Note_5"><bpmn:text>PPH-28: nhầm size/màu khi đóng gói</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_5" sourceRef="ASIS01B_O09" targetRef="ASIS01B_Note_5" />
+    <bpmn:textAnnotation id="ASIS01B_Note_6"><bpmn:text>PPH-22: tồn Excel trừ muộn</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_6" sourceRef="ASIS01B_O11" targetRef="ASIS01B_Note_6" />
+    <bpmn:textAnnotation id="ASIS01B_Note_7"><bpmn:text>EX-05: đã ghi đơn nhưng kho thiếu hàng (bán trùng). Giả định V-06, V-08: ai đóng gói, trừ tồn lúc nào.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_7" sourceRef="ASIS01B_G05" targetRef="ASIS01B_Note_7" />
+    <bpmn:textAnnotation id="ASIS01B_Note_8"><bpmn:text>Chờ nhiều ngày: dùng sự kiện chờ thông điệp, không vẽ vòng lặp kiểm tra.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="ASIS01B_Assoc_8" sourceRef="ASIS01B_O12" targetRef="ASIS01B_Note_8" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ASIS01B" name="ASIS-01B — Đơn Facebook/Zalo (hiện trạng)">
+    <bpmndi:BPMNPlane id="Plane_ASIS01B" bpmnElement="Collab_ASIS01B">
+      <bpmndi:BPMNShape id="Participant_ASIS01B_di" bpmnElement="Participant_ASIS01B" isHorizontal="true"><dc:Bounds x="30" y="152" width="3766" height="336" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_Lane_bh_di" bpmnElement="ASIS01B_Lane_bh" isHorizontal="true"><dc:Bounds x="60" y="152" width="3736" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_Lane_kho_di" bpmnElement="ASIS01B_Lane_kho" isHorizontal="true"><dc:Bounds x="60" y="376" width="3736" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_ASIS01B_Top_di" bpmnElement="Participant_ASIS01B_Top" isHorizontal="true"><dc:Bounds x="30" y="92" width="3766" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_ASIS01B_Bot_di" bpmnElement="Participant_ASIS01B_Bot" isHorizontal="true"><dc:Bounds x="30" y="504" width="3766" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_SE_di" bpmnElement="ASIS01B_SE"><dc:Bounds x="138" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O01_di" bpmnElement="ASIS01B_O01"><dc:Bounds x="244" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O02_di" bpmnElement="ASIS01B_O02"><dc:Bounds x="394" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O03_di" bpmnElement="ASIS01B_O03"><dc:Bounds x="544" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G01_di" bpmnElement="ASIS01B_G01" isMarkerVisible="true"><dc:Bounds x="731" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_X01_di" bpmnElement="ASIS01B_X01"><dc:Bounds x="694" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_E01_di" bpmnElement="ASIS01B_E01"><dc:Bounds x="888" y="302" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O04_di" bpmnElement="ASIS01B_O04"><dc:Bounds x="844" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G02_di" bpmnElement="ASIS01B_G02" isMarkerVisible="true"><dc:Bounds x="1031" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_E02_di" bpmnElement="ASIS01B_E02"><dc:Bounds x="1038" y="302" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O05_di" bpmnElement="ASIS01B_O05"><dc:Bounds x="1144" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G03_di" bpmnElement="ASIS01B_G03" isMarkerVisible="true"><dc:Bounds x="1331" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O06_di" bpmnElement="ASIS01B_O06"><dc:Bounds x="1294" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G04_di" bpmnElement="ASIS01B_G04" isMarkerVisible="true"><dc:Bounds x="1481" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O07_di" bpmnElement="ASIS01B_O07"><dc:Bounds x="1594" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O08_di" bpmnElement="ASIS01B_O08"><dc:Bounds x="1744" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G05_di" bpmnElement="ASIS01B_G05" isMarkerVisible="true"><dc:Bounds x="1931" y="407" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_X02_di" bpmnElement="ASIS01B_X02"><dc:Bounds x="1894" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G06_di" bpmnElement="ASIS01B_G06" isMarkerVisible="true"><dc:Bounds x="2081" y="295" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_X03_di" bpmnElement="ASIS01B_X03"><dc:Bounds x="2044" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_X04_di" bpmnElement="ASIS01B_X04"><dc:Bounds x="2194" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_E03_di" bpmnElement="ASIS01B_E03"><dc:Bounds x="2388" y="302" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O09_di" bpmnElement="ASIS01B_O09"><dc:Bounds x="2044" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O10_di" bpmnElement="ASIS01B_O10"><dc:Bounds x="2194" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O11_di" bpmnElement="ASIS01B_O11"><dc:Bounds x="2344" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_LTB_di" bpmnElement="ASIS01B_LTB"><dc:Bounds x="2538" y="414" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_LCB_di" bpmnElement="ASIS01B_LCB"><dc:Bounds x="2838" y="414" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O12_di" bpmnElement="ASIS01B_O12"><dc:Bounds x="2988" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_G07_di" bpmnElement="ASIS01B_G07" isMarkerVisible="true"><dc:Bounds x="3131" y="183" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O13_di" bpmnElement="ASIS01B_O13"><dc:Bounds x="3244" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O14_di" bpmnElement="ASIS01B_O14"><dc:Bounds x="3394" y="168" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_E04_di" bpmnElement="ASIS01B_E04"><dc:Bounds x="3588" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O15_di" bpmnElement="ASIS01B_O15"><dc:Bounds x="3094" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O16_di" bpmnElement="ASIS01B_O16"><dc:Bounds x="3244" y="392" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_O17_di" bpmnElement="ASIS01B_O17"><dc:Bounds x="3394" y="280" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ASIS01B_E05_di" bpmnElement="ASIS01B_E05"><dc:Bounds x="3588" y="302" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_1_di" bpmnElement="ASIS01B_Flow_1"><di:waypoint x="173" y="208" /><di:waypoint x="244" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_2_di" bpmnElement="ASIS01B_Flow_2"><di:waypoint x="368" y="208" /><di:waypoint x="394" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_3_di" bpmnElement="ASIS01B_Flow_3"><di:waypoint x="518" y="208" /><di:waypoint x="544" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_4_di" bpmnElement="ASIS01B_Flow_4"><di:waypoint x="668" y="208" /><di:waypoint x="733" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_5_di" bpmnElement="ASIS01B_Flow_5"><di:waypoint x="756" y="231" /><di:waypoint x="756" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_6_di" bpmnElement="ASIS01B_Flow_6"><di:waypoint x="818" y="320" /><di:waypoint x="889" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_7_di" bpmnElement="ASIS01B_Flow_7"><di:waypoint x="779" y="208" /><di:waypoint x="844" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_8_di" bpmnElement="ASIS01B_Flow_8"><di:waypoint x="968" y="208" /><di:waypoint x="1033" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_9_di" bpmnElement="ASIS01B_Flow_9"><di:waypoint x="1056" y="231" /><di:waypoint x="1056" y="303" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_10_di" bpmnElement="ASIS01B_Flow_10"><di:waypoint x="1079" y="208" /><di:waypoint x="1144" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_11_di" bpmnElement="ASIS01B_Flow_11"><di:waypoint x="1268" y="208" /><di:waypoint x="1333" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_12_di" bpmnElement="ASIS01B_Flow_12"><di:waypoint x="1356" y="231" /><di:waypoint x="1356" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_13_di" bpmnElement="ASIS01B_Flow_13"><di:waypoint x="1379" y="208" /><di:waypoint x="1483" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_14_di" bpmnElement="ASIS01B_Flow_14"><di:waypoint x="1418" y="320" /><di:waypoint x="1506" y="320" /><di:waypoint x="1506" y="231" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_15_di" bpmnElement="ASIS01B_Flow_15"><di:waypoint x="1529" y="208" /><di:waypoint x="1594" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_16_di" bpmnElement="ASIS01B_Flow_16"><di:waypoint x="1718" y="208" /><di:waypoint x="1806" y="208" /><di:waypoint x="1806" y="392" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_17_di" bpmnElement="ASIS01B_Flow_17"><di:waypoint x="1868" y="432" /><di:waypoint x="1933" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_18_di" bpmnElement="ASIS01B_Flow_18"><di:waypoint x="1956" y="409" /><di:waypoint x="1956" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_19_di" bpmnElement="ASIS01B_Flow_19"><di:waypoint x="1979" y="432" /><di:waypoint x="2044" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_20_di" bpmnElement="ASIS01B_Flow_20"><di:waypoint x="2018" y="320" /><di:waypoint x="2083" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_21_di" bpmnElement="ASIS01B_Flow_21"><di:waypoint x="2106" y="297" /><di:waypoint x="2106" y="248" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_22_di" bpmnElement="ASIS01B_Flow_22"><di:waypoint x="2129" y="320" /><di:waypoint x="2194" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_23_di" bpmnElement="ASIS01B_Flow_23"><di:waypoint x="2044" y="208" /><di:waypoint x="1806" y="208" /><di:waypoint x="1806" y="392" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_24_di" bpmnElement="ASIS01B_Flow_24"><di:waypoint x="2318" y="320" /><di:waypoint x="2389" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_25_di" bpmnElement="ASIS01B_Flow_25"><di:waypoint x="2168" y="432" /><di:waypoint x="2194" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_26_di" bpmnElement="ASIS01B_Flow_26"><di:waypoint x="2318" y="432" /><di:waypoint x="2344" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_27_di" bpmnElement="ASIS01B_Flow_27"><di:waypoint x="2468" y="432" /><di:waypoint x="2539" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_28_di" bpmnElement="ASIS01B_Flow_28"><di:waypoint x="2873" y="432" /><di:waypoint x="3006" y="432" /><di:waypoint x="3006" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_29_di" bpmnElement="ASIS01B_Flow_29"><di:waypoint x="3023" y="208" /><di:waypoint x="3133" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_30_di" bpmnElement="ASIS01B_Flow_30"><di:waypoint x="3179" y="208" /><di:waypoint x="3244" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_31_di" bpmnElement="ASIS01B_Flow_31"><di:waypoint x="3368" y="208" /><di:waypoint x="3394" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_32_di" bpmnElement="ASIS01B_Flow_32"><di:waypoint x="3518" y="208" /><di:waypoint x="3589" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_33_di" bpmnElement="ASIS01B_Flow_33"><di:waypoint x="3156" y="231" /><di:waypoint x="3156" y="392" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_34_di" bpmnElement="ASIS01B_Flow_34"><di:waypoint x="3218" y="432" /><di:waypoint x="3244" y="432" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_35_di" bpmnElement="ASIS01B_Flow_35"><di:waypoint x="3368" y="432" /><di:waypoint x="3456" y="432" /><di:waypoint x="3456" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_Flow_36_di" bpmnElement="ASIS01B_Flow_36"><di:waypoint x="3518" y="320" /><di:waypoint x="3589" y="320" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_MsgFlow_1_di" bpmnElement="ASIS01B_MsgFlow_1"><di:waypoint x="156" y="152" /><di:waypoint x="156" y="191" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_MsgFlow_2_di" bpmnElement="ASIS01B_MsgFlow_2"><di:waypoint x="906" y="168" /><di:waypoint x="906" y="152" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_MsgFlow_3_di" bpmnElement="ASIS01B_MsgFlow_3"><di:waypoint x="2256" y="472" /><di:waypoint x="2256" y="504" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ASIS01B_MsgFlow_4_di" bpmnElement="ASIS01B_MsgFlow_4"><di:waypoint x="3006" y="504" /><di:waypoint x="3006" y="225" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_1_di" bpmnElement="ASIS01B_Note_1"><dc:Bounds x="246" y="306" width="180" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_1_di" bpmnElement="ASIS01B_Assoc_1"><di:waypoint x="306" y="208" /><di:waypoint x="336" y="306" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_2_di" bpmnElement="ASIS01B_Note_2"><dc:Bounds x="501" y="418" width="190" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_2_di" bpmnElement="ASIS01B_Assoc_2"><di:waypoint x="606" y="208" /><di:waypoint x="596" y="418" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_3_di" bpmnElement="ASIS01B_Note_3"><dc:Bounds x="1106" y="310" width="200" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_3_di" bpmnElement="ASIS01B_Assoc_3"><di:waypoint x="1206" y="208" /><di:waypoint x="1206" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_4_di" bpmnElement="ASIS01B_Note_4"><dc:Bounds x="1571" y="306" width="170" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_4_di" bpmnElement="ASIS01B_Assoc_4"><di:waypoint x="1656" y="208" /><di:waypoint x="1656" y="306" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_5_di" bpmnElement="ASIS01B_Note_5"><dc:Bounds x="2171" y="154" width="150" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_5_di" bpmnElement="ASIS01B_Assoc_5"><di:waypoint x="2106" y="432" /><di:waypoint x="2246" y="194" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_6_di" bpmnElement="ASIS01B_Note_6"><dc:Bounds x="2361" y="154" width="150" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_6_di" bpmnElement="ASIS01B_Assoc_6"><di:waypoint x="2406" y="432" /><di:waypoint x="2436" y="194" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_7_di" bpmnElement="ASIS01B_Note_7"><dc:Bounds x="1521" y="299" width="210" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_7_di" bpmnElement="ASIS01B_Assoc_7"><di:waypoint x="1956" y="432" /><di:waypoint x="1626" y="353" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ASIS01B_Note_8_di" bpmnElement="ASIS01B_Note_8"><dc:Bounds x="2946" y="293" width="200" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ASIS01B_Assoc_8_di" bpmnElement="ASIS01B_Assoc_8"><di:waypoint x="3006" y="208" /><di:waypoint x="3046" y="293" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
