@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-label="Hình 52 — Thành phần giao diện chính và trạng thái (đề xuất DOC-21)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="820.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 52 — Thành phần giao diện chính và trạng thái (đề xuất DOC-21)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Mỗi thành phần có đủ trạng thái: mặc định, nhấn / hover, focus, vô hiệu, lỗi. Trạng thái luôn có chữ + icon, không chỉ dựa vào màu (NFR-10).</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Kích thước là của máy quầy; web quản trị và app dùng cùng thành phần, cỡ nhỏ hơn một bậc.</text>
+<text x="40.0" y="110.0" font-size="13" fill="#1E3A5F" font-weight="700">Nút</text>
+<rect x="40.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#215B46"/>
+<text x="125.0" y="154.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">Thanh toán</text>
+<text x="40.0" y="194.0" font-size="10.5" fill="#667085">Mặc định</text>
+<rect x="230.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#1A4938"/>
+<text x="315.0" y="154.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">Thanh toán</text>
+<text x="230.0" y="194.0" font-size="10.5" fill="#667085">Nhấn</text>
+<rect x="420.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#215B46"/>
+<rect x="416.0" y="120.0" width="178.0" height="56.0" rx="15" fill="none" stroke="#2F7DE1" stroke-width="2"/>
+<text x="505.0" y="154.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">Thanh toán</text>
+<text x="420.0" y="194.0" font-size="10.5" fill="#667085">Focus</text>
+<rect x="610.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#EEF0EC"/>
+<text x="695.0" y="154.0" font-size="14" fill="#9AA39D" font-weight="700" text-anchor="middle">Thanh toán</text>
+<text x="610.0" y="194.0" font-size="10.5" fill="#667085">Vô hiệu</text>
+<rect x="800.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="885.0" y="154.0" font-size="14" fill="#101828" font-weight="700" text-anchor="middle">Lưu đơn chờ</text>
+<text x="800.0" y="194.0" font-size="10.5" fill="#667085">Phụ</text>
+<rect x="990.0" y="124.0" width="170.0" height="48.0" rx="12" fill="#B5543A"/>
+<text x="1075.0" y="154.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">Đóng ca</text>
+<text x="990.0" y="194.0" font-size="10.5" fill="#667085">Cảnh báo</text>
+<text x="40.0" y="236.0" font-size="13" fill="#1E3A5F" font-weight="700">Ô nhập</text>
+<text x="40.0" y="262.0" font-size="11" fill="#101828" font-weight="700">Tiền đầu ca</text>
+<rect x="40.0" y="270.0" width="260.0" height="48.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="54.0" y="300.0" font-size="14" fill="#101828">1.000.000</text>
+<text x="40.0" y="354.0" font-size="10.5" fill="#667085">Mặc định</text>
+<text x="325.0" y="262.0" font-size="11" fill="#101828" font-weight="700">Tiền đầu ca</text>
+<rect x="325.0" y="270.0" width="260.0" height="48.0" rx="12" fill="#fff" stroke="#2F7DE1" stroke-width="2"/>
+<text x="339.0" y="300.0" font-size="14" fill="#101828">1.000.000</text>
+<text x="325.0" y="354.0" font-size="10.5" fill="#667085">Focus</text>
+<text x="610.0" y="262.0" font-size="11" fill="#101828" font-weight="700">Tiền đầu ca</text>
+<rect x="610.0" y="270.0" width="260.0" height="48.0" rx="12" fill="#fff" stroke="#B42318" stroke-width="2"/>
+<text x="624.0" y="300.0" font-size="14" fill="#101828">1.000.000</text>
+<text x="610.0" y="336.0" font-size="11" fill="#B42318">⚠ Tiền đầu ca phải ≥ 0</text>
+<text x="610.0" y="354.0" font-size="10.5" fill="#667085">Lỗi</text>
+<text x="895.0" y="262.0" font-size="11" fill="#101828" font-weight="700">Tiền đầu ca</text>
+<rect x="895.0" y="270.0" width="260.0" height="48.0" rx="12" fill="#EEF0EC" stroke="#E1E5DD" stroke-width="1"/>
+<text x="909.0" y="300.0" font-size="14" fill="#9AA39D">—</text>
+<text x="895.0" y="354.0" font-size="10.5" fill="#667085">Vô hiệu</text>
+<text x="40.0" y="396.0" font-size="13" fill="#1E3A5F" font-weight="700">Huy hiệu trạng thái (DOC-26) — chữ + icon</text>
+<rect x="40.0" y="410.0" width="89.0" height="30.0" rx="15" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<text x="84.5" y="430.0" font-size="12.5" fill="#215B46" font-weight="700" text-anchor="middle">● Đang mở</text>
+<rect x="141.0" y="410.0" width="123.6" height="30.0" rx="15" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<text x="202.8" y="430.0" font-size="12.5" fill="#215B46" font-weight="700" text-anchor="middle">✓ Đã thanh toán</text>
+<rect x="276.6" y="410.0" width="99.0" height="30.0" rx="15" fill="#FEF3E2" stroke="#8A4B08" stroke-width="1"/>
+<text x="326.1" y="430.0" font-size="12.5" fill="#8A4B08" font-weight="700" text-anchor="middle">◐ Chờ duyệt</text>
+<rect x="387.6" y="410.0" width="97.2" height="30.0" rx="15" fill="#FDECEA" stroke="#B42318" stroke-width="1"/>
+<text x="436.2" y="430.0" font-size="12.5" fill="#B42318" font-weight="700" text-anchor="middle">! Thiếu tiền</text>
+<rect x="496.9" y="410.0" width="67.5" height="30.0" rx="15" fill="#EEF0EC" stroke="#5B6660" stroke-width="1"/>
+<text x="530.6" y="430.0" font-size="12.5" fill="#5B6660" font-weight="700" text-anchor="middle">✎ Nháp</text>
+<rect x="576.4" y="410.0" width="85.2" height="30.0" rx="15" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<text x="619.0" y="430.0" font-size="12.5" fill="#1F4E8C" font-weight="700" text-anchor="middle">🔒 Đã khóa</text>
+<rect x="673.6" y="410.0" width="96.1" height="30.0" rx="15" fill="#FEF3E2" stroke="#8A4B08" stroke-width="1"/>
+<text x="721.7" y="430.0" font-size="12.5" fill="#8A4B08" font-weight="700" text-anchor="middle">◌ Thiếu ảnh</text>
+<text x="40.0" y="484.0" font-size="13" fill="#1E3A5F" font-weight="700">Bàn phím PIN (W-03, W-10)</text>
+<rect x="40.0" y="498.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="80.0" y="534.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">1</text>
+<rect x="132.0" y="498.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="172.0" y="534.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">2</text>
+<rect x="224.0" y="498.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="264.0" y="534.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">3</text>
+<rect x="40.0" y="566.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="80.0" y="602.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">4</text>
+<rect x="132.0" y="566.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="172.0" y="602.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">5</text>
+<rect x="224.0" y="566.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="264.0" y="602.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">6</text>
+<rect x="40.0" y="634.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="80.0" y="670.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">7</text>
+<rect x="132.0" y="634.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="172.0" y="670.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">8</text>
+<rect x="224.0" y="634.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="264.0" y="670.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">9</text>
+<rect x="40.0" y="702.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="80.0" y="738.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">Xóa</text>
+<rect x="132.0" y="702.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="172.0" y="738.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">0</text>
+<rect x="224.0" y="702.0" width="80.0" height="58.0" rx="12" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="264.0" y="738.0" font-size="18" fill="#101828" font-weight="700" text-anchor="middle">⌫</text>
+<text x="330.0" y="484.0" font-size="13" fill="#1E3A5F" font-weight="700">Thẻ hàng (W-10)</text>
+<rect x="330.0" y="498.0" width="200.0" height="260.0" rx="12" fill="#fff" stroke="#E1E5DD" stroke-width="1"/>
+<rect x="342.0" y="510.0" width="176.0" height="120.0" rx="8" fill="#EEF0EC"/>
+<text x="342.0" y="654.0" font-size="14" fill="#101828" font-weight="700">Kem chống nắng</text>
+<text x="342.0" y="674.0" font-size="12" fill="#5B6660">50 ml · KCN-50</text>
+<text x="342.0" y="704.0" font-size="16" fill="#101828" font-weight="700">289.000đ</text>
+<text x="342.0" y="730.0" font-size="11.5" fill="#5B6660">Còn 8 · lô HSD 06/2027</text>
+<text x="570.0" y="484.0" font-size="13" fill="#1E3A5F" font-weight="700">Dòng giỏ hàng</text>
+<rect x="570.0" y="498.0" width="590.0" height="96.0" rx="12" fill="#EEF0EC"/>
+<text x="590.0" y="530.0" font-size="14" fill="#101828" font-weight="700">Áo sơ mi Linen · Trắng / M</text>
+<rect x="590.0" y="548.0" width="44.0" height="40.0" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="612.0" y="574.0" font-size="16" fill="#101828" font-weight="700" text-anchor="middle">−</text>
+<text x="660.0" y="574.0" font-size="16" fill="#101828" font-weight="700" text-anchor="middle">1</text>
+<rect x="730.0" y="548.0" width="44.0" height="40.0" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1"/>
+<text x="752.0" y="574.0" font-size="16" fill="#101828" font-weight="700" text-anchor="middle">+</text>
+<text x="1140.0" y="574.0" font-size="16" fill="#101828" font-weight="700" text-anchor="end">349.000đ</text>
+<text x="570.0" y="630.0" font-size="13" fill="#1E3A5F" font-weight="700">Thông báo (toast / banner)</text>
+<rect x="570.0" y="644.0" width="590.0" height="40.0" rx="10" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<text x="588.0" y="670.0" font-size="12.5" fill="#215B46" font-weight="700">✓ Đã vào ca lúc 08:27 — muộn 0 phút</text>
+<rect x="570.0" y="694.0" width="590.0" height="40.0" rx="10" fill="#FDECEA" stroke="#B42318" stroke-width="1"/>
+<text x="588.0" y="720.0" font-size="12.5" fill="#B42318" font-weight="700">⚠ Áo sơ mi Trắng / M chỉ còn 0 cái — sửa giỏ để tiếp tục</text>
+<rect x="570.0" y="744.0" width="590.0" height="40.0" rx="10" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<text x="588.0" y="770.0" font-size="12.5" fill="#1F4E8C" font-weight="700">ⓘ Máy chưa đăng ký. Nhờ Chủ đăng ký ở Cài đặt</text>
+</svg>

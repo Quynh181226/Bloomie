@@ -19,3 +19,7 @@ Thumbs.db
 # Agent and Expo session output
 .env.eas-simulator
 agent-output/
+
+# Local MCP credentials
+/.codex/config.toml
+/.mcp.json

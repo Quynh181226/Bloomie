@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Hình 41c — State machine yêu cầu của nhân viên: chỉnh công và tạm ứng"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="750.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 41c — State machine yêu cầu của nhân viên: chỉnh công và tạm ứng</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cả hai đều là 'đơn từ' gửi từ app nhân viên, người duyệt khác người gửi (Q4). Chủ là người duyệt dự phòng khi người gửi là Quản lý (đề xuất PO-16).</text>
+<rect x="20.0" y="96.0" width="1160.0" height="300.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36.0" y="122.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-05 Yêu cầu chỉnh công (attendance_adjustment) — QT-05B, BR-32, D-039, Q4</text>
+<text x="36.0" y="140.0" font-size="11" fill="#667085">Yêu cầu không hợp lệ (ca không phải của mình, ca chưa diễn ra, kỳ công đã chốt) bị từ chối ngay khi gửi — không tạo bản ghi.</text>
+<path d="M62.0,232.0 L190.0,232.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M410.0,209.5 L515.0,188.0 L620.0,188.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M410.0,271.9 L515.0,310.0 L620.0,310.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M920.0,188.0 L1000.0,188.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M920.0,310.0 L1000.0,310.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="52.0" cy="232.0" r="9" fill="#1E3A5F"/>
+<rect x="190.0" y="190.0" width="220.0" height="84.0" rx="14" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
+<text x="300.0" y="210.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Chờ duyệt</text>
+<text x="300.0" y="225.0" font-size="10" fill="#667085" text-anchor="middle">PENDING</text>
+<line x1="198.0" y1="232.0" x2="402.0" y2="232.0" stroke="#DC6803" stroke-width="0.6"/>
+<text x="197.0" y="245.0" font-size="9.5" fill="#101828">vào: thông báo Quản lý (M-40, W-74)</text>
+<text x="197.0" y="257.0" font-size="9.5" fill="#101828">chặn chốt công kỳ đó (T08-1)</text>
+<rect x="620.0" y="140.0" width="300.0" height="96.0" rx="14" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="770.0" y="160.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đã duyệt</text>
+<text x="770.0" y="175.0" font-size="10" fill="#667085" text-anchor="middle">APPROVED</text>
+<line x1="628.0" y1="182.0" x2="912.0" y2="182.0" stroke="#027A48" stroke-width="0.6"/>
+<text x="627.0" y="195.0" font-size="9.5" fill="#101828">vào: cập nhật giờ, tính lại muộn / giờ công (BR-10); lưu cũ →</text>
+<text x="627.0" y="207.0" font-size="9.5" fill="#101828">mới, người duyệt; báo nhân viên</text>
+<rect x="620.0" y="270.0" width="300.0" height="80.0" rx="14" fill="#FEE4E2" stroke="#B42318" stroke-width="1.6"/>
+<text x="770.0" y="290.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Từ chối</text>
+<text x="770.0" y="305.0" font-size="10" fill="#667085" text-anchor="middle">REJECTED</text>
+<line x1="628.0" y1="312.0" x2="912.0" y2="312.0" stroke="#B42318" stroke-width="0.6"/>
+<text x="627.0" y="325.0" font-size="9.5" fill="#101828">vào: lưu lý do; công giữ nguyên; báo nhân viên</text>
+<circle cx="1010.0" cy="188.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="1010.0" cy="188.0" r="6.5" fill="#1E3A5F"/>
+<circle cx="1010.0" cy="310.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="1010.0" cy="310.0" r="6.5" fill="#1E3A5F"/>
+<rect x="89.4" y="205.8" width="61.1" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="120.0" y="216.8" font-size="10" fill="#101828" text-anchor="middle">Gửi [hợp lệ]</text>
+<rect x="442.8" y="151.5" width="144.5" height="29.0" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="515.0" y="162.5" font-size="10" fill="#101828" text-anchor="middle">Quản lý duyệt [người duyệt ≠</text>
+<text x="515.0" y="175.0" font-size="10" fill="#101828" text-anchor="middle">người gửi]</text>
+<rect x="470.2" y="317.8" width="89.5" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="515.0" y="328.8" font-size="10" fill="#101828" text-anchor="middle">Từ chối [có lý do]</text>
+<rect x="20.0" y="410.0" width="1160.0" height="320.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36.0" y="436.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-06 Tạm ứng (advance_request) — PAY-02, BR-13, D-042 (Mức 2)</text>
+<text x="36.0" y="454.0" font-size="11" fill="#667085">Trần 50% lương theo công tới ngày ứng, cộng dồn mọi lần trong tháng. Kiểm tra lúc gửi và kiểm lại lúc Chủ duyệt.</text>
+<path d="M62.0,560.0 L170.0,560.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M370.0,530.9 L435.0,512.0 L500.0,512.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M339.5,600.0 L435.0,655.0 L500.0,655.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M720.0,514.0 L820.0,515.9" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M1050.0,518.0 L1100.0,518.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M720.0,655.0 L810.0,655.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="52.0" cy="560.0" r="9" fill="#1E3A5F"/>
+<rect x="170.0" y="520.0" width="200.0" height="80.0" rx="14" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
+<text x="270.0" y="540.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Chờ duyệt</text>
+<text x="270.0" y="555.0" font-size="10" fill="#667085" text-anchor="middle">PENDING</text>
+<line x1="178.0" y1="562.0" x2="362.0" y2="562.0" stroke="#DC6803" stroke-width="0.6"/>
+<text x="177.0" y="575.0" font-size="9.5" fill="#101828">vào: báo Chủ</text>
+<rect x="500.0" y="470.0" width="220.0" height="84.0" rx="14" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.6"/>
+<text x="610.0" y="490.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đã duyệt</text>
+<text x="610.0" y="505.0" font-size="10" fill="#667085" text-anchor="middle">APPROVED</text>
+<line x1="508.0" y1="512.0" x2="712.0" y2="512.0" stroke="#6172F3" stroke-width="0.6"/>
+<text x="507.0" y="525.0" font-size="9.5" fill="#101828">chờ Chủ chi tiền (ngoài phần mềm)</text>
+<rect x="820.0" y="470.0" width="230.0" height="96.0" rx="14" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="935.0" y="490.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đã chi</text>
+<text x="935.0" y="505.0" font-size="10" fill="#667085" text-anchor="middle">PAID</text>
+<line x1="828.0" y1="512.0" x2="1042.0" y2="512.0" stroke="#027A48" stroke-width="0.6"/>
+<text x="827.0" y="525.0" font-size="9.5" fill="#101828">vào: thành khoản khấu trừ tạm ứng của kỳ</text>
+<text x="827.0" y="537.0" font-size="9.5" fill="#101828">lương đang mở (BR-12, BR-22)</text>
+<rect x="500.0" y="620.0" width="220.0" height="70.0" rx="14" fill="#FEE4E2" stroke="#B42318" stroke-width="1.6"/>
+<text x="610.0" y="640.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Từ chối</text>
+<text x="610.0" y="655.0" font-size="10" fill="#667085" text-anchor="middle">REJECTED</text>
+<line x1="508.0" y1="662.0" x2="712.0" y2="662.0" stroke="#B42318" stroke-width="0.6"/>
+<text x="507.0" y="675.0" font-size="9.5" fill="#101828">vào: báo nhân viên, lý do</text>
+<circle cx="1110.0" cy="518.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="1110.0" cy="518.0" r="6.5" fill="#1E3A5F"/>
+<circle cx="820.0" cy="655.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="820.0" cy="655.0" r="6.5" fill="#1E3A5F"/>
+<rect x="60.9" y="529.8" width="98.2" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="110.0" y="540.8" font-size="10" fill="#101828" text-anchor="middle">Xin [≤ trần còn lại]</text>
+<rect x="376.9" y="485.8" width="116.1" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="435.0" y="496.8" font-size="10" fill="#101828" text-anchor="middle">Chủ duyệt [vẫn ≤ trần]</text>
+<rect x="374.2" y="663.8" width="121.6" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="435.0" y="674.8" font-size="10" fill="#101828" text-anchor="middle">Chủ từ chối / vượt trần</text>
+<rect x="728.9" y="489.8" width="82.2" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="770.0" y="500.8" font-size="10" fill="#101828" text-anchor="middle">Đánh dấu đã chi</text>
+</svg>

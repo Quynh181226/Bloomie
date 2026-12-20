@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" role="img" aria-label="Hình 41b — State machine ca thu ngân và hồ sơ thiếu tiền"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="810.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 41b — State machine ca thu ngân và hồ sơ thiếu tiền</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Ca thu ngân gắn máy + két, khác ca làm (gắn lịch nhân viên). Ba mũi tên CLOSING → CLOSED là ba điều kiện của BR-15.</text>
+<rect x="20.0" y="96.0" width="1160.0" height="430.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36.0" y="122.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-03 Ca thu ngân (cash_shift) — QT-06, BR-07, BR-15, BR-20, D-040</text>
+<text x="36.0" y="140.0" font-size="11" fill="#667085">Một máy một ca OPEN. Viền nét đứt = trạng thái đề xuất thêm vào ERD (DQ-4): CLOSING chặn bán trong lúc đếm và chờ Quản lý.</text>
+<path d="M62.0,236.0 L200.0,236.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M420.0,236.0 L520.0,236.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M740.0,217.6 L815.0,205.0 L890.0,219.6" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M740.0,251.5 L815.0,262.0 L890.0,255.8" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M630.0,292.0 L630.0,360.0 L950.0,360.0 L974.3,320.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M610.5,292.0 L600.0,322.0 L310.0,322.0 L310.0,292.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<path d="M1020.0,320.0 L1020.0,390.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="52.0" cy="236.0" r="9" fill="#1E3A5F"/>
+<rect x="200.0" y="180.0" width="220.0" height="112.0" rx="14" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.6"/>
+<text x="310.0" y="200.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đang mở</text>
+<text x="310.0" y="215.0" font-size="10" fill="#667085" text-anchor="middle">OPEN</text>
+<line x1="208.0" y1="222.0" x2="412.0" y2="222.0" stroke="#6172F3" stroke-width="0.6"/>
+<text x="207.0" y="235.0" font-size="9.5" fill="#101828">vào: lưu máy, thu ngân, giờ mở, tiền đầu ca</text>
+<text x="207.0" y="247.0" font-size="9.5" fill="#101828">trong: đơn PAID / gắn khoản thu; phiếu thu</text>
+<text x="207.0" y="259.0" font-size="9.5" fill="#101828">chi (CSH-02, Should)</text>
+<rect x="520.0" y="180.0" width="220.0" height="112.0" rx="14" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="630.0" y="200.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đang đóng</text>
+<text x="630.0" y="215.0" font-size="10" fill="#667085" text-anchor="middle">CLOSING</text>
+<line x1="528.0" y1="222.0" x2="732.0" y2="222.0" stroke="#DC6803" stroke-width="0.6"/>
+<text x="527.0" y="235.0" font-size="9.5" fill="#101828">vào: ngừng nhận giao dịch; dự kiến = đầu ca +</text>
+<text x="527.0" y="247.0" font-size="9.5" fill="#101828">tiền mặt bán + thu khác − chi</text>
+<text x="527.0" y="259.0" font-size="9.5" fill="#101828">lệch = số đếm − dự kiến</text>
+<rect x="890.0" y="170.0" width="260.0" height="150.0" rx="14" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="1020.0" y="190.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đã đóng</text>
+<text x="1020.0" y="205.0" font-size="10" fill="#667085" text-anchor="middle">CLOSED</text>
+<line x1="898.0" y1="212.0" x2="1142.0" y2="212.0" stroke="#027A48" stroke-width="0.6"/>
+<text x="897.0" y="225.0" font-size="9.5" fill="#101828">vào: lưu dự kiến, số đếm, lệch, lý do, người xác nhận</text>
+<text x="897.0" y="237.0" font-size="9.5" fill="#101828">thiếu → tạo hồ sơ SM-04 · thừa → thu khác</text>
+<text x="897.0" y="249.0" font-size="9.5" fill="#101828">lần lệch thứ 3 trong tháng → cảnh báo Chủ</text>
+<circle cx="1020.0" cy="400.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="1020.0" cy="400.0" r="6.5" fill="#1E3A5F"/>
+<rect x="40.0" y="420.0" width="430.0" height="64.0" rx="6" fill="#FFFBEB" stroke="#F79009" stroke-width="0.8"/>
+<text x="48.0" y="437.0" font-size="10" fill="#101828">Đổi người đứng két giữa ca: đóng ca cũ (SM-03 chạy hết) rồi người mới mở ca mới</text>
+<text x="48.0" y="450.0" font-size="10" fill="#101828">(BR-07, T06-7).</text>
+<text x="48.0" y="463.0" font-size="10" fill="#101828">Không có trạng thái nào trừ lương: lệch két không tự động chuyển sang bảng lương</text>
+<text x="48.0" y="476.0" font-size="10" fill="#101828">(BR-20, C-01).</text>
+<rect x="66.6" y="175.2" width="118.7" height="41.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="126.0" y="186.2" font-size="10" fill="#101828" text-anchor="middle">Mở ca [đã chấm vào ca</text>
+<text x="126.0" y="198.8" font-size="10" fill="#101828" text-anchor="middle">làm hôm nay; máy chưa</text>
+<text x="126.0" y="211.2" font-size="10" fill="#101828" text-anchor="middle">có ca OPEN]</text>
+<rect x="435.6" y="213.8" width="68.7" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="470.0" y="224.8" font-size="10" fill="#101828" text-anchor="middle">Bấm Đóng ca</text>
+<rect x="790.4" y="183.8" width="49.2" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="815.0" y="194.8" font-size="10" fill="#101828" text-anchor="middle">Lệch = 0</text>
+<rect x="750.6" y="259.5" width="128.8" height="29.0" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="815.0" y="270.5" font-size="10" fill="#101828" text-anchor="middle">0 &lt; |lệch| ≤ 200.000đ [có</text>
+<text x="815.0" y="283.0" font-size="10" fill="#101828" text-anchor="middle">lý do]</text>
+<rect x="654.8" y="351.8" width="270.3" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="790.0" y="362.8" font-size="10" fill="#101828" text-anchor="middle">|lệch| &gt; 200.000đ [có lý do, Quản lý nhập PIN xác nhận]</text>
+<rect x="379.6" y="313.8" width="150.7" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="455.0" y="324.8" font-size="10" fill="#101828" text-anchor="middle">Hủy đóng ca (chưa gửi số đếm)</text>
+<rect x="20.0" y="540.0" width="1160.0" height="250.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36.0" y="566.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-04 Hồ sơ thiếu tiền (cash_shortage_case) — BR-20, D-012</text>
+<text x="36.0" y="584.0" font-size="11" fill="#667085">Mọi khoản thiếu, kể cả 1.000đ, đều tạo hồ sơ (không có ngưỡng tự đóng).</text>
+<path d="M62.0,662.0 L180.0,662.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M400.0,662.0 L540.0,662.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M840.0,662.0 L910.0,662.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<circle cx="52.0" cy="662.0" r="9" fill="#1E3A5F"/>
+<rect x="180.0" y="620.0" width="220.0" height="84.0" rx="14" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
+<text x="290.0" y="640.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Chờ xử lý</text>
+<text x="290.0" y="655.0" font-size="10" fill="#667085" text-anchor="middle">PENDING</text>
+<line x1="188.0" y1="662.0" x2="392.0" y2="662.0" stroke="#DC6803" stroke-width="0.6"/>
+<text x="187.0" y="675.0" font-size="9.5" fill="#101828">vào: báo Quản lý; hiện trên dashboard Chủ</text>
+<text x="187.0" y="687.0" font-size="9.5" fill="#101828">(RPT-04)</text>
+<rect x="540.0" y="606.0" width="300.0" height="112.0" rx="14" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
+<text x="690.0" y="626.0" font-size="12.5" fill="#101828" font-weight="700" text-anchor="middle">Đã kết luận</text>
+<text x="690.0" y="641.0" font-size="10" fill="#667085" text-anchor="middle">RESOLVED</text>
+<line x1="548.0" y1="648.0" x2="832.0" y2="648.0" stroke="#027A48" stroke-width="0.6"/>
+<text x="547.0" y="661.0" font-size="9.5" fill="#101828">kết luận ∈ {Không xác định được lỗi · Lỗi hệ thống / nhầm lẫn</text>
+<text x="547.0" y="673.0" font-size="9.5" fill="#101828">đã tìm ra · Xác định lỗi của nhân viên}</text>
+<text x="547.0" y="685.0" font-size="9.5" fill="#101828">ghi người kết luận, thời điểm, ghi chú</text>
+<circle cx="920.0" cy="662.0" r="11" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<circle cx="920.0" cy="662.0" r="6.5" fill="#1E3A5F"/>
+<rect x="960.0" y="600.0" width="205.0" height="64.0" rx="6" fill="#FFFBEB" stroke="#F79009" stroke-width="0.8"/>
+<text x="968.0" y="617.0" font-size="10" fill="#101828">'Lỗi của nhân viên' chỉ mở đường cho</text>
+<text x="968.0" y="630.0" font-size="10" fill="#101828">bồi thường có biên bản ngoài phần</text>
+<text x="968.0" y="643.0" font-size="10" fill="#101828">mềm; Chủ nhập ở bảng lương kèm số</text>
+<text x="968.0" y="656.0" font-size="10" fill="#101828">biên bản (BR-22).</text>
+<rect x="67.8" y="631.8" width="96.4" height="16.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="116.0" y="642.8" font-size="10" fill="#101828" text-anchor="middle">Đóng ca thiếu tiền</text>
+<rect x="406.9" y="615.2" width="126.2" height="41.5" rx="3" fill="#fff" fill-opacity="0.92"/>
+<text x="470.0" y="626.2" font-size="10" fill="#101828" text-anchor="middle">Quản lý ghi kết luận</text>
+<text x="470.0" y="638.8" font-size="10" fill="#101828" text-anchor="middle">[không phải thu ngân của</text>
+<text x="470.0" y="651.2" font-size="10" fill="#101828" text-anchor="middle">ca, Q4]</text>
+</svg>

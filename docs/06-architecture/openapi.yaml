@@ -1,0 +1,846 @@
+openapi: 3.0.3
+info:
+  title: Bloomie API (bản phác Mức 1)
+  version: 0.1.0
+  description: |
+    DOC-30 · bản phác v0.1 · 18/12/2026 (task T029). **Nháp chờ PO duyệt.**
+
+    Mọi đường dẫn đi qua API Gateway: `/api/{service}/v1/...` (ADR-002).
+    Chỉ có các API cần cho Mức 1 và các luồng SD-01 → SD-04 (DOC-27). Schema dữ liệu rút gọn;
+    bản đủ sẽ do từng service sinh ra từ code (springdoc) và gộp ở gateway.
+
+    Quy ước (DOC-27 API-1 → API-5):
+    - Lỗi trả `application/problem+json` (RFC 9457) với `code` nghiệp vụ, ví dụ `STOCK_NOT_ENOUGH`.
+      401 chưa xác thực · 403 sai quyền / sai chi nhánh · 404 không thấy · 409 xung đột trạng thái hoặc tồn ·
+      422 sai quy tắc nghiệp vụ.
+    - Lệnh tạo tiền / tồn / công bắt buộc header `Idempotency-Key` (UUID do client sinh); gửi lại cùng khóa
+      trả lại đúng kết quả lần đầu.
+    - Giờ nghiệp vụ (vào ca, thanh toán) lấy theo giờ máy chủ, không nhận từ client.
+    - Tiền là số nguyên VND. Thời gian ISO 8601 có múi giờ.
+    - Sửa bản ghi có trạng thái gửi kèm `version` (khóa lạc quan); sai version → 409.
+    - `x-level`: 1 = Mức 1, 2 = Mức 2. `x-fr`: yêu cầu trong SRS DOC-17. `x-screen`: màn hình DOC-19.
+servers:
+  - url: https://localhost:8443
+    description: Gateway khi chạy máy dev (Docker Compose)
+tags:
+  - name: identity
+    description: M01 Nền tảng, M02 Nhân sự
+  - name: commerce
+    description: M03 → M09, M14 dashboard
+  - name: workforce
+    description: M10 Lịch ca, M11 Chấm công, M12 Việc theo ca
+  - name: payroll
+    description: M13 Lương
+  - name: notification
+    description: M15 Thông báo
+security:
+  - userToken: []
+
+paths:
+  # ---------------- identity ----------------
+  /api/identity/v1/auth/login:
+    post:
+      tags: [identity]
+      summary: Đăng nhập web quản trị / app bằng SĐT hoặc email + mật khẩu
+      x-level: 1
+      x-fr: [FR-SYS-01, FR-SYS-02]
+      x-screen: [W-00]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [login, password, client]
+              properties:
+                login: { type: string, example: "0901234567" }
+                password: { type: string, format: password }
+                client: { type: string, enum: [ADMIN_WEB, STAFF_APP] }
+      responses:
+        "200": { $ref: "#/components/responses/TokenPair" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/auth/refresh:
+    post:
+      tags: [identity]
+      summary: Đổi refresh token lấy access token mới
+      x-level: 1
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/TokenPair" }
+        "401": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/kiosk/pin-sessions:
+    post:
+      tags: [identity]
+      summary: Người đứng ở máy quầy chọn tên + nhập PIN → phiên quầy ngắn
+      description: Chỉ gọi được từ máy quầy đã đăng ký. Sai PIN 5 lần liên tiếp khóa 15 phút (FR-SYS-06).
+      x-level: 1
+      x-fr: [FR-SYS-05, FR-SYS-06, FR-POS-06]
+      x-screen: [W-02, W-10, W-11]
+      security:
+        - deviceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [employeeId, pin, purpose]
+              properties:
+                employeeId: { type: string, format: uuid }
+                pin: { type: string, pattern: "^[0-9]{6}$" }
+                purpose: { type: string, enum: [SELL, CHECKLIST, MANAGER_APPROVAL] }
+      responses:
+        "200":
+          description: Phiên quầy (MANAGER_APPROVAL trả mã duyệt dùng một lần, không mở phiên)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  kioskSessionToken: { type: string }
+                  approvalToken: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        "401": { $ref: "#/components/responses/Problem" }
+        "423": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/terminals:
+    post:
+      tags: [identity]
+      summary: Chủ đăng ký máy quầy cho một chi nhánh → cấp token thiết bị
+      x-level: 1
+      x-fr: [FR-SYS-10, FR-SYS-11]
+      x-screen: [W-98]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [branchId, name]
+              properties:
+                branchId: { type: string, format: uuid }
+                name: { type: string, example: "Máy quầy 01" }
+      responses:
+        "201":
+          description: Token thiết bị chỉ hiện một lần
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  terminalId: { type: string, format: uuid }
+                  deviceToken: { type: string }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/terminals/{terminalId}/revoke:
+    post:
+      tags: [identity]
+      summary: Thu hồi máy quầy (mọi phiên trên máy dừng)
+      x-level: 1
+      x-fr: [FR-SYS-10]
+      x-screen: [W-98]
+      parameters:
+        - { $ref: "#/components/parameters/TerminalId" }
+      responses:
+        "204": { description: "Đã thu hồi" }
+  /api/identity/v1/employees:
+    get:
+      tags: [identity]
+      summary: Danh sách nhân viên theo chi nhánh
+      x-level: 1
+      x-fr: [FR-HR-01]
+      x-screen: [W-70]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: status, in: query, schema: { type: string, enum: [ACTIVE, INACTIVE] } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Employee" }
+    post:
+      tags: [identity]
+      summary: Tạo hồ sơ nhân viên + tài khoản + vai trò
+      x-level: 1
+      x-fr: [FR-HR-01, FR-SYS-07]
+      x-screen: [W-70]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Employee" }
+      responses:
+        "201": { description: "Đã tạo" }
+        "422": { $ref: "#/components/responses/Problem" }
+
+  # ---------------- commerce ----------------
+  /api/commerce/v1/variants/search:
+    get:
+      tags: [commerce]
+      summary: Tìm hàng theo tên, SKU hoặc mã vạch, kèm tồn khả dụng
+      description: p95 < 300 ms với 600 SKU (NFR-01). Tìm tên không dấu.
+      x-level: 1
+      x-fr: [FR-PRD-06]
+      x-screen: [W-10, W-30]
+      security:
+        - userToken: []
+        - kioskSession: []
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 1 } }
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/VariantStock" }
+  /api/commerce/v1/products:
+    post:
+      tags: [commerce]
+      summary: Tạo sản phẩm + biến thể (size × màu / dung tích)
+      x-level: 1
+      x-fr: [FR-PRD-03, FR-PRD-04]
+      x-screen: [W-31]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductInput" }
+      responses:
+        "201": { description: "Đã tạo" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/cash-shifts/current:
+    get:
+      tags: [commerce]
+      summary: Ca thu ngân đang mở của quầy này (SD-01 bước 4 → 6)
+      x-level: 1
+      x-fr: [FR-POS-01]
+      x-screen: [W-10, W-11]
+      security:
+        - kioskSession: []
+      responses:
+        "200":
+          description: Có ca đang mở
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CashShift" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/cash-shifts:
+    post:
+      tags: [commerce]
+      summary: Mở ca thu ngân (kiểm người mở đã vào ca làm — gọi workforce, SD-03)
+      x-level: 1
+      x-fr: [FR-CSH-01]
+      x-screen: [W-11]
+      security:
+        - kioskSession: []
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [openingCash]
+              properties:
+                openingCash: { $ref: "#/components/schemas/Money" }
+      responses:
+        "201":
+          description: Ca đã mở
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CashShift" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/cash-shifts/{shiftId}/close:
+    post:
+      tags: [commerce]
+      summary: Đóng ca thu ngân — đếm tiền, ghi chênh lệch; thiếu thì tạo hồ sơ PENDING (BR-20)
+      x-level: 1
+      x-fr: [FR-CSH-03, FR-CSH-04, FR-CSH-05, FR-CSH-06]
+      x-screen: [W-12]
+      security:
+        - kioskSession: []
+      parameters:
+        - { $ref: "#/components/parameters/ShiftId" }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [countedCash, version]
+              properties:
+                countedCash: { $ref: "#/components/schemas/Money" }
+                differenceReason: { type: string }
+                version: { type: integer }
+      responses:
+        "200":
+          description: Ca đã đóng
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CashShift" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/orders:
+    post:
+      tags: [commerce]
+      summary: Chốt đơn tại quầy — một lệnh gồm dòng hàng + khoản thu (SD-01 bước 17 → 22)
+      description: |
+        Một giao dịch DB: khóa tồn, soát lại, trừ lô FEFO, ghi khoản thu vào ca đang mở, đơn PAID,
+        ghi outbox `SalesOrderPaid`. Tổng các khoản thu phải bằng tổng đơn.
+        Giảm giá vượt ngưỡng cần `discountApprovalToken` còn hiệu lực với đúng giỏ (BR-08, D-034).
+      x-level: 1
+      x-fr: [FR-POS-05, FR-POS-06, FR-POS-07, FR-POS-08, FR-POS-09, FR-POS-10, FR-POS-11]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PosOrderInput" }
+      responses:
+        "201":
+          description: Đơn đã thanh toán, trả dữ liệu in hóa đơn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SalesOrder" }
+        "409":
+          description: "STOCK_NOT_ENOUGH (tồn vừa bị giữ), SHIFT_NOT_OPEN, APPROVAL_STALE"
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/sales-orders:
+    get:
+      tags: [commerce]
+      summary: Lịch sử hóa đơn để tra cứu, in lại
+      x-level: 1
+      x-screen: [W-13]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - { name: salesEmployeeId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SalesOrder" }
+  /api/commerce/v1/sales-summary:
+    get:
+      tags: [commerce]
+      summary: Doanh số đã ghi nhận theo người tư vấn trong kỳ — payroll gọi khi tính lương (SD-04)
+      x-level: 1
+      x-fr: [FR-PAY-04]
+      security:
+        - serviceToken: []
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: periodFrom, in: query, required: true, schema: { type: string, format: date } }
+        - { name: periodTo, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: Doanh số theo nhân viên và nhóm hàng (để tính hoa hồng theo nhóm)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    employeeId: { type: string, format: uuid }
+                    categoryId: { type: string, format: uuid }
+                    netRevenue: { $ref: "#/components/schemas/Money" }
+  /api/commerce/v1/dashboard/today:
+    get:
+      tags: [commerce]
+      summary: Số liệu trong ngày cho W-01 / M-50
+      x-level: 1
+      x-fr: [FR-RPT-01, FR-RPT-05]
+      x-screen: [W-01, M-50]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  revenue: { $ref: "#/components/schemas/Money" }
+                  orderCount: { type: integer }
+                  openCashShifts: { type: integer }
+                  lowStockCount: { type: integer }
+                  nearExpiryCount: { type: integer }
+
+  # ---------------- workforce ----------------
+  /api/workforce/v1/kiosk/attendance:
+    post:
+      tags: [workforce]
+      summary: Chấm công vào / ra tại máy quầy bằng PIN + ảnh webcam (SD-02)
+      description: |
+        Hệ thống tự xác định vào hay ra. Giờ chấm = giờ máy chủ. Webcam lỗi vẫn ghi lượt, gắn cờ thiếu ảnh (D-044).
+        Từ chối: máy chưa đăng ký, PIN sai, không có ca, sớm hơn 30 phút (BR-09, BR-31).
+      x-level: 1
+      x-fr: [FR-ATT-01, FR-ATT-02, FR-ATT-03, FR-ATT-04, FR-ATT-05]
+      x-screen: [W-03]
+      security:
+        - deviceToken: []
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [employeeId, pin]
+              properties:
+                employeeId: { type: string, format: uuid }
+                pin: { type: string, pattern: "^[0-9]{6}$" }
+                photo: { type: string, format: binary }
+      responses:
+        "201":
+          description: Đã ghi lượt chấm
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttendanceRecord" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "423": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/attendance/on-duty:
+    get:
+      tags: [workforce]
+      summary: Nhân viên này đã vào ca làm chưa — commerce gọi khi mở ca thu ngân (SD-03 bước 3)
+      x-level: 1
+      security:
+        - serviceToken: []
+      parameters:
+        - { name: employeeId, in: query, required: true, schema: { type: string, format: uuid } }
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  onDuty: { type: boolean }
+                  attendanceId: { type: string, format: uuid, nullable: true }
+  /api/workforce/v1/schedules/{weekStart}:
+    get:
+      tags: [workforce]
+      summary: Lưới lịch tuần của chi nhánh (W-72) hoặc lịch của tôi (M-10, lọc theo token)
+      x-level: 1
+      x-fr: [FR-SHF-02, FR-SHF-07]
+      x-screen: [W-72, M-10]
+      parameters:
+        - { name: weekStart, in: path, required: true, schema: { type: string, format: date } }
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200": { description: "Lịch tuần, ca, người được phân, cảnh báo thiếu người" }
+  /api/workforce/v1/schedules/{weekStart}/publish:
+    post:
+      tags: [workforce]
+      summary: Công bố lịch tuần — còn thiếu người phải có lý do (BR-30)
+      x-level: 1
+      x-fr: [FR-SHF-05]
+      x-screen: [W-72]
+      parameters:
+        - { name: weekStart, in: path, required: true, schema: { type: string, format: date } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                understaffedReason: { type: string }
+                version: { type: integer }
+      responses:
+        "200": { description: "Đã công bố; phát sự kiện SchedulePublished" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/attendance-adjustments:
+    post:
+      tags: [workforce]
+      summary: Nhân viên gửi yêu cầu chỉnh công (M-12)
+      x-level: 1
+      x-fr: [FR-ATT-09]
+      x-screen: [M-12]
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workDate, reason]
+              properties:
+                attendanceId: { type: string, format: uuid }
+                workDate: { type: string, format: date }
+                requestedIn: { type: string, format: date-time }
+                requestedOut: { type: string, format: date-time }
+                reason: { type: string }
+      responses:
+        "201": { description: "Đã gửi, trạng thái PENDING" }
+  /api/workforce/v1/attendance-adjustments/{requestId}/decision:
+    post:
+      tags: [workforce]
+      summary: Quản lý duyệt / từ chối yêu cầu chỉnh công (W-74, M-40)
+      x-level: 1
+      x-fr: [FR-ATT-10, FR-ATT-11]
+      x-screen: [W-74, M-40]
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, version]
+              properties:
+                decision: { type: string, enum: [APPROVE, REJECT] }
+                note: { type: string }
+                version: { type: integer }
+      responses:
+        "200": { description: "Đã quyết; phát sự kiện RequestDecided" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/timesheet-periods/{periodId}/close:
+    post:
+      tags: [workforce]
+      summary: Chốt công tháng — không còn yêu cầu PENDING (W-73)
+      x-level: 1
+      x-fr: [FR-ATT-13]
+      x-screen: [W-73]
+      parameters:
+        - { name: periodId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Kỳ công CLOSED; phát sự kiện TimesheetPeriodClosed" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/timesheet-periods/{periodId}/summary:
+    get:
+      tags: [workforce]
+      summary: Công đã chốt theo nhân viên — payroll gọi khi tính lương (SD-04)
+      x-level: 1
+      security:
+        - serviceToken: []
+      parameters:
+        - { name: periodId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Giờ công, số lần muộn / về sớm, ngày công theo nhân viên" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  # ---------------- payroll ----------------
+  /api/payroll/v1/payroll-runs:
+    post:
+      tags: [payroll]
+      summary: Tạo / tính lại bảng lương nháp từ kỳ công đã chốt (SD-04)
+      x-level: 1
+      x-fr: [FR-PAY-03, FR-PAY-04, FR-PAY-05]
+      x-screen: [W-92]
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [timesheetPeriodId]
+              properties:
+                timesheetPeriodId: { type: string, format: uuid }
+      responses:
+        "201": { description: "Bảng lương DRAFT, kèm bản chụp dữ liệu đầu vào" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/payroll/v1/payroll-runs/{runId}/approve:
+    post:
+      tags: [payroll]
+      summary: Chủ duyệt và khóa bảng lương; phát phiếu lương
+      x-level: 1
+      x-fr: [FR-PAY-07]
+      x-screen: [W-92]
+      parameters:
+        - { name: runId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+      responses:
+        "200": { description: "LOCKED; phát PayrollApproved, PayslipPublished" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/payroll/v1/payslips/mine:
+    get:
+      tags: [payroll]
+      summary: Phiếu lương của tôi (M-31) — chỉ chủ phiếu và Chủ cửa hàng xem
+      x-level: 1
+      x-fr: [FR-PAY-09]
+      x-screen: [M-31]
+      parameters:
+        - { name: month, in: query, schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" } }
+      responses:
+        "200": { description: "Phiếu lương từng khoản, có nguồn tính" }
+  /api/payroll/v1/payslips/{payslipId}/feedback:
+    post:
+      tags: [payroll]
+      summary: Nhân viên xác nhận hoặc phản hồi phiếu lương (M-31 → W-93)
+      x-level: 1
+      x-fr: [FR-PAY-09]
+      x-screen: [M-31, W-93]
+      parameters:
+        - { name: payslipId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [CONFIRM, DISPUTE] }
+                message: { type: string }
+      responses:
+        "200": { description: "Đã ghi" }
+
+  # ---------------- notification ----------------
+  /api/notification/v1/notifications:
+    get:
+      tags: [notification]
+      summary: Hộp thư thông báo của tôi (M-70)
+      x-level: 1
+      x-fr: [FR-SYS-14]
+      x-screen: [M-70]
+      parameters:
+        - { name: unreadOnly, in: query, schema: { type: boolean } }
+      responses:
+        "200": { description: "Danh sách thông báo, có deep link tới màn liên quan" }
+  /api/notification/v1/push-tokens:
+    put:
+      tags: [notification]
+      summary: App đăng ký Expo push token của máy
+      x-level: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expoPushToken, platform]
+              properties:
+                expoPushToken: { type: string }
+                platform: { type: string, enum: [IOS, ANDROID] }
+      responses:
+        "204": { description: "Đã lưu" }
+
+components:
+  securitySchemes:
+    userToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token người dùng (ADR-005)
+    deviceToken:
+      type: apiKey
+      in: header
+      name: X-Device-Token
+      description: Token máy quầy đã đăng ký (W-98)
+    kioskSession:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Phiên quầy ngắn sau PIN; luôn đi kèm X-Device-Token
+    serviceToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token dịch vụ cho gọi giữa service; gateway không cho client ngoài dùng
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+    BranchIdQuery:
+      name: branchId
+      in: query
+      required: true
+      schema: { type: string, format: uuid }
+    TerminalId:
+      name: terminalId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ShiftId:
+      name: shiftId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Problem:
+      description: Lỗi theo RFC 9457
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    TokenPair:
+      description: Cặp token
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              accessToken: { type: string }
+              refreshToken: { type: string }
+              expiresIn: { type: integer, example: 900 }
+              home: { type: string, example: W-01, description: Trang chủ theo vai trò }
+  schemas:
+    Money:
+      type: integer
+      format: int64
+      minimum: 0
+      description: Số nguyên VND
+      example: 1250000
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        code: { type: string, example: STOCK_NOT_ENOUGH }
+        detail: { type: string, example: "Áo sơ mi trắng size M chỉ còn 0 cái khả dụng" }
+        correlationId: { type: string }
+    Employee:
+      type: object
+      required: [fullName, phone, employmentType, branchId, roles]
+      properties:
+        id: { type: string, format: uuid, readOnly: true }
+        fullName: { type: string }
+        phone: { type: string }
+        email: { type: string, format: email }
+        employmentType: { type: string, enum: [FULL_TIME, PART_TIME] }
+        branchId: { type: string, format: uuid }
+        roles:
+          type: array
+          items: { type: string, enum: [OWNER, MANAGER, CASHIER, SALES, WAREHOUSE] }
+        status: { type: string, enum: [ACTIVE, INACTIVE], readOnly: true }
+    ProductInput:
+      type: object
+      required: [name, categoryId, variants]
+      properties:
+        name: { type: string }
+        categoryId: { type: string, format: uuid }
+        brandId: { type: string, format: uuid }
+        trackLots: { type: boolean, description: "true với mỹ phẩm có HSD (FEFO)" }
+        variants:
+          type: array
+          items:
+            type: object
+            required: [sku, price]
+            properties:
+              sku: { type: string }
+              barcode: { type: string }
+              size: { type: string }
+              color: { type: string }
+              volume: { type: string }
+              price: { $ref: "#/components/schemas/Money" }
+    VariantStock:
+      type: object
+      properties:
+        variantId: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        price: { $ref: "#/components/schemas/Money" }
+        available: { type: integer, description: "Tồn khả dụng = tồn thực − giữ cho đơn online − tester − lô hết hạn" }
+    CashShift:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        registerCode: { type: string, example: "QUAY-01" }
+        cashierId: { type: string, format: uuid }
+        status: { type: string, enum: [OPEN, CLOSED], description: "Theo ERD; thêm CLOSING nếu PO duyệt DQ-4 (FR-CSH-03)" }
+        openingCash: { $ref: "#/components/schemas/Money" }
+        expectedCash: { $ref: "#/components/schemas/Money" }
+        countedCash: { $ref: "#/components/schemas/Money" }
+        openedAt: { type: string, format: date-time }
+        closedAt: { type: string, format: date-time }
+        version: { type: integer }
+    PosOrderInput:
+      type: object
+      required: [cashShiftId, salesEmployeeId, lines, payments]
+      properties:
+        cashShiftId: { type: string, format: uuid }
+        salesEmployeeId: { type: string, format: uuid, description: "Người tư vấn — tính hoa hồng (BR-11)" }
+        customerId: { type: string, format: uuid }
+        lines:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [variantId, quantity, unitPrice]
+            properties:
+              variantId: { type: string, format: uuid }
+              quantity: { type: integer, minimum: 1 }
+              unitPrice: { $ref: "#/components/schemas/Money" }
+              lineDiscount: { $ref: "#/components/schemas/Money" }
+        orderDiscount: { $ref: "#/components/schemas/Money" }
+        discountApprovalToken: { type: string, description: "Từ PIN Quản lý, gắn với dấu vân tay giỏ (D-034)" }
+        payments:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [method, amount]
+            properties:
+              method: { type: string, enum: [CASH, BANK_TRANSFER] }
+              amount: { $ref: "#/components/schemas/Money" }
+              cashReceived: { $ref: "#/components/schemas/Money" }
+              transferConfirmedByCashier: { type: boolean, description: "A-10: thu ngân tự xác nhận đã báo có" }
+    SalesOrder:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: "HD-20261218-0042" }
+        status: { type: string, enum: [HELD, PAID, NEW, PACKING, SHIPPING, COMPLETED, CANCELLED, RETURNED] }
+        total: { $ref: "#/components/schemas/Money" }
+        change: { $ref: "#/components/schemas/Money" }
+        paidAt: { type: string, format: date-time }
+    AttendanceRecord:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        direction: { type: string, enum: [IN, OUT] }
+        recordedAt: { type: string, format: date-time }
+        lateMinutes: { type: integer }
+        photoMissing: { type: boolean }
+        message: { type: string, example: "Đã vào ca lúc 08:27" }

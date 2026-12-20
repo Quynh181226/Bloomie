@@ -1,0 +1,891 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1576" height="1692" viewBox="0 0 1576 1692" role="img" aria-label="Hình 55 — Wireframe web quản trị: nhân sự, lịch ca, chấm công, lương, cài đặt (Mức 1)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1576.0" height="1692.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 55 — Wireframe web quản trị: nhân sự, lịch ca, chấm công, lương, cài đặt (Mức 1)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Lương chỉ Chủ thấy (DOC-16). Dữ liệu giả lập.</text>
+<rect x="39.0" y="119.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="120.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="48.0" y="133.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="48.0" y="145.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="49.3" y="163.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="49.3" y="180.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="49.3" y="198.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="49.3" y="215.3" font-size="8" fill="#202B26">Kho</text>
+<rect x="44.0" y="222.7" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="49.3" y="232.7" font-size="8" fill="#202B26" font-weight="700">Nhân sự</text>
+<text x="49.3" y="250.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="49.3" y="267.3" font-size="8" fill="#202B26">Chấm công</text>
+<text x="49.3" y="284.7" font-size="8" fill="#202B26">Lương</text>
+<text x="49.3" y="302.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="49.3" y="319.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="113.3" y="120.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="113.3" y1="144.0" x2="520.0" y2="144.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="123.3" y="135.3" font-size="10.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<rect x="436.7" y="125.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
+<text x="473.3" y="135.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Thêm nhân viên</text>
+<rect x="123.3" y="152.0" width="76.7" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="129.3" y="163.1" font-size="8.5" fill="#8C968F">Tìm tên, SĐT</text>
+<rect x="206.7" y="152.0" width="60.0" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="212.7" y="163.1" font-size="8.5" fill="#8C968F">Vai trò ▾</text>
+<rect x="273.3" y="152.0" width="60.0" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="279.3" y="163.1" font-size="8.5" fill="#8C968F">Trạng thái ▾</text>
+<rect x="123.3" y="175.3" width="386.7" height="234.7" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="128.7" y="180.7" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="134.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Họ tên</text>
+<text x="197.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">SĐT</text>
+<text x="260.0" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Loại hình</text>
+<text x="322.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Vai trò</text>
+<text x="385.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Chi nhánh</text>
+<text x="448.0" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Trạng thái</text>
+<line x1="128.7" y1="222.0" x2="504.7" y2="222.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="242.7" x2="504.7" y2="242.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="229.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="263.3" x2="504.7" y2="263.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="250.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="284.0" x2="504.7" y2="284.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="271.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="304.7" x2="504.7" y2="304.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="291.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="325.3" x2="504.7" y2="325.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="312.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="346.0" x2="504.7" y2="346.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="333.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="366.7" x2="504.7" y2="366.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="353.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="387.3" x2="504.7" y2="387.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<text x="40.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-70 · Nhân viên</text>
+<text x="40.0" y="460.0" font-size="10.5" fill="#667085">Hồ sơ + tài khoản + vai trò theo chi nhánh (FR-HR-01, FR-SYS-07).</text>
+<rect x="547.0" y="119.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="548.0" y="120.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="556.0" y="133.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="556.0" y="145.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="557.3" y="163.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="557.3" y="180.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="557.3" y="198.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="557.3" y="215.3" font-size="8" fill="#202B26">Kho</text>
+<text x="557.3" y="232.7" font-size="8" fill="#202B26">Nhân sự</text>
+<rect x="552.0" y="240.0" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="557.3" y="250.0" font-size="8" fill="#202B26" font-weight="700">Ca làm</text>
+<text x="557.3" y="267.3" font-size="8" fill="#202B26">Chấm công</text>
+<text x="557.3" y="284.7" font-size="8" fill="#202B26">Lương</text>
+<text x="557.3" y="302.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="557.3" y="319.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="621.3" y="120.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="621.3" y1="144.0" x2="1028.0" y2="144.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="631.3" y="135.3" font-size="10.5" fill="#202B26" font-weight="700">Ca mẫu và định mức</text>
+<rect x="944.7" y="125.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
+<text x="981.3" y="135.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Thêm ca mẫu</text>
+<rect x="631.3" y="152.0" width="76.7" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="637.3" y="163.1" font-size="8.5" fill="#8C968F">Chi nhánh ▾</text>
+<rect x="631.3" y="175.3" width="386.7" height="234.7" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="636.7" y="180.7" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="642.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Tên ca</text>
+<text x="717.9" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Bắt đầu</text>
+<text x="793.1" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Kết thúc</text>
+<text x="868.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Định mức người</text>
+<text x="943.5" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Áp dụng</text>
+<line x1="636.7" y1="222.0" x2="1012.7" y2="222.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="209.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="717.9" y="209.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="793.1" y="209.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="868.3" y="209.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="943.5" y="209.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="242.7" x2="1012.7" y2="242.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="229.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="717.9" y="229.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="793.1" y="229.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="868.3" y="229.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="943.5" y="229.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="263.3" x2="1012.7" y2="263.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="250.5" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="717.9" y="250.5" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="793.1" y="250.5" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="868.3" y="250.5" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="943.5" y="250.5" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="284.0" x2="1012.7" y2="284.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="271.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="717.9" y="271.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="793.1" y="271.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="868.3" y="271.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="943.5" y="271.2" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="304.7" x2="1012.7" y2="304.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="717.9" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="793.1" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="868.3" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="943.5" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
+<text x="548.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-71 · Ca mẫu</text>
+<text x="548.0" y="460.0" font-size="10.5" fill="#667085">Giờ bắt đầu &lt; kết thúc trong ngày (A-06); định mức người.</text>
+<rect x="1055.0" y="119.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="1056.0" y="120.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="1064.0" y="133.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="1064.0" y="145.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="1065.3" y="163.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="1065.3" y="180.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="1065.3" y="198.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="1065.3" y="215.3" font-size="8" fill="#202B26">Kho</text>
+<text x="1065.3" y="232.7" font-size="8" fill="#202B26">Nhân sự</text>
+<rect x="1060.0" y="240.0" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1065.3" y="250.0" font-size="8" fill="#202B26" font-weight="700">Ca làm</text>
+<text x="1065.3" y="267.3" font-size="8" fill="#202B26">Chấm công</text>
+<text x="1065.3" y="284.7" font-size="8" fill="#202B26">Lương</text>
+<text x="1065.3" y="302.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="1065.3" y="319.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="1129.3" y="120.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="1129.3" y1="144.0" x2="1536.0" y2="144.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="1139.3" y="135.3" font-size="10.5" fill="#202B26" font-weight="700">Lịch tuần 21 → 27/12</text>
+<rect x="1379.3" y="125.3" width="70.0" height="14.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1414.3" y="135.5" font-size="8" fill="#202B26" text-anchor="middle">Sao chép tuần trước</text>
+<rect x="1452.7" y="125.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
+<text x="1489.3" y="135.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">Công bố lịch</text>
+<rect x="1139.3" y="152.0" width="386.7" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1146.0" y="165.3" font-size="8" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="1226.0" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T2</text>
+<text x="1271.3" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T3</text>
+<text x="1316.7" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T4</text>
+<text x="1362.0" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T5</text>
+<text x="1407.3" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T6</text>
+<text x="1452.7" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">T7</text>
+<text x="1498.0" y="165.3" font-size="8" fill="#202B26" font-weight="700" text-anchor="middle">CN</text>
+<rect x="1144.7" y="172.0" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1206.0" y="174.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1251.3" y="174.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1251.3" y="186.0" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1342.0" y="174.0" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1432.7" y="174.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1478.0" y="174.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1478.0" y="186.0" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1144.7" y="202.7" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1206.0" y="204.7" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1296.7" y="204.7" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1342.0" y="204.7" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1342.0" y="216.7" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1432.7" y="204.7" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1144.7" y="233.3" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1206.0" y="235.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1206.0" y="247.3" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1296.7" y="235.3" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1387.3" y="235.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1432.7" y="235.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1432.7" y="247.3" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1144.7" y="264.0" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1251.3" y="266.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1296.7" y="266.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1296.7" y="278.0" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1387.3" y="266.0" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1478.0" y="266.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1144.7" y="294.7" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1251.3" y="296.7" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1342.0" y="296.7" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1387.3" y="296.7" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1387.3" y="308.7" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1478.0" y="296.7" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1144.7" y="325.3" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1206.0" y="327.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1251.3" y="327.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1251.3" y="339.3" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1342.0" y="327.3" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1432.7" y="327.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1478.0" y="327.3" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1478.0" y="339.3" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1144.7" y="356.0" width="56.7" height="26.7" rx="6" fill="#EEF0EC"/>
+<rect x="1206.0" y="358.0" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1296.7" y="358.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1342.0" y="358.0" width="41.3" height="10.7" rx="6" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="1342.0" y="370.0" width="41.3" height="10.7" rx="6" fill="#EAF1FB" stroke="#1F4E8C" stroke-width="1"/>
+<rect x="1432.7" y="358.0" width="41.3" height="10.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1206.0" y="390.7" width="317.3" height="14.7" rx="8" fill="#FEF3E2"/>
+<text x="1212.7" y="400.0" font-size="8" fill="#8A4B08" font-weight="700">⚠ T7 ca chiều thiếu 1 người — công bố phải ghi lý do (BR-30)</text>
+<circle cx="1206.0" cy="174.0" r="8" fill="#DC6803"/>
+<text x="1206.0" y="177.6" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1342.0" cy="204.7" r="8" fill="#DC6803"/>
+<text x="1342.0" y="208.3" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="1056.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-72 · Lịch tuần</text>
+<text x="1056.0" y="460.0" font-size="10.5" fill="#667085">① Ca đã xếp (xanh lá) · ② ca rảnh đã đăng ký (xanh dương) · ô đứt = thiếu người. Công bố khi</text>
+<text x="1056.0" y="473.6" font-size="10.5" fill="#667085">thiếu phải có lý do (BR-30).</text>
+<rect x="39.0" y="507.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="508.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="48.0" y="521.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="48.0" y="533.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="49.3" y="551.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="49.3" y="568.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="49.3" y="586.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="49.3" y="603.3" font-size="8" fill="#202B26">Kho</text>
+<text x="49.3" y="620.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="49.3" y="638.0" font-size="8" fill="#202B26">Ca làm</text>
+<rect x="44.0" y="645.3" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="49.3" y="655.3" font-size="8" fill="#202B26" font-weight="700">Chấm công</text>
+<text x="49.3" y="672.7" font-size="8" fill="#202B26">Lương</text>
+<text x="49.3" y="690.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="49.3" y="707.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="113.3" y="508.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="113.3" y1="532.0" x2="520.0" y2="532.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="123.3" y="523.3" font-size="10.5" fill="#202B26" font-weight="700">Bảng công tháng 12/2026</text>
+<rect x="436.7" y="513.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
+<text x="473.3" y="523.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">Chốt công</text>
+<rect x="123.3" y="540.0" width="386.7" height="20.0" rx="8" fill="#FEF3E2"/>
+<text x="130.0" y="552.7" font-size="8" fill="#8A4B08" font-weight="700">Còn 2 yêu cầu chờ duyệt và 1 ca thiếu giờ ra — chưa chốt được (FR-ATT-13)</text>
+<rect x="123.3" y="566.7" width="386.7" height="231.3" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="128.7" y="572.0" width="376.0" height="21.3" rx="3" fill="#D5DAD3"/>
+<text x="134.7" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="197.3" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Giờ công</text>
+<text x="260.0" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Phút muộn</text>
+<text x="322.7" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Về sớm</text>
+<text x="385.3" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Ca thiếu giờ ra</text>
+<text x="448.0" y="586.5" font-size="7.5" fill="#202B26" font-weight="700">Chi tiết</text>
+<line x1="128.7" y1="614.7" x2="504.7" y2="614.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="601.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="636.0" x2="504.7" y2="636.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="622.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="657.3" x2="504.7" y2="657.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="644.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="678.7" x2="504.7" y2="678.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="665.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="700.0" x2="504.7" y2="700.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="686.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="721.3" x2="504.7" y2="721.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="708.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="742.7" x2="504.7" y2="742.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="729.4" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="764.0" x2="504.7" y2="764.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="750.8" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="785.3" x2="504.7" y2="785.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="772.1" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<text x="40.0" y="830.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-73 · Bảng công tháng</text>
+<text x="40.0" y="848.0" font-size="10.5" fill="#667085">Chỉ chốt khi không còn yêu cầu chờ và ca thiếu giờ ra (FR-ATT-13).</text>
+<rect x="547.0" y="507.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="548.0" y="508.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="556.0" y="521.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="556.0" y="533.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="557.3" y="551.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="557.3" y="568.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="557.3" y="586.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="557.3" y="603.3" font-size="8" fill="#202B26">Kho</text>
+<text x="557.3" y="620.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="557.3" y="638.0" font-size="8" fill="#202B26">Ca làm</text>
+<rect x="552.0" y="645.3" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="557.3" y="655.3" font-size="8" fill="#202B26" font-weight="700">Chấm công</text>
+<text x="557.3" y="672.7" font-size="8" fill="#202B26">Lương</text>
+<text x="557.3" y="690.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="557.3" y="707.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="621.3" y="508.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="621.3" y1="532.0" x2="1028.0" y2="532.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="631.3" y="523.3" font-size="10.5" fill="#202B26" font-weight="700">Duyệt yêu cầu chỉnh công</text>
+<rect x="631.3" y="540.0" width="76.7" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="637.3" y="551.1" font-size="8.5" fill="#8C968F">Trạng thái: Chờ duyệt ▾</text>
+<rect x="631.3" y="563.3" width="386.7" height="234.7" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="636.7" y="568.7" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="642.7" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="705.3" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Ca</text>
+<text x="768.0" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Giờ cũ → đề nghị</text>
+<text x="830.7" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Lý do</text>
+<text x="893.3" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Gửi lúc</text>
+<text x="956.0" y="582.7" font-size="7.5" fill="#202B26" font-weight="700">Thao tác</text>
+<line x1="636.7" y1="610.0" x2="1012.7" y2="610.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="597.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="630.7" x2="1012.7" y2="630.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="617.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="651.3" x2="1012.7" y2="651.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="638.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="672.0" x2="1012.7" y2="672.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="659.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="692.7" x2="1012.7" y2="692.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="679.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="713.3" x2="1012.7" y2="713.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="700.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="938.0" y="592.7" width="35.0" height="14.7" rx="6" fill="#215B46"/>
+<text x="955.5" y="602.5" font-size="7" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="976.3" y="592.7" width="35.0" height="14.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="993.8" y="602.5" font-size="7" fill="#202B26" text-anchor="middle">Từ chối</text>
+<rect x="938.0" y="613.3" width="35.0" height="14.7" rx="6" fill="#215B46"/>
+<text x="955.5" y="623.2" font-size="7" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="976.3" y="613.3" width="35.0" height="14.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="993.8" y="623.2" font-size="7" fill="#202B26" text-anchor="middle">Từ chối</text>
+<rect x="938.0" y="634.0" width="35.0" height="14.7" rx="6" fill="#215B46"/>
+<text x="955.5" y="643.9" font-size="7" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="976.3" y="634.0" width="35.0" height="14.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="993.8" y="643.9" font-size="7" fill="#202B26" text-anchor="middle">Từ chối</text>
+<text x="548.0" y="830.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-74 · Duyệt chỉnh công</text>
+<text x="548.0" y="848.0" font-size="10.5" fill="#667085">Duyệt cập nhật giờ, tính lại, lưu cũ → mới (FR-ATT-10, FR-ATT-11).</text>
+<rect x="1055.0" y="507.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="1056.0" y="508.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="1064.0" y="521.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="1064.0" y="533.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="1065.3" y="551.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="1065.3" y="568.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="1065.3" y="586.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="1065.3" y="603.3" font-size="8" fill="#202B26">Kho</text>
+<text x="1065.3" y="620.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="1065.3" y="638.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="1065.3" y="655.3" font-size="8" fill="#202B26">Chấm công</text>
+<rect x="1060.0" y="662.7" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1065.3" y="672.7" font-size="8" fill="#202B26" font-weight="700">Lương</text>
+<text x="1065.3" y="690.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="1065.3" y="707.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="1129.3" y="508.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="1129.3" y1="532.0" x2="1536.0" y2="532.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="1139.3" y="523.3" font-size="10.5" fill="#202B26" font-weight="700">Chính sách lương — Phạm Thảo Vy</text>
+<rect x="1139.3" y="540.0" width="186.7" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="1146.0" y="551.3" width="173.3" height="18.7" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="563.7" font-size="8.5" fill="#8C968F">Kiểu tính: theo giờ ▾</text>
+<rect x="1146.0" y="578.0" width="173.3" height="18.7" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="590.4" font-size="8.5" fill="#8C968F">Mức: 25.000đ / giờ</text>
+<rect x="1146.0" y="604.7" width="173.3" height="18.7" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="617.1" font-size="8.5" fill="#8C968F">Phụ cấp: 500.000đ / tháng</text>
+<rect x="1146.0" y="631.3" width="173.3" height="18.7" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="643.7" font-size="8.5" fill="#8C968F">Hệ số làm thêm, ngày lễ</text>
+<rect x="1146.0" y="658.0" width="173.3" height="18.7" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="670.4" font-size="8.5" fill="#8C968F">Hiệu lực từ 01/12/2026</text>
+<rect x="1146.0" y="694.7" width="173.3" height="30.0" rx="8" fill="#EEF0EC"/>
+<text x="1152.7" y="708.0" font-size="8" fill="#202B26" font-weight="700">Không có mục phạt (C-01)</text>
+<rect x="1246.0" y="771.3" width="73.3" height="18.7" rx="6" fill="#215B46"/>
+<text x="1282.7" y="783.9" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Lưu chính sách</text>
+<rect x="1332.7" y="540.0" width="193.3" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1339.3" y="552.7" font-size="9" fill="#202B26" font-weight="700">Lịch sử hiệu lực</text>
+<rect x="1339.3" y="560.0" width="180.0" height="20.0" rx="3" fill="#D5DAD3"/>
+<text x="1345.3" y="573.6" font-size="7.5" fill="#202B26" font-weight="700">Từ ngày</text>
+<text x="1390.3" y="573.6" font-size="7.5" fill="#202B26" font-weight="700">Kiểu</text>
+<text x="1435.3" y="573.6" font-size="7.5" fill="#202B26" font-weight="700">Mức</text>
+<text x="1480.3" y="573.6" font-size="7.5" fill="#202B26" font-weight="700">Người sửa</text>
+<line x1="1339.3" y1="600.0" x2="1519.3" y2="600.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="587.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="587.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="587.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="587.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="620.0" x2="1519.3" y2="620.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="607.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="607.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="607.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="607.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="640.0" x2="1519.3" y2="640.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="627.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="627.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="627.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="627.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="660.0" x2="1519.3" y2="660.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="647.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="647.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="647.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="647.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="680.0" x2="1519.3" y2="680.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="667.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="667.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="667.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="667.6" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<text x="1056.0" y="830.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-90 · Chính sách lương</text>
+<text x="1056.0" y="848.0" font-size="10.5" fill="#667085">Có ngày hiệu lực; không có mục phạt (C-01). Chỉ Chủ.</text>
+<rect x="39.0" y="895.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="896.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="48.0" y="909.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="48.0" y="921.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="49.3" y="939.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="49.3" y="956.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="49.3" y="974.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="49.3" y="991.3" font-size="8" fill="#202B26">Kho</text>
+<text x="49.3" y="1008.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="49.3" y="1026.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="49.3" y="1043.3" font-size="8" fill="#202B26">Chấm công</text>
+<rect x="44.0" y="1050.7" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="49.3" y="1060.7" font-size="8" fill="#202B26" font-weight="700">Lương</text>
+<text x="49.3" y="1078.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="49.3" y="1095.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="113.3" y="896.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="113.3" y1="920.0" x2="520.0" y2="920.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="123.3" y="911.3" font-size="10.5" fill="#202B26" font-weight="700">Bảng lương tháng 12/2026</text>
+<rect x="306.7" y="906.0" width="31.2" height="14.0" rx="7" fill="#FFFFFF" stroke="#B5543A" stroke-width="1"/>
+<text x="322.3" y="916.2" font-size="7.5" fill="#B5543A" font-weight="700" text-anchor="middle">NHÁP</text>
+<rect x="360.0" y="901.3" width="70.0" height="14.7" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="395.0" y="911.5" font-size="8" fill="#202B26" text-anchor="middle">Tính lại</text>
+<rect x="436.7" y="901.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
+<text x="473.3" y="911.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">Duyệt và khóa</text>
+<rect x="123.3" y="928.0" width="386.7" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="128.7" y="933.3" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="134.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="181.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Lương công</text>
+<text x="228.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Làm thêm</text>
+<text x="275.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Hoa hồng</text>
+<text x="322.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Phụ cấp</text>
+<text x="369.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Tạm ứng</text>
+<text x="416.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Bồi thường</text>
+<text x="463.7" y="947.4" font-size="7.5" fill="#202B26" font-weight="700">Thực nhận</text>
+<line x1="128.7" y1="974.7" x2="504.7" y2="974.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="961.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="995.3" x2="504.7" y2="995.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="982.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1016.0" x2="504.7" y2="1016.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1003.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1036.7" x2="504.7" y2="1036.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1023.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1057.3" x2="504.7" y2="1057.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1044.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1078.0" x2="504.7" y2="1078.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1065.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1098.7" x2="504.7" y2="1098.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1085.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1119.3" x2="504.7" y2="1119.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1106.5" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1140.0" x2="504.7" y2="1140.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1127.2" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1160.7" x2="504.7" y2="1160.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="181.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="228.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="275.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="369.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="416.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="463.7" y="1147.9" width="25.9" height="5.0" rx="2" fill="#EEF0EC"/>
+<circle cx="128.7" cy="933.3" r="8" fill="#DC6803"/>
+<text x="128.7" y="936.9" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="40.0" y="1218.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-92 · Bảng lương tháng</text>
+<text x="40.0" y="1236.0" font-size="10.5" fill="#667085">① Nháp → khóa → đã trả. Mở từng ô để xem nguồn tính (FR-PAY-05).</text>
+<rect x="547.0" y="895.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="548.0" y="896.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="556.0" y="909.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="556.0" y="921.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="557.3" y="939.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="557.3" y="956.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="557.3" y="974.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="557.3" y="991.3" font-size="8" fill="#202B26">Kho</text>
+<text x="557.3" y="1008.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="557.3" y="1026.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="557.3" y="1043.3" font-size="8" fill="#202B26">Chấm công</text>
+<rect x="552.0" y="1050.7" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="557.3" y="1060.7" font-size="8" fill="#202B26" font-weight="700">Lương</text>
+<text x="557.3" y="1078.0" font-size="8" fill="#202B26">Báo cáo</text>
+<text x="557.3" y="1095.3" font-size="8" fill="#202B26">Cài đặt</text>
+<rect x="621.3" y="896.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="621.3" y1="920.0" x2="1028.0" y2="920.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="631.3" y="911.3" font-size="10.5" fill="#202B26" font-weight="700">Phản hồi phiếu lương</text>
+<rect x="631.3" y="928.0" width="76.7" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="637.3" y="939.1" font-size="8.5" fill="#8C968F">Kỳ ▾</text>
+<rect x="714.7" y="928.0" width="60.0" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="720.7" y="939.1" font-size="8.5" fill="#8C968F">Trạng thái ▾</text>
+<rect x="631.3" y="951.3" width="386.7" height="234.7" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="636.7" y="956.7" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="642.7" y="970.7" font-size="7.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="705.3" y="970.7" font-size="7.5" fill="#202B26" font-weight="700">Kỳ</text>
+<text x="768.0" y="970.7" font-size="7.5" fill="#202B26" font-weight="700">Nội dung</text>
+<text x="830.7" y="970.7" font-size="7.5" fill="#202B26" font-weight="700">Gửi lúc</text>
+<text x="893.3" y="970.7" font-size="7.5" fill="#202B26" font-weight="700">Trạng thái</text>
+<text x="956.0" y="970.7" font-size="7.5" fill="#202B26" font-weight="700"></text>
+<line x1="636.7" y1="998.0" x2="1012.7" y2="998.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="985.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="1018.7" x2="1012.7" y2="1018.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="1005.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="1039.3" x2="1012.7" y2="1039.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="1026.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="1060.0" x2="1012.7" y2="1060.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="1047.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="1080.7" x2="1012.7" y2="1080.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="1067.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="636.7" y1="1101.3" x2="1012.7" y2="1101.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="642.7" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="705.3" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="768.0" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="830.7" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="893.3" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="956.0" y="1088.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<text x="548.0" y="1218.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-93 · Phản hồi phiếu lương</text>
+<text x="548.0" y="1236.0" font-size="10.5" fill="#667085">Phản hồi từ M-31; Chủ trả lời và điều chỉnh kỳ sau nếu đúng.</text>
+<rect x="1055.0" y="895.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="1056.0" y="896.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="1064.0" y="909.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="1064.0" y="921.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="1065.3" y="939.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="1065.3" y="956.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="1065.3" y="974.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="1065.3" y="991.3" font-size="8" fill="#202B26">Kho</text>
+<text x="1065.3" y="1008.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="1065.3" y="1026.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="1065.3" y="1043.3" font-size="8" fill="#202B26">Chấm công</text>
+<text x="1065.3" y="1060.7" font-size="8" fill="#202B26">Lương</text>
+<text x="1065.3" y="1078.0" font-size="8" fill="#202B26">Báo cáo</text>
+<rect x="1060.0" y="1085.3" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1065.3" y="1095.3" font-size="8" fill="#202B26" font-weight="700">Cài đặt</text>
+<rect x="1129.3" y="896.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="1129.3" y1="920.0" x2="1536.0" y2="920.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="1139.3" y="911.3" font-size="10.5" fill="#202B26" font-weight="700">Cửa hàng và máy quầy</text>
+<rect x="1139.3" y="928.0" width="186.7" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1146.0" y="940.7" font-size="9" fill="#202B26" font-weight="700">Ngưỡng nghiệp vụ</text>
+<rect x="1146.0" y="948.0" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="960.1" font-size="8.5" fill="#8C968F">Giảm giá cần duyệt: 10%</text>
+<rect x="1146.0" y="973.3" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="985.4" font-size="8.5" fill="#8C968F">Cận hạn: 60 ngày</text>
+<rect x="1146.0" y="998.7" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="1010.7" font-size="8.5" fill="#8C968F">HSD tối thiểu khi nhận: 60 ngày</text>
+<rect x="1146.0" y="1024.0" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="1036.1" font-size="8.5" fill="#8C968F">Ân hạn đi muộn: 5 phút</text>
+<rect x="1146.0" y="1049.3" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="1152.0" y="1061.4" font-size="8.5" fill="#8C968F">Chênh lệch két cần duyệt: 200.000đ</text>
+<rect x="1332.7" y="928.0" width="193.3" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="1339.3" y="940.7" font-size="9" fill="#202B26" font-weight="700">Máy quầy đã đăng ký</text>
+<rect x="1439.3" y="1159.3" width="80.0" height="18.7" rx="6" fill="#215B46"/>
+<text x="1479.3" y="1171.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Đăng ký máy này</text>
+<rect x="1339.3" y="952.7" width="180.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="1345.3" y="966.7" font-size="7.5" fill="#202B26" font-weight="700">Tên máy</text>
+<text x="1390.3" y="966.7" font-size="7.5" fill="#202B26" font-weight="700">Chi nhánh</text>
+<text x="1435.3" y="966.7" font-size="7.5" fill="#202B26" font-weight="700">Đăng ký</text>
+<text x="1480.3" y="966.7" font-size="7.5" fill="#202B26" font-weight="700"></text>
+<line x1="1339.3" y1="994.0" x2="1519.3" y2="994.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="981.2" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="981.2" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="981.2" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="981.2" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="1014.7" x2="1519.3" y2="1014.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="1001.9" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="1001.9" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="1001.9" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="1001.9" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="1339.3" y1="1035.3" x2="1519.3" y2="1035.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="1345.3" y="1022.5" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1390.3" y="1022.5" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1435.3" y="1022.5" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="1480.3" y="1022.5" width="24.8" height="5.0" rx="2" fill="#EEF0EC"/>
+<circle cx="1439.3" cy="1159.3" r="8" fill="#DC6803"/>
+<text x="1439.3" y="1162.9" font-size="9.5" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="1056.0" y="1218.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-98 · Cài đặt, máy quầy</text>
+<text x="1056.0" y="1236.0" font-size="10.5" fill="#667085">① Đăng ký máy ngay trên máy đó → token thiết bị (FR-SYS-10). Ngưỡng do Chủ sửa</text>
+<text x="1056.0" y="1249.7" font-size="10.5" fill="#667085">(FR-SYS-12).</text>
+<rect x="39.0" y="1283.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="1284.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
+<text x="48.0" y="1297.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
+<text x="48.0" y="1309.3" font-size="7.5" fill="#8C968F">Chi nhánh 1 ▾</text>
+<text x="49.3" y="1327.3" font-size="8" fill="#202B26">Tổng quan</text>
+<text x="49.3" y="1344.7" font-size="8" fill="#202B26">Bán hàng</text>
+<text x="49.3" y="1362.0" font-size="8" fill="#202B26">Hàng hóa</text>
+<text x="49.3" y="1379.3" font-size="8" fill="#202B26">Kho</text>
+<text x="49.3" y="1396.7" font-size="8" fill="#202B26">Nhân sự</text>
+<text x="49.3" y="1414.0" font-size="8" fill="#202B26">Ca làm</text>
+<text x="49.3" y="1431.3" font-size="8" fill="#202B26">Chấm công</text>
+<text x="49.3" y="1448.7" font-size="8" fill="#202B26">Lương</text>
+<text x="49.3" y="1466.0" font-size="8" fill="#202B26">Báo cáo</text>
+<rect x="44.0" y="1473.3" width="65.3" height="14.7" rx="6" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="49.3" y="1483.3" font-size="8" fill="#202B26" font-weight="700">Cài đặt</text>
+<rect x="113.3" y="1284.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
+<line x1="113.3" y1="1308.0" x2="520.0" y2="1308.0" stroke="#D5DAD3" stroke-width="1.4"/>
+<text x="123.3" y="1299.3" font-size="10.5" fill="#202B26" font-weight="700">Vai trò và phân quyền</text>
+<rect x="123.3" y="1316.0" width="386.7" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<rect x="128.7" y="1321.3" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
+<text x="134.7" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Quyền</text>
+<text x="197.3" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Chủ</text>
+<text x="260.0" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Quản lý</text>
+<text x="322.7" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Thu ngân</text>
+<text x="385.3" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Bán hàng</text>
+<text x="448.0" y="1335.4" font-size="7.5" fill="#202B26" font-weight="700">Kho</text>
+<line x1="128.7" y1="1362.7" x2="504.7" y2="1362.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1349.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1383.3" x2="504.7" y2="1383.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1370.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1404.0" x2="504.7" y2="1404.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1391.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1424.7" x2="504.7" y2="1424.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1411.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1445.3" x2="504.7" y2="1445.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1432.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1466.0" x2="504.7" y2="1466.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1453.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1486.7" x2="504.7" y2="1486.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1473.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1507.3" x2="504.7" y2="1507.3" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1494.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1528.0" x2="504.7" y2="1528.0" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1515.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<line x1="128.7" y1="1548.7" x2="504.7" y2="1548.7" stroke="#D5DAD3" stroke-width="0.8"/>
+<rect x="134.7" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="197.3" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="260.0" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="322.7" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="385.3" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="448.0" y="1535.9" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
+<rect x="198.0" y="1348.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1348.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1348.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1348.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1369.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1369.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1369.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1390.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1390.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1390.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1410.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1410.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1410.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1410.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1431.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1431.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1431.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1452.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1452.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1452.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1472.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1472.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1472.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1472.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1493.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1493.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1493.3" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1514.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="323.3" y="1514.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1514.0" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="198.0" y="1534.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="260.7" y="1534.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="386.0" y="1534.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<rect x="448.7" y="1534.7" width="7.3" height="7.3" rx="4" fill="#215B46"/>
+<text x="40.0" y="1606.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-99 · Vai trò và phân quyền</text>
+<text x="40.0" y="1624.0" font-size="10.5" fill="#667085">Ma trận theo DOC-16; server vẫn kiểm mọi API (FR-SYS-08).</text>
+</svg>

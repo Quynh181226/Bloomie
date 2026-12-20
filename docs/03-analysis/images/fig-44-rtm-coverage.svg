@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Hình 44 — Chuỗi truy vết và độ phủ yêu cầu (RTM v1)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="760.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 44 — Chuỗi truy vết và độ phủ yêu cầu (RTM v1)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Mỗi story nối ngược về BRQ (BRD DOC-11) và xuôi tới use case, FR (SRS), màn hình, state machine và kịch bản kiểm thử DOC-09.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Số liệu đếm tự động từ tài liệu nguồn ngày 18/12/2026. Màu cam = Mức 1 (bản đầu); xám = Mức 2.</text>
+<rect x="30.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="115.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">BRQ</text>
+<text x="115.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">13</text>
+<text x="115.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">nhu cầu nghiệp vụ</text>
+<text x="115.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">BRD DOC-11</text>
+<line x1="202.0" y1="165.0" x2="226.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="228.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="313.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">User story</text>
+<text x="313.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">37</text>
+<text x="313.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">25 Mức 1 · 12 Mức 2</text>
+<text x="313.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">DOC-15</text>
+<line x1="400.0" y1="165.0" x2="424.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="426.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="511.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">AC</text>
+<text x="511.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">122</text>
+<text x="511.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">tiêu chí nghiệm thu</text>
+<text x="511.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">DOC-15</text>
+<line x1="598.0" y1="165.0" x2="622.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="624.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="709.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">FR</text>
+<text x="709.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">103</text>
+<text x="709.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">84 Mức 1 · 19 Mức 2</text>
+<text x="709.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">SRS DOC-17</text>
+<line x1="796.0" y1="165.0" x2="820.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="822.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="907.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">Màn hình</text>
+<text x="907.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">47</text>
+<text x="907.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">32 Mức 1 · 15 Mức 2</text>
+<text x="907.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">Sitemap DOC-19</text>
+<line x1="994.0" y1="165.0" x2="1018.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="1020.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#FEE4E2" stroke="#B42318" stroke-width="1.6"/>
+<text x="1105.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">Kịch bản test</text>
+<text x="1105.0" y="170.0" font-size="26" fill="#B42318" font-weight="700" text-anchor="middle">16 story</text>
+<text x="1105.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">12/25 story Mức 1</text>
+<text x="1105.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">DOC-09</text>
+<text x="30.0" y="252.0" font-size="12.5" fill="#027A48" font-weight="700">Kiểm tra lỗ hổng: 0 story thiếu BRQ / use case / FR / màn hình · 0 FR mồ côi · 0 BR (Must) không có story hoặc FR.</text>
+<text x="30.0" y="272.0" font-size="12.5" fill="#B42318" font-weight="700">Lỗ hổng duy nhất: 13 story Mức 1 chưa có kịch bản kiểm thử — bổ sung khi viết bộ test case.</text>
+<text x="30.0" y="318.0" font-size="13" fill="#1E3A5F" font-weight="700">Story theo nhóm chức năng — cam: Mức 1 · xám: Mức 2 · viền xanh: story Mức 1 đã có kịch bản DOC-09</text>
+<text x="170.0" y="355.0" font-size="12" fill="#101828" text-anchor="end">Nền tảng</text>
+<rect x="180.0" y="340.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="240.0" y="340.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="300.0" y="340.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="360.0" y="340.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="426.0" y="355.0" font-size="11" fill="#667085">4 + 0  ·  test 0/4</text>
+<text x="170.0" y="383.0" font-size="12" fill="#101828" text-anchor="end">Nhân sự</text>
+<rect x="180.0" y="368.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="246.0" y="383.0" font-size="11" fill="#667085">1 + 0  ·  test 0/1</text>
+<text x="170.0" y="411.0" font-size="12" fill="#101828" text-anchor="end">Hàng hóa</text>
+<rect x="180.0" y="396.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="240.0" y="396.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="300.0" y="396.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="366.0" y="411.0" font-size="11" fill="#667085">3 + 0  ·  test 1/3</text>
+<text x="170.0" y="439.0" font-size="12" fill="#101828" text-anchor="end">Mua hàng</text>
+<rect x="180.0" y="424.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<rect x="240.0" y="424.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="306.0" y="439.0" font-size="11" fill="#667085">0 + 2</text>
+<text x="170.0" y="467.0" font-size="12" fill="#101828" text-anchor="end">Kho</text>
+<rect x="180.0" y="452.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="240.0" y="452.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<rect x="300.0" y="452.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="366.0" y="467.0" font-size="11" fill="#667085">1 + 2  ·  test 0/1</text>
+<text x="170.0" y="495.0" font-size="12" fill="#101828" text-anchor="end">Khách hàng</text>
+<rect x="180.0" y="480.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="246.0" y="495.0" font-size="11" fill="#667085">0 + 1</text>
+<text x="170.0" y="523.0" font-size="12" fill="#101828" text-anchor="end">Bán quầy</text>
+<rect x="180.0" y="508.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="240.0" y="508.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="300.0" y="508.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="360.0" y="508.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="426.0" y="523.0" font-size="11" fill="#667085">4 + 0  ·  test 3/4</text>
+<text x="170.0" y="551.0" font-size="12" fill="#101828" text-anchor="end">Đơn online</text>
+<rect x="180.0" y="536.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<rect x="240.0" y="536.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="306.0" y="551.0" font-size="11" fill="#667085">0 + 2</text>
+<text x="170.0" y="579.0" font-size="12" fill="#101828" text-anchor="end">Ca thu ngân</text>
+<rect x="180.0" y="564.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<text x="246.0" y="579.0" font-size="11" fill="#667085">1 + 0  ·  test 1/1</text>
+<text x="170.0" y="607.0" font-size="12" fill="#101828" text-anchor="end">Lịch ca</text>
+<rect x="180.0" y="592.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="240.0" y="592.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="300.0" y="592.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="366.0" y="607.0" font-size="11" fill="#667085">3 + 0  ·  test 1/3</text>
+<text x="170.0" y="635.0" font-size="12" fill="#101828" text-anchor="end">Chấm công</text>
+<rect x="180.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="240.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="300.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="360.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<text x="426.0" y="635.0" font-size="11" fill="#667085">4 + 0  ·  test 4/4</text>
+<text x="170.0" y="663.0" font-size="12" fill="#101828" text-anchor="end">Việc theo ca</text>
+<rect x="180.0" y="648.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<rect x="240.0" y="648.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="306.0" y="663.0" font-size="11" fill="#667085">0 + 2</text>
+<text x="170.0" y="691.0" font-size="12" fill="#101828" text-anchor="end">Lương</text>
+<rect x="180.0" y="676.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="240.0" y="676.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
+<rect x="300.0" y="676.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="360.0" y="676.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="426.0" y="691.0" font-size="11" fill="#667085">3 + 1  ·  test 2/3</text>
+<text x="170.0" y="719.0" font-size="12" fill="#101828" text-anchor="end">Báo cáo</text>
+<rect x="180.0" y="704.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<rect x="240.0" y="704.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<rect x="300.0" y="704.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
+<text x="366.0" y="719.0" font-size="11" fill="#667085">1 + 2  ·  test 0/1</text>
+<rect x="760.0" y="340.0" width="410.0" height="200.0" rx="10" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
+<text x="776.0" y="366.0" font-size="13" fill="#1E3A5F" font-weight="700">Cách dùng RTM.xlsx</text>
+<text x="776.0" y="392.0" font-size="11.5" fill="#101828">• Sheet RTM: 1 dòng = 1 story, lọc theo Mức / nhóm.</text>
+<text x="776.0" y="412.0" font-size="11.5" fill="#101828">• FR → US: mỗi FR đi về story; 28 FR dẫn xuất ghi rõ nguồn.</text>
+<text x="776.0" y="432.0" font-size="11.5" fill="#101828">• Màn hình: màn hình ↔ chức năng ↔ story.</text>
+<text x="776.0" y="452.0" font-size="11.5" fill="#101828">• BR → yêu cầu: mỗi BR rơi vào story / FR nào.</text>
+<text x="776.0" y="472.0" font-size="11.5" fill="#101828">• Độ phủ: bảng đếm như hình này.</text>
+<text x="776.0" y="492.0" font-size="11.5" fill="#101828">• Khi đổi story / FR / màn hình: chạy lại bộ sinh,</text>
+<text x="776.0" y="512.0" font-size="11.5" fill="#101828">  không sửa tay từng ô.</text>
+<rect x="760.0" y="556.0" width="410.0" height="64.0" rx="10" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/>
+<text x="776.0" y="580.0" font-size="11.5" fill="#101828" font-weight="700">Nháp chờ PO duyệt. Không thêm yêu cầu mới:</text>
+<text x="776.0" y="600.0" font-size="11.5" fill="#101828">mọi dòng lấy từ tài liệu đã có (BRD, DOC-15, SRS, sitemap).</text>
+</svg>

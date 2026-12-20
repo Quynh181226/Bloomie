@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Hình 47 — Sự kiện giữa service: transactional outbox + bên nhận idempotent"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="640.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 47 — Sự kiện giữa service: transactional outbox + bên nhận idempotent</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Ví dụ: đơn quầy đã thanh toán → báo cáo cập nhật, cảnh báo tồn thấp tới Quản lý. Không mất sự kiện khi RabbitMQ tạm hỏng; gửi trùng không sai dữ liệu.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Đề xuất ADR-003. Lương KHÔNG nghe sự kiện bán hàng — payroll-service đọc lại doanh số khi tính (SD-04).</text>
+<rect x="40.0" y="110.0" width="420.0" height="250.0" rx="12" fill="#fff" stroke="#6172F3" stroke-width="1.6"/>
+<text x="250.0" y="134.0" font-size="13" fill="#6172F3" font-weight="700" text-anchor="middle">commerce-service — MỘT giao dịch DB</text>
+<rect x="60.0" y="150.0" width="380.0" height="36.0" rx="6" fill="#EEF4FF"/>
+<text x="74.0" y="173.0" font-size="12" fill="#101828">1. ghi sales_order = PAID, payment</text>
+<rect x="60.0" y="196.0" width="380.0" height="36.0" rx="6" fill="#EEF4FF"/>
+<text x="74.0" y="219.0" font-size="12" fill="#101828">2. trừ stock_lot theo FEFO, stock_movement</text>
+<rect x="60.0" y="242.0" width="380.0" height="36.0" rx="6" fill="#EEF4FF"/>
+<text x="74.0" y="265.0" font-size="12" fill="#101828">3. ghi cash_movement vào ca đang mở</text>
+<rect x="60.0" y="288.0" width="380.0" height="36.0" rx="6" fill="#FEF0C7"/>
+<text x="74.0" y="311.0" font-size="12" fill="#101828" font-weight="700">4. INSERT outbox (SalesOrderPaid, payload, id)</text>
+<text x="250.0" y="350.0" font-size="11" fill="#667085" text-anchor="middle">COMMIT — hoặc tất cả, hoặc không gì cả</text>
+<rect x="520.0" y="220.0" width="200.0" height="80.0" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
+<text x="620.0" y="242.0" font-size="13" fill="#101828" font-weight="700" text-anchor="middle">Outbox relay</text>
+<text x="620.0" y="260.0" font-size="11" fill="#667085" text-anchor="middle">đọc dòng chưa gửi mỗi 1 s</text>
+<text x="620.0" y="275.0" font-size="11" fill="#667085" text-anchor="middle">publish → đánh dấu đã gửi</text>
+<line x1="460.0" y1="288.0" x2="518.0" y2="270.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="780.0" y="220.0" width="160.0" height="80.0" rx="10" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.4"/>
+<text x="860.0" y="242.0" font-size="13" fill="#101828" font-weight="700" text-anchor="middle">RabbitMQ</text>
+<text x="860.0" y="260.0" font-size="11" fill="#667085" text-anchor="middle">exchange bloomie.events</text>
+<text x="860.0" y="275.0" font-size="11" fill="#667085" text-anchor="middle">routing key = loại sự kiện</text>
+<line x1="720.0" y1="260.0" x2="778.0" y2="260.0" stroke="#DC6803" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="990.0" y="150.0" width="180.0" height="70.0" rx="10" fill="#ECFDF3" stroke="#0E7C6B" stroke-width="1.4"/>
+<text x="1080.0" y="172.0" font-size="12" fill="#101828" font-weight="700" text-anchor="middle">notification-service</text>
+<text x="1080.0" y="190.0" font-size="11" fill="#667085" text-anchor="middle">LowStockDetected → báo QL</text>
+<path d="M940.0,260.0 L965.0,260.0 L965.0,185.0 L988.0,185.0" fill="none" stroke="#DC6803" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<rect x="990.0" y="290.0" width="180.0" height="70.0" rx="10" fill="#ECFDF3" stroke="#0E7C6B" stroke-width="1.4"/>
+<text x="1080.0" y="312.0" font-size="12" fill="#101828" font-weight="700" text-anchor="middle">report-service (Mức 2)</text>
+<text x="1080.0" y="330.0" font-size="11" fill="#667085" text-anchor="middle">cộng dồn doanh thu ngày</text>
+<path d="M940.0,260.0 L965.0,260.0 L965.0,325.0 L988.0,325.0" fill="none" stroke="#DC6803" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="40.0" y="400.0" font-size="14" fill="#1E3A5F" font-weight="700">Quy tắc</text>
+<circle cx="52.0" cy="422.0" r="4" fill="#DC6803"/>
+<text x="64.0" y="426.0" font-size="12" fill="#101828">Sự kiện mang event_id (UUID), occurred_at, branch_id, correlation_id; tên ở thì quá khứ: SalesOrderPaid, ShiftClosed, PayrollApproved.</text>
+<circle cx="52.0" cy="450.0" r="4" fill="#DC6803"/>
+<text x="64.0" y="454.0" font-size="12" fill="#101828">Bên nhận lưu event_id đã xử lý (bảng processed_event) → nhận lại lần 2 thì bỏ qua. Gửi ít nhất một lần, xử lý đúng một lần về hiệu quả.</text>
+<circle cx="52.0" cy="478.0" r="4" fill="#DC6803"/>
+<text x="64.0" y="482.0" font-size="12" fill="#101828">Không dùng sự kiện để giữ nhất quán tiền / tồn: những gì phải đúng ngay nằm trong một giao dịch của một service.</text>
+<circle cx="52.0" cy="506.0" r="4" fill="#DC6803"/>
+<text x="64.0" y="510.0" font-size="12" fill="#101828">Hàng đợi lỗi (dead-letter) sau 5 lần thử; màn quản trị kỹ thuật xem và gửi lại — làm ở Mức 2, Mức 1 chỉ log + cảnh báo.</text>
+<circle cx="52.0" cy="534.0" r="4" fill="#DC6803"/>
+<text x="64.0" y="538.0" font-size="12" fill="#101828">Sự kiện là hợp đồng giữa service: thêm trường được, đổi / xóa trường phải tăng phiên bản (SalesOrderPaid.v2).</text>
+</svg>

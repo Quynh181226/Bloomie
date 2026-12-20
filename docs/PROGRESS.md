@@ -9,8 +9,38 @@
 |---|---|
 | Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
 | Gate kế tiếp | Gate 1 — 24/12/2026 · hạn chốt dự án 15/01/2027 (D-043) |
-| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.5 ✅ · **DOC-09 ✅ v1.4** · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 v1.2 (6 sơ đồ `.bpmn` đã sinh, chờ nghiệm thu) · DOC-24 🟨 (Module Catalog v1.0 chốt, D-043) · **Mới 16/12, nháp chờ PO duyệt:** DOC-11 BRD, DOC-13 Use Case Diagram, DOC-14 (8 UC lõi), DOC-15 (37 user story), DOC-16 Permission Matrix, DOC-19 Sitemap + User Flow, DOC-25 ERD + Data Dictionary |
+| Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.5 ✅ · **DOC-09 ✅ v1.4** · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 v1.2 (6 sơ đồ `.bpmn` đã sinh, chờ nghiệm thu) · DOC-24 🟨 (Module Catalog v1.0 chốt, D-043) · **Mới 16/12, nháp chờ PO duyệt:** DOC-11 BRD, DOC-13 Use Case Diagram, DOC-14 (8 UC lõi), DOC-15 (37 user story), DOC-16 Permission Matrix, DOC-19 Sitemap + User Flow, DOC-25 ERD + Data Dictionary · **Mới 18/12, nháp:** DOC-17 SRS, DOC-18 RTM, DOC-26 State machine, DOC-27 Sequence, DOC-29 HLA, DOC-30 OpenAPI v0.1, DOC-31 ADR-001 → 005, DOC-34 backlog (chưa lên GitHub), DOC-20 wireframe low-fi, DOC-21 design system v0.1 |
 | Phỏng vấn | 0 / 1–2 (chưa liên hệ) — hạn 23/12 (T006) |
+
+---
+
+## Thứ 6, 18/12/2026 (ngày thật, lịch D-043) · Làm trước task 21 → 24/12
+
+> Trạng thái: **Xong phần Claude cho 10 task** (T019, T020, T021, T022, T027, T028, T029; T030 và T026 một phần). **Bị chặn:** T023 → T025 (Stitch MCP thiếu `STITCH_API_KEY` trong phiên). Mọi tài liệu là **nháp chờ PO duyệt**. T006 phỏng vấn là việc của PO.
+
+### Đã làm
+
+| Task | Kết quả | Đầu ra |
+|---|---|---|
+| T019 DOC-26, 27 | 12 state machine (bảng chuyển trạng thái, ST-1 → 5, SI-1 → 5) + 4 sequence lõi (SD-01 bán quầy, SD-02 chấm công, SD-03 ca thu ngân, SD-04 lương; API-1 → 5); câu hỏi PO-17 → PO-21, DQ-4, DQ-5 | `05-system/state-machines.md` + `.puml`, `sequence-diagrams.md` + `.puml`, fig-41a → 41e, 42a → 42d |
+| T027 DOC-17 | SRS: 103 FR (84 Mức 1), NFR-01 → 16, C-06 → C-08, A-10, đặc tả 11 màn chi tiết + 21 màn tóm tắt; PO-22 → PO-24 | `03-analysis/SRS.md`, fig-43 |
+| T028 DOC-18 | RTM tự sinh từ tài liệu nguồn: 0 story thiếu BRQ / UC / FR / màn; 13 story Mức 1 chưa có kịch bản test (bổ sung khi viết test case) | `03-analysis/RTM.xlsx`, `RTM.md`, fig-44 |
+| T029 DOC-29, 30, 31 | HLA đề xuất 5 service (identity, commerce, workforce, payroll, notification) + gateway; bán + trừ tồn + két trong một giao dịch; outbox RabbitMQ; schema theo service; JWT + token máy quầy + PIN. 5 ADR Đề xuất. OpenAPI v0.1 30 thao tác (validate đạt); DQ-6 | `06-architecture/hla.md`, `openapi.yaml`, `docs/adr/`, fig-45 → 49 |
+| T030 DOC-34 | 44 mục (37 story + 7 việc nền), story point đề xuất, 3 sprint theo hạn Excel (S1 78, S2 84, S3 54 SP); phát hiện Excel xếp 10 story Mức 2 trước Gate 2 → PO-25 | `07-planning/product-backlog.md` + `.csv`, fig-50 |
+| T022 DOC-21 | Token màu (đo tương phản WCAG), chữ, khoảng cách, component, màu trạng thái; khối DESIGN.md cho Stitch | `04-ui-ux/design-system.md`, fig-51, 52 |
+| T020, T021 DOC-20 | Wireframe low-fi 32 màn Mức 1 (5 máy quầy, 19 quản trị, 8 app) | `04-ui-ux/wireframes.md`, fig-53 → 56 |
+| T026 (một phần) | Tự review UX 12 mục, không có vấn đề chặn Gate 1; PO-26, PO-27 | `wireframes.md` mục 6 |
+| T023 → T025 (chuẩn bị) | Prompt Stitch cho 29 màn còn lại | `04-ui-ux/stitch-prompts-muc1.md` |
+| Excel | T019 → T030 cập nhật trạng thái + ghi chú (sửa thẳng XML để không mất định dạng có điều kiện) | `00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |
+
+### Chưa xong / cần PO làm
+
+- [ ] Đặt biến môi trường người dùng `STITCH_API_KEY` trên Windows rồi mở lại app Claude → AI chạy T023 → T025.
+- [ ] Duyệt ADR-001 → 005 (ghi D-045 khi duyệt) và trả lời PO-17 → PO-27, DQ-4 → DQ-6.
+- [ ] PO-25: chuyển 10 story Mức 2 khỏi lịch trước Gate 2? Cho phép tạo issue / Project trên GitHub không?
+- [ ] T006 phỏng vấn (hạn 23/12) — AI không làm thay.
+- [ ] Figma: token + prototype sau khi có màn Stitch (D-024).
+- [ ] Ghi giờ thực tế; commit (đề xuất ở HANDOFF).
 
 ---
 

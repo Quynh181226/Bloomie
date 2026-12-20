@@ -293,24 +293,24 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-14 | Use Case Specifications | 3 | 2 | Markdown | GPT / Claude | `docs/03-analysis/use-cases/UC-xx.md` | 🟨 v1.0 nháp: 8 UC lõi (16/12) |
 | DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | 🟨 v1.0 nháp: 37 story, 122 AC (16/12) |
 | DOC-16 | Permission Matrix | 3 | 1 | Excel | GPT / Claude | `docs/03-analysis/permission-matrix.xlsx` | 🟨 v1.0 nháp, chờ PO-14 → PO-16 (16/12) |
-| DOC-17 | SRS | 3 | 3 | Docs/Word | GPT / Claude | `docs/03-analysis/SRS.md` | ⬜ |
-| DOC-18 | RTM | 3, 10 | 3 → 15 | Excel | Claude / bạn | `docs/03-analysis/RTM.xlsx` | ⬜ |
+| DOC-17 | SRS | 3 | 3 | Docs/Word | GPT / Claude | `docs/03-analysis/SRS.md` | 🟨 v1.0 nháp: 103 FR, NFR-01 → 16, đặc tả 32 màn Mức 1 (18/12) |
+| DOC-18 | RTM | 3, 10 | 3 → 15 | Excel | Claude / bạn | `docs/03-analysis/RTM.xlsx` | 🟨 v1 nháp + `RTM.md`: 37 story ↔ 103 FR ↔ 47 màn, 0 lỗ hổng (18/12) |
 | DOC-19 | Sitemap + User Flow | 4 | 3 | FigJam | GPT / Claude | Figma + `docs/04-ui-ux/` | 🟨 v1.0 nháp: `sitemap.md`, `user-flows.md` (16/12) |
-| DOC-20 | Wireframe | 4 | 4 | Figma | Bạn / Claude | Figma | ⬜ |
-| DOC-21 | Design System Bloomie | 4 | 4 | Figma, Markdown | Claude / bạn | Figma + `docs/04-ui-ux/design-system.md` | 🟨 |
-| DOC-22 | Giao diện hi-fi + Prototype | 4 | 4 | Stitch → Figma | Stitch / Claude review | Figma | ⬜ |
+| DOC-20 | Wireframe | 4 | 4 | Figma | Bạn / Claude | Figma | 🟨 low-fi 32 màn Mức 1 (SVG): `docs/04-ui-ux/wireframes.md` (18/12); Figma chưa |
+| DOC-21 | Design System Bloomie | 4 | 4 | Figma, Markdown | Claude / bạn | Figma + `docs/04-ui-ux/design-system.md` | 🟨 v0.1 nháp Markdown: token, component, khối DESIGN.md (18/12); Figma chưa |
+| DOC-22 | Giao diện hi-fi + Prototype | 4 | 4 | Stitch → Figma | Stitch / Claude review | Figma | ⬜ prompt sẵn `docs/04-ui-ux/stitch-prompts-muc1.md`; chặn: thiếu `STITCH_API_KEY` trong phiên (18/12) |
 | DOC-23 | Ghi chú usability test | 4 | 4 | Markdown | Bạn | `docs/04-ui-ux/usability.md` | ⬜ |
 | DOC-24 | System Context Diagram | 5 | 3 | SVG (Claude sinh) | GPT / Claude | `docs/05-system/` | 🟨 Module Catalog v1.0 đã chốt (D-043, 18/12) + fig-31; System Context Diagram Tuần 3 |
 | DOC-25 | ERD + Data Dictionary | 5 | 3 | dbdiagram.io | GPT / Claude | `docs/05-system/erd.dbml`, `data-dictionary.md` | 🟨 v1.0 nháp: 49 bảng (16/12) |
-| DOC-26 | State Machine Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/state-*.drawio` | ⬜ |
-| DOC-27 | Sequence Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/seq-*.drawio` | ⬜ |
+| DOC-26 | State Machine Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/state-machines.md` + `.puml` (D-025: không dùng draw.io) | 🟨 v1.0 nháp: 12 SM (18/12) |
+| DOC-27 | Sequence Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/sequence-diagrams.md` + `.puml` | 🟨 v1.0 nháp: SD-01 → 04 (18/12) |
 | DOC-28 | Activity Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/act-*.drawio` | ⬜ |
-| DOC-29 | High-Level Architecture | 6 | 4 | draw.io | GPT / Claude | `docs/06-architecture/hla.md` | ⬜ |
-| DOC-30 | API Specification | 6 | 4 | Swagger | GPT / Claude | `docs/06-architecture/openapi.yaml` | ⬜ |
-| DOC-31 | ADR (quyết định kiến trúc) | 6 | 4 | Markdown | GPT / Claude | `docs/adr/ADR-xxx.md` | ⬜ |
+| DOC-29 | High-Level Architecture | 6 | 4 | draw.io | GPT / Claude | `docs/06-architecture/hla.md` | 🟨 v1.0 nháp: 5 service + gateway (18/12) |
+| DOC-30 | API Specification | 6 | 4 | Swagger | GPT / Claude | `docs/06-architecture/openapi.yaml` | 🟨 v0.1 phác: 30 thao tác Mức 1, đã validate (18/12) |
+| DOC-31 | ADR (quyết định kiến trúc) | 6 | 4 | Markdown | GPT / Claude | `docs/adr/ADR-xxx.md` | 🟨 ADR-001 → 005 Đề xuất (18/12) |
 | DOC-32 | Security & RBAC Design | 6 | 4 | Markdown | GPT / Claude | `docs/06-architecture/security.md` | ⬜ |
 | DOC-33 | Deployment Diagram | 6 | 4 | draw.io | GPT / Claude | `docs/06-architecture/deployment.drawio` | ⬜ |
-| DOC-34 | Epic + Product Backlog | 7 | 3 | GitHub Projects | GPT / Claude | GitHub Projects | ⬜ |
+| DOC-34 | Epic + Product Backlog | 7 | 3 | GitHub Projects | GPT / Claude | GitHub Projects | 🟨 dữ liệu sẵn `docs/07-planning/product-backlog.md` + `.csv` (18/12); chưa tạo trên GitHub |
 | DOC-35 | Sprint Plan | 7 | 4 → 15 | GitHub Projects + Excel | Bạn | GitHub Projects | ⬜ |
 | DOC-36 | Definition of Done | 7 | 4 | Markdown | Claude | `docs/07-planning/dod.md` (xem mục 13) | 🟨 |
 | DOC-37 | Release Plan | 7 | 4 | Markdown | Bạn | `docs/07-planning/release-plan.md` | ⬜ |

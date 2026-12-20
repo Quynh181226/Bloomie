@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Hình 51 — Token thiết kế Bloomie: màu, chữ, khoảng cách (đề xuất DOC-21)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="900.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 51 — Token thiết kế Bloomie: màu, chữ, khoảng cách (đề xuất DOC-21)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Màu nền theo phong cách trong stitch-pilot-prompts.md (ngà + xanh lá đậm). Tỷ lệ tương phản đo theo WCAG trên nền trắng / nền nhạt tương ứng.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Chữ thường cần ≥ 4.5:1, thành phần giao diện ≥ 3:1. border (1.3:1) chỉ để trang trí — ô nhập dùng border-strong.</text>
+<rect x="40.0" y="110.0" width="60.0" height="56.0" rx="8" fill="#F7F6F2" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="130.0" font-size="12.5" fill="#101828" font-weight="700">bg</text>
+<text x="114.0" y="147.0" font-size="11" fill="#667085">#F7F6F2</text>
+<text x="114.0" y="162.0" font-size="10.5" fill="#667085">Nền trang (ngà)</text>
+<rect x="420.0" y="110.0" width="60.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="130.0" font-size="12.5" fill="#101828" font-weight="700">surface</text>
+<text x="494.0" y="147.0" font-size="11" fill="#667085">#FFFFFF</text>
+<text x="494.0" y="162.0" font-size="10.5" fill="#667085">Thẻ, bảng, ô nhập</text>
+<rect x="800.0" y="110.0" width="60.0" height="56.0" rx="8" fill="#EEF0EC" stroke="#D0D5DD" stroke-width="1"/>
+<text x="874.0" y="130.0" font-size="12.5" fill="#101828" font-weight="700">surface-alt</text>
+<text x="874.0" y="147.0" font-size="11" fill="#667085">#EEF0EC</text>
+<text x="874.0" y="162.0" font-size="10.5" fill="#667085">Nền phụ, dòng chọn</text>
+<rect x="40.0" y="184.0" width="60.0" height="56.0" rx="8" fill="#202B26" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="204.0" font-size="12.5" fill="#101828" font-weight="700">ink</text>
+<text x="114.0" y="221.0" font-size="11" fill="#667085">#202B26</text>
+<text x="114.0" y="236.0" font-size="10.5" fill="#667085">Chữ chính · 14.6:1</text>
+<rect x="420.0" y="184.0" width="60.0" height="56.0" rx="8" fill="#5B6660" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="204.0" font-size="12.5" fill="#101828" font-weight="700">ink-muted</text>
+<text x="494.0" y="221.0" font-size="11" fill="#667085">#5B6660</text>
+<text x="494.0" y="236.0" font-size="10.5" fill="#667085">Chữ phụ · 6.0:1</text>
+<rect x="800.0" y="184.0" width="60.0" height="56.0" rx="8" fill="#E1E5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="874.0" y="204.0" font-size="12.5" fill="#101828" font-weight="700">border</text>
+<text x="874.0" y="221.0" font-size="11" fill="#667085">#E1E5DD</text>
+<text x="874.0" y="236.0" font-size="10.5" fill="#667085">Viền trang trí</text>
+<rect x="40.0" y="258.0" width="60.0" height="56.0" rx="8" fill="#8C968F" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="278.0" font-size="12.5" fill="#101828" font-weight="700">border-strong</text>
+<text x="114.0" y="295.0" font-size="11" fill="#667085">#8C968F</text>
+<text x="114.0" y="310.0" font-size="10.5" fill="#667085">Viền ô nhập · 3.1:1</text>
+<rect x="420.0" y="258.0" width="60.0" height="56.0" rx="8" fill="#215B46" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="278.0" font-size="12.5" fill="#101828" font-weight="700">primary</text>
+<text x="494.0" y="295.0" font-size="11" fill="#667085">#215B46</text>
+<text x="494.0" y="310.0" font-size="10.5" fill="#667085">Hành động chính · 7.9:1</text>
+<rect x="800.0" y="258.0" width="60.0" height="56.0" rx="8" fill="#E8F5EE" stroke="#D0D5DD" stroke-width="1"/>
+<text x="874.0" y="278.0" font-size="12.5" fill="#101828" font-weight="700">primary-soft</text>
+<text x="874.0" y="295.0" font-size="11" fill="#667085">#E8F5EE</text>
+<text x="874.0" y="310.0" font-size="10.5" fill="#667085">Nền chọn / thành công</text>
+<rect x="40.0" y="332.0" width="60.0" height="56.0" rx="8" fill="#B5543A" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="352.0" font-size="12.5" fill="#101828" font-weight="700">accent</text>
+<text x="114.0" y="369.0" font-size="11" fill="#667085">#B5543A</text>
+<text x="114.0" y="384.0" font-size="10.5" fill="#667085">Cảnh báo hành động (đóng ca) · 4.9:1</text>
+<rect x="420.0" y="332.0" width="60.0" height="56.0" rx="8" fill="#B42318" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="352.0" font-size="12.5" fill="#101828" font-weight="700">danger</text>
+<text x="494.0" y="369.0" font-size="11" fill="#667085">#B42318</text>
+<text x="494.0" y="384.0" font-size="10.5" fill="#667085">Lỗi, thiếu tiền · 6.6:1</text>
+<rect x="800.0" y="332.0" width="60.0" height="56.0" rx="8" fill="#FDECEA" stroke="#D0D5DD" stroke-width="1"/>
+<text x="874.0" y="352.0" font-size="12.5" fill="#101828" font-weight="700">danger-soft</text>
+<text x="874.0" y="369.0" font-size="11" fill="#667085">#FDECEA</text>
+<text x="874.0" y="384.0" font-size="10.5" fill="#667085">Nền lỗi</text>
+<rect x="40.0" y="406.0" width="60.0" height="56.0" rx="8" fill="#8A4B08" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="426.0" font-size="12.5" fill="#101828" font-weight="700">warning</text>
+<text x="114.0" y="443.0" font-size="11" fill="#667085">#8A4B08</text>
+<text x="114.0" y="458.0" font-size="10.5" fill="#667085">Chữ cảnh báo · 6.2:1</text>
+<rect x="420.0" y="406.0" width="60.0" height="56.0" rx="8" fill="#FEF3E2" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="426.0" font-size="12.5" fill="#101828" font-weight="700">warning-soft</text>
+<text x="494.0" y="443.0" font-size="11" fill="#667085">#FEF3E2</text>
+<text x="494.0" y="458.0" font-size="10.5" fill="#667085">Nền cảnh báo</text>
+<rect x="800.0" y="406.0" width="60.0" height="56.0" rx="8" fill="#1F4E8C" stroke="#D0D5DD" stroke-width="1"/>
+<text x="874.0" y="426.0" font-size="12.5" fill="#101828" font-weight="700">info</text>
+<text x="874.0" y="443.0" font-size="11" fill="#667085">#1F4E8C</text>
+<text x="874.0" y="458.0" font-size="10.5" fill="#667085">Thông tin, ca rảnh · 7.3:1</text>
+<rect x="40.0" y="480.0" width="60.0" height="56.0" rx="8" fill="#EAF1FB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="500.0" font-size="12.5" fill="#101828" font-weight="700">info-soft</text>
+<text x="114.0" y="517.0" font-size="11" fill="#667085">#EAF1FB</text>
+<text x="114.0" y="532.0" font-size="10.5" fill="#667085">Nền thông tin</text>
+<rect x="420.0" y="480.0" width="60.0" height="56.0" rx="8" fill="#2F7DE1" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="500.0" font-size="12.5" fill="#101828" font-weight="700">focus</text>
+<text x="494.0" y="517.0" font-size="11" fill="#667085">#2F7DE1</text>
+<text x="494.0" y="532.0" font-size="10.5" fill="#667085">Vòng focus 2 px · 4.1:1</text>
+<text x="40.0" y="600.0" font-size="14" fill="#1E3A5F" font-weight="700">Chữ — Be Vietnam Pro</text>
+<text x="40.0" y="642.8" font-size="11" fill="#667085">display · 32/44 · 700</text>
+<text x="300.0" y="642.8" font-size="32" fill="#101828" font-weight="700">Thanh toán 638.000đ</text>
+<text x="40.0" y="682.8" font-size="11" fill="#667085">title · 24/33 · 700</text>
+<text x="300.0" y="682.8" font-size="24" fill="#101828" font-weight="700">Bán tại quầy</text>
+<text x="40.0" y="712.8" font-size="11" fill="#667085">heading · 18/25 · 600</text>
+<text x="300.0" y="712.8" font-size="18" fill="#101828" font-weight="700">Giỏ hàng</text>
+<text x="40.0" y="738.8" font-size="11" fill="#667085">body-kiosk · 18/25 · 400</text>
+<text x="300.0" y="738.8" font-size="18" fill="#101828">Nhập mã PIN cá nhân</text>
+<text x="40.0" y="764.0" font-size="11" fill="#667085">body · 16/22 · 400</text>
+<text x="300.0" y="764.0" font-size="16" fill="#101828">Áo sơ mi Linen · Trắng / M</text>
+<text x="40.0" y="788.8" font-size="11" fill="#667085">caption · 13/18 · 400</text>
+<text x="300.0" y="788.8" font-size="13" fill="#101828">Còn 12 · SKU ASM-TR-M</text>
+<text x="760.0" y="600.0" font-size="14" fill="#1E3A5F" font-weight="700">Khoảng cách, bo góc, vùng chạm</text>
+<rect x="760.0" y="620.0" width="12.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="782.0" y="633.0" font-size="11" fill="#101828">space-4</text>
+<rect x="760.0" y="646.0" width="24.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="794.0" y="659.0" font-size="11" fill="#101828">space-8</text>
+<rect x="760.0" y="672.0" width="36.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="806.0" y="685.0" font-size="11" fill="#101828">space-12</text>
+<rect x="760.0" y="698.0" width="48.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="818.0" y="711.0" font-size="11" fill="#101828">space-16</text>
+<rect x="760.0" y="724.0" width="72.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="842.0" y="737.0" font-size="11" fill="#101828">space-24</text>
+<rect x="760.0" y="750.0" width="96.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="866.0" y="763.0" font-size="11" fill="#101828">space-32</text>
+<rect x="760.0" y="776.0" width="144.0" height="16.0" rx="2" fill="#215B46" fill-opacity="0.85"/>
+<text x="914.0" y="789.0" font-size="11" fill="#101828">space-48</text>
+<text x="760.0" y="820.0" font-size="11.5" fill="#101828">radius: 6 (nhỏ) · 12 (thẻ, nút) · 999 (huy hiệu)</text>
+<text x="760.0" y="842.0" font-size="11.5" fill="#101828">vùng chạm: ≥ 48 × 48 px máy quầy, ≥ 44 × 44 app (NFR-10)</text>
+<text x="760.0" y="864.0" font-size="11.5" fill="#101828">bóng: không dùng; tách lớp bằng nền + viền</text>
+</svg>

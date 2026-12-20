@@ -1,0 +1,218 @@
+' DOC-26 — State machines Bloomie (sinh tự động cùng fig-41a → fig-41e)
+' Mở bằng plantuml.com, VS Code PlantUML hoặc Visual Paradigm (Tools > Code > PlantUML).
+
+' SM-01 — SM-01 Đơn online (sales_order, kênh online) — QT-02, BR-06, BR-16
+@startuml SM-01
+hide empty description
+state "Mới" as NEW
+NEW : vào: giữ tồn (giữ +SL, thực giữ nguyên)
+NEW : trong: sửa đơn [đủ khả dụng] / giữ lại theo SL mới
+state "Đóng gói" as PACKING
+PACKING : Kho lấy hàng, đóng gói
+state "Đang giao" as SHIPPING
+SHIPPING : vào: thực −SL và giữ −SL trong một lần ghi; lưu mã vận đơn
+state "Hoàn thành" as COMPLETED
+COMPLETED : vào: ghi doanh thu (không gồm ship, A-01); doanh số cho người chốt đơn (BR-16)
+state "Hủy" as CANCELLED
+CANCELLED : vào: trả tồn giữ; không hoa hồng
+state "Hoàn hàng" as RETURNED
+RETURNED : vào: chưa cộng tồn; không hoa hồng
+RETURNED : trong: hàng về / Kho nhập hoàn phần còn bán được (thực +)
+[*] --> NEW
+NEW --> PACKING : Kho bắt đầu đóng gói
+PACKING --> SHIPPING : Bàn giao + nhập mã vận đơn
+SHIPPING --> COMPLETED : Giao thành công, đã đối soát tiền
+NEW --> CANCELLED : Khách hủy
+PACKING --> CANCELLED : Khách hủy trước bàn giao
+SHIPPING --> RETURNED : Giao thất bại
+COMPLETED --> [*]
+CANCELLED --> [*]
+RETURNED --> [*] : Đã nhập hoàn
+@enduml
+
+' SM-02 — SM-02 Đơn bán tại quầy (sales_order, kênh quầy) + khoản thu (payment) — QT-01, BR-07, BR-08
+@startuml SM-02
+hide empty description
+state "Giỏ đang bán" as chưa
+chưa : cần ca thu ngân OPEN (BR-07)
+chưa : trong: đổi giỏ / mức giảm → phê duyệt cũ mất hiệu lực (D-034)
+state "Đơn chờ" as HELD
+HELD : tối đa 5 đơn chờ / máy
+state "Chờ thanh toán" as payment
+payment : QR hiện, chưa báo có: chưa trừ tồn, chưa ghi doanh số (T01-6)
+state "Đã thanh toán" as PAID
+PAID : vào (một giao dịch): soát tồn, trừ tồn theo lô FEFO, ghi người tư vấn + doanh thu thuần, gắn khoản thu vào ca (tiền mặt → két dự kiến)
+[*] --> chưa
+chưa --> HELD : Giữ đơn
+HELD --> chưa : Gọi lại đơn
+chưa --> payment : Thanh toán [tồn đủ; phê duyệt còn hiệu lực nếu vượt ngưỡng]
+payment --> chưa : Khách đổi ý / hủy khoản: hoàn tiền đã nhận
+payment --> PAID : Mọi khoản CONFIRMED (tiền mặt đủ, chuyển khoản đã báo có)
+PAID --> [*] : In hóa đơn
+chưa --> [*] : Hủy giỏ (không ghi gì)
+@enduml
+
+' SM-03 — SM-03 Ca thu ngân (cash_shift) — QT-06, BR-07, BR-15, BR-20, D-040
+@startuml SM-03
+hide empty description
+state "Đang mở" as OPEN
+OPEN : vào: lưu máy, thu ngân, giờ mở, tiền đầu ca
+OPEN : trong: đơn PAID / gắn khoản thu; phiếu thu chi (CSH-02, Should)
+state "Đang đóng" as CLOSING
+CLOSING : vào: ngừng nhận giao dịch; dự kiến = đầu ca + tiền mặt bán + thu khác − chi
+CLOSING : lệch = số đếm − dự kiến
+state "Đã đóng" as CLOSED
+CLOSED : vào: lưu dự kiến, số đếm, lệch, lý do, người xác nhận
+CLOSED : thiếu → tạo hồ sơ SM-04 · thừa → thu khác
+CLOSED : lần lệch thứ 3 trong tháng → cảnh báo Chủ
+[*] --> OPEN : Mở ca [đã chấm vào ca làm hôm nay; máy chưa có ca OPEN]
+OPEN --> CLOSING : Bấm Đóng ca
+CLOSING --> CLOSED : Lệch = 0
+CLOSING --> CLOSED : 0 < |lệch| ≤ 200.000đ [có lý do]
+CLOSING --> CLOSED : |lệch| > 200.000đ [có lý do, Quản lý nhập PIN xác nhận]
+CLOSING --> OPEN : Hủy đóng ca (chưa gửi số đếm)
+CLOSED --> [*]
+@enduml
+
+' SM-04 — SM-04 Hồ sơ thiếu tiền (cash_shortage_case) — BR-20, D-012
+@startuml SM-04
+hide empty description
+state "Chờ xử lý" as PENDING
+PENDING : vào: báo Quản lý; hiện trên dashboard Chủ (RPT-04)
+state "Đã kết luận" as RESOLVED
+RESOLVED : kết luận ∈ {Không xác định được lỗi · Lỗi hệ thống / nhầm lẫn đã tìm ra · Xác định lỗi của nhân viên}
+RESOLVED : ghi người kết luận, thời điểm, ghi chú
+[*] --> PENDING : Đóng ca thiếu tiền
+PENDING --> RESOLVED : Quản lý ghi kết luận [không phải thu ngân của ca, Q4]
+RESOLVED --> [*]
+@enduml
+
+' SM-05 — SM-05 Yêu cầu chỉnh công (attendance_adjustment) — QT-05B, BR-32, D-039, Q4
+@startuml SM-05
+hide empty description
+state "Chờ duyệt" as PENDING
+PENDING : vào: thông báo Quản lý (M-40, W-74)
+PENDING : chặn chốt công kỳ đó (T08-1)
+state "Đã duyệt" as APPROVED
+APPROVED : vào: cập nhật giờ, tính lại muộn / giờ công (BR-10); lưu cũ → mới, người duyệt; báo nhân viên
+state "Từ chối" as REJECTED
+REJECTED : vào: lưu lý do; công giữ nguyên; báo nhân viên
+[*] --> PENDING : Gửi [hợp lệ]
+PENDING --> APPROVED : Quản lý duyệt [người duyệt ≠ người gửi]
+PENDING --> REJECTED : Từ chối [có lý do]
+APPROVED --> [*]
+REJECTED --> [*]
+@enduml
+
+' SM-06 — SM-06 Tạm ứng (advance_request) — PAY-02, BR-13, D-042 (Mức 2)
+@startuml SM-06
+hide empty description
+state "Chờ duyệt" as PENDING
+PENDING : vào: báo Chủ
+state "Đã duyệt" as APPROVED
+APPROVED : chờ Chủ chi tiền (ngoài phần mềm)
+state "Đã chi" as PAID
+PAID : vào: thành khoản khấu trừ tạm ứng của kỳ lương đang mở (BR-12, BR-22)
+state "Từ chối" as REJECTED
+REJECTED : vào: báo nhân viên, lý do
+[*] --> PENDING : Xin [≤ trần còn lại]
+PENDING --> APPROVED : Chủ duyệt [vẫn ≤ trần]
+PENDING --> REJECTED : Chủ từ chối / vượt trần
+APPROVED --> PAID : Đánh dấu đã chi
+PAID --> [*]
+REJECTED --> [*]
+@enduml
+
+' SM-07 — SM-07 Kỳ công (timesheet_period) — ATT-05, BR-32
+@startuml SM-07
+hide empty description
+state "Đang mở" as OPEN
+OPEN : nhận lượt chấm, yêu cầu chỉnh công
+state "Đã chốt" as CLOSED
+CLOSED : chỉ đọc; không nhận chỉnh công
+CLOSED : là đầu vào bảng lương
+[*] --> OPEN
+OPEN --> CLOSED : Quản lý chốt [0 yêu cầu chờ duyệt, 0 ca thiếu giờ ra]
+CLOSED --> OPEN : Mở lại [bảng lương kỳ chưa LOCKED] / ghi nhật ký
+@enduml
+
+' SM-08 — SM-08 Bảng lương kỳ (payroll_run) — PAY-03, BR-14, BR-22
+@startuml SM-08
+hide empty description
+state "Nháp" as DRAFT
+DRAFT : trong: điều chỉnh / tính lại [bồi thường ≤ 30%, có số biên bản]
+state "Đã khóa" as LOCKED
+LOCKED : vào: phát hành phiếu, thông báo; chỉ đọc
+state "Đã trả" as PAID
+PAID : Chủ chi lương ngoài phần mềm
+[*] --> DRAFT
+DRAFT --> DRAFT : Điều chỉnh
+DRAFT --> LOCKED : Chủ duyệt, khóa
+LOCKED --> PAID : Đánh dấu Đã trả
+PAID --> [*]
+@enduml
+
+' SM-09 — SM-09 Phiếu lương một nhân viên (payslip) — QT-08B, PAY-04
+@startuml SM-09
+hide empty description
+state "Đã phát hành" as ISSUED
+ISSUED : chỉ chủ phiếu và Chủ xem (Q1)
+state "Đã xác nhận" as CONFIRMED
+CONFIRMED : kết thúc
+state "Có phản hồi" as DISPUTED
+DISPUTED : trong: Chủ trả lời; sai thật → khoản điều chỉnh kỳ sau
+[*] --> ISSUED
+ISSUED --> CONFIRMED : Nhân viên xác nhận
+ISSUED --> DISPUTED : Gửi phản hồi (khoản sai, lý do)
+DISPUTED --> CONFIRMED : Đã được trả lời, nhân viên xác nhận (đề xuất PO-19)
+CONFIRMED --> [*]
+@enduml
+
+' SM-10 — SM-10 Đơn đặt hàng NCC (purchase_order) — QT-03A/B, BR-23
+@startuml SM-10
+hide empty description
+state "Nháp" as DRAFT
+state "Đã gửi" as SENT
+state "Nhận một phần" as PARTIAL
+PARTIAL : trong: nhận thêm đợt [vẫn còn thiếu]
+state "Đã nhận đủ" as RECEIVED
+state "Đã đóng thiếu" as CLOSED
+CLOSED : lưu lý do, người đóng
+[*] --> DRAFT
+DRAFT --> SENT : Gửi NCC
+SENT --> PARTIAL : Phiếu nhận CONFIRMED [còn thiếu]
+PARTIAL --> PARTIAL
+SENT --> RECEIVED : Nhận đủ một lần
+PARTIAL --> RECEIVED : Nhận đủ
+PARTIAL --> CLOSED : Quản lý đóng đơn [lý do]
+SENT --> CLOSED : Đóng khi chưa nhận gì
+RECEIVED --> [*]
+CLOSED --> [*]
+@enduml
+
+' SM-11 — SM-11 Phiếu nhận hàng (goods_receipt) — QT-03B, BR-24 → BR-29
+@startuml SM-11
+hide empty description
+state "Nháp" as DRAFT
+DRAFT : Kho kiểm đếm; lô hết hạn tự vào SL từ chối (BR-29)
+state "Chờ Quản lý" as SUBMITTED
+SUBMITTED : Quản lý quyết: thừa / ngoài đơn (BR-24), HSD dưới ngưỡng (BR-26), không có đơn (BR-28)
+state "Đã xác nhận" as CONFIRMED
+CONFIRMED : vào: tồn +SL nhập kho, giá vốn BQ; khóa (BR-27)
+[*] --> DRAFT
+DRAFT --> SUBMITTED : Gửi phiếu
+SUBMITTED --> DRAFT : Trả lại kiểm lại
+SUBMITTED --> CONFIRMED : Xác nhận [mọi điểm cần duyệt đã quyết]
+@enduml
+
+' SM-12 — SM-12 Lịch tuần (weekly_schedule) — QT-04, BR-30
+@startuml SM-12
+hide empty description
+state "Nháp" as DRAFT
+DRAFT : xếp, sao chép tuần trước
+state "Đã công bố" as PUBLISHED
+PUBLISHED : vào: thông báo từng nhân viên; ca thiếu người vẫn hiện cảnh báo
+[*] --> DRAFT
+DRAFT --> PUBLISHED : Công bố [đủ định mức, hoặc có lý do (BR-30)]
+PUBLISHED --> PUBLISHED : Sửa ca
+@enduml

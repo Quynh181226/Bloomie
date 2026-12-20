@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1164" height="1422" viewBox="0 0 1164 1422" role="img" aria-label="Hình 56 — Wireframe app nhân viên (Mức 1)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1164.0" height="1422.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 56 — Wireframe app nhân viên (Mức 1)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Màn 390 × 844. 4 tab: Hôm nay, Lịch, Thu nhập (Quản lý: thêm Duyệt), Tôi; chuông thông báo trên cùng. App không bán hàng, không chấm công (D-044).</text>
+<rect x="39.0" y="119.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="120.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="55.4" y="164.9" font-size="10" fill="#202B26" font-weight="700">Hôm nay</text>
+<text x="274.6" y="164.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="40.0" y1="181.5" x2="290.0" y2="181.5" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="40.0" y="607.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="40.0" y1="607.2" x2="290.0" y2="607.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="62.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="71.2" y="641.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Hôm nay</text>
+<rect x="124.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="133.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Lịch</text>
+<rect x="187.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="196.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="249.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="258.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<rect x="52.8" y="196.9" width="224.4" height="109.0" rx="14" fill="#E8F5EE"/>
+<text x="65.6" y="222.6" font-size="10" fill="#202B26" font-weight="700">Ca sáng 08:30 → 15:00</text>
+<text x="65.6" y="248.2" font-size="8.5" fill="#215B46" font-weight="700">Đã vào ca 08:27 ✓</text>
+<text x="65.6" y="268.7" font-size="7" fill="#8C968F">Chấm công tại máy quầy (không chấm trên app)</text>
+<text x="52.8" y="331.5" font-size="9" fill="#202B26" font-weight="700">Việc được giao</text>
+<rect x="52.8" y="344.4" width="224.4" height="41.0" rx="10" fill="#EEF0EC"/>
+<rect x="52.8" y="393.1" width="224.4" height="41.0" rx="10" fill="#EEF0EC"/>
+<rect x="52.8" y="441.8" width="224.4" height="41.0" rx="10" fill="#EEF0EC"/>
+<text x="52.8" y="511.0" font-size="9" fill="#202B26" font-weight="700">Lịch tuần này</text>
+<rect x="52.8" y="523.8" width="224.4" height="70.5" rx="10" fill="#EEF0EC"/>
+<text x="40.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-01 · Hôm nay</text>
+<text x="40.0" y="701.0" font-size="10.5" fill="#667085">Chỉ xem; không có nút chấm công (D-044).</text>
+<rect x="317.0" y="119.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="318.0" y="120.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="333.4" y="164.9" font-size="10" fill="#202B26" font-weight="700">Lịch của tôi</text>
+<text x="552.6" y="164.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="318.0" y1="181.5" x2="568.0" y2="181.5" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="318.0" y="607.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="318.0" y1="607.2" x2="568.0" y2="607.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="340.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="349.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="402.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="411.8" y="641.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Lịch</text>
+<rect x="465.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="474.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="527.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="536.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<text x="443.0" y="209.7" font-size="9" fill="#202B26" font-weight="700" text-anchor="middle">‹  21 → 27/12  ›</text>
+<rect x="330.8" y="226.4" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="253.3" font-size="9" fill="#202B26" font-weight="700">T2</text>
+<rect x="382.1" y="236.7" width="160.3" height="24.4" rx="8" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="330.8" y="279.0" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="305.9" font-size="9" fill="#202B26" font-weight="700">T3</text>
+<rect x="382.1" y="289.2" width="160.3" height="24.4" rx="8" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="330.8" y="331.5" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="358.5" font-size="9" fill="#202B26" font-weight="700">T4</text>
+<text x="388.5" y="358.5" font-size="8" fill="#8C968F">Nghỉ</text>
+<rect x="330.8" y="384.1" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="411.0" font-size="9" fill="#202B26" font-weight="700">T5</text>
+<rect x="382.1" y="394.4" width="160.3" height="24.4" rx="8" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="330.8" y="436.7" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="463.6" font-size="9" fill="#202B26" font-weight="700">T6</text>
+<rect x="382.1" y="446.9" width="160.3" height="24.4" rx="8" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<rect x="330.8" y="489.2" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="516.2" font-size="9" fill="#202B26" font-weight="700">T7</text>
+<text x="388.5" y="516.2" font-size="8" fill="#8C968F">Nghỉ</text>
+<rect x="330.8" y="541.8" width="224.4" height="44.9" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="343.6" y="568.7" font-size="9" fill="#202B26" font-weight="700">CN</text>
+<rect x="382.1" y="552.1" width="160.3" height="24.4" rx="8" fill="#E8F5EE" stroke="#215B46" stroke-width="1"/>
+<text x="318.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-10 · Lịch của tôi</text>
+<text x="318.0" y="701.0" font-size="10.5" fill="#667085">Lịch đã công bố, chỉ đọc (FR-SHF-07).</text>
+<rect x="595.0" y="119.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="596.0" y="120.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="611.4" y="164.9" font-size="10" fill="#202B26" font-weight="700">Đăng ký ca rảnh</text>
+<text x="830.6" y="164.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="596.0" y1="181.5" x2="846.0" y2="181.5" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="596.0" y="607.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="596.0" y1="607.2" x2="846.0" y2="607.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="618.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="627.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="680.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="689.8" y="641.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Lịch</text>
+<rect x="743.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="752.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="805.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="814.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<text x="608.8" y="207.2" font-size="7.5" fill="#8C968F">Tuần 28/12 → 03/01 · hạn gửi T6 18:00</text>
+<text x="615.2" y="241.8" font-size="9" fill="#202B26" font-weight="700">T2</text>
+<rect x="653.7" y="225.1" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="695.4" y="241.9" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="225.1" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="786.4" y="241.9" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Chiều</text>
+<text x="615.2" y="290.5" font-size="9" fill="#202B26" font-weight="700">T3</text>
+<rect x="653.7" y="273.8" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="695.4" y="290.6" font-size="7.5" fill="#202B26" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="273.8" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="786.4" y="290.6" font-size="7.5" fill="#202B26" text-anchor="middle">Chiều</text>
+<text x="615.2" y="339.2" font-size="9" fill="#202B26" font-weight="700">T4</text>
+<rect x="653.7" y="322.6" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="695.4" y="339.4" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="322.6" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="786.4" y="339.4" font-size="7.5" fill="#202B26" text-anchor="middle">Chiều</text>
+<text x="615.2" y="387.9" font-size="9" fill="#202B26" font-weight="700">T5</text>
+<rect x="653.7" y="371.3" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="695.4" y="388.1" font-size="7.5" fill="#202B26" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="371.3" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="786.4" y="388.1" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Chiều</text>
+<text x="615.2" y="436.7" font-size="9" fill="#202B26" font-weight="700">T6</text>
+<rect x="653.7" y="420.0" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="695.4" y="436.8" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="420.0" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="786.4" y="436.8" font-size="7.5" fill="#202B26" text-anchor="middle">Chiều</text>
+<text x="615.2" y="485.4" font-size="9" fill="#202B26" font-weight="700">T7</text>
+<rect x="653.7" y="468.7" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="695.4" y="485.5" font-size="7.5" fill="#202B26" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="468.7" width="83.3" height="28.2" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="786.4" y="485.5" font-size="7.5" fill="#202B26" text-anchor="middle">Chiều</text>
+<text x="615.2" y="534.1" font-size="9" fill="#202B26" font-weight="700">CN</text>
+<rect x="653.7" y="517.4" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="695.4" y="534.2" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Sáng</text>
+<rect x="744.7" y="517.4" width="83.3" height="28.2" rx="6" fill="#215B46"/>
+<text x="786.4" y="534.2" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Chiều</text>
+<rect x="608.8" y="568.7" width="224.4" height="33.3" rx="6" fill="#215B46"/>
+<text x="721.0" y="588.6" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Gửi đăng ký</text>
+<text x="596.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-11 · Đăng ký ca rảnh</text>
+<text x="596.0" y="701.0" font-size="10.5" fill="#667085">Nhân viên bán thời gian; hạn gửi theo cài đặt.</text>
+<rect x="873.0" y="119.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="874.0" y="120.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="889.4" y="164.9" font-size="10" fill="#202B26" font-weight="700">Chấm công của tôi</text>
+<text x="1108.6" y="164.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="874.0" y1="181.5" x2="1124.0" y2="181.5" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="874.0" y="607.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="874.0" y1="607.2" x2="1124.0" y2="607.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="896.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="905.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="958.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="967.8" y="641.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Lịch</text>
+<rect x="1021.3" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="1030.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="1083.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="1092.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<rect x="886.8" y="196.9" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="216.2" font-size="8" fill="#202B26" font-weight="700">15/12 · Ca sáng</text>
+<text x="897.1" y="231.5" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<rect x="886.8" y="250.8" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="270.0" font-size="8" fill="#202B26" font-weight="700">14/12 · Ca sáng</text>
+<text x="897.1" y="285.4" font-size="7.5" fill="#8C968F">Vào 08:27 · chưa chấm ra</text>
+<rect x="1034.3" y="262.3" width="55.3" height="14.0" rx="7" fill="#FFFFFF" stroke="#B5543A" stroke-width="1"/>
+<text x="1061.9" y="272.5" font-size="7.5" fill="#B5543A" font-weight="700" text-anchor="middle">Thiếu giờ ra</text>
+<rect x="886.8" y="304.6" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="323.8" font-size="8" fill="#202B26" font-weight="700">13/12 · Ca sáng</text>
+<text x="897.1" y="339.2" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<rect x="886.8" y="358.5" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="377.7" font-size="8" fill="#202B26" font-weight="700">12/12 · Ca sáng</text>
+<text x="897.1" y="393.1" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<rect x="886.8" y="412.3" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="431.5" font-size="8" fill="#202B26" font-weight="700">11/12 · Ca sáng</text>
+<text x="897.1" y="446.9" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<rect x="886.8" y="466.2" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="485.4" font-size="8" fill="#202B26" font-weight="700">10/12 · Ca sáng</text>
+<text x="897.1" y="500.8" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<rect x="886.8" y="530.3" width="224.4" height="33.3" rx="6" fill="#215B46"/>
+<text x="999.0" y="550.2" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Gửi yêu cầu chỉnh công</text>
+<text x="874.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-12 · Chấm công của tôi</text>
+<text x="874.0" y="701.0" font-size="10.5" fill="#667085">Lịch sử + gửi yêu cầu chỉnh công (FR-ATT-09).</text>
+<rect x="39.0" y="760.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="40.0" y="761.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="55.4" y="805.9" font-size="10" fill="#202B26" font-weight="700">Phiếu lương 11/2026</text>
+<text x="274.6" y="805.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="40.0" y1="822.6" x2="290.0" y2="822.6" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="40.0" y="1248.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="40.0" y1="1248.2" x2="290.0" y2="1248.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="62.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="71.2" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="124.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="133.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Lịch</text>
+<rect x="187.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="196.2" y="1282.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Thu nhập</text>
+<rect x="249.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="258.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<rect x="52.8" y="835.4" width="224.4" height="76.9" rx="14" fill="#E8F5EE"/>
+<text x="65.6" y="861.0" font-size="8" fill="#8C968F">Thực nhận</text>
+<text x="65.6" y="893.1" font-size="13" fill="#202B26" font-weight="700">7.840.000đ</text>
+<text x="59.2" y="940.5" font-size="8" fill="#202B26">Lương theo công</text>
+<text x="270.8" y="940.5" font-size="8" fill="#202B26" font-weight="700" text-anchor="end">5.200.000đ</text>
+<text x="59.2" y="972.6" font-size="8" fill="#202B26">Làm thêm</text>
+<text x="270.8" y="972.6" font-size="8" fill="#202B26" font-weight="700" text-anchor="end">450.000đ</text>
+<text x="59.2" y="1004.6" font-size="8" fill="#202B26">Hoa hồng</text>
+<text x="270.8" y="1004.6" font-size="8" fill="#202B26" font-weight="700" text-anchor="end">1.890.000đ</text>
+<text x="59.2" y="1036.7" font-size="8" fill="#202B26">Phụ cấp</text>
+<text x="270.8" y="1036.7" font-size="8" fill="#202B26" font-weight="700" text-anchor="end">500.000đ</text>
+<text x="59.2" y="1068.7" font-size="8" fill="#202B26">Tạm ứng</text>
+<text x="270.8" y="1068.7" font-size="8" fill="#202B26" font-weight="700" text-anchor="end">−200.000đ</text>
+<rect x="52.8" y="1120.0" width="107.7" height="33.3" rx="6" fill="#215B46"/>
+<text x="106.7" y="1139.9" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Xác nhận</text>
+<rect x="169.5" y="1120.0" width="107.7" height="33.3" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="223.3" y="1139.9" font-size="9" fill="#202B26" text-anchor="middle">Phản hồi</text>
+<text x="165.0" y="1177.7" font-size="7" fill="#8C968F" text-anchor="middle">Chạm từng dòng để xem nguồn tính</text>
+<text x="40.0" y="1324.1" font-size="12.5" fill="#1E3A5F" font-weight="700">M-31 · Phiếu lương</text>
+<text x="40.0" y="1342.1" font-size="10.5" fill="#667085">Chỉ phiếu của mình; xác nhận hoặc phản hồi</text>
+<text x="40.0" y="1355.7" font-size="10.5" fill="#667085">(FR-PAY-09).</text>
+<rect x="317.0" y="760.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="318.0" y="761.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="333.4" y="805.9" font-size="10" fill="#202B26" font-weight="700">Duyệt nhanh</text>
+<text x="552.6" y="805.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="318.0" y1="822.6" x2="568.0" y2="822.6" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="318.0" y="1248.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="318.0" y1="1248.2" x2="568.0" y2="1248.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="340.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="349.2" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="402.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="411.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Lịch</text>
+<rect x="465.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="474.2" y="1282.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Thu nhập</text>
+<rect x="527.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="536.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<rect x="330.8" y="837.9" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="341.1" y="858.5" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
+<text x="341.1" y="875.1" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<rect x="341.1" y="884.1" width="96.2" height="25.6" rx="6" fill="#215B46"/>
+<text x="389.2" y="899.8" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="446.2" y="884.1" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="494.3" y="899.8" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
+<rect x="330.8" y="927.7" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="341.1" y="948.2" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
+<text x="341.1" y="964.9" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<rect x="341.1" y="973.8" width="96.2" height="25.6" rx="6" fill="#215B46"/>
+<text x="389.2" y="989.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="446.2" y="973.8" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="494.3" y="989.5" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
+<rect x="330.8" y="1017.4" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="341.1" y="1037.9" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
+<text x="341.1" y="1054.6" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<rect x="341.1" y="1063.6" width="96.2" height="25.6" rx="6" fill="#215B46"/>
+<text x="389.2" y="1079.3" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="446.2" y="1063.6" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="494.3" y="1079.3" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
+<rect x="330.8" y="1107.2" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="341.1" y="1127.7" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
+<text x="341.1" y="1144.4" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<rect x="341.1" y="1153.3" width="96.2" height="25.6" rx="6" fill="#215B46"/>
+<text x="389.2" y="1169.0" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
+<rect x="446.2" y="1153.3" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
+<text x="494.3" y="1169.0" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
+<text x="318.0" y="1324.1" font-size="12.5" fill="#1E3A5F" font-weight="700">M-40 · Duyệt nhanh</text>
+<text x="318.0" y="1342.1" font-size="10.5" fill="#667085">Quản lý: chỉnh công; Chủ: thêm tạm ứng (Mức 2).</text>
+<rect x="595.0" y="760.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="596.0" y="761.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="611.4" y="805.9" font-size="10" fill="#202B26" font-weight="700">Tôi</text>
+<text x="830.6" y="805.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="596.0" y1="822.6" x2="846.0" y2="822.6" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="596.0" y="1248.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="596.0" y1="1248.2" x2="846.0" y2="1248.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="618.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="627.2" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Hôm nay</text>
+<rect x="680.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="689.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Lịch</text>
+<rect x="743.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="752.2" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="805.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="814.8" y="1282.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Tôi</text>
+<rect x="692.2" y="837.9" width="57.7" height="57.7" rx="45" fill="#D5DAD3"/>
+<text x="721.0" y="917.4" font-size="10" fill="#202B26" font-weight="700" text-anchor="middle">Phạm Thảo Vy</text>
+<rect x="608.8" y="940.5" width="224.4" height="38.5" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="621.6" y="963.6" font-size="8.5" fill="#202B26">Hồ sơ</text>
+<rect x="608.8" y="986.7" width="224.4" height="38.5" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="621.6" y="1009.7" font-size="8.5" fill="#202B26">Đổi mật khẩu</text>
+<rect x="608.8" y="1032.8" width="224.4" height="38.5" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="621.6" y="1055.9" font-size="8.5" fill="#202B26">Đổi mã PIN chấm công</text>
+<rect x="608.8" y="1079.0" width="224.4" height="38.5" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="621.6" y="1102.1" font-size="8.5" fill="#202B26">Đăng xuất</text>
+<text x="596.0" y="1324.1" font-size="12.5" fill="#1E3A5F" font-weight="700">M-60 · Tôi</text>
+<text x="596.0" y="1342.1" font-size="10.5" fill="#667085">Đổi mật khẩu, đổi PIN 6 số (FR-SYS-05).</text>
+<rect x="873.0" y="760.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="874.0" y="761.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
+<text x="889.4" y="805.9" font-size="10" fill="#202B26" font-weight="700">Thông báo</text>
+<text x="1108.6" y="805.9" font-size="9" fill="#202B26" text-anchor="end">🔔</text>
+<line x1="874.0" y1="822.6" x2="1124.0" y2="822.6" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="874.0" y="1248.2" width="250.0" height="53.8" rx="0" fill="#FFFFFF"/>
+<line x1="874.0" y1="1248.2" x2="1124.0" y2="1248.2" stroke="#D5DAD3" stroke-width="1.4"/>
+<rect x="896.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#215B46"/>
+<text x="905.2" y="1282.8" font-size="7" fill="#215B46" font-weight="700" text-anchor="middle">Hôm nay</text>
+<rect x="958.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="967.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Lịch</text>
+<rect x="1021.3" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="1030.2" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
+<rect x="1083.8" y="1257.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
+<text x="1092.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
+<rect x="886.8" y="837.9" width="224.4" height="53.8" rx="10" fill="#E8F5EE" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="861.0" font-size="8" fill="#202B26" font-weight="700">Lịch tuần 21/12 đã công bố</text>
+<text x="897.1" y="877.7" font-size="7" fill="#8C968F">2 giờ trước · chạm để mở</text>
+<rect x="886.8" y="899.5" width="224.4" height="53.8" rx="10" fill="#E8F5EE" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="922.6" font-size="8" fill="#202B26" font-weight="700">Yêu cầu chỉnh công đã được duyệt</text>
+<text x="897.1" y="939.2" font-size="7" fill="#8C968F">2 giờ trước · chạm để mở</text>
+<rect x="886.8" y="961.0" width="224.4" height="53.8" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="984.1" font-size="8" fill="#202B26">Phiếu lương 11/2026 đã có</text>
+<text x="897.1" y="1000.8" font-size="7" fill="#8C968F">2 giờ trước · chạm để mở</text>
+<rect x="886.8" y="1022.6" width="224.4" height="53.8" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
+<text x="897.1" y="1045.6" font-size="8" fill="#202B26">Ca của bạn T5 được sửa</text>
+<text x="897.1" y="1062.3" font-size="7" fill="#8C968F">2 giờ trước · chạm để mở</text>
+<text x="874.0" y="1324.1" font-size="12.5" fill="#1E3A5F" font-weight="700">M-70 · Thông báo</text>
+<text x="874.0" y="1342.1" font-size="10.5" fill="#667085">Chạm mở thẳng màn liên quan (sitemap N3).</text>
+</svg>

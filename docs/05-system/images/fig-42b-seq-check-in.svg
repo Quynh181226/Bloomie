@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1045" viewBox="0 0 1200 1045" role="img" aria-label="Hình 42b — Sequence SD-02: chấm công vào ca tại máy quầy (UC-19, QT-05A, D-044)"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="1045.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 42b — Sequence SD-02: chấm công vào ca tại máy quầy (UC-19, QT-05A, D-044)</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Máy quầy gửi lượt chấm kèm token thiết bị; giờ chấm lấy theo giờ máy chủ, không tin giờ của máy quầy. Mũi tên chấm xanh = sự kiện bất đồng bộ (outbox → hàng đợi).</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Kịch bản: ca Sáng 08:30–15:00, ân hạn 5 phút; Vy chấm lúc 08:36 (T05-3).</text>
+<rect x="15.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.4"/>
+<text x="90.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">Nhân viên</text>
+<text x="90.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">bạn Vy</text>
+<line x1="90.0" y1="214.0" x2="90.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="185.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#F2F4F7" stroke="#667085" stroke-width="1.4"/>
+<text x="260.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">Máy quầy</text>
+<text x="260.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">W-03 (Expo web)</text>
+<line x1="260.0" y1="214.0" x2="260.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="355.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.4"/>
+<text x="430.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">M01 Nền tảng</text>
+<text x="430.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">identity-service</text>
+<line x1="430.0" y1="214.0" x2="430.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="525.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.4"/>
+<text x="600.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">M11 Chấm công</text>
+<text x="600.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">workforce-service</text>
+<line x1="600.0" y1="214.0" x2="600.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="695.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.4"/>
+<text x="770.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">M10 Ca làm</text>
+<text x="770.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">workforce-service</text>
+<line x1="770.0" y1="214.0" x2="770.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="865.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.4"/>
+<text x="940.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">M12 Công việc</text>
+<text x="940.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">workforce-service</text>
+<line x1="940.0" y1="214.0" x2="940.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1035.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.4"/>
+<text x="1110.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">M15 Thông báo</text>
+<text x="1110.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">notification-service</text>
+<line x1="1110.0" y1="214.0" x2="1110.0" y2="1015.0" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="546.0" y="827.0" width="618.0" height="57.0" rx="4" fill="none" stroke="#7A5AF8" stroke-width="1"/>
+<rect x="546.0" y="827.0" width="34.0" height="16.0" rx="2" fill="#F4F3FF" stroke="#7A5AF8" stroke-width="1"/>
+<text x="563.0" y="839.0" font-size="10" fill="#7A5AF8" font-weight="700" text-anchor="middle">opt</text>
+<text x="586.0" y="839.0" font-size="10" fill="#7A5AF8" font-weight="700">[lần muộn thứ 3 trong tháng, hoặc thiếu ảnh]</text>
+<rect x="198.0" y="608.0" width="974.0" height="315.0" rx="4" fill="none" stroke="#7A5AF8" stroke-width="1"/>
+<rect x="198.0" y="608.0" width="34.0" height="16.0" rx="2" fill="#F4F3FF" stroke="#7A5AF8" stroke-width="1"/>
+<text x="215.0" y="620.0" font-size="10" fill="#7A5AF8" font-weight="700" text-anchor="middle">alt</text>
+<text x="238.0" y="620.0" font-size="10" fill="#7A5AF8" font-weight="700">[không có ca (BR-31) hoặc sớm hơn 30 phút (BR-09)]</text>
+<line x1="198.0" y1="663.0" x2="1172.0" y2="663.0" stroke="#7A5AF8" stroke-width="0.8" stroke-dasharray="5 3"/>
+<text x="206.0" y="676.0" font-size="10" fill="#7A5AF8" font-weight="700">[có ca, đúng khung giờ]</text>
+<rect x="190.0" y="453.0" width="990.0" height="482.0" rx="4" fill="none" stroke="#7A5AF8" stroke-width="1"/>
+<rect x="190.0" y="453.0" width="34.0" height="16.0" rx="2" fill="#F4F3FF" stroke="#7A5AF8" stroke-width="1"/>
+<text x="207.0" y="465.0" font-size="10" fill="#7A5AF8" font-weight="700" text-anchor="middle">alt</text>
+<text x="230.0" y="465.0" font-size="10" fill="#7A5AF8" font-weight="700">[máy chưa đăng ký / PIN sai / PIN đang khóa]</text>
+<line x1="190.0" y1="508.0" x2="1180.0" y2="508.0" stroke="#7A5AF8" stroke-width="0.8" stroke-dasharray="5 3"/>
+<text x="198.0" y="521.0" font-size="10" fill="#7A5AF8" font-weight="700">[hợp lệ]</text>
+<text x="175.0" y="238.0" font-size="10.5" fill="#101828" text-anchor="middle">1. Bấm Chấm công, chọn tên</text>
+<text x="175.0" y="251.0" font-size="10.5" fill="#101828" text-anchor="middle">(người có ca sắp bắt đầu đứng</text>
+<text x="175.0" y="264.0" font-size="10.5" fill="#101828" text-anchor="middle">đầu)</text>
+<line x1="90.0" y1="267.0" x2="258.0" y2="267.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="175.0" y="291.0" font-size="10.5" fill="#101828" text-anchor="middle">2. Nhập PIN trên bàn phím số</text>
+<text x="175.0" y="304.0" font-size="10.5" fill="#101828" text-anchor="middle">lớn</text>
+<line x1="90.0" y1="307.0" x2="258.0" y2="307.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="294.0" y="331.0" font-size="10.5" fill="#101828">3. Webcam tự chụp ảnh; webcam lỗi thì gửi</text>
+<text x="294.0" y="344.0" font-size="10.5" fill="#101828">không ảnh</text>
+<path d="M260.0,325.0 L286.0,325.0 L286.0,359.0 L263.0,359.0" fill="none" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#ar)"/>
+<text x="430.0" y="383.0" font-size="10.5" fill="#101828" text-anchor="middle">4. Gửi lượt chấm: token máy, nhân viên, PIN, ảnh</text>
+<line x1="260.0" y1="386.0" x2="598.0" y2="386.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="515.0" y="410.0" font-size="10.5" fill="#101828" text-anchor="middle">5. Kiểm máy đã đăng ký của</text>
+<text x="515.0" y="423.0" font-size="10.5" fill="#101828" text-anchor="middle">chi nhánh + PIN (đếm sai,</text>
+<text x="515.0" y="436.0" font-size="10.5" fill="#101828" text-anchor="middle">khóa 15 phút)</text>
+<line x1="600.0" y1="439.0" x2="432.0" y2="439.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="430.0" y="489.0" font-size="10.5" fill="#B42318" text-anchor="middle">6. 401 + lý do, số lần thử còn lại (T05-5)</text>
+<line x1="600.0" y1="492.0" x2="262.0" y2="492.0" stroke="#B42318" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<text x="685.0" y="538.0" font-size="10.5" fill="#101828" text-anchor="middle">7. Ca đã công bố hôm nay của</text>
+<text x="685.0" y="551.0" font-size="10.5" fill="#101828" text-anchor="middle">nhân viên (F02)</text>
+<line x1="600.0" y1="554.0" x2="768.0" y2="554.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="685.0" y="578.0" font-size="10.5" fill="#101828" text-anchor="middle">8. Ca Sáng 08:30–15:00</text>
+<text x="685.0" y="591.0" font-size="10.5" fill="#101828" text-anchor="middle">(hoặc không có ca)</text>
+<line x1="770.0" y1="594.0" x2="602.0" y2="594.0" stroke="#667085" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#aro)"/>
+<text x="430.0" y="644.0" font-size="10.5" fill="#B42318" text-anchor="middle">9. 422 từ chối, hướng dẫn liên hệ Quản lý (T05-10, T05-1)</text>
+<line x1="600.0" y1="647.0" x2="262.0" y2="647.0" stroke="#B42318" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<text x="634.0" y="693.0" font-size="10.5" fill="#101828">10. Ghi giờ vào 08:36 theo giờ máy chủ; quá</text>
+<text x="634.0" y="706.0" font-size="10.5" fill="#101828">5 phút ân hạn → muộn 6 phút (BR-10); lưu ảnh</text>
+<text x="634.0" y="719.0" font-size="10.5" fill="#101828">hoặc cờ 'thiếu ảnh'</text>
+<path d="M600.0,687.0 L626.0,687.0 L626.0,734.0 L603.0,734.0" fill="none" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#ar)"/>
+<text x="770.0" y="758.0" font-size="10.5" fill="#101828" text-anchor="middle">11. Sự kiện 'đã vào ca' (F03)</text>
+<line x1="600.0" y1="761.0" x2="938.0" y2="761.0" stroke="#0E7C6B" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#aro)"/>
+<text x="974.0" y="785.0" font-size="10.5" fill="#101828">12. Tạo checklist ca nếu chưa có, giao người</text>
+<text x="974.0" y="798.0" font-size="10.5" fill="#101828">vừa vào (BR-33)</text>
+<path d="M940.0,779.0 L966.0,779.0 L966.0,813.0 L943.0,813.0" fill="none" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#ar)"/>
+<text x="855.0" y="863.0" font-size="10.5" fill="#101828" text-anchor="middle">13. Cảnh báo Quản lý (BR-18) — không tạo khoản trừ</text>
+<line x1="600.0" y1="866.0" x2="1108.0" y2="866.0" stroke="#0E7C6B" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#aro)"/>
+<text x="430.0" y="902.0" font-size="10.5" fill="#101828" text-anchor="middle">14. 200: Vào ca 08:36, muộn 6 phút</text>
+<line x1="600.0" y1="905.0" x2="262.0" y2="905.0" stroke="#667085" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#aro)"/>
+<text x="294.0" y="953.0" font-size="10.5" fill="#101828">15. Hiện kết quả 5 giây rồi tự về màn chờ</text>
+<text x="294.0" y="966.0" font-size="10.5" fill="#101828">W-02</text>
+<path d="M260.0,947.0 L286.0,947.0 L286.0,981.0 L263.0,981.0" fill="none" stroke="#1E3A5F" stroke-width="1.3" marker-end="url(#ar)"/>
+</svg>

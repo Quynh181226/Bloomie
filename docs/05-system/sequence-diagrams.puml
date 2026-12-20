@@ -1,0 +1,161 @@
+' DOC-27 — Sequence diagrams Bloomie (sinh tự động cùng fig-42a → fig-42d)
+
+' SD-01 — Hình 42a — Sequence SD-01: bán tại quầy và thanh toán (UC-09, UC-10, QT-01)
+@startuml SD-01
+autonumber
+actor "Thu ngân\nbạn Vy" as tn
+boundary "Máy quầy\nW-10 (Expo web)" as pos
+participant "M01 Nền tảng\nidentity-service" as idn
+participant "M07 Bán tại quầy\ncommerce-service" as sale
+participant "M05 Kho\ncommerce-service" as inv
+participant "M09 Ca thu ngân\ncommerce-service" as cash
+tn -> pos : Bấm Bán hàng ở màn chờ W-02, nhập PIN thu ngân
+pos -> idn : Xác thực PIN trên máy đã đăng ký, cấp phiên bán hàng ngắn hạn
+idn --> pos : Phiên + vai trò Thu ngân
+pos -> cash : Lấy ca thu ngân đang mở của máy
+alt chưa có ca OPEN
+cash --> pos : 404 chưa mở ca → chuyển W-11 Mở ca (BR-07, T01-1)
+else có ca OPEN
+cash --> pos : Ca OPEN: mã ca, người mở ca
+end
+tn -> pos : Quét mã vạch hoặc gõ 3 ký tự tên
+pos -> inv : Tìm SKU + tồn khả dụng (không tính tester, BR-21)
+inv --> pos : SKU, giá, khả dụng = thực − giữ (< 300 ms)
+pos -> pos : Thêm vào giỏ, tối đa bằng khả dụng (BR-06); giỏ nằm ở máy, chưa lưu
+tn -> pos : Chọn người tư vấn (mặc định Vy), nhập giảm giá
+opt tổng giảm > 10% giá trị đơn (BR-08)
+pos -> sale : Xin duyệt: giỏ, mức giảm, PIN Quản lý nhập ngay trên máy
+sale -> idn : Kiểm PIN + quyền duyệt; người duyệt ≠ thu ngân (Q4)
+idn --> sale : Hợp lệ
+sale --> pos : Mã phê duyệt gắn với dấu vân tay giỏ + mức giảm (D-034)
+end
+tn -> pos : Thanh toán: 300.000đ tiền mặt + 500.000đ chuyển khoản
+note over tn, pos : Bản đầu chưa nối ngân hàng: thu ngân bấm 'Đã nhận chuyển khoản' khi thấy báo có (giả định, PO-21). Chưa xác nhận thì nút Hoàn tất khóa (T01-6).
+pos -> sale : Tạo đơn quầy: dòng hàng, người tư vấn, mã phê duyệt, các khoản thu, khóa chống gửi trùng
+sale -> sale : Kiểm phê duyệt còn khớp giỏ (D-034); tính doanh thu thuần
+note over sale, cash : Từ đây tới bước ghi đơn là MỘT giao dịch PostgreSQL: M05, M07, M09 cùng commerce-service (ADR-002). Lỗi ở đâu cũng không ghi gì.
+sale -> inv : Khóa dòng tồn, soát lại khả dụng, trừ tồn theo lô FEFO (BR-03)
+alt thiếu tồn (đơn online vừa giữ hàng)
+sale --> pos : 409: số còn bán được → sửa giỏ, kiểm lại ngưỡng giảm (T01-7)
+else đủ tồn
+sale -> cash : Gắn khoản thu vào ca: 300.000đ vào tiền mặt dự kiến, 500.000đ chuyển khoản
+sale -> sale : Ghi đơn PAID, người tư vấn, doanh thu thuần theo nhóm hàng (cơ sở hoa hồng BR-11); ghi sự kiện SalesOrderPaid vào outbox
+sale --> pos : 201: đơn PAID, số hóa đơn
+end
+pos -> pos : In hóa đơn K80; giỏ trống, sẵn sàng đơn mới
+@enduml
+
+' SD-02 — Hình 42b — Sequence SD-02: chấm công vào ca tại máy quầy (UC-19, QT-05A, D-044)
+@startuml SD-02
+autonumber
+actor "Nhân viên\nbạn Vy" as nv
+boundary "Máy quầy\nW-03 (Expo web)" as kiosk
+participant "M01 Nền tảng\nidentity-service" as idn
+participant "M11 Chấm công\nworkforce-service" as att
+participant "M10 Ca làm\nworkforce-service" as shf
+participant "M12 Công việc\nworkforce-service" as tsk
+participant "M15 Thông báo\nnotification-service" as noti
+nv -> kiosk : Bấm Chấm công, chọn tên (người có ca sắp bắt đầu đứng đầu)
+nv -> kiosk : Nhập PIN trên bàn phím số lớn
+kiosk -> kiosk : Webcam tự chụp ảnh; webcam lỗi thì gửi không ảnh
+kiosk -> att : Gửi lượt chấm: token máy, nhân viên, PIN, ảnh
+att -> idn : Kiểm máy đã đăng ký của chi nhánh + PIN (đếm sai, khóa 15 phút)
+alt máy chưa đăng ký / PIN sai / PIN đang khóa
+att --> kiosk : 401 + lý do, số lần thử còn lại (T05-5)
+else hợp lệ
+att -> shf : Ca đã công bố hôm nay của nhân viên (F02)
+shf --> att : Ca Sáng 08:30–15:00 (hoặc không có ca)
+alt không có ca (BR-31) hoặc sớm hơn 30 phút (BR-09)
+att --> kiosk : 422 từ chối, hướng dẫn liên hệ Quản lý (T05-10, T05-1)
+else có ca, đúng khung giờ
+att -> att : Ghi giờ vào 08:36 theo giờ máy chủ; quá 5 phút ân hạn → muộn 6 phút (BR-10); lưu ảnh hoặc cờ 'thiếu ảnh'
+att ->> tsk : Sự kiện 'đã vào ca' (F03)
+tsk -> tsk : Tạo checklist ca nếu chưa có, giao người vừa vào (BR-33)
+opt lần muộn thứ 3 trong tháng, hoặc thiếu ảnh
+att ->> noti : Cảnh báo Quản lý (BR-18) — không tạo khoản trừ
+end
+att --> kiosk : 200: Vào ca 08:36, muộn 6 phút
+end
+end
+kiosk -> kiosk : Hiện kết quả 5 giây rồi tự về màn chờ W-02
+@enduml
+
+' SD-03 — Hình 42c — Sequence SD-03: mở và đóng ca thu ngân (UC-13, UC-14, UC-15, QT-06)
+@startuml SD-03
+autonumber
+actor "Thu ngân\nbạn Vy" as tn
+boundary "Máy quầy\nW-11 / W-12" as pos
+participant "M09 Ca thu ngân\ncommerce-service" as cash
+participant "M11 Chấm công\nworkforce-service" as att
+participant "M01 Nền tảng\nidentity-service" as idn
+participant "M15 Thông báo\nnotification-service" as noti
+tn -> pos : Mở ca: máy POS-01, tiền đầu ca 500.000đ
+pos -> cash : Yêu cầu mở ca
+cash -> att : Vy đã chấm vào ca làm hôm nay? (F04, REST)
+att --> cash : Có, lượt vào 08:20
+alt chưa vào ca làm, hoặc máy còn ca OPEN
+cash --> pos : 422: 'chưa vào ca làm' / 'máy còn ca chưa đóng' (BR-07, T06-11, T06-6)
+else đủ điều kiện
+cash -> cash : Tạo ca OPEN (ràng buộc duy nhất: một ca OPEN mỗi máy)
+cash --> pos : 201: ca OPEN → vào W-10
+end
+note over tn, noti : … trong ca: mỗi đơn PAID gắn khoản thu vào ca (SD-01) …
+tn -> pos : Bấm Đóng ca
+pos -> cash : Bắt đầu đóng: OPEN → CLOSING, ngừng nhận giao dịch (đề xuất DQ-4)
+tn -> pos : Đếm theo mệnh giá, nhập tổng 1.590.000đ
+pos -> cash : Gửi số đếm
+cash -> cash : Dự kiến = 500.000 + 1.400.000 − 100.000 = 1.800.000đ; lệch −210.000đ
+cash --> pos : Hiện dự kiến + lệch; cần lý do và Quản lý xác nhận vì > 200.000đ (BR-15)
+tn -> pos : Nhập lý do; Quản lý nhập PIN ngay tại máy
+pos -> cash : Gửi lý do + PIN Quản lý
+cash -> idn : Kiểm PIN, quyền Quản lý, người xác nhận ≠ thu ngân (Q4)
+idn --> cash : Hợp lệ
+cash -> cash : CLOSED: lưu dự kiến, số đếm, lệch, lý do, người xác nhận
+alt thiếu tiền (mọi khoản, D-012)
+cash -> cash : Tạo hồ sơ thiếu tiền PENDING — không trừ lương (BR-20)
+cash ->> noti : Báo Quản lý; lần lệch thứ 3 trong tháng → báo Chủ
+else thừa tiền
+cash -> cash : Ghi thu khác của cửa hàng
+end
+cash --> pos : Biên bản đóng ca (xem lại ở W-14)
+@enduml
+
+' SD-04 — Hình 42d — Sequence SD-04: chốt công, tính, khóa bảng lương và phiếu lương (UC-22, UC-27, UC-28, QT-08)
+@startuml SD-04
+autonumber
+actor "Quản lý / Chủ\nanh Huy / chị Lan" as ql
+boundary "Web quản trị\nW-73, W-92" as web
+participant "M13 Lương\npayroll-service" as pay
+participant "M11 Chấm công\nworkforce-service" as att
+participant "M02 Nhân sự\nidentity-service" as hr
+participant "M07 / M08 Bán hàng\ncommerce-service" as sale
+participant "M15 Thông báo\nnotification-service" as noti
+boundary "App nhân viên\nM-31" as app
+ql -> web : Quản lý bấm Chốt công tháng 12
+web -> att : Chốt kỳ công 2026-12
+alt còn yêu cầu chờ duyệt / ca thiếu giờ ra
+att --> web : 409 + danh sách việc tồn, link W-74 (T08-1)
+else không còn việc tồn
+att -> att : Kỳ công CLOSED, chỉ đọc (BR-32)
+end
+ql -> web : Chủ bấm Tính bảng lương tháng 12
+web -> pay : Tính bảng lương kỳ 2026-12
+pay -> att : Bảng công đã chốt: giờ công, làm thêm đã duyệt, đêm / lễ, số lần muộn (F07)
+pay -> hr : Loại hình, mức lương hiệu lực (F08)
+pay -> sale : Doanh thu thuần theo người × nhóm hàng, trả hàng trong kỳ (F09, F10)
+pay -> pay : Tính từng dòng: công + làm thêm × hệ số (BR-17) + phụ cấp + hoa hồng (tối thiểu 0, BR-11) + thưởng − tạm ứng đã chi (BR-12)
+pay --> web : Bảng lương DRAFT — ví dụ T08-2 thực nhận 2.465.000đ
+opt Chủ nhập bồi thường có biên bản
+ql -> web : Bồi thường 1.000.000đ, số biên bản, lý do
+web -> pay : Thêm khoản điều chỉnh
+pay --> web : 422: vượt 30% lương thực trả (900.000đ) — BR-22, T08-4
+end
+ql -> web : Chủ duyệt và khóa
+web -> pay : Khóa bảng lương
+pay -> pay : LOCKED (BR-14); sinh phiếu ISSUED cho từng nhân viên
+pay ->> noti : Sự kiện 'phiếu lương phát hành'
+noti ->> app : Đẩy thông báo, mở thẳng M-31 (N3)
+app -> pay : Lấy phiếu lương của tôi
+pay -> pay : Chỉ trả phiếu của chính người gọi (Q1, T08-10)
+pay --> app : Phiếu: công, doanh số, hoa hồng, từng khoản
+@enduml

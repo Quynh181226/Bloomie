@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Hình 48 — Xác thực: người dùng, máy quầy và PIN"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<rect x="0.0" y="0.0" width="1200.0" height="640.0" rx="0" fill="#F5F6F8"/>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 48 — Xác thực: người dùng, máy quầy và PIN</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Ba loại danh tính. Gateway kiểm chữ ký JWT; service kiểm quyền theo vai trò + chi nhánh trong token (DOC-16). Đề xuất ADR-005, chi tiết ở DOC-32.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Thời hạn token theo NFR-07. Mật khẩu và PIN băm Argon2id; khóa ký JWT chỉ ở biến môi trường / secret store, không nằm trong repo.</text>
+<rect x="40.0" y="110.0" width="360.0" height="230.0" rx="12" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
+<text x="220.0" y="136.0" font-size="13.5" fill="#DC6803" font-weight="700" text-anchor="middle">Người dùng (web quản trị, app)</text>
+<text x="58.0" y="166.0" font-size="12" fill="#101828">SĐT / email + mật khẩu → identity-service</text>
+<text x="58.0" y="192.0" font-size="12" fill="#101828">→ access token 15 phút + refresh token</text>
+<text x="58.0" y="218.0" font-size="12" fill="#101828">   (app 30 ngày, quản trị 8 giờ)</text>
+<text x="58.0" y="244.0" font-size="12" fill="#101828">token chứa: user_id, roles, branch_ids</text>
+<text x="58.0" y="270.0" font-size="12" fill="#101828">đổi vai trò / khóa tài khoản → thu hồi</text>
+<text x="58.0" y="296.0" font-size="12" fill="#101828">   refresh token ngay</text>
+<rect x="420.0" y="110.0" width="360.0" height="230.0" rx="12" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.6"/>
+<text x="600.0" y="136.0" font-size="13.5" fill="#6172F3" font-weight="700" text-anchor="middle">Máy quầy (thiết bị đã đăng ký)</text>
+<text x="438.0" y="166.0" font-size="12" fill="#101828">Chủ đăng ký máy 1 lần trên W-98</text>
+<text x="438.0" y="192.0" font-size="12" fill="#101828">→ token thiết bị dài hạn (store_terminal)</text>
+<text x="438.0" y="218.0" font-size="12" fill="#101828">chỉ mở được: màn chờ, chấm công, bán,</text>
+<text x="438.0" y="244.0" font-size="12" fill="#101828">   ca thu ngân, checklist</text>
+<text x="438.0" y="270.0" font-size="12" fill="#101828">token thiết bị KHÔNG có quyền quản trị</text>
+<text x="438.0" y="296.0" font-size="12" fill="#101828">Chủ thu hồi máy → mọi phiên trên máy dừng</text>
+<rect x="800.0" y="110.0" width="360.0" height="230.0" rx="12" fill="#ECFDF3" stroke="#0E7C6B" stroke-width="1.6"/>
+<text x="980.0" y="136.0" font-size="13.5" fill="#0E7C6B" font-weight="700" text-anchor="middle">Người đứng ở quầy (PIN)</text>
+<text x="818.0" y="166.0" font-size="12" fill="#101828">token thiết bị + chọn tên + PIN 6 số</text>
+<text x="818.0" y="192.0" font-size="12" fill="#101828">→ phiên quầy ngắn (thu ngân: tới khi đóng</text>
+<text x="818.0" y="218.0" font-size="12" fill="#101828">   ca hoặc 15 phút không thao tác)</text>
+<text x="818.0" y="244.0" font-size="12" fill="#101828">PIN Quản lý duyệt giảm giá / hủy dòng:</text>
+<text x="818.0" y="270.0" font-size="12" fill="#101828">   xác thực 1 lần, không mở phiên</text>
+<text x="818.0" y="296.0" font-size="12" fill="#101828">sai PIN 5 lần → khóa 15 phút (FR-SYS-06)</text>
+<text x="40.0" y="400.0" font-size="14" fill="#1E3A5F" font-weight="700">Một request đi qua</text>
+<rect x="40.0" y="416.0" width="265.0" height="74.0" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="60.0" cy="436.0" r="11" fill="#1E3A5F"/>
+<text x="60.0" y="440.0" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="78.0" y="440.0" font-size="11.5" fill="#101828">Client gửi Authorization: Bearer … (+</text>
+<text x="78.0" y="454.9" font-size="11.5" fill="#101828">X-Device-Token ở máy quầy)</text>
+<line x1="306.0" y1="453.0" x2="324.0" y2="453.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="325.0" y="416.0" width="265.0" height="74.0" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="345.0" cy="436.0" r="11" fill="#1E3A5F"/>
+<text x="345.0" y="440.0" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="363.0" y="440.0" font-size="11.5" fill="#101828">Gateway: kiểm chữ ký, hạn, thu hồi;</text>
+<text x="363.0" y="454.9" font-size="11.5" fill="#101828">gắn X-Correlation-Id</text>
+<line x1="591.0" y1="453.0" x2="609.0" y2="453.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="610.0" y="416.0" width="265.0" height="74.0" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="630.0" cy="436.0" r="11" fill="#1E3A5F"/>
+<text x="630.0" y="440.0" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="648.0" y="440.0" font-size="11.5" fill="#101828">Service: kiểm vai trò + branch_id của</text>
+<text x="648.0" y="454.9" font-size="11.5" fill="#101828">dữ liệu; 403 nếu sai</text>
+<line x1="876.0" y1="453.0" x2="894.0" y2="453.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="895.0" y="416.0" width="265.0" height="74.0" rx="10" fill="#fff" stroke="#1E3A5F" stroke-width="1"/>
+<circle cx="915.0" cy="436.0" r="11" fill="#1E3A5F"/>
+<text x="915.0" y="440.0" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="933.0" y="440.0" font-size="11.5" fill="#101828">Ghi nhật ký FR-SYS-13 cho thao tác</text>
+<text x="933.0" y="454.9" font-size="11.5" fill="#101828">nhạy cảm (ai, máy nào, lúc nào)</text>
+<text x="40.0" y="540.0" font-size="11.5" fill="#667085">Vì sao không dùng session cookie trên server: app di động và nhiều service cần token tự kiểm được; gateway không phải gọi identity-service mỗi request.</text>
+<text x="40.0" y="560.0" font-size="11.5" fill="#667085">Vì sao không dùng Keycloak ở bản đầu: thêm một hệ thống phải vận hành; luồng PIN + token thiết bị là nghiệp vụ riêng của Bloomie. Có thể thay sau vì client chỉ biết chuẩn OAuth2 Bearer.</text>
+</svg>

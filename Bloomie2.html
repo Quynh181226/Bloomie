@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trích Xuất Mã Màu - Calculate & BubbleGame</title>
+    <style>
+        /* =========================================================
+           1. BIẾN MÀU GỐC TRÍCH XUẤT TỪ 2 HÌNH ẢNH
+           ========================================================= */
+        :root {
+            /* --- Hình 1: Trang Calculate --- */
+            --calc-page-bg: #fafafa;
+            --calc-header-footer-bg: #e9ecef;
+            --calc-header-brand: #495057;
+            --calc-nav-text: #343a40;
+            --calc-title: #343a40;
+            --calc-subtitle: #8a94a0;
+            --calc-body-dark: #2c2f33;
+            --calc-screen-teal: #189e86;
+            --calc-screen-text: #071e1a;
+            --calc-btn-gray: #d5d8dc;
+            --calc-btn-text: #212529;
+            --calc-btn-red: #f15b50;
+            --calc-btn-red-text: #ffffff;
+            --calc-btn-yellow: #e6b417;
+            --calc-btn-yellow-text: #ffffff;
+            --calc-shadow: rgba(0, 0, 0, 0.25);
+
+            /* --- Hình 2: Trang BubbleGame --- */
+            --bubble-page-bg: #fcfcfc;
+            --bubble-header-footer-bg: #e6e8ec;
+            --bubble-title: #7c899e;
+            --bubble-subtitle: #8c97a8;
+            --bubble-topbar-slate: #5e6684;
+            --bubble-topbar-text: #ffffff;
+            --bubble-badge-bg: #ffffff;
+            --bubble-badge-text: #343a40;
+            --bubble-board-bg: #ffffff;
+            --bubble-pink-bg: #f9dada;
+            --bubble-pink-border: #e8a6a8;
+            --bubble-pink-text: #7d2b2b;
+            --bubble-card-shadow: rgba(0, 0, 0, 0.12);
+
+            /* --- Bảng Tone Đỏ - Xám - Pastel (Pasteo) --- */
+            --red-coral: #f15b50;
+            --red-pastel-bg: #f9dada;
+            --red-pastel-border: #e8a6a8;
+            --red-dark-text: #7d2b2b;
+            --red-soft: #f28b82;
+
+            --gray-lightest: #fcfcfc;
+            --gray-light: #fafafa;
+            --gray-bar: #e9ecef;
+            --gray-keypad: #d5d8dc;
+            --gray-slate-light: #8c97a8;
+            --gray-slate: #7c899e;
+            --gray-medium: #5e6684;
+            --gray-dark: #495057;
+            --gray-charcoal: #2c2f33;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--calc-page-bg);
+            color: var(--calc-nav-text);
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            color: var(--calc-title);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            margin-top: 32px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--calc-header-footer-bg);
+        }
+
+        /* Grid bảng màu */
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .swatch {
+            background: var(--bubble-board-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--bubble-card-shadow);
+            border: 1px solid var(--calc-header-footer-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .swatch-color {
+            height: 64px;
+            width: 100%;
+        }
+
+        .swatch-info {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .swatch-name {
+            font-weight: 700;
+            color: var(--calc-title);
+            margin-bottom: 2px;
+        }
+
+        .swatch-hex {
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--calc-header-brand);
+        }
+
+        .swatch-rgb {
+            font-size: 11px;
+            color: var(--calc-subtitle);
+        }
+
+        /* Khung mô phỏng UI gốc */
+        .ui-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .mock-page {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--calc-header-footer-bg);
+            box-shadow: 0 4px 16px var(--bubble-card-shadow);
+        }
+
+        .mock-navbar {
+            background: var(--calc-header-footer-bg);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--calc-header-brand);
+        }
+
+        .mock-body {
+            padding: 28px 16px;
+            text-align: center;
+            background: var(--calc-page-bg);
+        }
+
+        .mock-subtitle {
+            font-style: italic;
+            color: var(--calc-subtitle);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* Mock Calculator */
+        .calc-box {
+            width: 240px;
+            margin: 0 auto;
+            background: var(--calc-body-dark);
+            padding: 14px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px var(--calc-shadow);
+        }
+
+        .calc-screen {
+            background: var(--calc-screen-teal);
+            color: var(--calc-screen-text);
+            height: 58px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 14px;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .calc-btn {
+            background: var(--calc-btn-gray);
+            color: var(--calc-btn-text);
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .calc-btn.red {
+            background: var(--calc-btn-red);
+            color: var(--calc-btn-red-text);
+        }
+
+        .calc-btn.yellow {
+            background: var(--calc-btn-yellow);
+            color: var(--calc-btn-yellow-text);
+            grid-column: span 4;
+        }
+
+        /* Mock BubbleGame */
+        .bubble-card {
+            max-width: 440px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px var(--bubble-card-shadow);
+            background: var(--bubble-board-bg);
+        }
+
+        .bubble-topbar {
+            background: var(--bubble-topbar-slate);
+            color: var(--bubble-topbar-text);
+            padding: 12px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bubble-badge {
+            background: var(--bubble-badge-bg);
+            color: var(--bubble-badge-text);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        .bubble-grid {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+        }
+
+        .bubble-item {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bubble-pink-bg);
+            border: 1.5px solid var(--bubble-pink-border);
+            color: var(--bubble-pink-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 0 auto;
+        }
+
+        .mock-footer {
+            background: var(--calc-header-footer-bg);
+            color: var(--calc-header-brand);
+            font-size: 11px;
+            padding: 8px 16px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Bảng Trích Xuất Màu Sắc Từ Hình Ảnh</h1>
+
+<!-- =========================================================
+     PHẦN 1: MÀU TỪ TRANG CALCULATE
+     ========================================================= -->
+<h2 class="section-title">1. Trang Calculate (Calculator)</h2>
+<div class="palette-grid">
+    <div class="swatch">
+        <div class="swatch-color" style="background:#fafafa"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Page Background</div>
+            <div class="swatch-hex">#FAFAFA</div>
+            <div class="swatch-rgb">rgb(250, 250, 250)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#e9ecef"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Header / Footer Bar</div>
+            <div class="swatch-hex">#E9ECEF</div>
+            <div class="swatch-rgb">rgb(233, 236, 239)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#495057"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Brand / Footer Text</div>
+            <div class="swatch-hex">#495057</div>
+            <div class="swatch-rgb">rgb(73, 80, 87)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#343a40"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Heading / Nav Text</div>
+            <div class="swatch-hex">#343A40</div>
+            <div class="swatch-rgb">rgb(52, 58, 64)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#8a94a0"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Subtitle Text</div>
+            <div class="swatch-hex">#8A94A0</div>
+            <div class="swatch-rgb">rgb(138, 148, 160)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#2c2f33"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Calculator Body</div>
+            <div class="swatch-hex">#2C2F33</div>
+            <div class="swatch-rgb">rgb(44, 47, 51)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#189e86"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Calculator Screen</div>
+            <div class="swatch-hex">#189E86</div>
+            <div class="swatch-rgb">rgb(24, 158, 134)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#071e1a"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Screen Symbol Text</div>
+            <div class="swatch-hex">#071E1A</div>
+            <div class="swatch-rgb">rgb(7, 30, 26)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#d5d8dc"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Keypad Gray Button</div>
+            <div class="swatch-hex">#D5D8DC</div>
+            <div class="swatch-rgb">rgb(213, 216, 220)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#212529"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Keypad Button Text</div>
+            <div class="swatch-hex">#212529</div>
+            <div class="swatch-rgb">rgb(33, 37, 41)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#f15b50"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Clear (C) Button Red</div>
+            <div class="swatch-hex">#F15B50</div>
+            <div class="swatch-rgb">rgb(241, 91, 80)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#e6b417"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Equal (=) Button Yellow</div>
+            <div class="swatch-hex">#E6B417</div>
+            <div class="swatch-rgb">rgb(230, 180, 23)</div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     PHẦN 2: MÀU TỪ TRANG BUBBLEGAME
+     ========================================================= -->
+<h2 class="section-title">2. Trang BubbleGame</h2>
+<div class="palette-grid">
+    <div class="swatch">
+        <div class="swatch-color" style="background:#fcfcfc"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Page Background</div>
+            <div class="swatch-hex">#FCFCFC</div>
+            <div class="swatch-rgb">rgb(252, 252, 252)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#e6e8ec"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Header / Footer Bar</div>
+            <div class="swatch-hex">#E6E8EC</div>
+            <div class="swatch-rgb">rgb(230, 232, 236)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#7c899e"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Title "BubbleGame"</div>
+            <div class="swatch-hex">#7C899E</div>
+            <div class="swatch-rgb">rgb(124, 137, 158)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#8c97a8"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Subtitle Description</div>
+            <div class="swatch-hex">#8C97A8</div>
+            <div class="swatch-rgb">rgb(140, 151, 168)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#5e6684"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Topbar Slate Blue-Gray</div>
+            <div class="swatch-hex">#5E6684</div>
+            <div class="swatch-rgb">rgb(94, 102, 132)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#ffffff; border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Card / Badge White</div>
+            <div class="swatch-hex">#FFFFFF</div>
+            <div class="swatch-rgb">rgb(255, 255, 255)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#f9dada"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Bubble Pastel Pink Fill</div>
+            <div class="swatch-hex">#F9DADA</div>
+            <div class="swatch-rgb">rgb(249, 218, 218)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#e8a6a8"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Bubble Border Pink-Gray</div>
+            <div class="swatch-hex">#E8A6A8</div>
+            <div class="swatch-rgb">rgb(232, 166, 168)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#7d2b2b"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Bubble Number Text</div>
+            <div class="swatch-hex">#7D2B2B</div>
+            <div class="swatch-rgb">rgb(125, 43, 43)</div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     PHẦN 3: THANG TONE ĐỎ - XÁM - PASTEL (PASTEO)
+     ========================================================= -->
+<h2 class="section-title">3. Thang Tone Đỏ - Xám - Pastel (Pasteo Tones)</h2>
+<div class="palette-grid">
+    <div class="swatch">
+        <div class="swatch-color" style="background:#f9dada"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Đỏ Pastel Nhạt (Bubble Fill)</div>
+            <div class="swatch-hex">#F9DADA</div>
+            <div class="swatch-rgb">rgb(249, 218, 218)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#e8a6a8"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Đỏ Hồng Xám (Bubble Border)</div>
+            <div class="swatch-hex">#E8A6A8</div>
+            <div class="swatch-rgb">rgb(232, 166, 168)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#f15b50"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Đỏ San Hô (Nút C)</div>
+            <div class="swatch-hex">#F15B50</div>
+            <div class="swatch-rgb">rgb(241, 91, 80)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#7d2b2b"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Đỏ Nâu Đậm (Chữ Bubble)</div>
+            <div class="swatch-hex">#7D2B2B</div>
+            <div class="swatch-rgb">rgb(125, 43, 43)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#d5d8dc"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Xám Bạc Pastel (Phím số)</div>
+            <div class="swatch-hex">#D5D8DC</div>
+            <div class="swatch-rgb">rgb(213, 216, 220)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#8c97a8"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Xám Xanh Pastel (Subtitle)</div>
+            <div class="swatch-hex">#8C97A8</div>
+            <div class="swatch-rgb">rgb(140, 151, 168)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#5e6684"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Xám Tím Than (Topbar)</div>
+            <div class="swatch-hex">#5E6684</div>
+            <div class="swatch-rgb">rgb(94, 102, 132)</div>
+        </div>
+    </div>
+
+    <div class="swatch">
+        <div class="swatch-color" style="background:#2c2f33"></div>
+        <div class="swatch-info">
+            <div class="swatch-name">Xám Than Tối (Thân Máy Tính)</div>
+            <div class="swatch-hex">#2C2F33</div>
+            <div class="swatch-rgb">rgb(44, 47, 51)</div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     PHẦN 4: PREVIEW GIAO DIỆN THỰC TẾ
+     ========================================================= -->
+<h2 class="section-title">4. Xem Trước Giao Diện Tái Tạo</h2>
+<div class="ui-preview">
+    <!-- Preview Calculator -->
+    <div class="mock-page">
+        <div class="mock-navbar">
+            <span>UniLife Hub</span>
+            <span>Thi thử mỗi ngày &nbsp; Chủ đề &nbsp; Học tập</span>
+        </div>
+        <div class="mock-body">
+            <h3>Calculate</h3>
+            <div class="mock-subtitle">Người bạn tính toán đáng yêu của bạn 🧮✨</div>
+            <div class="calc-box">
+                <div class="calc-screen">^ v ^</div>
+                <div class="calc-grid">
+                    <div class="calc-btn">7</div><div class="calc-btn">8</div><div class="calc-btn">9</div><div class="calc-btn">/</div>
+                    <div class="calc-btn">4</div><div class="calc-btn">5</div><div class="calc-btn">6</div><div class="calc-btn">*</div>
+                    <div class="calc-btn">1</div><div class="calc-btn">2</div><div class="calc-btn">3</div><div class="calc-btn">-</div>
+                    <div class="calc-btn red">C</div><div class="calc-btn">0</div><div class="calc-btn">.</div><div class="calc-btn">+</div>
+                    <div class="calc-btn yellow">=</div>
+                </div>
+            </div>
+        </div>
+        <div class="mock-footer">© 2025 UniLife Hub. All rights reserved.</div>
+    </div>
+
+    <!-- Preview BubbleGame -->
+    <div class="mock-page">
+        <div class="mock-navbar">
+            <span>UniLife Hub</span>
+            <span>Thi thử mỗi ngày &nbsp; Chủ đề &nbsp; Học tập</span>
+        </div>
+        <div class="mock-body">
+            <h3 style="color:var(--bubble-title)">BubbleGame</h3>
+            <div class="mock-subtitle" style="color:var(--bubble-subtitle)">
+                Trò chơi phản xạ nhanh – chạm bong bóng, ghi điểm, xả stress sau những giờ học căng não!
+            </div>
+            <div class="bubble-card">
+                <div class="bubble-topbar">
+                    <span>Hits <span class="bubble-badge">8</span></span>
+                    <span>Time <span class="bubble-badge">6</span></span>
+                    <span>Score <span class="bubble-badge">30</span></span>
+                </div>
+                <div class="bubble-grid">
+                    <div class="bubble-item">5</div><div class="bubble-item">1</div><div class="bubble-item">6</div><div class="bubble-item">1</div>
+                    <div class="bubble-item">8</div><div class="bubble-item">5</div><div class="bubble-item">1</div><div class="bubble-item">3</div>
+                    <div class="bubble-item">2</div><div class="bubble-item">5</div><div class="bubble-item">0</div><div class="bubble-item">0</div>
+                    <div class="bubble-item">0</div><div class="bubble-item">6</div><div class="bubble-item">9</div><div class="bubble-item">4</div>
+                    <div class="bubble-item">3</div><div class="bubble-item">7</div><div class="bubble-item">2</div><div class="bubble-item">6</div>
+                    <div class="bubble-item">8</div><div class="bubble-item">6</div><div class="bubble-item">2</div><div class="bubble-item">5</div>
+                </div>
+            </div>
+        </div>
+        <div class="mock-footer">© 2025 UniLife Hub. All rights reserved.</div>
+    </div>
+</div>
+
+</body>
+</html>
