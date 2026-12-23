@@ -2,7 +2,7 @@
 <rect x="0.0" y="0.0" width="1200.0" height="1411.0" rx="0" fill="#F5F6F8"/>
 <text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 42a — Sequence SD-01: bán tại quầy và thanh toán (UC-09, UC-10, QT-01)</text>
 <text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cột là phân hệ nghiệp vụ (DOC-24); dòng nhỏ là service đề xuất ở ADR-002. Mũi tên liền = gọi đồng bộ · nét đứt xám = trả về · đỏ = từ chối.</text>
-<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Số liệu theo kịch bản T01-8: đơn 800.000đ, khách trả 300.000đ tiền mặt + 500.000đ chuyển khoản.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Số liệu theo kịch bản T01-8: đơn 800.000đ, khách đưa 1.000.000đ tiền mặt, thối 200.000đ.</text>
 <rect x="15.0" y="168.0" width="150.0" height="46.0" rx="8" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.4"/>
 <text x="90.0" y="187.0" font-size="11.5" fill="#101828" font-weight="700" text-anchor="middle">Thu ngân</text>
 <text x="90.0" y="203.0" font-size="9.5" fill="#667085" text-anchor="middle">bạn Vy</text>
@@ -78,8 +78,8 @@
 <line x1="498.0" y1="755.0" x2="700.0" y2="755.0" stroke="#667085" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#aro)"/>
 <text x="498.0" y="779.0" font-size="10.5" fill="#101828" text-anchor="middle">15. Mã phê duyệt gắn với dấu vân tay giỏ + mức giảm (D-034)</text>
 <line x1="702.0" y1="782.0" x2="296.0" y2="782.0" stroke="#667085" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#aro)"/>
-<text x="192.0" y="818.0" font-size="10.5" fill="#101828" text-anchor="middle">16. Thanh toán: 300.000đ tiền mặt</text>
-<text x="192.0" y="831.0" font-size="10.5" fill="#101828" text-anchor="middle">+ 500.000đ chuyển khoản</text>
+<text x="192.0" y="818.0" font-size="10.5" fill="#101828" text-anchor="middle">16. Thanh toán 800.000đ tiền mặt,</text>
+<text x="192.0" y="831.0" font-size="10.5" fill="#101828" text-anchor="middle">khách đưa 1.000.000đ</text>
 <line x1="90.0" y1="834.0" x2="292.0" y2="834.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <rect x="20.0" y="848.0" width="344.0" height="49.0" rx="4" fill="#FFFBEB" stroke="#F79009" stroke-width="0.8"/>
 <text x="28.0" y="863.0" font-size="10" fill="#101828">Bản đầu chưa nối ngân hàng: thu ngân bấm 'Đã nhận chuyển khoản' khi</text>
@@ -99,8 +99,8 @@
 <line x1="702.0" y1="1063.0" x2="904.0" y2="1063.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <text x="498.0" y="1113.0" font-size="10.5" fill="#B42318" text-anchor="middle">20. 409: số còn bán được → sửa giỏ, kiểm lại ngưỡng giảm (T01-7)</text>
 <line x1="702.0" y1="1116.0" x2="296.0" y2="1116.0" stroke="#B42318" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
-<text x="906.0" y="1162.0" font-size="10.5" fill="#101828" text-anchor="middle">21. Gắn khoản thu vào ca: 300.000đ vào tiền mặt dự kiến, 500.000đ chuyển</text>
-<text x="906.0" y="1175.0" font-size="10.5" fill="#101828" text-anchor="middle">khoản</text>
+<text x="906.0" y="1162.0" font-size="10.5" fill="#101828" text-anchor="middle">21. Gắn khoản thu vào ca: 800.000đ tiền mặt cộng vào két dự</text>
+<text x="906.0" y="1175.0" font-size="10.5" fill="#101828" text-anchor="middle">kiến</text>
 <line x1="702.0" y1="1178.0" x2="1108.0" y2="1178.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <text x="736.0" y="1202.0" font-size="10.5" fill="#101828">22. Ghi đơn PAID, người tư vấn, doanh thu</text>
 <text x="736.0" y="1215.0" font-size="10.5" fill="#101828">thuần theo nhóm hàng (cơ sở hoa hồng</text>

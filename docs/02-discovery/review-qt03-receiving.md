@@ -9,7 +9,7 @@
 | Câu hỏi | Trả lời |
 |---|---|
 | Nghiệp vụ nhập hàng hiện tại có đúng thực tế không? | **Đúng nhưng chưa đủ.** QT-03 trong DOC-01 là *nhập kho trực tiếp*: tạo phiếu nhập → nhập lô/HSD (mỹ phẩm) → xác nhận → tăng tồn, giá vốn. Thiếu toàn bộ phần **đặt hàng trước** và **đối chiếu số lượng đặt với số lượng thực nhận**. |
-| Mô hình GPT đề xuất (PO + ASN + kiện + PDA) có hợp Bloomie không? | **Một phần.** Phần cốt lõi (đặt hàng, nhận theo đơn, lưu SL thực nhận riêng, ghi chênh lệch) là đúng và nên đưa vào MVP. Phần ASN, SSCC, pallet, PDA, nhận theo kiện là nghiệp vụ của **chuỗi bán lẻ / trung tâm phân phối**, vượt quy mô LAM Boutique (1 cửa hàng, A-04) và ràng buộc C-05 (1 người, 16 tuần). |
+| Mô hình GPT đề xuất (PO + ASN + kiện + PDA) có hợp Bloomie không? | **Một phần.** Phần cốt lõi (đặt hàng, nhận theo đơn, lưu SL thực nhận riêng, ghi chênh lệch) là đúng và nên đưa vào MVP. Phần ASN, SSCC, pallet, PDA, nhận theo kiện là nghiệp vụ của **chuỗi bán lẻ / trung tâm phân phối**, vượt quy mô cửa hàng Bloomie (1 cửa hàng, A-04) và ràng buộc C-05 (1 người, 16 tuần). |
 | Có phải sửa tài liệu các ngày trước không? | **Có, nhưng ít** — nếu chọn mô hình B (mục 3). Day 01: DOC-01 (qua vision-and-scope + Decision Log), DOC-12 Business Rules, glossary. Day 02: persona PS-02/PS-04, GAP mới, đối thủ. Day 03: DOC-07, câu hỏi kiểm chứng. Day 04: To-be QT-03 vẽ theo mô hình mới. Chi tiết ở mục 6. |
 | Việc nào làm ngay, không cần chờ duyệt? | Ghi nguồn quan sát vào DOC-07 (OBS-01), thêm câu hỏi V-16 → V-20 cho buổi phỏng vấn, sửa chỗ lệch công cụ draw.io/Visual Paradigm trong Master Plan. Đã làm (mục 7). |
 
@@ -127,7 +127,7 @@ Trạng thái đơn đặt đề xuất: *Nháp → Đã đặt → Nhận một
 
 | Việc | File |
 |---|---|
-| Ghi nguồn quan sát nghiệp vụ của PO (OBS-01), đánh dấu rõ là bối cảnh chuỗi bán lẻ, không phải LAM Boutique | `interview-notes/pain-point-analysis.md` mục 1b |
+| Ghi nguồn quan sát nghiệp vụ của PO (OBS-01), đánh dấu rõ là bối cảnh chuỗi bán lẻ, không phải cửa hàng Bloomie | `interview-notes/pain-point-analysis.md` mục 1b |
 | Thêm câu hỏi V-16 → V-20 về đặt hàng / nhận hàng cho buổi phỏng vấn 18–19/12 | `validation-questions.md` |
 | Ghi D-031 (Đề xuất) | `DECISION_LOG.md` |
 | Sửa cột công cụ BPMN / use case trong lịch ngày: draw.io → Visual Paradigm (theo D-025, D-030 đã chốt) | `00-initiation/master-plan.md` |

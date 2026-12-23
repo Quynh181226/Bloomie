@@ -26,10 +26,10 @@
 | Actor | Persona (giả định) | Dùng ở đâu | Use case riêng |
 |---|---|---|---|
 | Người dùng (trừu tượng) | Mọi tài khoản | Web + app | UC-01, UC-30 |
-| Nhân viên (trừu tượng) | Mọi người có ca làm | Máy quầy (chấm công UC-19, checklist UC-23) + app nhân viên (D-044) | UC-18 → UC-20, UC-23, UC-24 (làm việc), UC-26 (xin), UC-28 (xem) |
+| Nhân viên (trừu tượng) | Mọi người có ca làm | Máy quầy (chấm công UC-19, việc được giao UC-23) + app nhân viên (D-044) | UC-18 → UC-20, UC-23, UC-24 (làm việc), UC-26 (xin), UC-28 (xem) |
 | Thu ngân / Bán hàng | Bạn Vy | Máy quầy (web POS) + app | UC-09, UC-11 → UC-14 |
 | Nhân viên kho | Anh Tân | Web + app | UC-07, UC-08, UC-12 |
-| Quản lý | Anh Huy | Web + app | UC-04 → UC-08, UC-10, UC-14 → UC-17, UC-21, UC-22, UC-24, UC-27, UC-29 |
+| Quản lý | Anh Huy | Web + app | UC-04 → UC-08, UC-10, UC-15 → UC-17, UC-21, UC-22, UC-24, UC-27, UC-29 |
 | Chủ cửa hàng | Chị Lan | Web + app | UC-02, UC-03, UC-25 → UC-29 |
 
 ## 3. Sơ đồ theo nhóm nghiệp vụ
@@ -42,7 +42,7 @@ Một sơ đồ chứa cả 30 use case và 6 actor có hơn 50 đường nối 
 
 ![Ca làm, chấm công, việc theo ca](images/fig-33b-uc-shift-attendance.svg)
 
-*Hình 33b — Ca làm, chấm công, việc theo ca. Quản lý cũng là Nhân viên nên cũng chấm công, làm checklist.*
+*Hình 33b — Ca làm, chấm công, giao việc. Quản lý cũng là Nhân viên nên cũng chấm công, làm việc được giao.*
 
 ![Lương và báo cáo](images/fig-33c-uc-payroll-report.svg)
 
@@ -71,8 +71,8 @@ Một sơ đồ chứa cả 30 use case và 6 actor có hơn 50 đường nối 
 | UC-11 | Tra cứu, lưu khách hàng | Thu ngân | Quản lý | CUS-01 | QT-01 S05, QT-02 O01 | |
 | ★ UC-12 | Tạo và xử lý đơn online | Thu ngân / Bán hàng | Nhân viên kho | ORD-01, ORD-02 | QT-02 | BR-06, BR-16, BR-21 |
 | UC-13 | Mở ca thu ngân | Thu ngân | | CSH-01 | QT-06 K01 → K04 | BR-07 |
-| ★ UC-14 | Đóng ca thu ngân | Thu ngân | Quản lý | CSH-01 | QT-06 K06 → K12 | BR-15, BR-20 |
-| UC-15 | Kết luận hồ sơ thiếu tiền | Quản lý | | CSH-01 | QT-06 K13 | BR-20, BR-22 |
+| ★ UC-14 | Đóng ca thu ngân | Thu ngân | | CSH-01 | QT-06 K06 → K12 | BR-15, BR-20 |
+| UC-15 | Kiểm tra và chốt lệch két | Quản lý | | CSH-01 | QT-06 K13 | BR-20, BR-22 |
 | UC-16 | Khai báo ca mẫu, định mức người | Quản lý | | SHF-01 | QT-04 L01 | BR-30 |
 | ★ UC-17 | Xếp và công bố lịch tuần | Quản lý | | SHF-02 | QT-04 | BR-30 |
 | UC-18 | Đăng ký ca rảnh, xem lịch của mình | Nhân viên | | SHF-03 | QT-04 L03, L09 | |
@@ -80,8 +80,8 @@ Một sơ đồ chứa cả 30 use case và 6 actor có hơn 50 đường nối 
 | UC-20 | Gửi yêu cầu chỉnh công | Nhân viên | | ATT-03 | QT-05B K01 | BR-32 |
 | ★ UC-21 | Duyệt yêu cầu chỉnh công | Quản lý | | ATT-03 | QT-05B K04 → K07 | BR-10, BR-32 |
 | UC-22 | Xem và chốt bảng công tháng | Quản lý | | ATT-05 | QT-08A P01 → P03 | BR-32 |
-| UC-23 | Làm checklist theo ca | Nhân viên | | TSK-01 | QT-07A | BR-33 |
-| UC-24 | Giao và theo dõi việc lẻ có hạn | Quản lý | Nhân viên | TSK-02 | QT-07B | |
+| UC-23 | Làm việc được giao | Nhân viên | | TSK-01 | QT-07A | BR-33 |
+| UC-24 | Giao và theo dõi việc của từng người | Quản lý | Nhân viên | TSK-01, TSK-02 | QT-07A, QT-07B | BR-33 |
 | UC-25 | Cài chính sách lương, % hoa hồng | Chủ | | PAY-01 | — | BR-11, BR-17, BR-19 |
 | UC-26 | Xin và duyệt tạm ứng | Nhân viên | Chủ | PAY-02 | — | BR-13 |
 | ★ UC-27 | Tính, duyệt và khóa bảng lương | Chủ | Quản lý | PAY-03 | QT-08A | BR-10 → BR-14, BR-16, BR-17, BR-19, BR-22 |
@@ -97,7 +97,7 @@ Một sơ đồ chứa cả 30 use case và 6 actor có hơn 50 đường nối 
 |---|---|---|---|
 | UC-10 Duyệt giảm giá | UC-09 Bán tại quầy | «extend» | Tổng giảm > 10% giá trị đơn (BR-08) |
 | UC-11 Khách hàng | UC-09, UC-12 | «extend» | Khách cho SĐT (không bắt buộc tại quầy) |
-| UC-15 Hồ sơ thiếu tiền | UC-14 Đóng ca | «extend» | Đếm thiếu so với dự kiến (BR-20) |
+| UC-15 Kiểm tra lệch két | UC-14 Đóng ca | «extend» | Số đếm khác dự kiến, thiếu hoặc thừa (BR-20) |
 | UC-07 Nhận hàng | UC-08 Tồn kho | «include» | Xác nhận phiếu luôn cập nhật tồn, giá vốn, cảnh báo |
 | UC-17 Xếp lịch | UC-30 Thông báo | «include» | Công bố luôn gửi thông báo |
 | UC-27 Tính lương | UC-22 Chốt công | «include» | Không tính lương khi chưa chốt công |
@@ -114,3 +114,4 @@ Không có câu hỏi mới về use case. Quyền chi tiết của từng vai t
 |---|---|---|---|
 | v1.0 | 16/12/2026 | Bản đầu: 6 actor, 30 use case phủ 37 Must, 5 hình SVG, nguồn PlantUML | BA (Claude) |
 | v1.1 | 16/12/2026 | D-044: Nhân viên chấm công (UC-19) và làm checklist (UC-23) tại máy quầy | BA (Claude) |
+| v1.2 | 22/12/2026 | D-055: UC-23, UC-24 thành giao việc cho từng người; D-056: UC-14 không cần Quản lý, UC-15 thành kiểm tra và chốt lệch két | BA (Claude) |

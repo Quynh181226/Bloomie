@@ -8,7 +8,7 @@
 | Trạng thái | **Nháp — Pending Validation** |
 | Liên quan | DOC-01 Vision & Scope, DOC-02 [competitors.md](competitors.md) + [feature-matrix.xlsx](feature-matrix.xlsx), DOC-05 [personas.md](../02-discovery/personas.md), DOC-12 Business Rules v1.1 |
 
-> Mọi "hiện trạng" là **giả định** từ bối cảnh LAM Boutique; mọi nhận định về đối thủ dẫn mã nguồn EV-xx của DOC-02. KPI là **mục tiêu**, chỉ báo cáo "đạt" khi có kết quả kiểm thử/vận hành.
+> Mọi "hiện trạng" là **giả định** từ bối cảnh cửa hàng Bloomie; mọi nhận định về đối thủ dẫn mã nguồn EV-xx của DOC-02. KPI là **mục tiêu**, chỉ báo cáo "đạt" khi có kết quả kiểm thử/vận hành.
 
 ---
 
@@ -17,13 +17,13 @@
 | Khái niệm | Ý nghĩa |
 |---|---|
 | Gap Analysis | Khoảng cách giữa hiện trạng (AS-IS) và trạng thái mong muốn (TO-BE) |
-| Business Gap vs Market Gap | *Business Gap*: khoảng cách trong một doanh nghiệp (LAM Boutique). *Market Gap*: nhu cầu mà sản phẩm trên thị trường chưa đáp ứng tốt |
+| Business Gap vs Market Gap | *Business Gap*: khoảng cách trong một doanh nghiệp (cửa hàng Bloomie). *Market Gap*: nhu cầu mà sản phẩm trên thị trường chưa đáp ứng tốt |
 | Competitive Advantage / USP | Lợi thế khó sao chép / điểm bán hàng khác biệt |
 | Value Proposition | Giá trị cụ thể sản phẩm mang lại cho người dùng |
 | Product Positioning | Sản phẩm dành cho ai, khác gì, vì sao chọn |
 | Feasibility Analysis | Đánh giá khả thi: nghiệp vụ, kỹ thuật, vận hành, kinh tế, tiến độ, pháp lý |
 
-## 2. Business Gap (LAM Boutique — giả định)
+## 2. Business Gap (Cửa hàng Bloomie — giả định)
 
 ![AS-IS và TO-BE](images/fig-06-as-is-to-be.svg)
 

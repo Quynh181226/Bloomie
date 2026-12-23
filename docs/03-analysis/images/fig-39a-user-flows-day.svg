@@ -90,5 +90,5 @@
 <rect x="678" y="492" width="94" height="46" rx="23" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
 <text x="725" y="519" font-size="10.5" text-anchor="middle" fill="#101828">Ca đã đóng</text>
 <path d="M413 548 L413 572" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="418" y="564" font-size="9.5" fill="#B42318">có</text>
-<rect x="352" y="574" width="260" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="588" font-size="10" fill="#101828">Bắt buộc lý do; thiếu → hồ sơ Chờ xử lý;</text><text x="360" y="601" font-size="10" fill="#101828">> 200.000đ hoặc thừa → Quản lý xác nhận</text>
+<rect x="352" y="574" width="260" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="588" font-size="10" fill="#101828">Ghi lý do rồi đóng ngay, không cần PIN Quản lý;</text><text x="360" y="601" font-size="10" fill="#101828">Quản lý kiểm tra và chốt sau (W-14)</text>
 <path d="M569 574 L569 546" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/></g></svg>

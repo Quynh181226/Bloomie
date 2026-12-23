@@ -52,7 +52,7 @@
 <text x="590" y="541" font-size="12" text-anchor="middle" class="sb">★ UC-14 Đóng ca thu ngân</text>
 <text x="590" y="559" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">CSH-01</text>
 <ellipse cx="590" cy="623" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
-<text x="590" y="617" font-size="12" text-anchor="middle" class="sb">UC-15 Kết luận hồ sơ thiếu tiền</text>
+<text x="590" y="617" font-size="12" text-anchor="middle" class="sb">UC-15 Kiểm tra và chốt lệch két</text>
 <text x="590" y="635" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">CSH-01 (BR-20)</text>
 <ellipse cx="590" cy="699" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="590" y="693" font-size="12" text-anchor="middle" class="sb">UC-06 Đặt hàng nhà cung cấp</text>

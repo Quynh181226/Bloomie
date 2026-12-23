@@ -43,12 +43,12 @@ Sửa lượt chấm quên hoặc sai **có duyệt và có dấu vết** (giờ
 | Mã | Tình huống | Hệ thống phản hồi |
 |---|---|---|
 | E1 | Gửi yêu cầu cho ca thuộc kỳ đã chốt | Không nhận yêu cầu (BR-32). Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; đã khóa → điều chỉnh kỳ sau (BR-14) |
-| E2 | Giờ đề nghị nằm ngoài khung ca quá xa (vd ra ca 23:00 cho ca 15:00) | Hệ thống cảnh báo; phần ngoài ca chỉ tính khi có làm thêm đã duyệt (BR-10) |
+| E2 | Giờ đề nghị nằm ngoài khung ca quá xa (vd ra ca 22:45 cho ca Sáng kết thúc 14:45) | Hệ thống cảnh báo; phần ngoài ca chỉ tính khi có làm thêm đã duyệt (BR-10) |
 | E3 | Hai yêu cầu cho cùng một lượt | Chỉ giữ yêu cầu Chờ duyệt mới nhất; yêu cầu cũ chuyển "Đã thay thế" — *đề xuất, chốt ở SRS* |
 
 ## 6. Ví dụ (khớp T05-11, T05-12)
 
-Vy quên Ra ca ngày 10/12 (ca Sáng 08:30–15:00, vào 08:30). Gửi yêu cầu giờ ra 15:00. Anh Huy duyệt → giờ ra 15:00, giờ công **390 phút**, lịch sử ghi "trống → 15:00, Huy, 10/12 21:05". Nếu từ chối → ca vẫn thiếu giờ ra, chưa có giờ công, Vy thấy lý do.
+Vy quên Ra ca ngày 10/12 (ca Sáng 06:45–14:45, vào 06:45). Gửi yêu cầu giờ ra 14:45. Anh Huy duyệt → giờ ra 14:45, giờ công **480 phút**, lịch sử ghi "trống → 14:45, Huy, 10/12 21:05". Nếu từ chối → ca vẫn thiếu giờ ra, chưa có giờ công, Vy thấy lý do.
 
 ## 7. Liên quan tới chốt công
 

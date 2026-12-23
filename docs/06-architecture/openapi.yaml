@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
   title: Bloomie API (bản phác Mức 1)
-  version: 0.1.0
+  version: 0.2.0
   description: |
-    DOC-30 · bản phác v0.1 · 18/12/2026 (task T029). **Nháp chờ PO duyệt.**
+    DOC-30 · bản phác v0.2 · 23/12/2026 (D-061, D-062). **Nháp chờ PO duyệt.**
 
     Mọi đường dẫn đi qua API Gateway: `/api/{service}/v1/...` (ADR-002).
     Chỉ có các API cần cho Mức 1 và các luồng SD-01 → SD-04 (DOC-27). Schema dữ liệu rút gọn;
@@ -99,7 +99,7 @@ paths:
               properties:
                 employeeId: { type: string, format: uuid }
                 pin: { type: string, pattern: "^[0-9]{6}$" }
-                purpose: { type: string, enum: [SELL, CHECKLIST, MANAGER_APPROVAL] }
+                purpose: { type: string, enum: [SELL, TASKS, MANAGER_APPROVAL] }
       responses:
         "200":
           description: Phiên quầy (MANAGER_APPROVAL trả mã duyệt dùng một lần, không mở phiên)
@@ -271,9 +271,9 @@ paths:
   /api/commerce/v1/cash-shifts/{shiftId}/close:
     post:
       tags: [commerce]
-      summary: Đóng ca thu ngân — đếm tiền, ghi chênh lệch; thiếu thì tạo hồ sơ PENDING (BR-20)
+      summary: Đóng ca thu ngân — để tiền lại két, đếm tiền nộp, ghi chênh lệch; lệch thì mở hồ sơ PENDING, không cần PIN Quản lý (BR-15, BR-20, BR-40)
       x-level: 1
-      x-fr: [FR-CSH-03, FR-CSH-04, FR-CSH-05, FR-CSH-06]
+      x-fr: [FR-CSH-03, FR-CSH-04, FR-CSH-05, FR-CSH-06, FR-CSH-10]
       x-screen: [W-12]
       security:
         - kioskSession: []
@@ -286,9 +286,12 @@ paths:
           application/json:
             schema:
               type: object
-              required: [countedCash, version]
+              required: [cashLeft, cashDeposited, version]
               properties:
-                countedCash: { $ref: "#/components/schemas/Money" }
+                cashLeft: { $ref: "#/components/schemas/Money" }
+                cashDeposited: { $ref: "#/components/schemas/Money" }
+                floatApprovalToken: { type: string, description: "Từ PIN Quản lý, bắt buộc khi cashLeft ngoài 950.000đ – 1.050.000đ (BR-40)" }
+                floatReason: { type: string, description: "Bắt buộc khi để ngoài mức" }
                 differenceReason: { type: string }
                 version: { type: integer }
       responses:
@@ -304,7 +307,7 @@ paths:
       summary: Chốt đơn tại quầy — một lệnh gồm dòng hàng + khoản thu (SD-01 bước 17 → 22)
       description: |
         Một giao dịch DB: khóa tồn, soát lại, trừ lô FEFO, ghi khoản thu vào ca đang mở, đơn PAID,
-        ghi outbox `SalesOrderPaid`. Tổng các khoản thu phải bằng tổng đơn.
+        ghi outbox `SalesOrderPaid`. Mỗi đơn một khoản thu, bằng tổng đơn (BR-39).
         Giảm giá vượt ngưỡng cần `discountApprovalToken` còn hiệu lực với đúng giỏ (BR-08, D-034).
       x-level: 1
       x-fr: [FR-POS-05, FR-POS-06, FR-POS-07, FR-POS-08, FR-POS-09, FR-POS-10, FR-POS-11]
@@ -791,13 +794,15 @@ components:
         status: { type: string, enum: [OPEN, CLOSED], description: "Theo ERD; thêm CLOSING nếu PO duyệt DQ-4 (FR-CSH-03)" }
         openingCash: { $ref: "#/components/schemas/Money" }
         expectedCash: { $ref: "#/components/schemas/Money" }
+        cashLeft: { $ref: "#/components/schemas/Money" }
+        cashDeposited: { $ref: "#/components/schemas/Money" }
         countedCash: { $ref: "#/components/schemas/Money" }
         openedAt: { type: string, format: date-time }
         closedAt: { type: string, format: date-time }
         version: { type: integer }
     PosOrderInput:
       type: object
-      required: [cashShiftId, salesEmployeeId, lines, payments]
+      required: [cashShiftId, salesEmployeeId, lines, payment]
       properties:
         cashShiftId: { type: string, format: uuid }
         salesEmployeeId: { type: string, format: uuid, description: "Người tư vấn — tính hoa hồng (BR-11)" }
@@ -815,17 +820,16 @@ components:
               lineDiscount: { $ref: "#/components/schemas/Money" }
         orderDiscount: { $ref: "#/components/schemas/Money" }
         discountApprovalToken: { type: string, description: "Từ PIN Quản lý, gắn với dấu vân tay giỏ (D-034)" }
-        payments:
-          type: array
-          minItems: 1
-          items:
-            type: object
-            required: [method, amount]
-            properties:
-              method: { type: string, enum: [CASH, BANK_TRANSFER] }
-              amount: { $ref: "#/components/schemas/Money" }
-              cashReceived: { $ref: "#/components/schemas/Money" }
-              transferConfirmedByCashier: { type: boolean, description: "A-10: thu ngân tự xác nhận đã báo có" }
+        payment:
+          type: object
+          description: "Mỗi đơn một cách trả (BR-39)"
+          required: [method, amount]
+          properties:
+            method: { type: string, enum: [CASH, QR, CARD, EWALLET] }
+            amount: { $ref: "#/components/schemas/Money" }
+            cashReceived: { $ref: "#/components/schemas/Money" }
+            transferConfirmedByCashier: { type: boolean, description: "A-10: thu ngân tự xác nhận đã báo có" }
+            reference: { type: string, description: "Mã giao dịch của máy quẹt thẻ hoặc ví; bản đầu mô phỏng (D-061)" }
     SalesOrder:
       type: object
       properties:

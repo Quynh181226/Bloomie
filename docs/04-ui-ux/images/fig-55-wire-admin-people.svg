@@ -161,7 +161,7 @@
 <rect x="868.3" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
 <rect x="943.5" y="291.9" width="41.4" height="5.0" rx="2" fill="#EEF0EC"/>
 <text x="548.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-71 · Ca mẫu</text>
-<text x="548.0" y="460.0" font-size="10.5" fill="#667085">Giờ bắt đầu &lt; kết thúc trong ngày (A-06); định mức người.</text>
+<text x="548.0" y="460.0" font-size="10.5" fill="#667085">Giờ bắt đầu &lt; kết thúc trong ngày (D-050); định mức người.</text>
 <rect x="1055.0" y="119.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
 <rect x="1056.0" y="120.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
 <text x="1064.0" y="133.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>
@@ -726,7 +726,7 @@
 <rect x="1146.0" y="1024.0" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
 <text x="1152.0" y="1036.1" font-size="8.5" fill="#8C968F">Ân hạn đi muộn: 5 phút</text>
 <rect x="1146.0" y="1049.3" width="173.3" height="18.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
-<text x="1152.0" y="1061.4" font-size="8.5" fill="#8C968F">Chênh lệch két cần duyệt: 200.000đ</text>
+<text x="1152.0" y="1061.4" font-size="8.5" fill="#8C968F">Báo gấp khi lệch két trên: 200.000đ</text>
 <rect x="1332.7" y="928.0" width="193.3" height="258.0" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="1339.3" y="940.7" font-size="9" fill="#202B26" font-weight="700">Máy quầy đã đăng ký</text>
 <rect x="1439.3" y="1159.3" width="80.0" height="18.7" rx="6" fill="#215B46"/>

@@ -2,7 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT05B" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
   <bpmn:documentation>QT-05B — Yêu cầu chỉnh công (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT05B">
-    <bpmn:participant id="Participant_QT05B" name="LAM Boutique" processRef="Process_QT05B" />
+    <bpmn:participant id="Participant_QT05B" name="Cửa hàng Bloomie" processRef="Process_QT05B" />
   </bpmn:collaboration>
   <bpmn:process id="Process_QT05B" name="QT-05B — Yêu cầu chỉnh công (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT05B">

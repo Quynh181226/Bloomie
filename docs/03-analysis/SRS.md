@@ -3,13 +3,13 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-17 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 18/12/2026 (T027, hạn 21/12 — làm trước) |
-| Trạng thái | **Nháp chờ PO duyệt.** 103 yêu cầu chức năng (FR), 16 yêu cầu phi chức năng đo được (NFR), đặc tả 32 màn Mức 1 (11 màn chi tiết, 21 màn tóm tắt). Câu hỏi PO-22 → PO-24 |
-| Nguồn | DOC-11 BRD v1.1 (BRQ-01 → 13, NFR-B1 → B6), DOC-12 v1.5, DOC-13 / 14 (use case), DOC-15 (37 user story, 122 AC), DOC-16 (quyền), DOC-19 (sitemap, user flow), DOC-25 (ERD), DOC-26 / 27 (trạng thái, tuần tự) |
+| Phiên bản | v1.2 |
+| Ngày cập nhật | 23/12/2026 (D-061 → D-063) |
+| Trạng thái | **Nháp chờ PO duyệt.** 106 yêu cầu chức năng (FR), 16 yêu cầu phi chức năng đo được (NFR), đặc tả 32 màn Mức 1 (11 màn chi tiết, 21 màn tóm tắt). Câu hỏi PO-22 → PO-24 |
+| Nguồn | DOC-11 BRD v1.1 (BRQ-01 → 13, NFR-B1 → B6), DOC-12 v1.8, DOC-13 / 14 (use case), DOC-15 (37 user story, 142 AC), DOC-16 (quyền), DOC-19 (sitemap, user flow), DOC-25 (ERD), DOC-26 / 27 (trạng thái, tuần tự) |
 | Người đọc | Nhóm phát triển (Codex / Claude), QA (test case DOC-40), PO |
 | Người soạn | BA (Claude) · PO duyệt |
-| Lưu ý | Số liệu về LAM Boutique là **giả định**; chưa phỏng vấn thật (T006). Con số mặc định (10%, 60 ngày, 200.000đ…) đều cài đặt được trừ khi ghi "cố định theo luật" |
+| Lưu ý | Số liệu về cửa hàng Bloomie là **giả định**; chưa phỏng vấn thật (T006). Con số mặc định (10%, 60 ngày, 200.000đ…) đều cài đặt được trừ khi ghi "cố định theo luật" |
 
 ## 1. Giới thiệu
 
@@ -48,7 +48,7 @@ Một codebase Expo cho ra **hai mặt giao diện** (DOC-19 mục 1, D-044):
 
 | Mặt | Thiết bị | Chức năng |
 |---|---|---|
-| Web máy quầy + quản trị | Máy tính cảm ứng ở quầy chạy toàn màn hình; laptop của Chủ / Quản lý | Chấm công (PIN + ảnh webcam), bán hàng, ca thu ngân, checklist ca, mọi màn quản trị |
+| Web máy quầy + quản trị | Máy tính cảm ứng ở quầy chạy toàn màn hình; laptop của Chủ / Quản lý | Chấm công (PIN + ảnh webcam), bán hàng, ca thu ngân, việc của ca, mọi màn quản trị |
 | App nhân viên (iOS / Android) | Điện thoại riêng | Lịch, đăng ký ca rảnh, chỉnh công, phiếu lương, tạm ứng, việc được giao, thông báo, duyệt nhanh, tổng quan cho Chủ. **Không** bán hàng, **không** chấm công |
 
 ### 2.2 Người dùng
@@ -85,7 +85,7 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | FR-SYS-09 | Ẩn mục menu và nút mà vai trò không có quyền (bổ sung cho FR-SYS-08, không thay thế) | sitemap mục 1 | 1 |
 | FR-SYS-10 | Cho Chủ / Quản lý đăng ký máy quầy ngay trên máy đó: cấp token thiết bị lưu ở máy, đặt tên máy, bật "dùng chấm công"; thu hồi được | US-SYS-03 AC1, BR-09 | 1 |
 | FR-SYS-11 | Chỉ máy đã đăng ký mới mở được màn chờ máy quầy W-02, chấm công W-03 và màn bán W-10 | D-044 | 1 |
-| FR-SYS-12 | Cho Chủ xem và sửa các ngưỡng: giảm giá (10%), cận hạn (60 ngày), ngưỡng HSD khi nhận (60 ngày), lệch két cần xác nhận (200.000đ), ân hạn muộn (5 phút), vào sớm tối đa (30 phút), số lần muộn cảnh báo (3), số lần lệch két cảnh báo (3); giá trị mới chỉ áp cho giao dịch mới | US-SYS-03 AC2, AC3 | 1 |
+| FR-SYS-12 | Cho Chủ xem và sửa các ngưỡng: giảm giá (10%), cận hạn (60 ngày), ngưỡng HSD khi nhận (60 ngày), lệch két cần báo gấp (200.000đ), ân hạn muộn (5 phút), vào sớm tối đa (30 phút), số lần muộn cảnh báo (3), số lần lệch két cảnh báo (3); giá trị mới chỉ áp cho giao dịch mới | US-SYS-03 AC2, AC3 | 1 |
 | FR-SYS-13 | Ghi nhật ký (ai, lúc nào, cũ → mới, lý do) cho: đổi ngưỡng, đổi giá, đổi quyền, mọi chuyển trạng thái (DOC-26 ST-3), chỉnh công, điều chỉnh lương. Nhật ký chỉ thêm, không sửa, không xóa | NFR-B4 | 1 |
 | FR-SYS-14 | Gửi thông báo đẩy và lưu thông báo trong app cho: công bố lịch, kết quả chỉnh công, phiếu lương phát hành, cảnh báo muộn / lệch két / thiếu ảnh, việc được giao; bấm vào mở thẳng màn liên quan | US-SYS-04, N3 | 1 |
 | FR-SYS-15 | Ở máy quầy, tự đăng xuất phần quản trị về W-02 sau 2 phút không thao tác (*đề xuất* N6); không áp cho màn bán W-10 | sitemap N6 | 1 |
@@ -146,11 +146,13 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | FR-POS-06 | Khi tổng giảm > ngưỡng (10%): đòi PIN Quản lý ngay trên màn bán; người duyệt ≠ thu ngân; lưu lượt duyệt gắn dấu vân tay giỏ + mức giảm | US-POS-02 AC2, BR-08, Q4 | 1 |
 | FR-POS-07 | Hủy hiệu lực phê duyệt khi giỏ hoặc mức giảm đổi; tính lại và đòi duyệt lại nếu vẫn vượt ngưỡng | US-POS-02 AC3, D-034 | 1 |
 | FR-POS-08 | Đặt người tư vấn mặc định là thu ngân đang bán; cho đổi sang nhân viên khác đang có ca trước khi thanh toán; khóa sau thanh toán | US-POS-04, BR-11 | 1 |
-| FR-POS-09 | Nhận thanh toán tiền mặt (nhập tiền khách đưa, tính tiền thối), chuyển khoản (hiện QR của cửa hàng + số tiền; thu ngân xác nhận đã báo có — A-10), hoặc kết hợp; tổng các khoản = tổng đơn | US-POS-03 AC1, AC2 | 1 |
+| FR-POS-09 | Nhận tiền bằng **một cách cho mỗi đơn**: tiền mặt (nhập tiền khách đưa, tính tiền thối), chuyển khoản (hiện QR của cửa hàng + số tiền; thu ngân xác nhận đã báo có — A-10), thẻ (gửi số tiền sang máy quẹt, kết quả tự về, thu ngân không gõ lại; bản đầu **mô phỏng** máy quẹt) hoặc ví điện tử. Thẻ bị từ chối, hết giờ hoặc chưa rõ kết quả thì chưa hoàn tất đơn | US-POS-03 AC1, AC2, AC4, BR-39 (D-061) | 1 |
 | FR-POS-10 | Hoàn tất đơn trong **một giao dịch**: soát lại tồn, trừ tồn theo lô FEFO, ghi đơn PAID, người tư vấn, doanh thu thuần theo nhóm hàng, gắn từng khoản thu vào ca (chỉ tiền mặt cộng vào két dự kiến). Lỗi ở bất kỳ bước nào thì không ghi gì | US-POS-03 AC3, SD-01, NFR-B3 | 1 |
 | FR-POS-11 | Chống tạo đơn trùng khi máy gửi lại cùng lệnh (khóa chống gửi trùng) | API-2 | 1 |
-| FR-POS-12 | In hóa đơn khổ 80 mm: tên cửa hàng, số hóa đơn, thời điểm, thu ngân, dòng hàng (tên, biến thể, SL, đơn giá, giảm), tổng, các khoản thanh toán, tiền thối; in lại từ lịch sử | US-POS-03 AC3, POS-03 | 1 |
+| FR-POS-12 | In hóa đơn khổ 80 mm: tên, địa chỉ, điện thoại cửa hàng, số hóa đơn, thời điểm, máy, thu ngân, dòng hàng (tên, biến thể, SL, đơn giá, giảm), mã giảm giá, tổng, cách trả tiền (tiền khách đưa và tiền thối, hoặc mã giao dịch), hạn đổi trả, **mã vạch số hóa đơn**. Quét mã vạch ở ô tìm hàng thì mở hóa đơn để in lại hoặc đổi trả; in lại từ lịch sử | US-POS-03 AC3, POS-03 (D-061) | 1 |
 | FR-POS-13 | Lịch sử hóa đơn lọc theo ngày, ca thu ngân, thu ngân, số hóa đơn | W-13 | 1 |
+
+**Đổi trả (POS-05, Nên có):** quy tắc BR-05, BR-37, BR-38 và màn đã chốt ngày 23/12 (D-063), đặc tả ở [returns-and-refunds.md](returns-and-refunds.md). Chưa viết FR vì chức năng chưa xếp vào mốc giao nào.
 
 ### 3.7 M08 Đơn online
 
@@ -165,25 +167,27 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | Mã | Hệ thống phải… | Nguồn | M |
 |---|---|---|---|
 | FR-CSH-01 | Mở ca thu ngân trên máy hiện tại với tiền đầu ca ≥ 0, chỉ khi người mở **đã chấm vào ca làm hôm nay** và máy chưa có ca chưa đóng | US-CSH-01 AC1, AC2, BR-07, D-040 | 1 |
-| FR-CSH-02 | Gắn mọi khoản thu trong ca vào ca; tách tiền mặt và chuyển khoản | T06-8 | 1 |
-| FR-CSH-03 | Khi bấm Đóng ca: ngừng nhận đơn mới vào ca (CLOSING — DQ-4); cho đếm theo mệnh giá 500.000đ → 1.000đ hoặc nhập tổng | QT-06 K06, K07 | 1 |
-| FR-CSH-04 | Tính tiền mặt dự kiến = đầu ca + tiền mặt bán + thu khác − chi; chênh lệch = số đếm − dự kiến; chỉ hiện số dự kiến **sau khi** thu ngân gửi số đếm (*đề xuất* UF-03) | BR-15, UF-03 | 1 |
-| FR-CSH-05 | Bắt buộc lý do khi chênh lệch ≠ 0; chênh lệch tuyệt đối > 200.000đ cần Quản lý nhập PIN tại máy (≠ thu ngân) rồi mới đóng | US-CSH-01 AC3 → AC5, BR-15 | 1 |
-| FR-CSH-06 | Khi đóng: thiếu → tạo hồ sơ thiếu tiền PENDING (mọi số tiền) và báo Quản lý; thừa → ghi thu khác của cửa hàng; lần lệch thứ 3 trong tháng của thu ngân → báo Chủ | BR-20, D-012 | 1 |
-| FR-CSH-07 | Cho Quản lý ghi một trong 3 kết luận cho hồ sơ thiếu tiền (người kết luận ≠ thu ngân của ca); **không** tạo bất kỳ khoản lương nào | BR-20, C-01 | 1 |
-| FR-CSH-08 | In / xem biên bản đóng ca: máy, thu ngân, giờ mở / đóng, đầu ca, bán tiền mặt, chuyển khoản, dự kiến, đếm, lệch, lý do, người xác nhận | W-14 | 1 |
+| FR-CSH-02 | Gắn mọi khoản thu trong ca vào ca; tách tiền mặt, chuyển khoản, thẻ, ví; chỉ tiền mặt vào két dự kiến; khoản hoàn tiền mặt trừ vào ca đang mở | T06-8 | 1 |
+| FR-CSH-03 | Vào Đóng ca từ màn chờ: Bán hàng, nhập PIN, chọn Đóng ca thu ngân (D-054). Khi bấm Đóng ca: ngừng nhận đơn mới vào ca (CLOSING — DQ-4); đi qua bốn bước: kiểm tra việc còn dở → để tiền lại két → đếm tiền nộp → đối chiếu; đếm theo mệnh giá 1.000đ → 500.000đ | QT-06 K06, K07, D-062 | 1 |
+| FR-CSH-04 | Tính tiền mặt dự kiến = đầu ca + tiền mặt bán + thu khác − hoàn tiền mặt − chi; số đếm = để lại két + tiền nộp; chênh lệch = số đếm − dự kiến; chỉ hiện số dự kiến **sau khi** thu ngân gửi số đếm (D-054) | BR-15, UF-03 | 1 |
+| FR-CSH-05 | Bắt buộc lý do khi chênh lệch ≠ 0; có lý do thì cho đóng ngay, không cần Quản lý xác nhận, dù lệch bao nhiêu | US-CSH-01 AC3 → AC5, BR-15 (D-056) | 1 |
+| FR-CSH-06 | Khi đóng mà lệch (thiếu hoặc thừa, mọi số tiền): tạo hồ sơ lệch két PENDING và báo Quản lý; \|lệch\| > 200.000đ thì báo ngay; lần lệch thứ 3 trong tháng của thu ngân → báo Chủ | BR-15, BR-20, D-012 | 1 |
+| FR-CSH-07 | Hiện cho Quản lý bảng đối chiếu từng nguồn: số máy ghi điền sẵn (đầu ca, hóa đơn tiền mặt, chuyển khoản, trả và hủy, thu chi khác); Quản lý ghi kết quả đếm lại két, sao kê, camera, nguồn khác; lưu tạm được (CHECKING) | US-CSH-01 AC6, AC7, BR-20 (D-056) | 1 |
+| FR-CSH-08 | In / xem biên bản đóng ca: máy, thu ngân, giờ mở / đóng, đầu ca, bán tiền mặt, hoàn tiền mặt, để lại két, tiền nộp, chuyển khoản, thẻ, ví, dự kiến, đếm, lệch, lý do, kết quả kiểm tra | W-14 | 1 |
+| FR-CSH-09 | Chốt hồ sơ lệch két bằng một kết luận theo BR-20 (người chốt ≠ thu ngân của ca); thừa không rõ → ghi thu khác khi chốt; mở lại bắt buộc lý do, giữ lịch sử; **không** tạo bất kỳ khoản lương nào | US-CSH-01 AC8 → AC11, BR-20, C-01 | 1 |
+| FR-CSH-10 | Ở bước để tiền lại két: ghi số tờ từng mệnh giá, chỉ cho đi tiếp khi tổng nằm trong mức cài đặt (950.000đ – 1.050.000đ). Ngoài mức thì Quản lý nhập PIN và chọn: bỏ thêm tiền cho đủ (ghi riêng, không tính doanh thu) hoặc để ít hơn kèm lý do. Số để lại thành tiền đầu ca gợi ý của ca sau | US-CSH-01 AC12, AC13, BR-40 (D-062) | 1 |
 
 ### 3.9 M10 Ca làm
 
 | Mã | Hệ thống phải… | Nguồn | M |
 |---|---|---|---|
-| FR-SHF-01 | Quản lý ca mẫu: tên, giờ bắt đầu < giờ kết thúc trong cùng ngày (A-06), định mức ≥ 1 người, màu hiển thị | US-SHF-01 | 1 |
-| FR-SHF-02 | Hiện lưới lịch tuần nhân viên × ngày: ca đã xếp, ca rảnh đã đăng ký (tô nhạt), số thiếu so với định mức từng ca | US-SHF-02 AC1, UF-04 | 1 |
-| FR-SHF-03 | Chặn xếp hai ca trùng giờ cho một nhân viên cùng ngày | US-SHF-02 AC3 | 1 |
+| FR-SHF-01 | Quản lý ca mẫu: tên, loại (ca chính / ca ngắn), giờ bắt đầu < giờ kết thúc trong cùng ngày (D-050), màu hiển thị. Ca chính có định mức ≥ 1 người cho ngày thường và cuối tuần; ca ngắn dài 4–8 tiếng, không có định mức riêng | US-SHF-01, BR-34, BR-35 | 1 |
+| FR-SHF-02 | Hiện lưới lịch tuần nhân viên × ngày: ca hoặc giờ đã xếp, giờ rảnh đã đăng ký (viền đứt), loại hình và tổng giờ tuần của từng người, khung giờ thiếu người so với định mức | US-SHF-02 AC1, UF-04, BR-35 | 1 |
+| FR-SHF-03 | Chặn xếp hai ca trùng giờ cho một nhân viên cùng ngày; chặn xếp nhân viên bán thời gian dưới 4 hoặc trên 8 tiếng mỗi ngày; xếp ngoài giờ rảnh thì cảnh báo, vẫn cho lưu | US-SHF-02 AC3, AC5, AC6, BR-34 | 1 |
 | FR-SHF-04 | Sao chép lịch tuần trước sang tuần mới; sửa tuần mới không đổi tuần cũ | US-SHF-02 AC4 | 1 |
-| FR-SHF-05 | Công bố lịch: còn ca thiếu thì bắt buộc lý do; gửi thông báo từng nhân viên có ca; cảnh báo thiếu vẫn hiện sau công bố | US-SHF-02 AC2, BR-30 | 1 |
+| FR-SHF-05 | Công bố lịch: còn khung giờ thiếu người thì bắt buộc lý do; gửi thông báo từng nhân viên có ca; cảnh báo thiếu vẫn hiện sau công bố | US-SHF-02 AC2, BR-30 | 1 |
 | FR-SHF-06 | Cho sửa ca chưa có lượt chấm trên lịch đã công bố, ghi nhật ký và thông báo lại người bị ảnh hưởng (*đề xuất* PO-18) | SM-12 | 1 |
-| FR-SHF-07 | Trên app: nhân viên xem lịch của mình (chỉ đọc); nhân viên bán thời gian đăng ký ca rảnh tuần sau tới hạn chót (mặc định hết thứ Năm), quá hạn không sửa được | US-SHF-03 | 1 |
+| FR-SHF-07 | Trên app: nhân viên xem lịch của mình (chỉ đọc); nhân viên bán thời gian đăng ký giờ rảnh tuần sau từ thứ Hai đến hết thứ Bảy, mỗi ngày chọn ca có sẵn hoặc nhập giờ riêng từ 4 tiếng; quá hạn không sửa được | US-SHF-03, BR-34 | 1 |
 
 ### 3.10 M11 Chấm công
 
@@ -191,9 +195,9 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 |---|---|---|---|
 | FR-ATT-01 | Cho chấm công **chỉ** ở máy quầy đã đăng ký: chọn tên, nhập PIN, webcam tự chụp ảnh; app điện thoại không có chức năng chấm công | US-ATT-01 AC2, AC3, BR-09, D-044 | 1 |
 | FR-ATT-02 | Tự xác định Vào hay Ra: chưa có lượt vào của ca hôm nay → Vào; đã vào chưa ra → Ra | QT-05A C01, C06 | 1 |
-| FR-ATT-03 | Từ chối và báo lý do khi: không có ca được phân trong lịch đã công bố hôm nay; sớm hơn giờ bắt đầu ca quá 30 phút; máy chưa đăng ký; PIN sai hoặc đang khóa | US-ATT-01 AC1, AC4, BR-31, BR-09 | 1 |
+| FR-ATT-03 | Từ chối và báo lý do khi: không có ca được phân trong lịch đã công bố hôm nay; sớm hơn giờ bắt đầu ca quá 30 phút; máy chưa đăng ký; PIN sai hoặc đang khóa; chấm ra khi ca thu ngân của mình còn mở mà Quản lý chưa nhận bàn giao (D-054) | US-ATT-01 AC1, AC4, AC5, BR-31, BR-09, BR-36 | 1 |
 | FR-ATT-04 | Lấy giờ chấm theo giờ máy chủ; webcam lỗi vẫn ghi lượt, gắn cờ "thiếu ảnh" và báo Quản lý | API-3, T05-6 | 1 |
-| FR-ATT-05 | Tính đi muộn (quá ân hạn 5 phút), về sớm (cùng ân hạn — xác nhận ở UAT), giờ công = từ max(giờ bắt đầu ca, giờ vào) tới min(giờ kết thúc ca, giờ ra) theo phút; vào trong ân hạn tính từ giờ ca | US-ATT-02 AC1 → AC3, BR-10 | 1 |
+| FR-ATT-05 | Tính đi muộn (quá ân hạn 5 phút), về sớm (cùng ân hạn — xác nhận ở UAT), giờ công = từ max(giờ bắt đầu ca, giờ vào) tới min(giờ kết thúc ca, giờ ra) theo phút; vào trong ân hạn tính từ giờ ca; giờ ca là giờ được xếp của từng người | US-ATT-02 AC1 → AC3, BR-10 | 1 |
 | FR-ATT-06 | Chỉ tính giờ ngoài ca khi có làm thêm đã được Quản lý duyệt | BR-17 | 1 |
 | FR-ATT-07 | Báo Quản lý khi nhân viên đạt lần muộn thứ 3 trong tháng; không tạo khoản tiền nào | US-ATT-02 AC4, BR-18, C-01 | 1 |
 | FR-ATT-08 | Hiện kết quả chấm (giờ vào / ra, số phút muộn) trong 5 giây rồi tự về W-02 | UF-01 | 1 |
@@ -208,10 +212,12 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 
 | Mã | Hệ thống phải… | Nguồn | M |
 |---|---|---|---|
-| FR-TSK-01 | Quản lý checklist mẫu theo ca mẫu; mỗi việc có cờ "cần ảnh" | TSK-01 | 2 |
-| FR-TSK-02 | Tạo **một** checklist cho ca khi người đầu tiên vào ca; người vào sau thấy cùng bản; ghi người và thời điểm tích từng việc; việc cần ảnh không tích được khi thiếu ảnh | US-TSK-01, BR-33 | 2 |
-| FR-TSK-03 | Hết giờ ca còn việc chưa tích → đánh dấu Chưa hoàn thành, hiện cho Quản lý | QT-07A V05 | 2 |
-| FR-TSK-04 | Giao việc lẻ: nội dung, người làm, hạn chót, cần ảnh; thông báo; tới hạn chưa xong hiện Quá hạn; trả lại việc có lý do | US-TSK-02 | 2 |
+| FR-TSK-01 | Giao việc theo tuần: lưới nhân viên × ngày của lịch đã công bố, mỗi ô là ca và số việc; bấm ô để giao, sửa, bỏ việc của một người trong một ngày. Lịch chưa công bố thì chưa giao cho tuần đó | US-TSK-01, BR-33 (D-055) | 2 |
+| FR-TSK-02 | Mỗi việc thuộc đúng một người. Giao cho nhiều người thì tạo cho mỗi người một việc riêng. Người được giao thấy việc trên app (M-20) và máy quầy (W-04); chỉ PIN của họ tích được; việc cần ảnh không tích được khi thiếu ảnh | US-TSK-01, BR-33 | 2 |
+| FR-TSK-03 | Hết giờ ca còn việc chưa tích → "Chưa hoàn thành", vào mục Việc dở để Quản lý giao lại, dời ngày hoặc bỏ | QT-07A V07, BR-33 | 2 |
+| FR-TSK-04 | Giao thêm, sửa việc lúc nào cũng được, kể cả giữa ca: nội dung, người làm, hạn chót, cần ảnh, lặp lại (không / hằng ngày có ca / chọn ngày); đổi người, đổi hạn, bỏ việc thì báo người cũ và người mới; tới hạn chưa xong hiện Quá hạn; trả lại việc có lý do | US-TSK-02 | 2 |
+| FR-TSK-05 | Việc mẫu để giao nhanh (nội dung, nên làm đầu / trong / cuối ca, cần ảnh); hệ thống không tự giao từ mẫu; sửa mẫu không đổi việc đã giao | BR-33 | 2 |
+| FR-TSK-06 | Lịch đổi mà người làm không còn ca đó → việc thành "chưa có người làm", báo Quản lý chọn người khác | US-TSK-01 AC6, BR-33 | 2 |
 
 ### 3.12 M13 Lương
 
@@ -232,13 +238,13 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 
 | Mã | Hệ thống phải… | Nguồn | M |
 |---|---|---|---|
-| FR-RPT-01 | Dashboard W-01: doanh thu hôm nay (đơn quầy PAID + đơn online Hoàn thành), số đơn, tách theo kênh, ca thu ngân đang mở, số hồ sơ thiếu tiền chờ, số yêu cầu chỉnh công chờ | US-RPT-01 AC1, AC2 | 1 |
+| FR-RPT-01 | Dashboard W-01: doanh thu hôm nay (đơn quầy PAID + đơn online Hoàn thành), số đơn, tách theo kênh, ca thu ngân đang mở, số ca lệch két chờ kiểm tra, số yêu cầu chỉnh công chờ | US-RPT-01 AC1, AC2 | 1 |
 | FR-RPT-02 | Báo cáo bán hàng W-95 theo khoảng ngày: doanh thu thuần theo ngày, theo kênh, top 10 sản phẩm; tổng khớp tổng các đơn trong khoảng | US-RPT-01 AC3 | 1 |
 | FR-RPT-03 | Định nghĩa thống nhất: doanh thu = doanh thu thuần (sau giảm giá, không gồm phí ship); trả hàng trừ vào ngày trả | A-01, BR-11 | 1 |
 | FR-RPT-04 | Doanh số theo nhân viên và tỷ lệ chi phí lương / doanh thu theo tháng (Chủ); nhân viên chỉ thấy doanh số của mình | US-RPT-02 | 2 |
 | FR-RPT-05 | Dashboard rút gọn cho Chủ trên app | US-RPT-04 | 2 |
 
-**Đếm:** 103 FR — Mức 1: 84, Mức 2: 19 (đếm tự động).
+**Đếm:** 107 FR — Mức 1: 86, Mức 2: 21 (đếm tự động).
 
 ## 4. Yêu cầu phi chức năng
 
@@ -248,7 +254,7 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | NFR-02 | Tốc độ thao tác | Đơn 3 món, trả tiền mặt, không giảm giá: ≤ 60 giây từ quét món đầu tới in hóa đơn | Bấm giờ trong usability test DOC-23 | O5 |
 | NFR-03 | Đúng dữ liệu | Tiền lưu số nguyên VND (`bigint`), không dùng số thực; làm tròn hoa hồng / lương tới 1đ theo dòng, nửa lên (*giả định*); tồn không bao giờ âm | Unit test + ràng buộc `CHECK` | NFR-B3 |
 | NFR-04 | Đồng thời | Hai máy / hai người cùng bán SKU còn 1: đúng một giao dịch thành công, giao dịch kia nhận 409; hai người cùng duyệt một yêu cầu: một người thắng | Test tích hợp chạy song song | NFR-B3, ST-4 |
-| NFR-05 | Sẵn sàng | Trong giờ mở cửa 08:00 → 22:30: mục tiêu 99%; sao lưu DB hằng ngày giữ 7 bản; mất tối đa 24 giờ dữ liệu (RPO), khôi phục ≤ 4 giờ (RTO) | Diễn tập khôi phục 1 lần trước Gate 2 | — |
+| NFR-05 | Sẵn sàng | Trong giờ vận hành 06:00 → 23:00 (D-050): mục tiêu 99%; sao lưu DB hằng ngày giữ 7 bản; mất tối đa 24 giờ dữ liệu (RPO), khôi phục ≤ 4 giờ (RTO) | Diễn tập khôi phục 1 lần trước Gate 2 | — |
 | NFR-06 | Mất mạng ở quầy | Bản đầu **không bán offline** (*đề xuất* PO-23): mất mạng thì báo rõ, giữ giỏ trên máy, gửi lại an toàn nhờ khóa chống gửi trùng; chấm công báo "chưa ghi được" | Test rút dây mạng | API-2 |
 | NFR-07 | Bảo mật | HTTPS (TLS 1.2+); access token 15 phút + refresh token (app 30 ngày, quản trị 8 giờ); băm mật khẩu / PIN bằng Argon2id hoặc bcrypt; giới hạn tần suất đăng nhập và nhập PIN; khóa bí mật chỉ ở biến môi trường; đạt OWASP ASVS mức 1 cho các mục áp dụng | Checklist ASVS, quét phụ thuộc trong CI | NFR-B5, DOC-32 |
 | NFR-08 | Riêng tư | Ảnh chấm công chỉ Quản lý / Chủ xem, URL ký hạn ≤ 5 phút, tự xóa sau 90 ngày (DQ-2); lương chỉ Chủ và chủ phiếu; thông báo cho nhân viên về việc chụp ảnh | Test quyền + job xóa | C-08, NFR-B5 |
@@ -272,7 +278,7 @@ Danh sách màn và vai trò: [sitemap.md](../04-ui-ux/sitemap.md). Trạng thá
 | Thành phần | Nội dung / quy tắc |
 |---|---|
 | Đầu màn | Tên cửa hàng, tên máy, đồng hồ lớn (giờ máy chủ), trạng thái mạng |
-| 4 nút lớn | Chấm công → W-03 · Bán hàng → PIN thu ngân → W-10 (chưa mở ca → W-11) · Checklist ca → W-04 (Mức 2) · Quản trị → đăng nhập mật khẩu |
+| 4 nút lớn | Chấm công → W-03 · Bán hàng → PIN thu ngân → W-10 (chưa mở ca → W-11) · Việc của ca → W-04 (Mức 2) · Quản trị → đăng nhập mật khẩu |
 | Dải dưới | Ca đang diễn ra hôm nay: tên ca, người đã vào |
 | Lỗi | Máy chưa đăng ký → chỉ hiện nút "Đăng ký máy này" cho Chủ / Quản lý (FR-SYS-10) |
 
@@ -283,35 +289,38 @@ Danh sách màn và vai trò: [sitemap.md](../04-ui-ux/sitemap.md). Trạng thá
 | Bước 1 — chọn tên | Lưới thẻ tên + ảnh đại diện; người có ca bắt đầu trong ±2 giờ đứng đầu; ô tìm tên |
 | Bước 2 — PIN | 6 ô PIN, bàn phím số to; khung xem trước webcam nhỏ góc phải |
 | Gửi | Tự gửi khi đủ 6 số; ảnh chụp tại thời điểm gửi |
-| Kết quả | Thẻ lớn: "Vào ca 08:36 — muộn 6 phút" / "Ra ca 15:02 — 6 giờ 30 phút công"; 5 giây về W-02 |
+| Kết quả | Thẻ lớn: "Vào ca 06:51 — muộn 6 phút" / "Ra ca 14:47 — 8 giờ công"; 5 giây về W-02 |
 | Lỗi (đỏ) | Sai PIN (còn n lần) · PIN khóa tới hh:mm · Không có ca hôm nay — liên hệ Quản lý · Chưa tới giờ (sớm hơn 30 phút) · Webcam lỗi (vàng, vẫn ghi) |
 
 **W-10 Bán tại quầy** · T, Q · FR-POS-01 → 13
 
 | Vùng | Nội dung / quy tắc |
 |---|---|
-| Trái 60% — giỏ | Ô tìm / quét luôn có con trỏ; danh sách dòng: tên, biến thể, lô (mỹ phẩm, chỉ xem), SL ±, đơn giá, giảm dòng, thành tiền; báo "còn bán được n" khi chạm trần |
-| Phải 40% — đơn | Khách (SĐT, tùy chọn), người tư vấn (danh sách người đang có ca), giảm đơn, tạm tính, tổng giảm (% đơn), **Tổng**; nút Giữ đơn (n/5), nút **Thanh toán** to |
+| Trái 60% — hàng hóa (D-048) | Ô tìm / quét luôn có con trỏ; lọc nhóm hàng; lưới thẻ hàng: hình, tên, biến thể, giá, tồn khả dụng |
+| Phải 40% — giỏ và đơn (D-048) | Danh sách dòng: tên, biến thể, lô (mỹ phẩm, chỉ xem), SL ±, đơn giá, giảm dòng, thành tiền; báo "còn bán được n" khi chạm trần. Khách (SĐT, tùy chọn), người tư vấn (danh sách người đang có ca), giảm đơn, tạm tính, tổng giảm (% đơn), **Tổng**; nút Giữ đơn (n/5), nút **Thanh toán** to |
 | Hộp PIN Quản lý | Hiện khi tổng giảm > ngưỡng, ngay trên màn; ghi mức giảm đang xin duyệt |
-| Hộp thanh toán | Tiền mặt (khách đưa, tiền thối tự tính, nút mệnh giá nhanh), Chuyển khoản (QR + số tiền + nút "Đã nhận chuyển khoản"), Kết hợp; nút Hoàn tất chỉ bật khi tổng các khoản = tổng đơn và mọi khoản đã xác nhận |
+| Hộp thanh toán | Chọn một trong bốn cách: Tiền mặt (khách đưa, tiền thối tự tính, nút mệnh giá nhanh), Chuyển khoản (QR + số tiền + nút "Đã nhận chuyển khoản"), Thẻ (màn chờ khách chạm hoặc quẹt), Ví điện tử; nút Hoàn tất chỉ bật khi khoản thu đã xác nhận. Xong thì hiện "Đã thanh toán" |
 | Thanh trên | Mã ca thu ngân, thu ngân, đơn chờ, nút Thoát (về W-02, không đóng ca — N2) |
 
-**W-11 Mở ca thu ngân / W-12 Đóng ca thu ngân** · T, Q · FR-CSH-01 → 08
+**W-11 Mở ca thu ngân / W-12 Đóng ca thu ngân** · T, Q · FR-CSH-01 → 08, 10
 
 | Màn | Trường | Kiểm tra |
 |---|---|---|
 | W-11 | Máy (tự điền), thu ngân (tự điền), tiền đầu ca | ≥ 0; đã vào ca làm; máy chưa có ca chưa đóng |
-| W-12 bước 1 | Bảng mệnh giá 500k, 200k, 100k, 50k, 20k, 10k, 5k, 2k, 1k × số tờ → tổng đếm; hoặc nhập tổng | Số tờ nguyên ≥ 0 |
-| W-12 bước 2 | Dự kiến, đếm, chênh lệch (đỏ thiếu, xanh thừa), ô lý do, hộp PIN Quản lý khi \|lệch\| > 200.000đ | Lý do bắt buộc khi ≠ 0 |
-| W-12 bước 3 | Biên bản đóng ca, nút In | — |
+| W-12 bước 1 · Kiểm tra | Đơn chờ, đơn chuyển khoản chưa thấy tiền, phiếu tổng kết máy quẹt thẻ, hóa đơn đã lưu hết | Bấm Tiếp thì máy ngừng nhận đơn mới |
+| W-12 bước 2 · Để lại két | Số tờ từng mệnh giá, tờ nhỏ trước → tổng để lại | 950.000đ – 1.050.000đ (BR-40); ngoài mức cần PIN Quản lý |
+| W-12 bước 3 · Đếm tiền nộp | Số tờ từng mệnh giá của phần còn lại → tiền nộp | Số tờ nguyên ≥ 0; chưa hiện số máy ghi |
+| W-12 bước 4 · Đối chiếu | Đầu ca + bán tiền mặt − hoàn tiền mặt − để lại két = phải nộp; so với tiền nộp; ô lý do. Thẻ và ví so với phiếu tổng kết. Không có hộp PIN Quản lý (D-056) | Lý do bắt buộc khi ≠ 0 |
+| W-12 xong | Biên bản đóng ca, nút In | — |
 
 **W-72 Lưới lịch tuần** · C, Q · FR-SHF-02 → 06
 
 | Thành phần | Nội dung / quy tắc |
 |---|---|
 | Thanh trên | Chọn tuần, Sao chép tuần trước, trạng thái (Nháp / Đã công bố), nút Công bố |
-| Lưới | Hàng = nhân viên (đang làm), cột = 7 ngày; ô có thẻ ca màu theo ca mẫu; ca rảnh đăng ký tô nhạt; kéo thả thẻ ca vào ô |
-| Hàng tổng | Mỗi ngày × ca mẫu: đã xếp / định mức; thiếu → viền đỏ "thiếu n" |
+| Lưới | Hàng = nhân viên (đang làm), kèm loại hình và tổng giờ tuần; cột = 7 ngày; ô có thẻ ca màu theo ca mẫu, hoặc giờ cụ thể như 14:45–18:45; giờ rảnh đã đăng ký có viền đứt; kéo thả thẻ ca vào ô |
+| Hộp xếp giờ | Mở khi bấm ô viền đứt: giờ rảnh, khung giờ đang thiếu, ca ngắn có sẵn hoặc Từ / Đến; dưới 4 hoặc trên 8 tiếng → không lưu; ngoài giờ rảnh → cảnh báo |
+| Hàng tổng | Mỗi ngày × ca chính: đã xếp / định mức; thiếu → viền đỏ "Thiếu n", chỉ thiếu một phần ca thì ghi thêm từ giờ nào |
 | Hộp công bố | Liệt kê ca thiếu; ô lý do bắt buộc nếu có ca thiếu |
 | Lỗi | Trùng giờ → không thả được, báo tên ca trùng |
 
@@ -354,17 +363,17 @@ Danh sách màn và vai trò: [sitemap.md](../04-ui-ux/sitemap.md). Trạng thá
 | W-00 Đăng nhập | SĐT / email, mật khẩu | Đăng nhập; quên mật khẩu (Mức 1: liên hệ Chủ) | FR-SYS-01 → 03 |
 | W-01 Dashboard | Số liệu FR-RPT-01 | Bấm từng ô mở màn chi tiết | FR-RPT-01 |
 | W-13 Lịch sử hóa đơn | Số HĐ, giờ, thu ngân, tổng, thanh toán | Lọc, xem, in lại | FR-POS-12, 13 |
-| W-14 Ca thu ngân, hồ sơ thiếu tiền | Danh sách ca, biên bản; hồ sơ PENDING | Ghi kết luận | FR-CSH-07, 08 |
+| W-14 Ca thu ngân, lệch két | Danh sách ca, biên bản; bảng đối chiếu từng nguồn; hồ sơ Chờ kiểm tra / Đang kiểm tra / Đã chốt | Lưu tạm, chốt, mở lại | FR-CSH-07 → 09 |
 | W-30 / W-31 / W-32 Hàng hóa | Sản phẩm, biến thể, nhóm, thương hiệu, % hoa hồng | Thêm, sửa, ẩn, sinh biến thể, in tem mã vạch (*nên*) | FR-PRD-01 → 07 |
 | W-40 Tồn kho | SKU × lô: thực, giữ, khả dụng, tester, HSD | Lọc nhóm, tìm | FR-INV-01 |
 | W-70 Nhân viên | Hồ sơ, vai trò, loại hình, trạng thái | Thêm, sửa, ngừng làm việc, đặt lại mật khẩu / PIN | FR-HR-01 → 04, FR-SYS-07 |
-| W-71 Ca mẫu | Tên, giờ, định mức, màu | Thêm, sửa | FR-SHF-01 |
+| W-71 Ca mẫu | Tên, loại (ca chính / ca ngắn), giờ, định mức của ca chính, màu | Thêm, sửa | FR-SHF-01 |
 | W-90 Chính sách lương | Theo nhân viên, hiệu lực từ ngày | Thêm phiên bản mới (không sửa phiên bản đã dùng) | FR-PAY-01, 02 |
 | W-93 Phản hồi phiếu lương | Phản hồi chờ trả lời | Trả lời; tạo điều chỉnh kỳ sau | FR-PAY-09 |
 | W-95 Báo cáo bán hàng | FR-RPT-02 | Chọn khoảng ngày | FR-RPT-02, 03 |
 | W-98 Cài đặt | Cửa hàng, chi nhánh, máy quầy, ngưỡng | Sửa (nhật ký), đăng ký / thu hồi máy | FR-SYS-10, 12 |
 | W-99 Vai trò và quyền | Ma trận DOC-16 | Gán vai trò | FR-SYS-07 |
-| M-10 / M-11 Lịch | Lịch tuần của tôi; đăng ký ca rảnh | Đăng ký trước hạn | FR-SHF-07 |
+| M-10 / M-11 Lịch | Lịch tuần của tôi; đăng ký giờ rảnh (ca có sẵn hoặc giờ riêng) | Đăng ký trước hết thứ Bảy | FR-SHF-07 |
 | M-12 Lịch sử chấm công | Ca, giờ vào / ra, muộn | Gửi chỉnh công | FR-ATT-09 |
 | M-40 Duyệt nhanh | Yêu cầu chờ duyệt | Duyệt / từ chối | FR-ATT-10 |
 | M-60 Tôi | Hồ sơ | Đổi mật khẩu, đổi PIN, đăng xuất | FR-SYS-05 |
@@ -397,3 +406,5 @@ Các câu PO-14 → PO-21, DQ-4, DQ-5 đã nêu ở DOC-16, DOC-26, DOC-27 vẫn
 | Phiên bản | Ngày | Nội dung | Người soạn |
 |---|---|---|---|
 | v1.0 | 18/12/2026 | Bản đầu: 103 FR (84 Mức 1), 16 NFR đo được, đặc tả 11 màn lõi + 21 màn tóm tắt, giao tiếp bên ngoài, hình 43, PO-22 → PO-24 | BA (Claude) |
+| v1.1 | 22/12/2026 | D-056: FR-CSH-05 → 09 (đóng ca lệch không cần PIN Quản lý, đối chiếu nhiều nguồn rồi chốt), FR-SYS-12, W-12, W-14; D-055: FR-TSK-01 → 06 (giao việc cho từng người). 106 FR | BA (Claude) |
+| v1.2 | 23/12/2026 | D-061: FR-POS-09, 12 (một cách trả mỗi đơn, thẻ mô phỏng, hóa đơn có mã vạch). D-062: FR-CSH-02, 03, 04, 08, thêm FR-CSH-10, W-12 bốn bước. D-063: dẫn sang đặc tả đổi trả. 107 FR | BA (Claude) |

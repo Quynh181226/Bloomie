@@ -33,7 +33,9 @@ Một hệ thống duy nhất để chủ cửa hàng thời trang – mỹ ph�
 
 **Trong phạm vi (bản đầu, 37 chức năng Must):** bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/HSD; nhà cung cấp, đặt hàng NCC, nhận hàng theo đơn (D-031), tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
 
-**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI; livestream; ASN, mã kiện/SSCC, pallet, máy PDA, đối chiếu 3 chiều đơn đặt–phiếu nhận–hóa đơn (D-031).
+**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; trợ lý AI; livestream; ASN, mã kiện/SSCC, pallet, máy PDA, đối chiếu 3 chiều đơn đặt–phiếu nhận–hóa đơn (D-031).
+
+**Thêm sau:** **Website cho khách mua hàng: đã có thiết kế từ 23/12 (D-057), chưa xếp vào mốc giao nào** ([storefront.md](../04-ui-ux/storefront.md)).
 
 ## 5. Người dùng
 

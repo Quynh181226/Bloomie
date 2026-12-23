@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | **Đề xuất** (18/12/2026) |
+| Trạng thái | **Đã chốt (PO 20/12/2026)** — D-045 |
 | Liên quan | ADR-002, API-5 (sequence-diagrams.md), hình 47, hla.md mục 5.2 |
 
 ## Bối cảnh

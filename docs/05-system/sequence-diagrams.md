@@ -51,7 +51,7 @@ Hai phân hệ cùng một service thì gọi nhau **trong cùng tiến trình**
 | 4 → 6 | Kiểm ca thu ngân **trước** khi quét hàng: không để quét xong mới bị chặn | BR-07, T01-1 |
 | 8 → 10 | Giỏ nằm ở máy, chưa lưu; mỗi lần thêm hàng đọc tồn khả dụng mới nhất | BR-06, US-POS-01 AC2, AC4 |
 | 12 → 15 | PIN Quản lý nhập ngay trên màn bán (không qua app). Phê duyệt gắn dấu vân tay của giỏ + mức giảm; đổi giỏ là mất hiệu lực | BR-08, D-034, T01-4, T01-9 |
-| 16 | Chuyển khoản: bản đầu thu ngân tự xác nhận đã nhận (PO-21) | T01-6, T01-8 |
+| 16 | Mỗi đơn một cách trả (BR-39). Chuyển khoản: bản đầu thu ngân tự xác nhận đã nhận (PO-21) | T01-6, T01-8, T01-10 |
 | 17 | Gửi một lệnh duy nhất chứa cả đơn và các khoản thu, có khóa chống gửi trùng | API-2 |
 | 19 → 22 | Khóa dòng tồn (`SELECT … FOR UPDATE`), soát lại, trừ theo lô FEFO, gắn khoản thu vào ca, ghi đơn PAID — tất cả hoặc không gì cả | BR-03, BR-06, BR-07, BR-11, NFR-B3 |
 | 20 | Đơn online vừa giữ mất hàng → trả 409, thu ngân sửa giỏ, kiểm lại ngưỡng giảm | T01-7 |
@@ -70,8 +70,7 @@ Hai phân hệ cùng một service thì gọi nhau **trong cùng tiến trình**
 | 5 → 6 | Máy chưa đăng ký hoặc PIN sai đều bị từ chối; sai 5 lần liên tiếp khóa PIN 15 phút | BR-09, T05-5 |
 | 7 → 9 | Không có ca được phân → từ chối; sớm hơn 30 phút → từ chối | BR-31, BR-09, T05-1, T05-10 |
 | 10 | Giờ vào theo giờ máy chủ; muộn tính sau 5 phút ân hạn; giờ công tính từ max(giờ ca, giờ vào) | API-3, BR-10, T05-2, T05-3 |
-| 11 → 12 | Sự kiện "đã vào ca" làm checklist ca xuất hiện; người vào sau thấy cùng bản | F03, BR-33, T07-1, T07-3 |
-| 13 | Muộn lần 3 → cảnh báo Quản lý, **không** sinh khoản tiền | BR-18, C-01, T05-9 |
+| 11 | Muộn lần 3 → cảnh báo Quản lý, **không** sinh khoản tiền | BR-18, C-01, T05-9 |
 
 ## 5. SD-03 — Mở và đóng ca thu ngân
 
@@ -85,8 +84,9 @@ Hai phân hệ cùng một service thì gọi nhau **trong cùng tiến trình**
 | 5 → 6 | Máy còn ca OPEN / CLOSING → từ chối (ràng buộc duy nhất SI-1 ở DB, không chỉ kiểm bằng code) | T06-6, DOC-26 SI-1 |
 | 8 → 9 | Bấm Đóng ca chuyển ca sang CLOSING, ngừng nhận đơn mới | DQ-4 |
 | 11 → 13 | Màn chỉ hiện số dự kiến **sau khi** thu ngân gửi số đếm (đề xuất UF-03, tránh "đếm cho khớp") | BR-15 |
-| 14 → 17 | Lệch > 200.000đ: Quản lý nhập PIN ngay tại máy; người xác nhận ≠ thu ngân | BR-15, Q4, T06-4, T06-5 |
-| 18 → 21 | Thiếu → hồ sơ PENDING, báo Quản lý; không có lời gọi nào sang payroll-service | BR-20, D-012, T06-2, T06-9, T06-10 |
+| 14 → 16 | Có lý do là đóng, dù lệch bao nhiêu; không gọi kiểm PIN Quản lý | BR-15, D-056, T06-4, T06-5 |
+| 17 → 18 | Thiếu hay thừa đều mở hồ sơ PENDING, báo Quản lý; không có lời gọi nào sang payroll-service | BR-20, D-012, T06-2, T06-9 |
+| 20 → 24 | Quản lý đối chiếu từng nguồn ở W-14, lưu tạm được; chốt khi người chốt ≠ thu ngân của ca. Thừa không rõ thì lúc chốt mới ghi thu khác | BR-20, Q4, T06-10, T06-12, T06-13 |
 
 ## 6. SD-04 — Chốt công, tính, khóa bảng lương, phiếu lương
 
@@ -114,3 +114,4 @@ Hai phân hệ cùng một service thì gọi nhau **trong cùng tiến trình**
 | Phiên bản | Ngày | Nội dung | Người soạn |
 |---|---|---|---|
 | v1.0 | 18/12/2026 | 4 sơ đồ tuần tự Mức 1 (fig-42a → 42d), quy ước API-1 → API-5, nguồn PlantUML, PO-21 | SA (Claude) |
+| v1.1 | 22/12/2026 | SD-02 bỏ bước tạo checklist chung (D-055); SD-03 bỏ PIN Quản lý, thêm đoạn kiểm tra và chốt lệch két ở W-14 (D-056) | SA (Claude) |

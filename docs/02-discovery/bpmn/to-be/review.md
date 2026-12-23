@@ -85,8 +85,8 @@ Một điểm cần xác nhận khi viết user story (không cần PO quyết n
 | Kiểm tra | Kết quả |
 |---|---|
 | Ca thu ngân QT-06 K04 mở → QT-01 S01 cho bán; K07 ngừng nhận giao dịch → QT-01 không bán tiếp | Khớp BR-07 |
-| Thanh toán kết hợp chỉ cộng phần tiền mặt vào két | QT-01 T01-8 = QT-06 T06-8 |
-| Sự kiện "đã vào ca" chỉ phát khi chấm vào hợp lệ (QT-05A C04) | QT-07A không giao checklist khi chấm thất bại (T07-2) |
+| Chỉ đơn trả tiền mặt cộng vào két dự kiến | QT-01 T01-8 = QT-06 T06-8 |
+| Việc giao cho từng người theo lịch đã công bố, không phụ thuộc chấm công (D-055) | QT-07A V02, V03 (T07-1, T07-4) |
 | Hoa hồng: tại quầy theo người tư vấn (QT-01 S05), online theo người chốt đơn khi Hoàn thành (QT-02 O11) | QT-08A P04 dùng đúng hai nguồn |
 | Không có khoản phạt ở bất kỳ sơ đồ nào | QT-05A C05, QT-06 E04, QT-08A P06 đều ghi rõ |
 | Bảng lương đã khóa không sửa | QT-08A P09, QT-08B R06 → điều chỉnh kỳ sau |

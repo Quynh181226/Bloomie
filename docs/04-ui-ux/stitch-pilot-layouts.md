@@ -27,11 +27,11 @@ Nghiệp vụ không đổi giữa các bản: dữ liệu giả lập, tiếng 
 | V3 | Đồng hồ lớn ở giữa; bốn việc thành thanh nút dưới đáy | Máy đặt xa, nhìn giờ từ xa là chính |
 
 ```text
-V2 — Dựa trên màn "W-02 · Máy quầy" vừa tạo, giữ nguyên nội dung và màu, đổi bố cục: chia màn hai cột 60/40. Cột trái là một khối "Chấm công" rất lớn, cao gần hết màn, chữ "Chấm công" cỡ lớn, dòng phụ "Vào ca hoặc ra ca", icon đồng hồ. Cột phải xếp dọc ba nút ngang cao 120 px: "Bán hàng" (PIN thu ngân), "Checklist ca", "Quản trị" (đăng nhập mật khẩu). Thanh trên giữ wordmark Bloomie, "LAM Boutique · Máy quầy 01" và giờ "08:27". Không thêm thông tin cá nhân.
+V2 — Dựa trên màn "W-02 · Máy quầy" vừa tạo, giữ nguyên nội dung và màu, đổi bố cục: chia màn hai cột 60/40. Cột trái là một khối "Chấm công" rất lớn, cao gần hết màn, chữ "Chấm công" cỡ lớn, dòng phụ "Vào ca hoặc ra ca", icon đồng hồ. Cột phải xếp dọc ba nút ngang cao 120 px: "Bán hàng" (PIN thu ngân), "Checklist ca", "Quản trị" (đăng nhập mật khẩu). Thanh trên giữ wordmark Bloomie, "Bloomie · Máy quầy 01" và giờ "08:27". Không thêm thông tin cá nhân.
 ```
 
 ```text
-V3 — Dựa trên màn "W-02 · Máy quầy" vừa tạo, giữ nội dung và màu, đổi bố cục: giữa màn là đồng hồ số rất lớn "08:27" và ngày "Thứ Sáu, 18/12/2026", dưới là dòng nhỏ "LAM Boutique · Máy quầy 01". Bốn việc chuyển thành một thanh nút cố định ở đáy màn, cao 140 px, chia 4 ô bằng nhau, mỗi ô có icon và nhãn: Chấm công (nổi bật màu chính), Bán hàng, Checklist ca, Quản trị. Bỏ thanh trên. Không thêm thông tin cá nhân.
+V3 — Dựa trên màn "W-02 · Máy quầy" vừa tạo, giữ nội dung và màu, đổi bố cục: giữa màn là đồng hồ số rất lớn "08:27" và ngày "Thứ Sáu, 18/12/2026", dưới là dòng nhỏ "Bloomie · Máy quầy 01". Bốn việc chuyển thành một thanh nút cố định ở đáy màn, cao 140 px, chia 4 ô bằng nhau, mỗi ô có icon và nhãn: Chấm công (nổi bật màu chính), Bán hàng, Checklist ca, Quản trị. Bỏ thanh trên. Không thêm thông tin cá nhân.
 ```
 
 ## W-03 · Chấm công

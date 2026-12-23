@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | **Đề xuất** (18/12/2026) |
+| Trạng thái | **Đã chốt (PO 20/12/2026)** — D-045 |
 | Liên quan | ADR-002, DOC-25 ERD (49 bảng), NFR-03, NFR-05, NFR-13, DQ-6 |
 
 ## Bối cảnh

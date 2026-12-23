@@ -28,7 +28,7 @@ rectangle "Bloomie" {
   usecase "UC-12 Tạo và xử lý đơn online\n(ORD-01 · ORD-02)" as UC12
   usecase "UC-13 Mở ca thu ngân\n(CSH-01)" as UC13
   usecase "UC-14 Đóng ca thu ngân\n(CSH-01)" as UC14
-  usecase "UC-15 Kết luận hồ sơ thiếu tiền\n(CSH-01 (BR-20))" as UC15
+  usecase "UC-15 Kiểm tra và chốt lệch két\n(CSH-01 (BR-20))" as UC15
   usecase "UC-16 Khai báo ca mẫu, định mức người\n(SHF-01)" as UC16
   usecase "UC-17 Xếp và công bố lịch tuần\n(SHF-02)" as UC17
   usecase "UC-18 Đăng ký ca rảnh, xem lịch của mình\n(SHF-03)" as UC18
@@ -36,8 +36,8 @@ rectangle "Bloomie" {
   usecase "UC-20 Gửi yêu cầu chỉnh công\n(ATT-03)" as UC20
   usecase "UC-21 Duyệt yêu cầu chỉnh công\n(ATT-03)" as UC21
   usecase "UC-22 Xem và chốt bảng công tháng\n(ATT-05)" as UC22
-  usecase "UC-23 Làm checklist theo ca\n(TSK-01)" as UC23
-  usecase "UC-24 Giao và theo dõi việc lẻ có hạn\n(TSK-02)" as UC24
+  usecase "UC-23 Làm việc được giao\n(TSK-01)" as UC23
+  usecase "UC-24 Giao và theo dõi việc từng người\n(TSK-01, TSK-02)" as UC24
   usecase "UC-25 Cài chính sách lương, % hoa hồng\n(PAY-01)" as UC25
   usecase "UC-26 Xin và duyệt tạm ứng\n(PAY-02)" as UC26
   usecase "UC-27 Tính, duyệt và khóa bảng lương\n(PAY-03)" as UC27
@@ -65,7 +65,6 @@ TN --> UC12
 KHO --> UC12
 TN --> UC13
 TN --> UC14
-QL --> UC14
 QL --> UC15
 QL --> UC16
 QL --> UC17

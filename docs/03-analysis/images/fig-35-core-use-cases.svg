@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" role="img" aria-label="8 use case lõi"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475467"/></marker></defs><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style>
 <rect width="1180" height="430" fill="#F5F6F8"/>
 <text x="30" y="40" font-size="20" font-weight="700" fill="#1E3A5F">Hình 35 — 8 use case lõi nối với nhau qua một ngày làm việc</text>
-<text x="30" y="64" font-size="12.5" fill="#667085">Ví dụ giả lập: Vy, ca Sáng 08:30–15:00, ngày 10/12. Mũi tên = dữ liệu use case trước là điều kiện / đầu vào của use case sau.</text>
+<text x="30" y="64" font-size="12.5" fill="#667085">Ví dụ giả lập: Vy, ca Sáng 06:45–14:45, ngày 10/12. Mũi tên = dữ liệu use case trước là điều kiện / đầu vào của use case sau.</text>
 <text x="30" y="110" font-size="12" font-weight="700" fill="#1E3A5F">Tuần trước</text>
 <text x="30" y="215" font-size="12" font-weight="700" fill="#1E3A5F">Trong ngày</text>
 <text x="30" y="345" font-size="12" font-weight="700" fill="#1E3A5F">Cuối tháng</text>
@@ -11,12 +11,12 @@
 <text x="230" y="144" font-size="10.5" text-anchor="middle" fill="#0E7C6B">Vy có ca Sáng 10/12</text>
 <rect x="130" y="190" width="180" height="70" rx="10" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
 <text x="220" y="214" font-size="12.5" font-weight="700" text-anchor="middle" fill="#101828">★ UC-19</text>
-<text x="220" y="232" font-size="12" text-anchor="middle" fill="#101828">Chấm vào 08:31</text>
-<text x="220" y="249" font-size="10.5" text-anchor="middle" fill="#0E7C6B">giờ công từ 08:30</text>
+<text x="220" y="232" font-size="12" text-anchor="middle" fill="#101828">Chấm vào 06:46</text>
+<text x="220" y="249" font-size="10.5" text-anchor="middle" fill="#0E7C6B">giờ công từ 06:45</text>
 <rect x="360" y="190" width="170" height="70" rx="10" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="445" y="214" font-size="12.5" font-weight="700" text-anchor="middle" fill="#101828">UC-13</text>
 <text x="445" y="232" font-size="12" text-anchor="middle" fill="#101828">Mở ca thu ngân</text>
-<text x="445" y="249" font-size="10.5" text-anchor="middle" fill="#0E7C6B">đầu ca 500.000đ</text>
+<text x="445" y="249" font-size="10.5" text-anchor="middle" fill="#0E7C6B">đầu ca 1.000.000đ</text>
 <rect x="580" y="190" width="170" height="70" rx="10" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
 <text x="665" y="214" font-size="12.5" font-weight="700" text-anchor="middle" fill="#101828">★ UC-09</text>
 <text x="665" y="232" font-size="12" text-anchor="middle" fill="#101828">Bán tại quầy</text>
@@ -36,7 +36,7 @@
 <rect x="130" y="315" width="180" height="70" rx="10" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.3"/>
 <text x="220" y="339" font-size="12.5" font-weight="700" text-anchor="middle" fill="#101828">UC-20 → ★ UC-21</text>
 <text x="220" y="357" font-size="12" text-anchor="middle" fill="#101828">Chỉnh công có duyệt</text>
-<text x="220" y="374" font-size="10.5" text-anchor="middle" fill="#0E7C6B">quên ra ca → 15:00</text>
+<text x="220" y="374" font-size="10.5" text-anchor="middle" fill="#0E7C6B">quên ra ca → 14:45</text>
 <rect x="360" y="315" width="170" height="70" rx="10" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="445" y="339" font-size="12.5" font-weight="700" text-anchor="middle" fill="#101828">UC-22</text>
 <text x="445" y="357" font-size="12" text-anchor="middle" fill="#101828">Chốt công tháng</text>

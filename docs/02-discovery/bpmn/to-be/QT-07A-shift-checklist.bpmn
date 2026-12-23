@@ -1,129 +1,150 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT07A" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
-  <bpmn:documentation>QT-07A — Checklist tự giao khi vào ca (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
+  <bpmn:documentation>QT-07A — Giao việc cho từng người (To-be) — DOC-09 v1.5. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT07A">
-    <bpmn:participant id="Participant_QT07A" name="LAM Boutique" processRef="Process_QT07A" />
+    <bpmn:participant id="Participant_QT07A" name="Cửa hàng Bloomie" processRef="Process_QT07A" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_QT07A" name="QT-07A — Checklist tự giao khi vào ca (To-be)" isExecutable="false">
+  <bpmn:process id="Process_QT07A" name="QT-07A — Giao việc cho từng người (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT07A">
-      <bpmn:lane id="QT07A_Lane_nv" name="Nhân viên">
-        <bpmn:flowNodeRef>QT07A_V03</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_B1</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="QT07A_Lane_bl" name="Bloomie">
+      <bpmn:lane id="QT07A_Lane_ql" name="Quản lý">
         <bpmn:flowNodeRef>QT07A_SE</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT07A_V01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_G01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_E01</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_V02</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_V04</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_E02</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>QT07A_V05</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="QT07A_Lane_ql" name="Quản lý">
-        <bpmn:flowNodeRef>QT07A_V06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_V03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_V08</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT07A_E03</bpmn:flowNodeRef>
       </bpmn:lane>
+      <bpmn:lane id="QT07A_Lane_bl" name="Bloomie">
+        <bpmn:flowNodeRef>QT07A_V02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_G01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_V04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_V06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_E02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_V07</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="QT07A_Lane_nv" name="Nhân viên">
+        <bpmn:flowNodeRef>QT07A_V05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QT07A_B1</bpmn:flowNodeRef>
+      </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="QT07A_SE" name="NV vào ca thành công (QT-05A)">
+    <bpmn:startEvent id="QT07A_SE" name="Cần giao việc">
       <bpmn:outgoing>QT07A_Flow_1</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="QT07A_SE_Def" />
     </bpmn:startEvent>
-    <bpmn:serviceTask id="QT07A_V01" name="V01 Tìm checklist mẫu gắn với ca mẫu của ca này">
+    <bpmn:userTask id="QT07A_V01" name="V01 Chọn tuần hoặc ngày, mở lưới nhân viên">
       <bpmn:documentation>TSK-01</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_1</bpmn:incoming>
       <bpmn:outgoing>QT07A_Flow_2</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="QT07A_G01" name="G01 Có mẫu?">
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT07A_V02" name="V02 Lấy lịch đã công bố: ai làm, ca nào">
+      <bpmn:documentation>SHF-02</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_2</bpmn:incoming>
       <bpmn:outgoing>QT07A_Flow_3</bpmn:outgoing>
-      <bpmn:outgoing>QT07A_Flow_4</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="QT07A_E01" name="Không có checklist tự giao">
-      <bpmn:incoming>QT07A_Flow_3</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="QT07A_V02" name="V02 Tạo checklist của ca nếu chưa có, giao cho NV, thông báo">
-      <bpmn:documentation>TSK-01 · BR-33</bpmn:documentation>
-      <bpmn:incoming>QT07A_Flow_4</bpmn:incoming>
-      <bpmn:outgoing>QT07A_Flow_5</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:userTask id="QT07A_V03" name="V03 Làm và tích từng việc; chụp ảnh nếu việc yêu cầu">
-      <bpmn:documentation>TSK-01 · TSK-02</bpmn:documentation>
+    <bpmn:exclusiveGateway id="QT07A_G01" name="G01 Lịch đã công bố?">
+      <bpmn:incoming>QT07A_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>QT07A_Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>QT07A_Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="QT07A_E01" name="Công bố lịch trước (QT-04)">
+      <bpmn:incoming>QT07A_Flow_4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="QT07A_V03" name="V03 Giao việc cho từng người: nội dung, hạn, cần ảnh">
+      <bpmn:documentation>TSK-01 · BR-33</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_5</bpmn:incoming>
       <bpmn:outgoing>QT07A_Flow_6</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:serviceTask id="QT07A_V04" name="V04 Ghi người, giờ, ảnh từng việc; đủ việc → Hoàn thành">
-      <bpmn:documentation>TSK-01</bpmn:documentation>
+    <bpmn:serviceTask id="QT07A_V04" name="V04 Lưu việc theo từng người, báo người làm">
+      <bpmn:documentation>TSK-01 · SYS-04</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_6</bpmn:incoming>
       <bpmn:outgoing>QT07A_Flow_7</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:endEvent id="QT07A_E02" name="Checklist hoàn thành">
+    <bpmn:userTask id="QT07A_V05" name="V05 Làm và tích việc của mình bằng PIN; chụp ảnh nếu cần">
+      <bpmn:documentation>TSK-01 · TSK-02</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_7</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="QT07A_V05" name="V05 Đánh dấu việc chưa tích là Chưa hoàn thành">
+      <bpmn:outgoing>QT07A_Flow_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="QT07A_V06" name="V06 Ghi giờ xong, ảnh; việc Đã xong">
       <bpmn:documentation>TSK-01</bpmn:documentation>
       <bpmn:incoming>QT07A_Flow_8</bpmn:incoming>
       <bpmn:outgoing>QT07A_Flow_9</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:userTask id="QT07A_V06" name="V06 Xem việc chưa xong; giao lại thành việc lẻ nếu cần">
-      <bpmn:documentation>TSK-02</bpmn:documentation>
+    <bpmn:endEvent id="QT07A_E02" name="Việc đã xong">
       <bpmn:incoming>QT07A_Flow_9</bpmn:incoming>
-      <bpmn:outgoing>QT07A_Flow_10</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:endEvent id="QT07A_E03" name="Checklist đóng, còn việc chưa xong">
-      <bpmn:incoming>QT07A_Flow_10</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:boundaryEvent id="QT07A_B1" name="Hết giờ ca" attachedToRef="QT07A_V03" cancelActivity="true">
-      <bpmn:outgoing>QT07A_Flow_8</bpmn:outgoing>
+    <bpmn:serviceTask id="QT07A_V07" name="V07 Ghi Chưa hoàn thành, báo Quản lý">
+      <bpmn:documentation>TSK-01</bpmn:documentation>
+      <bpmn:incoming>QT07A_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>QT07A_Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="QT07A_V08" name="V08 Giao lại, dời ngày hoặc bỏ">
+      <bpmn:documentation>TSK-02</bpmn:documentation>
+      <bpmn:incoming>QT07A_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>QT07A_Flow_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="QT07A_E03" name="Việc dở đã xử lý">
+      <bpmn:incoming>QT07A_Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="QT07A_B1" name="Hết giờ ca" attachedToRef="QT07A_V05" cancelActivity="true">
+      <bpmn:outgoing>QT07A_Flow_10</bpmn:outgoing>
       <bpmn:timerEventDefinition id="QT07A_B1_Def" />
     </bpmn:boundaryEvent>
     <bpmn:sequenceFlow id="QT07A_Flow_1" sourceRef="QT07A_SE" targetRef="QT07A_V01" />
-    <bpmn:sequenceFlow id="QT07A_Flow_2" sourceRef="QT07A_V01" targetRef="QT07A_G01" />
-    <bpmn:sequenceFlow id="QT07A_Flow_3" name="Không" sourceRef="QT07A_G01" targetRef="QT07A_E01" />
-    <bpmn:sequenceFlow id="QT07A_Flow_4" name="Có" sourceRef="QT07A_G01" targetRef="QT07A_V02" />
-    <bpmn:sequenceFlow id="QT07A_Flow_5" sourceRef="QT07A_V02" targetRef="QT07A_V03" />
+    <bpmn:sequenceFlow id="QT07A_Flow_2" sourceRef="QT07A_V01" targetRef="QT07A_V02" />
+    <bpmn:sequenceFlow id="QT07A_Flow_3" sourceRef="QT07A_V02" targetRef="QT07A_G01" />
+    <bpmn:sequenceFlow id="QT07A_Flow_4" name="Chưa" sourceRef="QT07A_G01" targetRef="QT07A_E01" />
+    <bpmn:sequenceFlow id="QT07A_Flow_5" name="Rồi" sourceRef="QT07A_G01" targetRef="QT07A_V03" />
     <bpmn:sequenceFlow id="QT07A_Flow_6" sourceRef="QT07A_V03" targetRef="QT07A_V04" />
-    <bpmn:sequenceFlow id="QT07A_Flow_7" sourceRef="QT07A_V04" targetRef="QT07A_E02" />
-    <bpmn:sequenceFlow id="QT07A_Flow_8" name="Còn việc chưa tích" sourceRef="QT07A_B1" targetRef="QT07A_V05" />
-    <bpmn:sequenceFlow id="QT07A_Flow_9" sourceRef="QT07A_V05" targetRef="QT07A_V06" />
-    <bpmn:sequenceFlow id="QT07A_Flow_10" sourceRef="QT07A_V06" targetRef="QT07A_E03" />
-    <bpmn:textAnnotation id="QT07A_Note_1"><bpmn:text>Quyết định PO (D-041, BR-33): một checklist dùng chung cho cả ca, mỗi việc ghi người tích; người vào sau thấy cùng checklist, không tạo bản thứ hai.</bpmn:text></bpmn:textAnnotation>
-    <bpmn:association id="QT07A_Assoc_1" sourceRef="QT07A_V02" targetRef="QT07A_Note_1" />
-    <bpmn:textAnnotation id="QT07A_Note_2"><bpmn:text>Mẫu do Quản lý tạo và gắn với ca mẫu (TSK-01, SHF-01) — cấu hình, ngoài quy trình.</bpmn:text></bpmn:textAnnotation>
-    <bpmn:association id="QT07A_Assoc_2" sourceRef="QT07A_V01" targetRef="QT07A_Note_2" />
+    <bpmn:sequenceFlow id="QT07A_Flow_7" sourceRef="QT07A_V04" targetRef="QT07A_V05" />
+    <bpmn:sequenceFlow id="QT07A_Flow_8" sourceRef="QT07A_V05" targetRef="QT07A_V06" />
+    <bpmn:sequenceFlow id="QT07A_Flow_9" sourceRef="QT07A_V06" targetRef="QT07A_E02" />
+    <bpmn:sequenceFlow id="QT07A_Flow_10" sourceRef="QT07A_B1" targetRef="QT07A_V07" />
+    <bpmn:sequenceFlow id="QT07A_Flow_11" sourceRef="QT07A_V07" targetRef="QT07A_V08" />
+    <bpmn:sequenceFlow id="QT07A_Flow_12" sourceRef="QT07A_V08" targetRef="QT07A_E03" />
+    <bpmn:textAnnotation id="QT07A_Note_1"><bpmn:text>Quyết định PO (D-055, BR-33): việc giao cho từng người, không có danh sách chung của ca. Quản lý sửa, đổi người, đổi hạn, bỏ việc lúc nào cũng được; người cũ và người mới đều được báo.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT07A_Assoc_1" sourceRef="QT07A_V03" targetRef="QT07A_Note_1" />
+    <bpmn:textAnnotation id="QT07A_Note_2"><bpmn:text>Việc mẫu chỉ để giao nhanh. Bloomie không tự giao việc từ mẫu.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT07A_Assoc_2" sourceRef="QT07A_V03" targetRef="QT07A_Note_2" />
+    <bpmn:textAnnotation id="QT07A_Note_3"><bpmn:text>Đổi lịch mà người làm không còn ca đó → việc thành "chưa có người làm", Quản lý chọn người khác.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="QT07A_Assoc_3" sourceRef="QT07A_V04" targetRef="QT07A_Note_3" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_QT07A" name="QT-07A — Checklist tự giao khi vào ca (To-be)">
+  <bpmndi:BPMNDiagram id="Diagram_QT07A" name="QT-07A — Giao việc cho từng người (To-be)">
     <bpmndi:BPMNPlane id="Plane_QT07A" bpmnElement="Collab_QT07A">
-      <bpmndi:BPMNShape id="Participant_QT07A_di" bpmnElement="Participant_QT07A" isHorizontal="true"><dc:Bounds x="30" y="92" width="1320" height="448" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_Lane_nv_di" bpmnElement="QT07A_Lane_nv" isHorizontal="true"><dc:Bounds x="60" y="92" width="1290" height="112" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_Lane_bl_di" bpmnElement="QT07A_Lane_bl" isHorizontal="true"><dc:Bounds x="60" y="204" width="1290" height="224" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_Lane_ql_di" bpmnElement="QT07A_Lane_ql" isHorizontal="true"><dc:Bounds x="60" y="428" width="1290" height="112" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_QT07A_di" bpmnElement="Participant_QT07A" isHorizontal="true"><dc:Bounds x="30" y="92" width="1340" height="576" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_Lane_ql_di" bpmnElement="QT07A_Lane_ql" isHorizontal="true"><dc:Bounds x="60" y="92" width="1310" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_Lane_bl_di" bpmnElement="QT07A_Lane_bl" isHorizontal="true"><dc:Bounds x="60" y="316" width="1310" height="224" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_Lane_nv_di" bpmnElement="QT07A_Lane_nv" isHorizontal="true"><dc:Bounds x="60" y="540" width="1310" height="128" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="QT07A_SE_di" bpmnElement="QT07A_SE"><dc:Bounds x="138" y="242" width="36" height="36" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="QT07A_V01_di" bpmnElement="QT07A_V01"><dc:Bounds x="234" y="220" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_G01_di" bpmnElement="QT07A_G01" isMarkerVisible="true"><dc:Bounds x="411" y="235" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_E01_di" bpmnElement="QT07A_E01"><dc:Bounds x="418" y="354" width="36" height="36" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_V02_di" bpmnElement="QT07A_V02"><dc:Bounds x="514" y="220" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_V03_di" bpmnElement="QT07A_V03"><dc:Bounds x="654" y="108" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_V04_di" bpmnElement="QT07A_V04"><dc:Bounds x="794" y="220" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_E02_di" bpmnElement="QT07A_E02"><dc:Bounds x="978" y="242" width="36" height="36" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_V05_di" bpmnElement="QT07A_V05"><dc:Bounds x="694" y="332" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_V06_di" bpmnElement="QT07A_V06"><dc:Bounds x="794" y="444" width="124" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_E03_di" bpmnElement="QT07A_E03"><dc:Bounds x="978" y="466" width="36" height="36" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="QT07A_B1_di" bpmnElement="QT07A_B1"><dc:Bounds x="738" y="170" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V02_di" bpmnElement="QT07A_V02"><dc:Bounds x="374" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_G01_di" bpmnElement="QT07A_G01" isMarkerVisible="true"><dc:Bounds x="551" y="347" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_E01_di" bpmnElement="QT07A_E01"><dc:Bounds x="558" y="466" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V03_di" bpmnElement="QT07A_V03"><dc:Bounds x="654" y="214" width="124" height="92" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V04_di" bpmnElement="QT07A_V04"><dc:Bounds x="794" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V05_di" bpmnElement="QT07A_V05"><dc:Bounds x="934" y="572" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V06_di" bpmnElement="QT07A_V06"><dc:Bounds x="1074" y="332" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_E02_di" bpmnElement="QT07A_E02"><dc:Bounds x="1258" y="354" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V07_di" bpmnElement="QT07A_V07"><dc:Bounds x="958" y="444" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_V08_di" bpmnElement="QT07A_V08"><dc:Bounds x="1074" y="220" width="124" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_E03_di" bpmnElement="QT07A_E03"><dc:Bounds x="1258" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QT07A_B1_di" bpmnElement="QT07A_B1"><dc:Bounds x="1002" y="554" width="36" height="36" /></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="QT07A_Flow_1_di" bpmnElement="QT07A_Flow_1"><di:waypoint x="173" y="260" /><di:waypoint x="234" y="260" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_2_di" bpmnElement="QT07A_Flow_2"><di:waypoint x="358" y="260" /><di:waypoint x="413" y="260" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_3_di" bpmnElement="QT07A_Flow_3"><di:waypoint x="436" y="283" /><di:waypoint x="436" y="355" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_4_di" bpmnElement="QT07A_Flow_4"><di:waypoint x="459" y="260" /><di:waypoint x="514" y="260" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_5_di" bpmnElement="QT07A_Flow_5"><di:waypoint x="638" y="260" /><di:waypoint x="716" y="260" /><di:waypoint x="716" y="188" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_6_di" bpmnElement="QT07A_Flow_6"><di:waypoint x="778" y="148" /><di:waypoint x="856" y="148" /><di:waypoint x="856" y="220" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_7_di" bpmnElement="QT07A_Flow_7"><di:waypoint x="918" y="260" /><di:waypoint x="979" y="260" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_8_di" bpmnElement="QT07A_Flow_8"><di:waypoint x="756" y="202" /><di:waypoint x="756" y="332" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_9_di" bpmnElement="QT07A_Flow_9"><di:waypoint x="818" y="372" /><di:waypoint x="856" y="372" /><di:waypoint x="856" y="444" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="QT07A_Flow_10_di" bpmnElement="QT07A_Flow_10"><di:waypoint x="918" y="484" /><di:waypoint x="979" y="484" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="QT07A_Note_1_di" bpmnElement="QT07A_Note_1"><dc:Bounds x="196" y="121" width="300" height="54" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="QT07A_Assoc_1_di" bpmnElement="QT07A_Assoc_1"><di:waypoint x="576" y="260" /><di:waypoint x="346" y="175" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="QT07A_Note_2_di" bpmnElement="QT07A_Note_2"><dc:Bounds x="146" y="423" width="220" height="54" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="QT07A_Assoc_2_di" bpmnElement="QT07A_Assoc_2"><di:waypoint x="296" y="260" /><di:waypoint x="256" y="423" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_2_di" bpmnElement="QT07A_Flow_2"><di:waypoint x="358" y="260" /><di:waypoint x="436" y="260" /><di:waypoint x="436" y="332" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_3_di" bpmnElement="QT07A_Flow_3"><di:waypoint x="498" y="372" /><di:waypoint x="553" y="372" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_4_di" bpmnElement="QT07A_Flow_4"><di:waypoint x="576" y="395" /><di:waypoint x="576" y="467" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_5_di" bpmnElement="QT07A_Flow_5"><di:waypoint x="599" y="372" /><di:waypoint x="716" y="372" /><di:waypoint x="716" y="306" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_6_di" bpmnElement="QT07A_Flow_6"><di:waypoint x="778" y="260" /><di:waypoint x="856" y="260" /><di:waypoint x="856" y="332" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_7_di" bpmnElement="QT07A_Flow_7"><di:waypoint x="856" y="412" /><di:waypoint x="856" y="612" /><di:waypoint x="934" y="612" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_8_di" bpmnElement="QT07A_Flow_8"><di:waypoint x="1058" y="612" /><di:waypoint x="1136" y="612" /><di:waypoint x="1136" y="412" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_9_di" bpmnElement="QT07A_Flow_9"><di:waypoint x="1198" y="372" /><di:waypoint x="1259" y="372" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_10_di" bpmnElement="QT07A_Flow_10"><di:waypoint x="1020" y="558" /><di:waypoint x="1020" y="524" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_11_di" bpmnElement="QT07A_Flow_11"><di:waypoint x="1020" y="444" /><di:waypoint x="1020" y="260" /><di:waypoint x="1074" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="QT07A_Flow_12_di" bpmnElement="QT07A_Flow_12"><di:waypoint x="1198" y="260" /><di:waypoint x="1259" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT07A_Note_1_di" bpmnElement="QT07A_Note_1"><dc:Bounds x="470" y="108" width="300" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT07A_Assoc_1_di" bpmnElement="QT07A_Assoc_1"><di:waypoint x="716" y="214" /><di:waypoint x="680" y="176" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT07A_Note_2_di" bpmnElement="QT07A_Note_2"><dc:Bounds x="796" y="122" width="230" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT07A_Assoc_2_di" bpmnElement="QT07A_Assoc_2"><di:waypoint x="760" y="214" /><di:waypoint x="830" y="162" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT07A_Note_3_di" bpmnElement="QT07A_Note_3"><dc:Bounds x="640" y="432" width="190" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT07A_Assoc_3_di" bpmnElement="QT07A_Assoc_3"><di:waypoint x="810" y="412" /><di:waypoint x="790" y="432" /></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

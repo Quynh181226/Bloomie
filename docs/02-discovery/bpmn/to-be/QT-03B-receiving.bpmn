@@ -3,7 +3,7 @@
   <bpmn:documentation>QT-03B — Nhận hàng theo đơn (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:message id="QT03B_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_QT03B">
-    <bpmn:participant id="Participant_QT03B" name="LAM Boutique" processRef="Process_QT03B" />
+    <bpmn:participant id="Participant_QT03B" name="Cửa hàng Bloomie" processRef="Process_QT03B" />
     <bpmn:participant id="Participant_QT03B_Top" name="Nhà cung cấp" />
     <bpmn:messageFlow id="QT03B_MsgFlow_1" name="Hàng + phiếu giao" sourceRef="Participant_QT03B_Top" targetRef="QT03B_SE" />
   </bpmn:collaboration>

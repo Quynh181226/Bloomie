@@ -30,13 +30,13 @@
 | QT-04 | QT-04 | Xếp ca tuần | Quản lý · Bloomie · NV bán thời gian | 14 | [svg](QT-04-shift-scheduling.svg) | [bpmn](QT-04-shift-scheduling.bpmn) |
 | QT-05 | QT-05A | Chấm công một ca | Nhân viên · Bloomie | 20 | [svg](QT-05A-check-in-out.svg) | [bpmn](QT-05A-check-in-out.bpmn) |
 | | QT-05B | Yêu cầu chỉnh công | Nhân viên · Bloomie · Quản lý | 13 | [svg](QT-05B-attendance-correction.svg) | [bpmn](QT-05B-attendance-correction.bpmn) |
-| QT-06 | QT-06 | Ca thu ngân | Quản lý · Thu ngân · Bloomie | 25 | [svg](QT-06-cashier-shift.svg) | [bpmn](QT-06-cashier-shift.bpmn) |
-| QT-07 | QT-07A | Checklist tự giao khi vào ca | Nhân viên · Bloomie · Quản lý | 12 | [svg](QT-07A-shift-checklist.svg) | [bpmn](QT-07A-shift-checklist.bpmn) |
-| | QT-07B | Việc lẻ có hạn chót | Nhân viên · Bloomie · Quản lý | 9 | [svg](QT-07B-ad-hoc-task.svg) | [bpmn](QT-07B-ad-hoc-task.bpmn) |
+| QT-06 | QT-06 | Ca thu ngân | Quản lý · Thu ngân · Bloomie | 26 | [svg](QT-06-cashier-shift.svg) | [bpmn](QT-06-cashier-shift.bpmn) |
+| QT-07 | QT-07A | Giao việc cho từng người | Quản lý · Bloomie · Nhân viên | 14 | [svg](QT-07A-shift-checklist.svg) | [bpmn](QT-07A-shift-checklist.bpmn) |
+| | QT-07B | Một việc có hạn chót | Nhân viên · Bloomie · Quản lý | 9 | [svg](QT-07B-ad-hoc-task.svg) | [bpmn](QT-07B-ad-hoc-task.bpmn) |
 | QT-08 | QT-08A | Chốt công, tính, khóa bảng lương | Quản lý · Bloomie · Chủ cửa hàng | 14 | [svg](QT-08A-monthly-payroll.svg) | [bpmn](QT-08A-monthly-payroll.bpmn) |
 | | QT-08B | Phiếu lương một nhân viên | Nhân viên · Bloomie · Chủ cửa hàng | 12 | [svg](QT-08B-payslip-feedback.svg) | [bpmn](QT-08B-payslip-feedback.bpmn) |
 
-*Phần tử* = event + task + gateway (không tính flow). Một quy trình tách nhiều sơ đồ khi các phần là những **lần chạy khác nhau** (D-027, D-035): một đơn đặt / nhiều đợt nhận; một ca / nhiều yêu cầu chỉnh công; một lần vào ca / nhiều việc lẻ; một kỳ lương / nhiều phiếu.
+*Phần tử* = event + task + gateway (không tính flow). Một quy trình tách nhiều sơ đồ khi các phần là những **lần chạy khác nhau** (D-027, D-035): một đơn đặt / nhiều đợt nhận; một ca / nhiều yêu cầu chỉnh công; một lượt giao / nhiều việc; một kỳ lương / nhiều phiếu.
 
 ![QT-06 Ca thu ngân](QT-06-cashier-shift.svg)
 
@@ -47,7 +47,7 @@
 | Từ | Sang | Nối bằng |
 |---|---|---|
 | QT-04 L08 lịch đã công bố | QT-05A C02 | Ca được phân của nhân viên |
-| QT-05A C04 đã vào ca | QT-07A SE | Message Start "nhân viên đã vào ca" |
+| QT-04 lịch đã công bố | QT-07A V02 | Đọc lịch để biết ai làm ca nào |
 | QT-06 K04 ca thu ngân mở | QT-01 S01 | Điều kiện được bán (BR-07) |
 | QT-01 S12, QT-02 O08 / O11 | QT-06 K05, QT-08A P04 | Thanh toán theo ca; doanh số theo người |
 | QT-05A, QT-05B | QT-08A P01 | Bảng công tháng |
@@ -65,20 +65,20 @@ Giữ toàn bộ ký pháp DOC-08 README mục 4.1, thêm:
 |---|---|---|
 | Lane **Bloomie** (nền xanh nhạt) | Việc hệ thống tự làm — *Service Task* (biểu tượng bánh răng) | "Tính tồn khả dụng, chọn lô FEFO" |
 | *User Task* (biểu tượng người) | Người thao tác trên Bloomie | "Xem mức giảm, nhập PIN duyệt" |
-| Message Start | Quy trình bắt đầu từ sự kiện của quy trình khác | QT-07A nhận "đã vào ca" từ QT-05A |
+| Message Start | Quy trình bắt đầu từ sự kiện của quy trình khác | QT-08B nhận "phiếu lương phát hành" từ QT-08A |
 | Timer Start | Bắt đầu theo lịch | QT-04 đầu tuần; QT-08A cuối kỳ lương |
 | Boundary Message Event (ngắt) | Sự kiện đến bất kỳ lúc nào trong một việc | Khách hủy đơn khi đang đóng gói (QT-02 B1, B2) |
-| Boundary Timer Event (ngắt) | Hết giờ mà việc chưa xong | Hết giờ ca, checklist còn việc (QT-07A B1) |
+| Boundary Timer Event (ngắt) | Hết giờ mà việc chưa xong | Hết giờ ca mà việc chưa tích (QT-07A B1) |
 | Multi-instance song song (\|\|\|) | Nhiều người làm cùng một việc độc lập | Mỗi NV đăng ký ca rảnh (QT-04 L03) |
 | Gateway (×) không câu hỏi | Gộp nhánh trước một việc chung | QT-03B M01, QT-05A M01, QT-06 M01 |
 | Text Annotation **vàng** | Quyết định PO mới (hoặc đề xuất chờ PO khi còn câu hỏi mở) | "Quyết định PO (D-040, BR-07): …" |
-| Text Annotation xanh dương | Ghi chú, ví dụ số, phần đặc tả sau | "Ca 08:30: vào 08:36 muộn 6 phút" |
+| Text Annotation xanh dương | Ghi chú, ví dụ số, phần đặc tả sau | "Ca 06:45: vào 06:51 muộn 6 phút" |
 | Mã BR / chức năng dưới tên việc | Quy tắc DOC-12 v1.5 hoặc mã chức năng áp dụng tại bước | `BR-15 · BR-20` |
 
 ### 3.2 Nguyên tắc nội dung
 
 1. **Chỉ dùng quy tắc đã chốt** (DOC-12 v1.5, D-001 → D-044). Thiếu quy tắc → ghi *Đề xuất*, đưa vào câu hỏi PO, không tự đặt.
-2. Mỗi sơ đồ một trigger (D-027); một pool LAM Boutique, đọc trái → phải; quy trình dài dùng Link Event.
+2. Mỗi sơ đồ một trigger (D-027); một pool cửa hàng Bloomie, đọc trái → phải; quy trình dài dùng Link Event.
 3. Ca làm (Shift, QT-04, QT-05) ≠ Ca thu ngân (Cashier Shift, QT-06).
 4. Tồn: tồn thực chỉ đổi khi hàng thực sự ra / vào kho; đơn online chỉ đổi tồn giữ cho tới lúc bàn giao.
 5. Lương: không có khoản phạt (C-01); khấu trừ chỉ gồm tạm ứng và bồi thường có biên bản (BR-22); bảng đã khóa không sửa (BR-14).
@@ -133,17 +133,17 @@ Kiểm tra tự động cho mỗi file (chạy lại mỗi lần sinh):
 | # | Nháp GPT | Vấn đề | Xử lý |
 |---|---|---|---|
 | 1 | QT-08: "− phạt", ví dụ có "Phạt −50.000đ" | Trái C-01, BR-12, BR-22 (v1.1 đã bỏ phạt) | Không có khoản phạt; khấu trừ chỉ tạm ứng + bồi thường có biên bản ≤ 30% (P06, P07) |
-| 2 | QT-06: "trách nhiệm khi thiếu két cần quyết định riêng", "chuyển sang lương cần chính sách" | BR-20 đã chốt (D-010, D-012) | Thừa → thu khác; thiếu → hồ sơ Chờ xử lý, 3 loại kết luận; không tự trừ lương (K11 → G06) |
+| 2 | QT-06: "trách nhiệm khi thiếu két cần quyết định riêng", "chuyển sang lương cần chính sách" | BR-20 đã chốt (D-010, D-012) | Thừa → thu khác; thiếu → hồ sơ Chờ xử lý, 3 loại kết luận; không tự trừ lương (K11 → G06) → 22/12 đổi theo **D-056**: thiếu và thừa đều Chờ kiểm tra, Quản lý chốt sau |
 | 3 | QT-05: "giờ công khi vào muộn… cần chốt", "ngưỡng muộn… đặc tả riêng" | BR-10, BR-18 đã chốt | Công từ max(giờ ca, giờ vào); muộn quá 5 phút; cảnh báo lần 3, không phạt |
 | 4 | QT-08: "hoa hồng đơn online thuộc ai… cần chốt" | BR-16 đã chốt | Người chốt đơn, khi Hoàn thành |
 | 5 | Thiếu làm thêm, đêm, lễ; thiếu thưởng chuyên cần | BR-17, BR-19 | Đưa vào P04 và ví dụ (làm thêm 2 giờ × 150%) |
 | 6 | Ví dụ lương thực nhận 2.325.000đ (có phạt) | Sai công thức | Ví dụ mới 2.465.000đ (T08-2) |
-| 7 | Đóng ca lệch > 200.000đ: "chưa xác nhận thì đối chiếu lại" thành vòng lặp | BR-15 chỉ yêu cầu Quản lý xác nhận ngay | K09: Quản lý đếm lại cùng thu ngân rồi xác nhận, không vòng lặp |
+| 7 | Đóng ca lệch > 200.000đ: "chưa xác nhận thì đối chiếu lại" thành vòng lặp | BR-15 chỉ yêu cầu Quản lý xác nhận ngay | K09: Quản lý đếm lại cùng thu ngân rồi xác nhận, không vòng lặp → 22/12 bỏ K09 theo **D-056** |
 | 8 | Module Catalog thiếu **Mua hàng** (nhà cung cấp, đơn đặt) | D-031: PUR-01, PUR-02 là Must | Thêm phân hệ Mua hàng (DOC-24 nháp) |
-| 9 | Tách Identity / Organization; checklist "theo nhân viên" | Chồng chéo; chưa có quyết định | Gộp thành Nền tảng; checklist dùng chung (PO-12 → D-041, BR-33) |
+| 9 | Tách Identity / Organization; checklist "theo nhân viên" | Chồng chéo; chưa có quyết định | Gộp thành Nền tảng; checklist dùng chung (PO-12 → D-041, BR-33) → 22/12 đổi theo **D-055**: giao cho từng người |
 | 10 | 4 file `.drawio`, `05-system/context-draft.drawio`; commit `docs(DOC-09): ...` | D-036, D-015 | `.bpmn` + `.svg`; sơ đồ phân hệ `.svg`; `Day 5 - ... [Docs] v5.0` |
 
-Giữ nguyên từ nháp GPT: các ngưỡng 30 phút / 5 phút / 100 m / 200.000đ và ví dụ biên (07:59, 08:00, 08:35, 08:36; 1.600.000 / 1.590.000 / 2.010.000đ); két dự kiến 1.800.000đ; việc lẻ "kiểm kê kệ son trước 18:00"; kịch bản Vy – Minh đi xuyên phân hệ; tách trạng thái xác nhận phiếu với Đã trả.
+Giữ nguyên từ nháp GPT: các ngưỡng 30 phút / 5 phút / 100 m / 200.000đ và ví dụ biên (07:59, 08:00, 08:35, 08:36, từ D-051 đổi theo ca 06:45; 1.600.000 / 1.590.000 / 2.010.000đ); két dự kiến 1.800.000đ; việc lẻ "kiểm kê kệ son trước 18:00"; kịch bản Vy – Minh đi xuyên phân hệ; tách trạng thái xác nhận phiếu với Đã trả.
 
 ## 6. Lịch sử phiên bản
 

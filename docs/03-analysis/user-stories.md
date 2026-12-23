@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-15 |
-| Phiên bản | v1.1 |
-| Ngày cập nhật | 16/12/2026 (T015) |
-| Trạng thái | **Nháp chờ PO duyệt.** 37 user story cho 37 chức năng Must (D-031), 122 tiêu chí nghiệm thu dạng Given / When / Then |
+| Phiên bản | v1.4 |
+| Ngày cập nhật | 23/12/2026 (D-061, D-062) |
+| Trạng thái | **Nháp chờ PO duyệt.** 37 user story cho 37 chức năng Must (D-031), 142 tiêu chí nghiệm thu dạng Given / When / Then |
 | Nguồn | DOC-12 v1.4 (quy tắc), DOC-13 / DOC-14 (use case), DOC-16 (quyền), DOC-09 (kịch bản kiểm thử), Excel sheet *Tính năng* |
 | Dùng cho | Product Backlog DOC-34 (T030), test case DOC-40, code từ 25/12 |
 | Người soạn | BA (Claude) · PO duyệt |
@@ -19,7 +19,7 @@
 - **When** (Khi): người dùng làm gì.
 - **Then** (Thì): hệ thống phải phản hồi thế nào — kiểm tra được bằng mắt hoặc bằng test.
 
-Ví dụ: *Given* ca Sáng bắt đầu 08:30, ân hạn 5 phút · *When* Vy bấm Vào ca lúc 08:36 · *Then* lượt chấm ghi muộn 6 phút, giờ công tính từ 08:36. Nếu phần mềm làm đúng như vậy thì AC đạt.
+Ví dụ: *Given* ca Sáng bắt đầu 06:45, ân hạn 5 phút · *When* Vy bấm Vào ca lúc 06:51 · *Then* lượt chấm ghi muộn 6 phút, giờ công tính từ 06:51. Nếu phần mềm làm đúng như vậy thì AC đạt.
 
 Số liệu trong AC là **giả lập** để kiểm thử, không phải chính sách thật của cửa hàng.
 
@@ -67,7 +67,7 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 |---|---|---|---|
 | AC1 | Chi nhánh mới, đang đứng ở máy tính quầy | Chủ bấm "Đăng ký máy này làm máy chấm công" | Máy được lưu vào danh sách máy chấm công của chi nhánh; chỉ máy này hiện chức năng chấm công (BR-09, D-044) |
 | AC2 | Ngưỡng giảm giá đang 10% | Chủ đổi thành 8% | Đơn mới áp 8%; nhật ký ghi người đổi, giá trị cũ → mới |
-| AC3 | Màn cài đặt | Xem danh sách ngưỡng | Có đủ: giảm giá (BR-08), cận hạn 60 ngày (BR-04), ngưỡng nhận HSD (BR-26), lệch két 200.000đ (BR-15), ân hạn 5 phút (BR-10), số lần muộn cảnh báo (BR-18) |
+| AC3 | Màn cài đặt | Xem danh sách ngưỡng | Có đủ: giảm giá (BR-08), cận hạn 60 ngày (BR-04), ngưỡng nhận HSD (BR-26), báo gấp khi lệch két 200.000đ (BR-15), ân hạn 5 phút (BR-10), số lần muộn cảnh báo (BR-18) |
 
 **US-SYS-04 — Thông báo đẩy** · Mức 1 ✅ · UC-30
 > Là nhân viên, tôi muốn nhận thông báo khi có lịch ca, yêu cầu được duyệt hoặc phiếu lương, để không phải hỏi lại qua Zalo.
@@ -201,13 +201,14 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 | AC3 | Đã duyệt giảm 120.000đ cho đơn 1.000.000đ | Khách bớt món còn 800.000đ, vẫn giảm 120.000đ | Phê duyệt cũ mất hiệu lực, 15% → duyệt lại (D-034, T01-9) |
 
 **US-POS-03 — Thanh toán và in hóa đơn** · Mức 1 ✅ · ★ UC-09
-> Là thu ngân, tôi muốn thu tiền mặt, QR chuyển khoản hoặc kết hợp và in hóa đơn, để thanh toán khớp với két.
+> Là thu ngân, tôi muốn thu tiền mặt, chuyển khoản, thẻ hoặc ví và in hóa đơn, để thanh toán khớp với két.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Đơn 800.000đ | Khách trả 300.000đ tiền mặt + 500.000đ chuyển khoản | Hai khoản gắn ca; chỉ 300.000đ cộng vào tiền két dự kiến (T01-8) |
+| AC1 | Đơn 800.000đ | Khách đưa 1.000.000đ tiền mặt | Thối 200.000đ; 800.000đ gắn ca và cộng vào tiền két dự kiến; đơn chỉ có một cách trả (BR-39, T01-8) |
 | AC2 | QR đã hiện, tiền chưa báo có | Thu ngân bấm hoàn tất | Không hoàn tất; chưa trừ tồn, chưa ghi doanh số (T01-6) |
-| AC3 | Thanh toán đủ | Hoàn tất | In hóa đơn K80; tồn trừ đúng SKU / lô |
+| AC3 | Thanh toán đủ | Hoàn tất | In hóa đơn K80 có mã vạch; tồn trừ đúng SKU / lô |
+| AC4 | Đơn 800.000đ, khách chọn thẻ | Máy quẹt báo thẻ bị từ chối | Chưa hoàn tất, chưa trừ tồn; khách thử lại hoặc đổi cách trả (T01-10) |
 
 **US-POS-04 — Gắn nhân viên tư vấn** · Mức 1 ✅ · ★ UC-09
 > Là thu ngân, tôi muốn chọn nhân viên tư vấn trên đơn, để hoa hồng tính đúng người.
@@ -241,27 +242,36 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 
 ### M09 Ca thu ngân
 
-**US-CSH-01 — Mở / đóng ca thu ngân** · Mức 1 ✅ · UC-13, ★ UC-14
-> Là thu ngân, tôi muốn mở ca với tiền đầu ca và đóng ca đối chiếu tiền, để mọi chênh lệch gắn với đúng ca và người.
+**US-CSH-01 — Mở / đóng ca thu ngân, kiểm tra lệch két** · Mức 1 ✅ · UC-13, ★ UC-14, UC-15
+> Là thu ngân, tôi muốn mở ca với tiền đầu ca và đóng ca đối chiếu tiền, để mọi chênh lệch gắn với đúng ca và người; là quản lý, tôi muốn đối chiếu két lệch từ nhiều nguồn rồi mới chốt, để kết luận đúng.
 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC1 | Vy chưa chấm vào ca làm hôm nay | Bấm Mở ca thu ngân | Từ chối "chưa vào ca làm" (BR-07, D-040, T06-11) |
 | AC2 | Máy đang có ca mở | Người khác bấm Mở ca | Từ chối; phải đóng ca cũ trước (T06-6) |
-| AC3 | Dự kiến 1.800.000đ | Đếm 1.750.000đ | Thiếu 50.000đ: bắt buộc lý do; tạo hồ sơ Chờ xử lý; **không trừ lương** (BR-15, BR-20, T06-2) |
-| AC4 | Dự kiến 1.800.000đ | Đếm 1.590.000đ | Thiếu 210.000đ > 200.000đ: Quản lý xác nhận rồi mới đóng (T06-4) |
-| AC5 | Dự kiến 1.800.000đ | Đếm 2.010.000đ | Thừa: Quản lý xác nhận; ghi thu khác của cửa hàng (T06-5) |
+| AC3 | Dự kiến 1.800.000đ | Đếm 1.750.000đ | Thiếu 50.000đ: bắt buộc lý do rồi đóng ngay; tạo hồ sơ Chờ kiểm tra; **không trừ lương** (BR-15, BR-20, T06-2) |
+| AC4 | Dự kiến 1.800.000đ | Đếm 1.590.000đ | Thiếu 210.000đ: vẫn đóng ngay, không cần PIN Quản lý; Quản lý nhận thông báo ngay vì quá 200.000đ (T06-4) |
+| AC5 | Dự kiến 1.800.000đ | Đếm 2.010.000đ | Thừa 210.000đ: đóng ngay, tạo hồ sơ Chờ kiểm tra; chưa ghi thu khác cho tới khi chốt (T06-5) |
+| AC6 | Quản lý mở hồ sơ thiếu 50.000đ của ca Chiều | Xem bảng đối chiếu | Thấy từng nguồn: đầu ca, hóa đơn tiền mặt, chuyển khoản, trả và hủy, thu chi khác, đếm lại két, camera; số máy ghi điền sẵn |
+| AC7 | Chưa xem xong camera | Bấm Lưu tạm | Trạng thái Đang kiểm tra; mở lại thấy kết quả đã ghi |
+| AC8 | Đủ căn cứ | Chọn kết luận, ghi chú, bấm Chốt | Trạng thái Đã chốt, lưu người và giờ chốt; bảng lương không đổi (BR-20, T06-10) |
+| AC9 | Quản lý là người đứng ca đó | Bấm Chốt | Không cho; phải là người khác chốt (T06-13) |
+| AC10 | Hồ sơ thừa 210.000đ | Chốt "Không rõ, ghi vào thu khác" | Ghi thu khác của cửa hàng 210.000đ (T06-12) |
+| AC11 | Hồ sơ đã chốt | Bấm Mở lại | Bắt buộc lý do; giữ cả hai lần chốt (T06-14) |
+| AC12 | Đang ở bước Để tiền lại két | Nhập 993.000đ | Trong mức 950.000đ – 1.050.000đ, đi tiếp được; ca sau thấy tiền đầu ca gợi ý 993.000đ (BR-40, T06-15) |
+| AC13 | Trong két chỉ còn 593.000đ | Bấm Tiếp | Không đi tiếp; Quản lý nhập PIN, bỏ thêm 407.000đ hoặc để 593.000đ kèm lý do (BR-40, T06-16) |
 
 ### M10 Ca làm
 
 **US-SHF-01 — Danh mục ca mẫu** · Mức 1 ✅ · UC-16
-> Là quản lý, tôi muốn khai báo ca Sáng / Chiều / Full và số người cần mỗi ca, để xếp lịch có căn cứ.
+> Là quản lý, tôi muốn khai báo hai ca chính Sáng / Chiều, số người cần mỗi ca và các ca ngắn cho người làm bán thời gian, để xếp lịch có căn cứ.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Form ca mẫu | Giờ bắt đầu 15:00, kết thúc 08:30 cùng ngày | Không lưu (bắt đầu < kết thúc) |
+| AC1 | Form ca mẫu | Giờ bắt đầu 14:45, kết thúc 06:45 cùng ngày | Không lưu (bắt đầu < kết thúc) |
 | AC2 | Form ca mẫu | Định mức 0 người | Không lưu (≥ 1) |
-| AC3 | Ca Sáng 08:30–15:00, định mức 2 | Lưu | Dùng được ở lưới xếp lịch |
+| AC3 | Ca Sáng 06:45–14:45, định mức 2 | Lưu | Dùng được ở lưới xếp lịch |
+| AC4 | Ca ngắn 18:45–21:45 (3 tiếng) | Lưu | Không lưu; ca ngắn dài 4–8 tiếng (BR-34) |
 
 **US-SHF-02 — Xếp ca tuần** · Mức 1 ✅ · ★ UC-17
 > Là quản lý, tôi muốn xếp lịch tuần trên lưới nhân viên × ngày và công bố, để mọi người biết lịch mới nhất.
@@ -270,17 +280,21 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 |---|---|---|---|
 | AC1 | Ca Chiều định mức 2, đã xếp 1 | Xem lưới | Ô ca hiện cảnh báo thiếu 1 (T04-1) |
 | AC2 | Còn ca thiếu người | Công bố không nhập lý do | Không công bố được; có lý do thì công bố, cảnh báo vẫn hiện (BR-30, T04-6) |
-| AC3 | Vy đã có ca Sáng thứ Hai | Xếp thêm ca Full thứ Hai | Chặn (trùng giờ) |
+| AC3 | Vy đã có ca Chiều thứ Hai | Xếp thêm ca Tối 18:45–22:45 thứ Hai | Chặn (trùng giờ) |
 | AC4 | Lịch tuần trước | Sao chép sang tuần mới và sửa | Thay đổi chỉ áp dụng tuần mới (T04-4) |
+| AC5 | Linh bán thời gian, rảnh 17:00–22:45 thứ Bảy | Xếp Linh 18:45–21:45 | Không lưu, báo mới 3 tiếng, tối thiểu 4 tiếng (BR-34, T04-7) |
+| AC6 | Như AC5 | Xếp Linh 16:45–22:45 | Cảnh báo ngoài giờ rảnh; Quản lý xác nhận thì lưu (BR-34, T04-8) |
+| AC7 | Ca Chiều thứ Bảy định mức 4; 3 người cả ca, Long làm 14:45–18:45 | Xem lưới | Báo thiếu 1 người từ 18:45 đến 22:45 (BR-35, T04-9) |
 
 **US-SHF-03 — Đăng ký ca rảnh, xem lịch (app)** · Mức 1 ✅ · UC-18
 > Là nhân viên bán thời gian, tôi muốn đăng ký ca rảnh và xem lịch của mình trên app, để không phải nhắn qua Zalo.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Đăng ký mở tới hết thứ Năm | Vy đăng ký rảnh ca Sáng thứ Hai, Tư | Lưu; Quản lý thấy trên lưới |
+| AC1 | Đăng ký mở từ thứ Hai tới hết thứ Bảy | Vy chọn ca Sáng thứ Hai, nhập giờ riêng 13:00–19:00 thứ Ba | Lưu; Quản lý thấy trên lưới |
 | AC2 | Đã qua hạn | Vy sửa đăng ký | Không cho sửa |
 | AC3 | Lịch đã công bố | Vy mở app | Thấy ca của mình; không sửa được |
+| AC4 | Form giờ riêng | Vy nhập 13:00–15:30 | Không lưu; mỗi ngày cần rảnh ít nhất 4 tiếng (BR-34) |
 
 ### M11 Chấm công
 
@@ -292,16 +306,17 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 | AC1 | Không có ca được phân hôm nay | Bấm Vào ca | Từ chối (BR-31, T05-10) |
 | AC2 | Máy quầy đã đăng ký, Vy có ca | Nhập đúng PIN | Hợp lệ; lượt chấm có ảnh webcam (T05-4) |
 | AC3 | Vy mở app điện thoại | Tìm chức năng chấm công | Không có; sai PIN 5 lần ở máy quầy thì khóa PIN 15 phút (T05-5) |
-| AC4 | Ca 08:30 | Bấm Vào ca 07:59 | Từ chối: sớm hơn 30 phút (T05-1) |
+| AC4 | Ca 06:45 | Bấm Vào ca 06:14 | Từ chối: sớm hơn 30 phút (T05-1) |
+| AC5 | Vy còn ca thu ngân đang mở | Bấm Ra ca | Chưa ghi giờ ra, nhắc đóng két trước; Quản lý nhập PIN nhận bàn giao thì cho ra (BR-36, D-054, T05-14) |
 
 **US-ATT-02 — Tính đi muộn, về sớm, giờ công** · Mức 1 ✅ · ★ UC-19
 > Là quản lý, tôi muốn hệ thống tự tính đi muộn và giờ công theo ca, để không phải cộng sổ cuối tháng.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Ca 08:30–15:00, ân hạn 5 phút | Vào 08:35, ra 15:00 | Không muộn; 390 phút (T05-3) |
-| AC2 | Như trên | Vào 08:36 | Muộn 6 phút; công từ 08:36 |
-| AC3 | Như trên | Vào 08:30, ra 15:20, không có làm thêm đã duyệt | Công tính tới 15:00 (T05-8) |
+| AC1 | Ca 06:45–14:45, ân hạn 5 phút | Vào 06:50, ra 14:45 | Không muộn; 480 phút (T05-3) |
+| AC2 | Như trên | Vào 06:51 | Muộn 6 phút; công từ 06:51 |
+| AC3 | Như trên | Vào 06:45, ra 15:05, không có làm thêm đã duyệt | Công tính tới 14:45 (T05-8) |
 | AC4 | Lần muộn thứ 3 trong tháng | Vào ca muộn | Quản lý nhận cảnh báo; **không** có khoản trừ tiền (BR-18, C-01) |
 
 **US-ATT-03 — Yêu cầu chỉnh công** · Mức 1 ✅ · UC-20, ★ UC-21
@@ -309,7 +324,7 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Vy quên Ra ca 10/12 | Gửi yêu cầu giờ ra 15:00, Quản lý duyệt | Giờ ra 15:00; công tính lại; lịch sử lưu "trống → 15:00", người duyệt (T05-11) |
+| AC1 | Vy quên Ra ca 10/12 | Gửi yêu cầu giờ ra 14:45, Quản lý duyệt | Giờ ra 14:45; công tính lại; lịch sử lưu "trống → 14:45", người duyệt (T05-11) |
 | AC2 | Như trên | Quản lý từ chối kèm lý do | Ca vẫn thiếu giờ ra; Vy thấy lý do (T05-12) |
 | AC3 | Ca thuộc kỳ đã chốt | Gửi yêu cầu | Không nhận (BR-32, T05-13) |
 | AC4 | Anh Huy (Quản lý) gửi yêu cầu của mình | Mở danh sách duyệt | Anh Huy không duyệt được yêu cầu của chính mình (Q4) |
@@ -325,23 +340,28 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 
 ### M12 Công việc
 
-**US-TSK-01 — Checklist theo ca** · Mức 1 ◻ · UC-23
-> Là quản lý, tôi muốn checklist mở / đóng cửa tự giao cho người vào ca, để việc hằng ngày không bị quên.
+**US-TSK-01 — Giao việc theo tuần cho từng người** · Mức 1 ◻ · UC-23, UC-24
+> Là quản lý, tôi muốn giao việc cho từng người theo lịch tuần, để mỗi người vào ca là biết việc của mình.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Ca Sáng có checklist mẫu 6 việc | Người đầu tiên chấm vào ca | Checklist của ca được tạo (BR-33) |
-| AC2 | Vy và Mai cùng ca | Mai vào sau | Mai thấy **cùng** checklist, các việc Vy đã tích |
-| AC3 | Việc "Chụp ảnh kệ" yêu cầu ảnh | Tích không có ảnh | Không cho tích; mỗi việc lưu người tích, thời điểm |
+| AC1 | Lịch tuần 28/12 đã công bố; Vy ca Sáng thứ Ba | Bấm ô của Vy ngày thứ Ba, thêm 3 việc, lưu | Ô hiện "Sáng · 3 việc"; Vy nhận thông báo (T07-1) |
+| AC2 | Ca Sáng có Vy và Minh | Mở W-04 | Hai danh sách riêng, Vy 3 việc, Minh 4 việc (BR-33, T07-3) |
+| AC3 | Việc "Kiểm tester kem nền" của Vy | Minh nhập PIN để tích | Không cho; nhờ Quản lý đổi người (T07-10) |
+| AC4 | Việc "Dọn phòng thử đồ" cần ảnh | Tích không có ảnh | Không cho tích; mỗi việc lưu thời điểm và ảnh (T07-5) |
+| AC5 | Lịch tuần 04/01 chưa công bố | Mở Giao việc theo tuần | Báo chưa có lịch, có nút mở lịch tuần (T07-4) |
+| AC6 | Vy có 3 việc thứ Năm, sau đó đổi ca cho Long | Lịch được sửa | 3 việc thành "chưa có người làm", Quản lý được báo (T07-11) |
 
-**US-TSK-02 — Giao việc lẻ có hạn** · Mức 1 ◻ · UC-24
-> Là quản lý, tôi muốn giao việc cho nhân viên với hạn chót, để theo dõi việc phát sinh.
+**US-TSK-02 — Giao thêm, sửa và xử lý việc dở** · Mức 1 ◻ · UC-24
+> Là quản lý, tôi muốn giao thêm và sửa việc bất cứ lúc nào, để theo kịp việc phát sinh trong ngày.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC1 | Quản lý giao việc cho Tân hạn 17:00 | Lưu | Việc hiện trên app của Tân, có thông báo |
+| AC1 | Đang giữa ca | Giao việc cho Tân hạn 17:00 | Việc hiện trên app của Tân, có thông báo |
 | AC2 | Quá 17:00 chưa xong | Mở danh sách | Việc đổi màu đỏ "Quá hạn" |
 | AC3 | Việc yêu cầu ảnh | Tân bấm Xong | Bắt buộc đính ảnh |
+| AC4 | Việc đang giao cho Vy | Đổi sang Minh, dời hạn | Cả Vy và Minh nhận thông báo (T07-12) |
+| AC5 | Hết ca còn 1 việc chưa tích | Mở Việc dở | Chọn Giao lại, Dời ngày hoặc Bỏ; không trừ lương (T07-6) |
 
 ### M13 Lương
 
@@ -409,7 +429,7 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 | # | Given | When | Then |
 |---|---|---|---|
 | AC1 | Chủ đăng nhập app | Mở trang chủ | Thấy doanh thu hôm nay, số đơn, ca thu ngân đang mở |
-| AC2 | Có hồ sơ thiếu tiền Chờ xử lý | Mở trang chủ | Hiện số hồ sơ chờ |
+| AC2 | Có ca lệch két chờ kiểm tra | Mở trang chủ | Hiện số ca chờ |
 | AC3 | Lô cận hạn mới | Mở trang chủ | Hiện số cảnh báo kho |
 
 ## 4. Tổng hợp
@@ -422,17 +442,17 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 | M04 Mua hàng | 2 | 0 | 7 |
 | M05 Kho | 3 | 1 | 9 |
 | M06 Khách hàng | 1 | 0 | 3 |
-| M07 Bán tại quầy | 4 | 4 | 13 |
+| M07 Bán tại quầy | 4 | 4 | 14 |
 | M08 Đơn online | 2 | 0 | 7 |
-| M09 Ca thu ngân | 1 | 1 | 5 |
-| M10 Ca làm | 3 | 3 | 10 |
-| M11 Chấm công | 4 | 4 | 15 |
-| M12 Công việc | 2 | 0 | 6 |
+| M09 Ca thu ngân | 1 | 1 | 13 |
+| M10 Ca làm | 3 | 3 | 15 |
+| M11 Chấm công | 4 | 4 | 16 |
+| M12 Công việc | 2 | 0 | 11 |
 | M13 Lương | 4 | 3 | 14 |
 | M14 Báo cáo | 3 | 1 | 9 |
-| **Tổng** | **37** | **25** | **122** |
+| **Tổng** | **37** | **25** | **142** |
 
-**Mức 1 (25 story)** là lát cắt xương sống: đăng nhập → hàng hóa → bán tại quầy + ca thu ngân → ca làm, chấm công → lương → dashboard. Mua hàng, đơn online, checklist, tạm ứng, báo cáo sâu thuộc Mức 2 nhưng vẫn là Must. Phân lát này là **đề xuất** theo replan D-043 mục 1; PO chốt khi lập backlog (T030).
+**Mức 1 (25 story)** là lát cắt xương sống: đăng nhập → hàng hóa → bán tại quầy + ca thu ngân → ca làm, chấm công → lương → dashboard. Mua hàng, đơn online, giao việc, tạm ứng, báo cáo sâu thuộc Mức 2 nhưng vẫn là Must. Phân lát này là **đề xuất** theo replan D-043 mục 1; PO chốt khi lập backlog (T030).
 
 ## 5. Việc cần làm theo
 
@@ -446,3 +466,6 @@ Ký hiệu cột **Mức 1**: ✅ thuộc luồng xương sống phải chạy e
 |---|---|---|---|
 | v1.0 | 16/12/2026 | 37 user story, AC Given / When / Then, đánh dấu Mức 1, hình 36 | BA (Claude) |
 | v1.1 | 16/12/2026 | D-044: US-ATT-01 chấm công tại máy quầy bằng PIN + ảnh webcam (AC2, AC3); US-SYS-03 AC1 đăng ký máy chấm công | BA (Claude) |
+| v1.2 | 22/12/2026 | US-CSH-01: đóng ca lệch không cần PIN Quản lý, thêm AC6 → AC11 kiểm tra và chốt lệch két (D-056); US-TSK-01, US-TSK-02 viết lại thành giao việc cho từng người (D-055). 133 AC | BA (Claude) |
+| v1.3 | 22/12/2026 | US-ATT-01 thêm AC5: đóng két trước khi chấm ra (BR-36, D-054). Ghi mã BR-34, BR-35 vào AC của US-SHF-02, US-SHF-03. Đếm lại tổng: 139 AC (v1.2 ghi 133 vì cộng thiếu 5 AC của M10) | BA (Claude) |
+| v1.4 | 23/12/2026 | US-POS-03: bỏ trả kết hợp, thêm AC4 thẻ (D-061). US-CSH-01: thêm AC12, AC13 để tiền lại két (D-062). 142 AC | BA (Claude) |

@@ -10,7 +10,7 @@
 
 **Mục đích:** để BA, Developer, Tester và người dùng hiểu **một** nghĩa cho mỗi khái niệm. Tên tiếng Anh dùng trong code, database, API; tên tiếng Việt dùng trên giao diện và tài liệu nghiệp vụ.
 
-**Quy ước:** ví dụ dùng bối cảnh giả lập LAM Boutique; số liệu là minh họa. Cột "BR" trỏ tới quy tắc liên quan trong DOC-12.
+**Quy ước:** ví dụ dùng bối cảnh giả lập cửa hàng Bloomie; số liệu là minh họa. Cột "BR" trỏ tới quy tắc liên quan trong DOC-12.
 
 ---
 
@@ -59,7 +59,7 @@
 | B-05 | **Discount** | Giảm giá | Số tiền giảm trên một dòng hàng hoặc cả đơn, theo % hoặc số tiền cố định. Vượt ngưỡng (mặc định 10% giá trị đơn) cần Quản lý nhập PIN. | Giảm 15% đơn 1.000.000đ → cần PIN | BR-08 |
 | B-06 | **Net Revenue** | Doanh thu thuần | Doanh thu sau khi trừ giảm giá và hàng bị trả; **không** gồm phí ship. Là cơ sở tính hoa hồng. | Đơn 1.000.000đ, giảm 100.000đ, ship 30.000đ → 900.000đ | BR-11, BR-16 |
 | B-07 | **Sales Consultant** | Nhân viên tư vấn | Nhân viên được ghi nhận là người bán của một đơn tại quầy (mặc định thu ngân đang đăng nhập); hưởng hoa hồng của đơn. Với đơn online gọi là *nhân viên chốt đơn*. | Vy tư vấn, Huy đứng máy → hoa hồng cho Vy | BR-11, BR-16 |
-| B-08 | **Return / Exchange** | Đổi / trả hàng | Khách mang hàng đã mua quay lại để đổi hoặc trả trong thời hạn quy định; làm giảm doanh thu thuần và hoa hồng trong kỳ phát sinh. | Đổi áo M sang L trong 7 ngày | BR-05, BR-11 |
+| B-08 | **Return / Exchange** | Đổi / trả hàng | Khách mang hàng đã mua quay lại để đổi món hoặc nhận lại tiền trong thời hạn quy định; làm giảm doanh thu thuần và hoa hồng trong kỳ phát sinh. | Đổi áo M sang L trong 7 ngày | BR-05, BR-11, BR-37, BR-38 |
 
 ## 4. Ca làm và chấm công
 
@@ -68,13 +68,14 @@
 
 | # | Thuật ngữ | Tiếng Việt | Định nghĩa | Ví dụ | BR |
 |---|---|---|---|---|---|
-| C-01 | **Shift (Shift Template)** | Ca làm / Ca mẫu | Khung giờ làm việc được định nghĩa sẵn, có giờ bắt đầu, giờ kết thúc và định mức số người. | Ca Sáng 8:30–15:00, cần 3 người | — |
+| C-01 | **Shift (Shift Template)** | Ca làm / Ca mẫu | Khung giờ làm việc được định nghĩa sẵn. **Ca chính** (Sáng, Chiều) dài 8 tiếng và có định mức số người; **ca ngắn** dài 4–8 tiếng dành cho nhân viên bán thời gian, tính vào định mức của ca chính. | Ca Sáng 6:45–14:45, cần 2 người ngày thường; ca Tối 18:45–22:45 | BR-34, BR-35 |
 | C-02 | **Shift Schedule** | Lịch ca / Xếp ca | Bảng phân công nhân viên × ngày × ca cho một tuần, do Quản lý lập và **công bố**; chỉ lịch đã công bố mới dùng để chấm công. | Tuần 21–27/12: Vy làm Sáng T2, T4, T6 | — |
 | C-03 | **Check-in** | Vào ca | Thao tác chấm công đầu ca **tại máy chấm công ở quầy** (máy đã đăng ký) bằng mã PIN cá nhân, webcam tự chụp ảnh; sớm tối đa 30 phút. Không chấm trên điện thoại (D-044). | Vy vào ca 8:27 | BR-09 |
-| C-04 | **Check-out** | Ra ca | Thao tác chấm công cuối ca, cùng điều kiện như vào ca. Quên ra ca → gửi yêu cầu chỉnh công. | Vy ra ca 15:02 | BR-09 |
-| C-05 | **Late Arrival** | Đi muộn | Vào ca trễ hơn giờ bắt đầu ca quá số phút ân hạn (mặc định 5). Được ghi nhận số phút và số lần; **không** phát sinh tiền phạt. | Ca 8:30, vào 8:42 → muộn 12 phút | BR-10, BR-18 |
-| C-06 | **Worked Hours** | Giờ công | Thời gian làm việc được tính lương trong ca = từ max(giờ bắt đầu ca, giờ vào) đến min(giờ kết thúc ca, giờ ra), tính theo phút; vào trong ân hạn tính từ giờ bắt đầu ca. | Ca 8:30–15:00, vào 8:42 → 6 giờ 18 phút | BR-10 |
-| C-07 | **Attendance Adjustment Request** | Yêu cầu chỉnh công | Đề nghị của nhân viên sửa dữ liệu chấm công (quên chấm, chấm sai), có lý do, chờ Quản lý duyệt. | "Quên ra ca 21/12, thực tế ra 22:00" | — |
+| C-04 | **Check-out** | Ra ca | Thao tác chấm công cuối ca, cùng điều kiện như vào ca. Quên ra ca → gửi yêu cầu chỉnh công. | Vy ra ca 14:47 | BR-09 |
+| C-05 | **Late Arrival** | Đi muộn | Vào ca trễ hơn giờ bắt đầu ca quá số phút ân hạn (mặc định 5). Được ghi nhận số phút và số lần; **không** phát sinh tiền phạt. | Ca 6:45, vào 6:57 → muộn 12 phút | BR-10, BR-18 |
+| C-06 | **Worked Hours** | Giờ công | Thời gian làm việc được tính lương trong ca = từ max(giờ bắt đầu ca, giờ vào) đến min(giờ kết thúc ca, giờ ra), tính theo phút; vào trong ân hạn tính từ giờ bắt đầu ca. | Ca 6:45–14:45, vào 6:57 → 7 giờ 48 phút | BR-10 |
+| C-07 | **Attendance Adjustment Request** | Yêu cầu chỉnh công | Đề nghị của nhân viên sửa dữ liệu chấm công (quên chấm, chấm sai), có lý do, chờ Quản lý duyệt. | "Quên ra ca 21/12, thực tế ra 22:45" | — |
+| C-07b | **Availability** | Giờ rảnh / Ca rảnh | Khung giờ nhân viên bán thời gian có thể làm, tự đăng ký trên app cho tuần sau. Giờ làm chính thức do Quản lý xếp. | Linh rảnh 17:00–22:45 thứ Bảy, được xếp 18:45–22:45 | BR-34 |
 | C-08 | **Timesheet** | Bảng công | Tổng hợp theo nhân viên × ngày trong tháng: ca được xếp, giờ vào/ra, giờ công, phút muộn/về sớm, nghỉ. | Bảng công tháng 12 của Vy: 96 giờ | BR-10 |
 | C-09 | **Timesheet Closing** | Chốt công | Thao tác Quản lý khóa bảng công tháng sau khi xử lý hết yêu cầu chỉnh công và đơn nghỉ; là điều kiện để tính lương. | Chốt công tháng 12 ngày 01/01 | BR-14 |
 
@@ -84,7 +85,7 @@
 |---|---|---|---|---|---|
 | T-01 | **Cashier Shift** | Ca thu ngân | Phiên làm việc của một thu ngân trên một máy POS, từ lúc **mở ca** (nhập tiền đầu ca) đến lúc **đóng ca** (đếm tiền theo mệnh giá). Mọi giao dịch tiền trong phiên gắn với ca này. Khác *Ca làm* (C-01): một ca làm có thể có nhiều ca thu ngân nếu đổi người đứng két. | CT-1221-01, Vy, mở 8:35 với 2.000.000đ | BR-07, BR-15 |
 | T-02 | **Expected Cash** | Tiền dự kiến | Số tiền mặt hệ thống tính phải có trong két khi đóng ca = tiền đầu ca + thu tiền mặt − chi tiền mặt. | 2.000.000 + 5.300.000 − 100.000 = 7.200.000đ | BR-15 |
-| T-03 | **Cash Discrepancy** | Chênh lệch tiền két | Hiệu số giữa tiền đếm thực tế và tiền dự kiến khi đóng ca. Âm = thiếu, dương = thừa. Bắt buộc ghi lý do; > 200.000đ cần Quản lý xác nhận; **không** tự động trừ lương. | Đếm 7.150.000đ → lệch −50.000đ | BR-15, BR-20 |
+| T-03 | **Cash Discrepancy** | Chênh lệch tiền két | Hiệu số giữa tiền đếm thực tế và tiền dự kiến khi đóng ca. Âm = thiếu, dương = thừa. Bắt buộc ghi lý do rồi đóng ca được ngay; Quản lý đối chiếu nhiều nguồn rồi chốt sau (D-056); **không** tự động trừ lương. | Đếm 7.150.000đ → lệch −50.000đ | BR-15, BR-20 |
 
 ## 6. Tiền lương
 

@@ -2,7 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT08A" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
   <bpmn:documentation>QT-08A — Chốt công, tính, duyệt và khóa bảng lương tháng (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT08A">
-    <bpmn:participant id="Participant_QT08A" name="LAM Boutique" processRef="Process_QT08A" />
+    <bpmn:participant id="Participant_QT08A" name="Cửa hàng Bloomie" processRef="Process_QT08A" />
   </bpmn:collaboration>
   <bpmn:process id="Process_QT08A" name="QT-08A — Chốt công, tính, duyệt và khóa bảng lương tháng (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT08A">

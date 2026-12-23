@@ -62,7 +62,7 @@
 <text x="694" y="570" font-size="10.5" font-weight="700" fill="#101828">US-SHF-03</text><text x="694" y="586" font-size="11" fill="#101828">Đăng ký ca rảnh, xem lịch (ap…</text>
 <text x="30" y="625" font-size="12" font-weight="700" fill="#0E7C6B">M11 Chấm công</text>
 <rect x="200" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
-<text x="210" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-01</text><text x="210" y="636" font-size="11" fill="#101828">Vào / ra ca bằng app</text>
+<text x="210" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-01</text><text x="210" y="636" font-size="11" fill="#101828">Vào / ra ca tại máy quầy</text>
 <rect x="442" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
 <text x="452" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-02</text><text x="452" y="636" font-size="11" fill="#101828">Tính đi muộn, về sớm, giờ công</text>
 <rect x="684" y="604" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
@@ -71,9 +71,9 @@
 <text x="936" y="620" font-size="10.5" font-weight="700" fill="#101828">US-ATT-05</text><text x="936" y="636" font-size="11" fill="#101828">Bảng công tháng, chốt công</text>
 <text x="30" y="675" font-size="12" font-weight="700" fill="#0E7C6B">M12 Công việc</text>
 <rect x="200" y="654" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
-<text x="210" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-01</text><text x="210" y="686" font-size="11" fill="#101828">Checklist theo ca</text>
+<text x="210" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-01</text><text x="210" y="686" font-size="11" fill="#101828">Việc của từng người</text>
 <rect x="442" y="654" width="230" height="40" rx="7" fill="#EEF4FF" stroke="#6172F3"/>
-<text x="452" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-02</text><text x="452" y="686" font-size="11" fill="#101828">Giao việc lẻ có hạn</text>
+<text x="452" y="670" font-size="10.5" font-weight="700" fill="#101828">US-TSK-02</text><text x="452" y="686" font-size="11" fill="#101828">Giao thêm, sửa việc</text>
 <text x="30" y="725" font-size="12" font-weight="700" fill="#0E7C6B">M13 Lương</text>
 <rect x="200" y="704" width="230" height="40" rx="7" fill="#FEF0C7" stroke="#DC6803"/>
 <text x="210" y="720" font-size="10.5" font-weight="700" fill="#101828">US-PAY-01</text><text x="210" y="736" font-size="11" fill="#101828">Chính sách lương</text>

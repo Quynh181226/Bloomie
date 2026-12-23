@@ -34,8 +34,8 @@ Thu ngân bán hàng cho khách tại quầy trong **dưới 60 giây** (PROJECT
 | 5 | Kiểm tra người tư vấn (mặc định là mình), đổi nếu cần | Ghi người tư vấn trên đơn (BR-11) |
 | 6 | Nhập giảm giá theo dòng hoặc cả đơn (% hoặc số tiền), nếu có | Tính tổng giảm; tổng giảm **≤ 10%** giá trị đơn → sang bước 7 |
 | 7 | | Tính tổng tiền; **soát lại** tồn khả dụng (đơn online có thể vừa giữ hàng) |
-| 8 | Chọn tiền mặt / QR chuyển khoản / kết hợp; nhận tiền | Tiền mặt: tính tiền thừa. QR: hiện đúng số tiền |
-| 9 | Xác nhận đã nhận đủ tiền | Ghi đơn; trừ tồn đúng SKU / lô; ghi doanh số cho người tư vấn; gắn từng khoản thu vào ca (tiền mặt cộng vào tiền két dự kiến, chuyển khoản để đối soát) |
+| 8 | Chọn một cách trả: tiền mặt, chuyển khoản, thẻ hoặc ví; nhận tiền (BR-39) | Tiền mặt: tính tiền thừa. QR: hiện đúng số tiền. Thẻ: gửi số tiền sang máy quẹt, kết quả tự về |
+| 9 | Xác nhận đã nhận đủ tiền | Ghi đơn; trừ tồn đúng SKU / lô; ghi doanh số cho người tư vấn; gắn từng khoản thu vào ca (tiền mặt cộng vào tiền két dự kiến, chuyển khoản, thẻ, ví để đối soát) |
 | 10 | In hóa đơn K80, giao hàng | Kết thúc; màn bán hàng trở về giỏ trống |
 
 ## 4. Luồng thay thế
@@ -45,7 +45,7 @@ Thu ngân bán hàng cho khách tại quầy trong **dưới 60 giây** (PROJECT
 | A1 | 3 | Số lượng khách muốn > tồn bán hợp lệ | Hiện số còn bán được. Thu ngân sửa giỏ (bớt số lượng / đổi SKU) → lại bước 3; khách không mua → hủy giỏ (E3) |
 | A2 | 6 | Tổng giảm **> 10%** (ngưỡng cài đặt) | Gọi UC-10: Quản lý nhập PIN duyệt. Duyệt → bước 7. Từ chối → thu ngân sửa / bỏ giảm giá, kiểm tra lại ngưỡng |
 | A3 | 7 | Tồn không còn đủ khi soát lại | Báo dòng thiếu, sửa giỏ → **lại bước 3** và kiểm tra lại ngưỡng giảm giá; phê duyệt cũ mất hiệu lực nếu giỏ đổi (BR-08, D-034) |
-| A4 | 8 | Thanh toán kết hợp | Nhập phần tiền mặt, phần chuyển khoản; tổng phải bằng số phải trả |
+| A4 | 8 | Thẻ bị từ chối, hết giờ chờ, hoặc khách muốn đổi cách trả | Chưa hoàn tất đơn. Thử lại hoặc chọn cách khác cho **cả đơn**; không chia đơn ra nhiều cách (D-061) |
 | A5 | 8 | Tiền chưa đủ (QR chưa báo có, khách thiếu tiền) | Khách thanh toán lại → bước 8. Khách bỏ → hoàn khoản đã nhận một phần, hủy giao dịch (E4) |
 | A6 | 2 | Giữ đơn chờ (khách đi chọn thêm) | Lưu giỏ vào danh sách chờ, tối đa **5 đơn chờ** (POS-01); mở lại thì chạy lại bước 3 |
 
@@ -72,11 +72,11 @@ Thu ngân bán hàng cho khách tại quầy trong **dưới 60 giây** (PROJECT
 
 ## 7. Ví dụ (số giả lập)
 
-Áo sơ mi trắng size M: tồn thực 5, đang giữ cho đơn online 3 → tồn khả dụng 2. Khách muốn 3 → A1, chỉ bán được 2. Đơn 1.000.000đ giảm 120.000đ = 12% > 10% → A2, cần PIN Quản lý. Khách trả 300.000đ tiền mặt + 580.000đ chuyển khoản → chỉ 300.000đ cộng vào tiền két dự kiến của ca.
+Áo sơ mi trắng size M: tồn thực 5, đang giữ cho đơn online 3 → tồn khả dụng 2. Khách muốn 3 → A1, chỉ bán được 2. Đơn 1.000.000đ giảm 120.000đ = 12% > 10% → A2, cần PIN Quản lý. Khách trả 880.000đ bằng tiền mặt → 880.000đ cộng vào tiền két dự kiến của ca; nếu trả bằng thẻ thì két dự kiến không đổi.
 
 ## 8. Kiểm thử
 
-Kịch bản T01-1 → T01-9 trong [DOC-09 process-specifications.md](../../02-discovery/bpmn/to-be/process-specifications.md#kịch-bản-kiểm-thử-qt-01). Tiêu chí nghiệm thu Given/When/Then: DOC-15 US-POS-01 → US-POS-04.
+Kịch bản T01-1 → T01-10 trong [DOC-09 process-specifications.md](../../02-discovery/bpmn/to-be/process-specifications.md#kịch-bản-kiểm-thử-qt-01). Tiêu chí nghiệm thu Given/When/Then: DOC-15 US-POS-01 → US-POS-04.
 
 ## 9. Yêu cầu phi chức năng liên quan
 

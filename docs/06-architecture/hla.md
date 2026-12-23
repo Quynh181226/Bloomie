@@ -62,8 +62,8 @@ Quy tắc chia: **dữ liệu phải đổi cùng lúc thì ở cùng service.**
 | Service | Bảng ERD sở hữu (DOC-25) | Lý do ghép |
 |---|---|---|
 | identity | store, branch, store_terminal, app_user, role, role_permission, user_role, setting, audit_log, employee | Ai được làm gì ở đâu. Hồ sơ nhân viên đi cùng tài khoản (một người, một danh tính) |
-| commerce | category, category_commission, brand, product, product_variant, stock_lot, stock_balance, stock_movement, supplier, purchase_order(_line), goods_receipt(_line), customer, cash_shift, cash_shortage_case, sales_order(_line), payment, sales_return(_line) | Bán = trừ tồn theo lô FEFO + ghi tiền két + tích điểm khách. Nhận hàng = tăng tồn + giá vốn. Tách ra là phải bù trừ (saga) cho từng đơn |
-| workforce | shift_template, weekly_schedule, shift_availability, shift_assignment, attendance_record, attendance_adjustment, timesheet_period, checklist_template(_item), shift_checklist(_item), task | Lịch, lượt chấm, chỉnh công và kỳ công cùng xoay quanh ca làm; chốt kỳ khóa cả ba |
+| commerce | category, category_commission, brand, product, product_variant, stock_lot, stock_balance, stock_movement, supplier, purchase_order(_line), goods_receipt(_line), customer, cash_shift, cash_discrepancy_case, cash_discrepancy_check, sales_order(_line), payment, sales_return(_line) | Bán = trừ tồn theo lô FEFO + ghi tiền két + tích điểm khách. Nhận hàng = tăng tồn + giá vốn. Tách ra là phải bù trừ (saga) cho từng đơn |
+| workforce | shift_template, weekly_schedule, shift_availability, shift_assignment, attendance_record, attendance_adjustment, timesheet_period, task_template, task | Lịch, lượt chấm, chỉnh công và kỳ công cùng xoay quanh ca làm; chốt kỳ khóa cả ba |
 | payroll | salary_policy, advance_request, payroll_run, payslip, payslip_item, payslip_feedback | Dữ liệu nhạy cảm nhất, quyền riêng (chỉ Chủ và chủ phiếu — DOC-16) |
 | notification | notification | Không có nghiệp vụ; lỗi gửi không làm hỏng giao dịch nào |
 
@@ -93,7 +93,7 @@ Mọi lời gọi giữa service có timeout 3 giây, thử lại tối đa 2 l�
 |---|---|---|---|
 | `SalesOrderPaid` | commerce | notification (nếu tồn xuống dưới ngưỡng → `LowStockDetected`) | Cảnh báo, dashboard |
 | `LowStockDetected`, `NearExpiryDetected` | commerce | notification | Báo Quản lý, Kho |
-| `CashShiftClosed` (có chênh lệch) | commerce | notification | Báo Quản lý xử lý thiếu két (BR-20) |
+| `CashShiftClosed` (có chênh lệch) | commerce | notification | Báo Quản lý kiểm tra lệch két (BR-20) |
 | `SchedulePublished`, `ScheduleChanged` | workforce | notification | Báo nhân viên lịch tuần (BR-30) |
 | `AttendanceRecorded` (thiếu ảnh / đi muộn) | workforce | notification | Báo Quản lý (D-044) |
 | `RequestSubmitted`, `RequestDecided` | workforce, payroll | notification | Duyệt chỉnh công, đổi ca, tạm ứng |

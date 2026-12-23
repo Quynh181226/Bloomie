@@ -3,7 +3,7 @@
   <bpmn:documentation>ASIS-01A — Bán hàng tại quầy (hiện trạng) — DOC-08 v1.1. Hiện trạng giả định (chưa phỏng vấn). Nguồn nghiệp vụ: docs/02-discovery/bpmn/as-is/process-specifications.md.</bpmn:documentation>
   <bpmn:message id="ASIS01A_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_ASIS01A">
-    <bpmn:participant id="Participant_ASIS01A" name="LAM Boutique" processRef="Process_ASIS01A" />
+    <bpmn:participant id="Participant_ASIS01A" name="Cửa hàng Bloomie" processRef="Process_ASIS01A" />
     <bpmn:participant id="Participant_ASIS01A_Top" name="Khách hàng" />
     <bpmn:messageFlow id="ASIS01A_MsgFlow_1" name="Nhu cầu mua" sourceRef="Participant_ASIS01A_Top" targetRef="ASIS01A_S01" />
     <bpmn:messageFlow id="ASIS01A_MsgFlow_2" name="Báo giá" sourceRef="ASIS01A_S04" targetRef="Participant_ASIS01A_Top" />

@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-12 |
-| Phiên bản | **v1.5** |
-| Ngày cập nhật | 16/12/2026 (ngày thật) |
-| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026, D-032 → D-034 (BR-29, BR-30, làm rõ BR-08) ngày 17/12/2026, D-038 → D-042 (BR-31 → BR-33, làm rõ BR-07, BR-13) ngày 18/12/2026, D-044 (BR-09 chấm công tại máy quầy) ngày 16/12/2026 (ngày thật); giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
+| Phiên bản | **v1.8** |
+| Ngày cập nhật | 23/12/2026 |
+| Trạng thái | **Đã chốt v1.2** — PO duyệt D-006 → D-011 ngày 14/12/2026, D-031 (BR-23 → BR-28) ngày 16/12/2026, D-032 → D-034 (BR-29, BR-30, làm rõ BR-08) ngày 17/12/2026, D-038 → D-042 (BR-31 → BR-33, làm rõ BR-07, BR-13) ngày 18/12/2026, D-044 (BR-09 chấm công tại máy quầy) ngày 16/12/2026 (ngày thật), D-061 → D-063 (BR-37 → BR-40, viết lại BR-05, sửa BR-15) ngày 23/12/2026; giả định mục 6 vẫn chờ kiểm chứng qua phỏng vấn |
 | Người soạn | BA (Claude soạn theo DOC-01) · PO duyệt 14/12/2026 (v1.1), 16/12/2026 (v1.2), 17/12/2026 (v1.3), 18/12/2026 (v1.4), 16/12/2026 (v1.5) |
 | Tài liệu nguồn | DOC-01 mục 7 (BR-01 → BR-15) và mục 10 (6 câu hỏi mở); BR-23 → BR-28 từ rà soát QT-03 ([review-qt03-receiving.md](../02-discovery/review-qt03-receiving.md)); BR-29 → BR-33 từ câu hỏi PO-5, PO-6, PO-9, PO-10, PO-12 của DOC-09 ([process-specifications.md](../02-discovery/bpmn/to-be/process-specifications.md)) |
 | Liên quan | DECISION_LOG (D-006 → D-011, D-031 → D-034, D-038 → D-042, D-044), Glossary DOC-10 v1.1, DOC-09 BPMN To-be |
@@ -45,6 +45,11 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 | BR-08 (v1.3) | Làm rõ hiệu lực phê duyệt khi giỏ hoặc mức giảm thay đổi | D-034 |
 | BR-29, BR-30 (v1.3) | Lô đã hết hạn khi nhận bị từ chối; công bố lịch thiếu người phải ghi lý do | D-032, D-033 |
 | BR-31 → BR-33, BR-07, BR-13 (v1.4) | Không có ca thì không chấm công; không chỉnh công sau chốt; checklist dùng chung; mở ca thu ngân phải đã vào ca làm; tạm ứng cộng dồn | D-038 → D-042 |
+| BR-33 (v1.7) | Bỏ checklist dùng chung: Quản lý giao việc cho từng người | D-055 |
+| BR-15, BR-20 (v1.7) | Đóng ca lệch không cần Quản lý xác nhận; Quản lý kiểm tra nhiều nguồn rồi chốt | D-056 |
+| BR-05, BR-37, BR-38 (v1.8) | Đổi trả có hoàn tiền; cách tính tiền hoàn khi hóa đơn có giảm giá; ai duyệt, khi nào tiền và hàng đổi chỗ | D-063 |
+| BR-39 (v1.8) | Mỗi đơn trả bằng một cách; bỏ trả kết hợp | D-061 |
+| BR-40, BR-15 (v1.8) | Đóng ca phải để tiền lại két cho ca sau; tiền dự kiến trừ khoản hoàn tiền mặt | D-062 |
 
 ---
 
@@ -66,7 +71,7 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 
 ### Q3 — Ca đêm, ngày lễ tính theo hệ số nào?
 
-**Đã chốt:** hệ thống hỗ trợ hệ số theo loại ngày/khung giờ, **mức mặc định lấy theo mức tối thiểu của Bộ luật Lao động 2019** (Điều 98), cấu hình được nhưng không cho đặt thấp hơn mức luật. Ca hiện tại kết thúc 22:00 nên ca đêm hiếm khi phát sinh, nhưng engine vẫn hỗ trợ. → **BR-17**, D-008.
+**Đã chốt:** hệ thống hỗ trợ hệ số theo loại ngày/khung giờ, **mức mặc định lấy theo mức tối thiểu của Bộ luật Lao động 2019** (Điều 98), cấu hình được nhưng không cho đặt thấp hơn mức luật. Từ D-051 ca Chiều kết thúc 22:45 nên mỗi tối có 45 phút (22:00–22:45) tính phụ trội đêm. → **BR-17**, D-008.
 
 ### Q4 — Đi muộn: xử lý theo số lần hay số phút?
 
@@ -87,7 +92,7 @@ Các con số trong tài liệu (%, phút, ngày, ngưỡng tiền) là **giá t
 
 ---
 
-## 4. Danh sách Business Rules v1.4
+## 4. Danh sách Business Rules
 
 Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 mới.
 
@@ -115,17 +120,24 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 
 ### 4.2 Bán hàng và đơn online
 
+Cách tính tiền hoàn, chín ví dụ và trạng thái phiếu: [returns-and-refunds.md](returns-and-refunds.md).
+
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
-| BR-05 | Mỹ phẩm đã mở nắp không được đổi trả; quần áo đổi trong 7 ngày, còn tem mác, không hoàn tiền mặt (chỉ đổi hàng). | POS-05 | ✅ |
+| BR-05 | **Đổi trả.** *Đổi ý, không vừa:* mua tại quầy thì hoàn tiền **trong ngày mua**, sau đó chỉ đổi món, tới hết **7 ngày**; mua online thì hoàn tiền hoặc đổi món trong **7 ngày từ khi nhận**. *Hàng lỗi, giao nhầm:* hoàn tiền hoặc đổi món trong 7 ngày. Hàng phải còn tem mác, chưa dùng. Không nhận mỹ phẩm đã mở nắp, bông tai đã đeo, đồ lót, hàng xả kho, **trừ khi hàng lỗi**. Mỗi món đổi ý được đổi một lần; lần sau cần Quản lý đồng ý. | POS-05 | ✏️ (D-063) |
 | BR-07 | Thu ngân phải có **ca thu ngân đang mở** mới bán được; mỗi máy bán hàng chỉ mở 1 ca tại một thời điểm. Đổi người đứng két giữa chừng phải đóng ca cũ và mở ca mới. **Chỉ mở được ca thu ngân khi người mở đã chấm vào ca làm hôm đó** (D-040). | CSH-01, ATT-01 | ✏️ (bàn giao két; D-040) |
 | BR-08 | Giảm giá trên **10%** giá trị đơn (hoặc ngưỡng cài đặt) cần Quản lý nhập PIN duyệt. Phê duyệt gắn với giỏ và mức giảm lúc duyệt: giỏ hoặc mức giảm đổi sau đó → hệ thống tính lại, vẫn vượt ngưỡng thì phải duyệt lại. | POS-02 | ✏️ (v1.3, D-034) |
+| BR-37 | **Tiền hoàn = tiền khách đã trả cả hóa đơn − tiền của phần khách giữ lại**, không lấy giá niêm yết của món trả. Phần giữ lại vẫn đủ mức của mã thì còn được giảm; tụt dưới mức thì tính giá thường. Hàng lỗi hoặc giao nhầm thì hoàn đúng số đã trả cho món đó, các món còn lại giữ nguyên mức giảm. Giữ lại quà thì trừ giá quà. Trả nhiều lần thì cộng dồn, không hoàn quá số đã trả; kết quả từ 0đ trở xuống thì chỉ đổi món. **Hoàn về đúng cách khách đã trả.** Phí giao lần đầu không hoàn, trừ khi hủy đơn trước khi giao. | POS-05 | 🆕 (D-063) |
+| BR-38 | **Duyệt và hoàn tiền.** Quản lý duyệt hoàn tới **500.000đ** (cài đặt được), trên mức đó Chủ duyệt; người duyệt khác người lập phiếu. Đổi ngang giá thì thu ngân tự làm. Đổi món đắt hơn thì thu thêm, rẻ hơn thì hoàn phần chênh, rẻ hơn một nửa thì xử lý như trả hàng. **Hàng kiểm xong mới cộng kho và hoàn tiền.** Tiền mặt hoàn trừ vào ca đang mở, không sửa ca đã đóng. | POS-05, CSH-01 | 🆕 (D-063) |
+| BR-39 | Mỗi đơn trả bằng **một cách**: tiền mặt, chuyển khoản, thẻ hoặc ví điện tử. Không chia một đơn ra nhiều cách trả. | POS-03 | 🆕 (D-061) |
 
 ### 4.3 Xếp ca
 
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
-| BR-30 | Lịch tuần có ca dưới **định mức người** vẫn được Quản lý công bố, nhưng **bắt buộc ghi lý do**; cảnh báo thiếu người vẫn hiển thị trên lịch đã công bố. | SHF-01, SHF-02 | 🆕 (D-033) |
+| BR-30 | Lịch tuần có **khung giờ** thiếu người so với **định mức** vẫn được Quản lý công bố, nhưng **bắt buộc ghi lý do**; cảnh báo thiếu người vẫn hiển thị trên lịch đã công bố. | SHF-01, SHF-02 | ✏️ (D-033, D-053) |
+| BR-34 | **Nhân viên bán thời gian** được xếp **4–8 tiếng** mỗi ngày, trong khoảng 06:45–22:45. Đăng ký giờ rảnh cho tuần sau từ thứ Hai đến hết thứ Bảy, mỗi ngày một khung từ 4 tiếng trở lên, chọn ca có sẵn hoặc nhập giờ riêng; quá hạn không sửa được. Xếp ngoài giờ rảnh: hệ thống cảnh báo, Quản lý vẫn xếp được. | SHF-02, SHF-03 | 🆕 (D-053) |
+| BR-35 | **Định mức** đặt ở ca chính (Sáng, Chiều) và so theo **từng khung giờ**: lúc nào số người đang có ca ít hơn định mức thì lúc đó thiếu. Ca ngắn không có định mức riêng. Ví dụ: ca Chiều cần 4 người, một người chỉ làm 14:45–18:45 → thiếu 1 từ 18:45 đến 22:45. | SHF-01, SHF-02 | 🆕 (D-053) |
 
 ### 4.4 Chấm công
 
@@ -135,21 +147,27 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
 | BR-09 | Chấm công **chỉ tại máy chấm công đã đăng ký** của chi nhánh (máy tính quầy), bằng **mã PIN cá nhân**; mỗi lượt tự chụp **ảnh webcam** (webcam lỗi: vẫn ghi lượt, gắn cờ "thiếu ảnh", báo Quản lý). Không chấm trên điện thoại. Cho phép vào ca sớm tối đa **30 phút**. *(v1.5, D-044 — thay quy tắc Wi-Fi / GPS 100 m)* | ATT-01 | ✅ |
-| BR-10 | **Đi muộn** khi vào ca trễ quá **5 phút** ân hạn (cài đặt được). **Giờ công** = từ *max(giờ bắt đầu ca, giờ vào thực tế)* đến *min(giờ kết thúc ca, giờ ra thực tế)*, tính theo phút. Vào trong ân hạn được tính từ giờ bắt đầu ca. Không tính phần vào sớm hoặc ra muộn, trừ giờ làm thêm đã được duyệt (BR-17). **Về sớm** tính tương tự. | ATT-02 | ✏️ |
+| BR-10 | **Đi muộn** khi vào ca trễ quá **5 phút** ân hạn (cài đặt được). **Giờ công** = từ *max(giờ bắt đầu ca, giờ vào thực tế)* đến *min(giờ kết thúc ca, giờ ra thực tế)*, tính theo phút. Vào trong ân hạn được tính từ giờ bắt đầu ca. Giờ ca là **giờ được xếp** của từng người, kể cả ca 4 hoặc 6 tiếng (D-053). Không tính phần vào sớm hoặc ra muộn, trừ giờ làm thêm đã được duyệt (BR-17). **Về sớm** tính tương tự. | ATT-02 | ✏️ |
 | BR-31 | Nhân viên chỉ chấm vào được khi có **ca được phân** trong lịch đã công bố của ngày đó. Không có ca → từ chối chấm; làm đột xuất thì Quản lý thêm ca vào lịch trước, nhân viên chấm sau. | ATT-01, SHF-02 | 🆕 (D-038) |
 | BR-32 | Kỳ công **đã chốt** không nhận yêu cầu chỉnh công. Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; bảng lương đã khóa → điều chỉnh ở kỳ sau theo BR-14. | ATT-03, ATT-05, PAY-03 | 🆕 (D-039) |
-| BR-33 | Checklist của một ca là **một bản dùng chung** cho mọi nhân viên trong ca; tạo khi người đầu tiên vào ca, người vào sau thấy cùng bản. Mỗi việc ghi người tích và thời điểm tích. | TSK-01 | 🆕 (D-041) |
+| BR-33 | Việc trong ca do **Quản lý giao cho từng người**, mỗi người một danh sách riêng, không có danh sách chung cả ca. Giao cho cả tuần sau khi công bố lịch, hoặc trước ngày, trước ca, ngay trong ca. Quản lý thêm, đổi người, đổi hạn, bỏ việc lúc nào cũng được; người cũ và người mới đều được báo. Chỉ **người được giao** tích được việc của mình; làm thay thì Quản lý đổi người. Việc mẫu chỉ để giao nhanh, hệ thống không tự giao. Người làm không còn ca đó thì việc thành "chưa có người làm". Hết ca chưa làm thì ghi "Chưa hoàn thành", **không trừ lương**. | TSK-01, TSK-02 | ✏️ (D-055, thay D-041) |
+| BR-36 | Người đang có **ca thu ngân mở** thì chưa chấm ra ca làm được: phải đóng két trước. Có việc gấp thì Quản lý nhập PIN nhận bàn giao và đóng ca thay, có ghi nhật ký. | ATT-01, CSH-01 | 🆕 (D-054) |
 | BR-18 | Hệ thống ghi nhận cho mỗi ca: **số phút muộn**, **số phút về sớm**, và **số lần** đi muộn/về sớm trong tháng. Khi một nhân viên đạt **3 lần** đi muộn trong tháng (cài đặt được), hệ thống gửi cảnh báo cho Quản lý. Hệ thống **không** tạo khoản phạt tiền nào. | ATT-02, SYS-04 | 🆕 |
 
 ### 4.5 Ca thu ngân
 
 ![BR-20 xử lý lệch két](images/fig-16-cash-discrepancy.svg)
 
+![BR-40 đóng ca bốn bước](images/fig-68-close-shift-steps.svg)
+
+*Hình 68 — Đóng ca bốn bước. Số tiền là dữ liệu giả lập.*
+
 
 | Mã | Quy tắc | Áp dụng | TT |
 |---|---|---|---|
-| BR-15 | Mọi chênh lệch tiền khi đóng ca phải ghi lý do; lệch quá **200.000đ** cần Quản lý xác nhận ngay khi đóng ca. Mọi chênh lệch gắn với 1 ca và 1 thu ngân mở ca. | CSH-01 | ✏️ |
-| BR-20 | **Xử lý lệch két:** (1) *Thừa tiền* → ghi vào thu khác của cửa hàng, không trả cho nhân viên. (2) *Thiếu tiền* → **mọi khoản thiếu, không phân biệt số tiền** (không có ngưỡng tự đóng — D-012), đều tạo hồ sơ chênh lệch trạng thái "Chờ xử lý"; Quản lý kiểm tra giao dịch ca và ghi kết luận: *Không xác định được lỗi* / *Lỗi hệ thống hoặc nhầm lẫn đã tìm ra* / *Xác định lỗi của nhân viên*. Chỉ trường hợp cuối mới có thể dẫn tới bồi thường, và phải qua quy trình xử lý bồi thường có biên bản (ngoài phần mềm). Hệ thống **không tự động trừ lương** vì lệch két. (3) Nhân viên có từ **3 lần** lệch trong tháng → cảnh báo Chủ. | CSH-01, PAY-03 | 🆕 (D-010, D-012) |
+| BR-15 | Mọi chênh lệch tiền khi đóng ca phải ghi lý do. Ghi xong thì **đóng ca được ngay, không cần Quản lý xác nhận**, dù lệch bao nhiêu. Lệch quá **200.000đ** (cài đặt được) thì báo Quản lý ngay. **Dự kiến = đầu ca + bán tiền mặt + thu khác − hoàn tiền mặt − chi khác**; số đếm = tiền để lại két + tiền nộp. Mọi chênh lệch gắn với 1 ca và 1 thu ngân mở ca. | CSH-01 | ✏️ (D-056, D-062) |
+| BR-40 | **Để tiền lại két.** Trước khi đếm tiền nộp, thu ngân để lại két khoảng 1.000.000đ cho ca sau, tờ nhỏ trước. Mức cho phép **950.000đ – 1.050.000đ** (cài đặt được). Ngoài mức thì không đi tiếp được; chỉ Quản lý quyết định, có nhập PIN và lý do. Tiền Quản lý bỏ thêm vào két không tính là doanh thu. | CSH-01 | 🆕 (D-062) |
+| BR-20 | **Xử lý lệch két:** (1) Mọi khoản lệch, **thiếu hay thừa, không phân biệt số tiền** (D-012), đều tạo hồ sơ "Chờ kiểm tra". (2) Quản lý đối chiếu từ nhiều nguồn: tiền đầu ca, hóa đơn tiền mặt, chuyển khoản với sao kê, trả hàng và hủy hóa đơn, thu chi khác, đếm lại két, camera, lý do của thu ngân. Chưa đủ thông tin thì lưu "Đang kiểm tra". (3) Đủ căn cứ thì **chốt** một kết luận. *Thiếu:* Lỗi thao tác, cửa hàng chịu / Đã tìm thấy tiền / Cần bồi thường, lập biên bản. *Thừa:* Không rõ, ghi vào thu khác của cửa hàng / Quên ghi hóa đơn, đã bổ sung / Khách đưa dư, đã trả lại. (4) Người chốt phải khác người đứng ca; mở lại phải ghi lý do, giữ cả hai lần chốt. (5) Bồi thường chỉ đi theo biên bản, ngoài phần mềm (BR-22); hệ thống **không tự động trừ lương** vì lệch két. (6) Nhân viên có từ **3 lần** lệch trong tháng → cảnh báo Chủ. | CSH-01, PAY-03 | ✏️ (D-010, D-012, D-056) |
 
 ### 4.6 Hoa hồng và lương
 
@@ -190,7 +208,7 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | A-03 | Không tính BHXH, thuế TNCN ở bản đầu (giới hạn có ghi rõ) | DOC-06 câu O-13 |
 | A-04 | Mỗi cửa hàng có 1 máy bán hàng và 1 kho | DOC-06 câu O-02 |
 | A-05 | Mỗi đơn tại quầy có đúng 1 người tư vấn | DOC-06 câu O-10, S-04 |
-| A-06 | Cửa hàng không làm ca qua 22:00 | DOC-06 câu O-11 |
+| A-06 | ~~Cửa hàng không làm ca qua 22:00~~ Bỏ theo D-050, D-051: ca Chiều kết thúc 22:45. Ca vẫn bắt đầu và kết thúc trong cùng ngày | PO chốt 22/12/2026 |
 | A-07 | Shop có dùng tester và hiện chưa theo dõi chi phí tester | DOC-06 câu O-06 |
 | A-08 | Shop đặt hàng trước với nhà cung cấp (Zalo, điện thoại) và hàng có thể về thiếu, thừa, hỏng hoặc về nhiều đợt (D-031) | V-16 → V-19 |
 | A-09 | Nhà cung cấp của shop nhỏ không gửi dữ liệu giao hàng điện tử (ASN); dữ liệu dự kiến nhận lấy từ đơn đặt do cửa hàng tạo | V-17, V-20 |
@@ -216,3 +234,6 @@ Cột **Trạng thái**: ✅ giữ nguyên từ v1.0 · ✏️ sửa · 🆕 m�
 | v1.3 | 17/12/2026 | Thêm BR-29 (lô hết hạn khi nhận), BR-30 (công bố lịch thiếu người); làm rõ BR-08 (hiệu lực duyệt), BR-26 (chỉ lô còn hạn) — D-032 → D-034 PO duyệt (DOC-09 PO-5 → PO-7) | BA (Claude) |
 | v1.4 | 18/12/2026 | Thêm BR-31 (không có ca không chấm công), BR-32 (không chỉnh công sau chốt), BR-33 (checklist dùng chung); làm rõ BR-07 (mở ca thu ngân phải đã vào ca làm), BR-13 (tạm ứng cộng dồn) — D-038 → D-042 PO duyệt (DOC-09 PO-9 → PO-13) | BA (Claude) |
 | v1.5 | 16/12/2026 | Sửa BR-09: chấm công chỉ tại máy chấm công đã đăng ký ở quầy, PIN cá nhân + ảnh webcam; bỏ Wi-Fi / GPS 100 m — D-044 PO duyệt | BA (Claude) |
+| v1.6 | 22/12/2026 | Thêm BR-34 (bán thời gian 4–8 tiếng), BR-35 (định mức theo khung giờ), BR-36 (đóng két trước khi chấm ra); sửa BR-10, BR-30, BR-33 — D-053, D-054 PO duyệt | BA (Claude) |
+| v1.7 | 22/12/2026 | Viết lại BR-33 (việc giao cho từng người), BR-15 (đóng ca lệch không cần PIN Quản lý), BR-20 (kiểm tra nhiều nguồn rồi chốt, cả thiếu và thừa) — D-055, D-056 PO duyệt | BA (Claude) |
+| v1.8 | 23/12/2026 | Viết lại BR-05 (đổi trả có hoàn tiền); thêm BR-37 (cách tính tiền hoàn), BR-38 (duyệt, kiểm hàng, hoàn tiền), BR-39 (một cách trả mỗi đơn), BR-40 (để tiền lại két); BR-15 trừ khoản hoàn tiền mặt — D-061 → D-063 PO duyệt | BA (Claude) |

@@ -2,7 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT04" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
   <bpmn:documentation>QT-04 — Xếp ca tuần (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT04">
-    <bpmn:participant id="Participant_QT04" name="LAM Boutique" processRef="Process_QT04" />
+    <bpmn:participant id="Participant_QT04" name="Cửa hàng Bloomie" processRef="Process_QT04" />
   </bpmn:collaboration>
   <bpmn:process id="Process_QT04" name="QT-04 — Xếp ca tuần (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT04">
@@ -113,7 +113,7 @@
     <bpmn:sequenceFlow id="QT04_Flow_15" sourceRef="QT04_L09" targetRef="QT04_E01" />
     <bpmn:textAnnotation id="QT04_Note_1"><bpmn:text>D-033 (BR-30): được công bố khi còn ca thiếu người, nhưng bắt buộc ghi lý do; cảnh báo vẫn hiện trên lịch.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT04_Assoc_1" sourceRef="QT04_G02" targetRef="QT04_Note_1" />
-    <bpmn:textAnnotation id="QT04_Note_2"><bpmn:text>Nhiều NV đăng ký song song (multi-instance). Hạn: trước thứ Năm (DOC-01 mục 5); giờ chốt cụ thể cần đặc tả.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="QT04_Note_2"><bpmn:text>Nhiều NV đăng ký song song (multi-instance). Mở từ thứ Hai đến hết thứ Bảy (D-053). Ca có sẵn hoặc giờ riêng.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT04_Assoc_2" sourceRef="QT04_L03" targetRef="QT04_Note_2" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_QT04" name="QT-04 — Xếp ca tuần (To-be)">

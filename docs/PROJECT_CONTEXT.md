@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — Bloomie
 
-> Phiên bản 1.1 · Cập nhật 16/12/2026 (mốc theo D-043) · Trạng thái: Đang áp dụng
+> Phiên bản 1.3 · Cập nhật 23/12/2026 (D-060 → D-063: chốt giao diện, cách trả tiền, tiền để lại két, đổi trả) · Trạng thái: Đang áp dụng
 > **Dán file này vào đầu mỗi phiên làm việc với GPT / Claude / Codex.**
 
 ## 1. Sản phẩm
@@ -19,11 +19,13 @@ Dự án portfolio cho vị trí **Business Analyst** (trọng tâm), làm như 
 
 | Hạng mục | Giá trị (giả định) |
 |---|---|
-| Thương hiệu | LAM Boutique, 1 cửa hàng tại TP.HCM, dự kiến thêm 2 chi nhánh trong 2 năm |
+| Thương hiệu | Bloomie (D-059), 1 cửa hàng tại TP.HCM, dự kiến thêm 2 chi nhánh trong 2 năm |
 | Nhân sự | 12 người: 1 chủ, 1 quản lý, 8 bán hàng/thu ngân, 2 kho |
 | Hàng hóa | ~600 mã hàng |
 | Kênh | 40% doanh thu từ Facebook/Zalo |
-| Ca mẫu | Sáng 8:30–15:00 · Chiều 15:00–22:00 · Full 9:00–21:00 |
+| Giờ mở cửa | 07:00–22:30 (D-050) |
+| Ca mẫu | Ca chính: Sáng 6:45–14:45 · Chiều 14:45–22:45 |
+| Bán thời gian | 4–8 tiếng mỗi ngày, theo giờ rảnh đăng ký từ thứ Hai đến hết thứ Bảy (D-053) |
 
 ## 4. Vấn đề hiện tại (As-is — giả định, chưa phỏng vấn xác nhận)
 
@@ -48,7 +50,7 @@ Dự án portfolio cho vị trí **Business Analyst** (trọng tâm), làm như 
 |---|---|---|
 | Chủ cửa hàng (Owner) | Chị Lan, 34 | Xem doanh thu/lợi nhuận, cài giá, chính sách lương, duyệt bảng lương |
 | Quản lý (Manager) | Anh Huy, 28 | Xếp ca, duyệt đơn từ, giao việc, nhập hàng, kiểm kho, chốt công |
-| Thu ngân/Bán hàng (Staff) | Bạn Vy, 21, part-time | Chấm công, mở/đóng ca thu ngân, bán hàng, tạo đơn online, checklist |
+| Thu ngân/Bán hàng (Staff) | Bạn Vy, 21, part-time | Chấm công, mở/đóng ca thu ngân, bán hàng, tạo đơn online, việc được giao |
 | Nhân viên kho (Warehouse) | Anh Tân, 30 | Nhận hàng theo đơn đặt (kiểm đếm, ghi thiếu/hỏng), nhập kho theo lô, đóng gói đơn online, kiểm kê |
 
 Bên liên quan gián tiếp: khách hàng, nhà cung cấp, đơn vị vận chuyển. Một người có thể có nhiều vai trò.
@@ -57,7 +59,9 @@ Bên liên quan gián tiếp: khách hàng, nhà cung cấp, đơn vị vận ch
 
 **Trong phạm vi (bản đầu):** 37 chức năng Must (D-031) — bán tại quầy; đơn online nhập tay; hàng hóa có biến thể và lô/hạn dùng; nhà cung cấp, đặt hàng NCC, nhận hàng theo đơn, tồn kho; khách hàng; nhân viên, ca làm, xếp ca; chấm công trên app; ca thu ngân; lương theo công + hoa hồng; việc theo ca; dashboard và báo cáo cơ bản.
 
-**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; website bán hàng; trợ lý AI (chỉ ở Mức 3); livestream.
+**Ngoài phạm vi:** API Shopee/TikTok/Lazada; hóa đơn điện tử, kê khai thuế; kế toán tổng hợp; BHXH và thuế TNCN đầy đủ; máy chấm công vân tay/Face ID; trợ lý AI (chỉ ở Mức 3); livestream.
+
+**Thêm sau:** **Website cho khách mua hàng: đã có thiết kế từ 23/12 (D-057), chưa xếp vào mốc giao nào** ([storefront.md](04-ui-ux/storefront.md)).
 
 ## 8. Công nghệ (hướng đã chốt D-022 → D-024; chi tiết chốt bằng ADR, Tuần 4)
 
@@ -89,6 +93,7 @@ Lịch theo ngày thật, mỗi ngày nhiều task (D-043, thay D-003): `docs/00
 | Master Plan | `docs/00-initiation/master-plan.md` (bản làm việc) · bản gốc: `docs/_legacy-do-not-touch/Bloomie - Master Plan.md` |
 | DOC-01 Phân tích nghiệp vụ giai đoạn 0–2 | `docs/_legacy-do-not-touch/Bloomie – Phân tích nghiệp vụ (giai đoạn 0–2).docx` · Claude Doc: https://claude.ai/artifact/9r3Rrd5yhFVK1iXnvKUbdB |
 | Phân tích MISA AMIS + prompt Stitch | `docs/_legacy-do-not-touch/Phân tích 4 phân hệ MISA AMIS và bộ prompt Stitch.docx` · Claude Doc: https://claude.ai/artifact/D82yV3VPcMrCyJKRsxmSDW |
-| Business Rules v1.4 (BR-01 → BR-33) | `docs/03-analysis/business-rules.md` |
+| Business Rules v1.8 (BR-01 → BR-40) | `docs/03-analysis/business-rules.md` |
+| Đổi trả và hoàn tiền | `docs/03-analysis/returns-and-refunds.md` |
 | Glossary | `docs/02-discovery/glossary.md` |
 | Kế hoạch Excel | `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx` |

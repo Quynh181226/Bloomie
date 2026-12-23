@@ -2,7 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT05A" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
   <bpmn:documentation>QT-05A — Chấm công một ca: vào ca, ra ca (To-be) — DOC-09 v1.4. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT05A">
-    <bpmn:participant id="Participant_QT05A" name="LAM Boutique" processRef="Process_QT05A" />
+    <bpmn:participant id="Participant_QT05A" name="Cửa hàng Bloomie" processRef="Process_QT05A" />
   </bpmn:collaboration>
   <bpmn:process id="Process_QT05A" name="QT-05A — Chấm công một ca: vào ca, ra ca (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT05A">
@@ -143,7 +143,7 @@
     <bpmn:sequenceFlow id="QT05A_Flow_19" sourceRef="QT05A_C08" targetRef="QT05A_C06" />
     <bpmn:sequenceFlow id="QT05A_Flow_20" name="Có" sourceRef="QT05A_G05" targetRef="QT05A_C09" />
     <bpmn:sequenceFlow id="QT05A_Flow_21" sourceRef="QT05A_C09" targetRef="QT05A_E04" />
-    <bpmn:textAnnotation id="QT05A_Note_1"><bpmn:text>Ca 08:30, ân hạn 5 phút: vào 08:00 hợp lệ, công tính từ 08:30; 08:35 không muộn, công từ 08:30; 08:36 muộn 6 phút, công từ 08:36 (BR-10).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="QT05A_Note_1"><bpmn:text>Ca 06:45, ân hạn 5 phút: vào 06:15 hợp lệ, công tính từ 06:45; 06:50 không muộn, công từ 06:45; 06:51 muộn 6 phút, công từ 06:51 (BR-10).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT05A_Assoc_1" sourceRef="QT05A_C04" targetRef="QT05A_Note_1" />
     <bpmn:textAnnotation id="QT05A_Note_2"><bpmn:text>Quên Ra ca: ca thiếu giờ ra, chưa tính được giờ công → NV gửi chỉnh công (QT-05B).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT05A_Assoc_2" sourceRef="QT05A_C06" targetRef="QT05A_Note_2" />

@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-26 |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 18/12/2026 (T019, hạn 21/12 — làm trước) |
-| Trạng thái | **Nháp chờ PO duyệt.** 12 vòng đời (SM-01 → SM-12) cho mọi bảng có cột `status` trong ERD; có 2 đề xuất sửa ERD (DQ-4, DQ-5) và 4 câu hỏi PO-17 → PO-20 |
+| Phiên bản | v1.2 |
+| Ngày cập nhật | 23/12/2026 (D-063) |
+| Trạng thái | **Nháp chờ PO duyệt.** 13 vòng đời (SM-01 → SM-13) cho mọi bảng có cột `status` trong ERD; có 2 đề xuất sửa ERD (DQ-4, DQ-5) và 4 câu hỏi PO-17 → PO-20 |
 | Nguồn | DOC-09 v1.4 (12 sơ đồ To-be), DOC-12 v1.5, DOC-15 (AC), DOC-25 `erd.dbml` (cột `status`), DOC-16 (Q1 → Q6) |
 | Công cụ | Claude sinh hình SVG + nguồn PlantUML [state-machines.puml](state-machines.puml) cùng một lần (cách làm D-036); mở `.puml` bằng plantuml.com, VS Code hoặc Visual Paradigm |
 | Dùng cho | Code: enum trạng thái + hàm chuyển trạng thái (mỗi mũi tên là một API hoặc một sự kiện); test case DOC-40 (mỗi mũi tên ít nhất một test, mỗi mũi tên **không có** cũng phải bị chặn) |
@@ -42,7 +42,7 @@ Một **state machine** trả lời: *một bản ghi (một đơn, một ca, m�
 | SM-01 | Đơn online (`sales_order`, kênh online) | M08 | 2 | 41a | QT-02 |
 | SM-02 | Đơn bán tại quầy + khoản thu (`sales_order`, `payment`) | M07 | **1** | 41a | QT-01 |
 | SM-03 | Ca thu ngân (`cash_shift`) | M09 | **1** | 41b | QT-06 |
-| SM-04 | Hồ sơ thiếu tiền (`cash_shortage_case`) | M09 | **1** | 41b | QT-06 |
+| SM-04 | Hồ sơ lệch két (`cash_discrepancy_case`) | M09 | **1** | 41b | QT-06 |
 | SM-05 | Yêu cầu chỉnh công (`attendance_adjustment`) | M11 | **1** | 41c | QT-05B |
 | SM-06 | Tạm ứng (`advance_request`) | M13 | 2 | 41c | — |
 | SM-07 | Kỳ công (`timesheet_period`) | M11 | **1** | 41d | QT-08A |
@@ -51,8 +51,9 @@ Một **state machine** trả lời: *một bản ghi (một đơn, một ca, m�
 | SM-10 | Đơn đặt hàng NCC (`purchase_order`) | M04 | 2 | 41e | QT-03A, 03B |
 | SM-11 | Phiếu nhận hàng (`goods_receipt`) | M05 | 2 | 41e | QT-03B |
 | SM-12 | Lịch tuần (`weekly_schedule`) | M10 | **1** | 41e | QT-04 |
+| SM-13 | Phiếu đổi trả (`sales_return`) | M07 | Nên có | 67 | POS-05 |
 
-Không vẽ vòng đời cho bảng chỉ có hai trạng thái bật / tắt (`app_user` active / locked / disabled, `employee` working / left, `product` active / hidden, `task` OPEN / DONE): quy tắc đã đủ trong DOC-15 và data dictionary.
+Không vẽ vòng đời cho bảng chỉ có hai trạng thái bật / tắt (`app_user` active / locked / disabled, `employee` working / left, `product` active / hidden, `task_template` active / hidden). `task` chỉ đi một chiều TODO → DONE / MISSED / CANCELLED (BR-33, QT-07A). Quy tắc đã đủ trong DOC-15 và data dictionary.
 
 ## 3. Bán hàng
 
@@ -73,7 +74,7 @@ Không vẽ vòng đời cho bảng chỉ có hai trạng thái bật / tắt (`
 | 7 | SHIPPING | Giao thất bại | RETURNED | Chưa cộng tồn | ORD-02 | — |
 | 8 | RETURNED | Hàng hoàn về, Kho nhập hoàn | RETURNED | Thực + phần còn bán được; lưu thời điểm nhập hoàn | INV-02 | US-ORD-02 AC4 |
 
-**Không có:** SHIPPING → CANCELLED (khách không nhận thì đi Hoàn hàng); COMPLETED → bất kỳ (trả hàng sau Hoàn thành là chứng từ trả riêng, Should).
+**Không có:** SHIPPING → CANCELLED (khách không nhận thì đi Hoàn hàng); COMPLETED → bất kỳ (trả hàng sau Hoàn thành là phiếu đổi trả riêng, SM-13).
 
 ### SM-02 Đơn bán tại quầy
 
@@ -87,34 +88,57 @@ Không vẽ vòng đời cho bảng chỉ có hai trạng thái bật / tắt (`
 | 6 | Chờ thanh toán | Khách đổi ý / hủy | Giỏ | Hoàn khoản đã nhận; không ghi đơn | QT-01 E05 | T01-6 |
 | 7 | Chờ thanh toán | Mọi khoản `CONFIRMED` | PAID | Một giao dịch: soát tồn, trừ theo lô FEFO, ghi người tư vấn + doanh thu thuần, gắn khoản thu vào ca | BR-03, BR-11, BR-07 | US-POS-03 AC1 → AC3, T01-3, T01-8 |
 
-**Không có:** PAID → đổi người tư vấn (US-POS-04 AC3); PAID → hủy (sai thì trả hàng, POS-05 Should).
+**Không có:** PAID → đổi người tư vấn (US-POS-04 AC3); PAID → hủy (sai thì lập phiếu đổi trả, SM-13).
+
+### SM-13 Phiếu đổi trả
+
+![Phiếu đổi trả](../03-analysis/images/fig-67-return-states.svg)
+
+*Hình 67 — Chín trạng thái của phiếu. Tiền hoàn có trạng thái riêng, vì hàng về rồi chưa chắc tiền đã đi.*
+
+| # | Từ | Sự kiện [điều kiện] | Tới | Hệ thống làm | Quy tắc |
+|---|---|---|---|---|---|
+| 1 | — | Quét hóa đơn hoặc mở đơn đã nhận [còn hạn, còn món chưa trả] | DRAFT | Tính sẵn tiền hoàn | BR-05, BR-37 |
+| 2 | DRAFT | Gửi [cần duyệt] | PENDING | Báo người duyệt: tới 500.000đ là Quản lý, trên đó là Chủ | BR-38 |
+| 3 | DRAFT | Gửi [đổi ngang giá ở quầy] | INSPECTING | Không cần duyệt | BR-38 |
+| 4 | PENDING | Hỏi thêm ảnh, thông tin | NEED_INFO | Báo khách; khách gửi thì về PENDING | — |
+| 5 | PENDING | Duyệt [người duyệt ≠ người lập] | AWAITING_GOODS (website) hoặc INSPECTING (quầy) | Lưu người, giờ duyệt | BR-38 |
+| 6 | PENDING, INSPECTING | Từ chối [có lý do] | REJECTED | Báo khách kèm lý do | BR-05 |
+| 7 | AWAITING_GOODS | Hàng tới cửa hàng | INSPECTING | Chưa cộng kho | BR-38 |
+| 8 | DRAFT, PENDING, NEED_INFO, AWAITING_GOODS | Khách đổi ý, hoặc quá hạn mang hàng tới | CANCELLED | Mở khóa món trên hóa đơn gốc | — |
+| 9 | INSPECTING | Hàng đạt [phải hoàn tiền] | AWAITING_REFUND | Cộng kho đúng nơi cất; tiền sang Chờ hoàn hoặc Đang xử lý | BR-38 |
+| 10 | INSPECTING | Hàng đạt [không phải hoàn tiền] | DONE | Xuất món mới | BR-38 |
+| 11 | AWAITING_REFUND | Tiền đã tới khách | DONE | Trừ doanh thu vào ngày trả, giảm hoa hồng | BR-11, BR-37 |
+
+**Không có:** DONE → bất kỳ (trả tiếp thì lập phiếu mới); AWAITING_REFUND → CANCELLED (hàng đã nhận thì phải hoàn tiền).
 
 ## 4. Ca thu ngân
 
 ![SM-03, SM-04](images/fig-41b-sm-cash-shift.svg)
 
-*Hình 41b — Ca thu ngân và hồ sơ thiếu tiền.*
+*Hình 41b — Ca thu ngân và hồ sơ lệch két.*
 
 ### SM-03 Ca thu ngân
 
 | # | Từ | Sự kiện [điều kiện] | Tới | Hệ thống làm | Quy tắc | Kiểm thử |
 |---|---|---|---|---|---|---|
 | 1 | — | Mở ca [đã chấm vào ca làm hôm nay; máy chưa có ca OPEN] | OPEN | Lưu máy, thu ngân, giờ mở, tiền đầu ca | BR-07, D-040 | US-CSH-01 AC1, AC2, T06-6, T06-11 |
-| 2 | OPEN | Đơn PAID / phiếu thu chi | OPEN | Gắn khoản thu: tiền mặt vào dự kiến, chuyển khoản để đối soát | POS-03, CSH-02 | T06-8 |
-| 3 | OPEN | Bấm Đóng ca | CLOSING *(đề xuất)* | Ngừng nhận giao dịch; tính dự kiến | BR-07 | — |
+| 2 | OPEN | Đơn PAID / phiếu thu chi | OPEN | Gắn khoản thu: tiền mặt vào dự kiến, chuyển khoản, thẻ, ví để đối soát; hoàn tiền mặt trừ dự kiến | POS-03, CSH-02 | T06-8 |
+| 3 | OPEN | Bấm Đóng ca | CLOSING *(đề xuất)* | Ngừng nhận giao dịch; ghi tiền để lại két [950.000đ – 1.050.000đ, hoặc Quản lý quyết định]; tính dự kiến | BR-07, BR-40 | — |
 | 4 | CLOSING | Hủy đóng ca [chưa gửi số đếm] | OPEN | — | — | — |
 | 5 | CLOSING | Gửi số đếm [lệch = 0] | CLOSED | Lưu kết quả | BR-15 | T06-1 |
-| 6 | CLOSING | Gửi số đếm [0 < \|lệch\| ≤ 200.000đ, có lý do] | CLOSED | Lưu; thiếu → SM-04; thừa → thu khác | BR-15, BR-20 | T06-2, T06-3 |
-| 7 | CLOSING | Gửi số đếm [\|lệch\| > 200.000đ, có lý do, Quản lý nhập PIN] | CLOSED | Như #6, lưu người xác nhận | BR-15 | US-CSH-01 AC4, AC5, T06-4, T06-5 |
+| 6 | CLOSING | Gửi số đếm [lệch ≠ 0, có lý do] | CLOSED | Lưu; mở hồ sơ SM-04 (thiếu hay thừa); \|lệch\| > 200.000đ → báo Quản lý ngay. Không cần PIN Quản lý (D-056) | BR-15, BR-20 | US-CSH-01 AC3 → AC5, T06-2 → T06-5 |
 
 Khi vào CLOSED, nếu đây là lần lệch thứ 3 của thu ngân trong tháng → cảnh báo Chủ (T06-9). **Không có** mũi tên nào từ ca thu ngân sang bảng lương (BR-20, C-01).
 
-### SM-04 Hồ sơ thiếu tiền
+### SM-04 Hồ sơ lệch két
 
 | # | Từ | Sự kiện [điều kiện] | Tới | Hệ thống làm | Quy tắc | Kiểm thử |
 |---|---|---|---|---|---|---|
-| 1 | — | Ca CLOSED với lệch < 0 (mọi số tiền) | PENDING | Báo Quản lý; đếm vào dashboard Chủ | BR-20, D-012 | T06-2 |
-| 2 | PENDING | Quản lý ghi kết luận [người kết luận ≠ thu ngân của ca] | RESOLVED | Lưu 1 trong 3 kết luận, người, thời điểm | BR-20, Q4 | T06-10 |
+| 1 | — | Ca CLOSED với lệch ≠ 0 (thiếu hay thừa, mọi số tiền) | PENDING | Báo Quản lý; đếm vào dashboard Chủ | BR-20, D-012 | T06-2 → T06-5 |
+| 2 | PENDING | Quản lý lưu kết quả đối chiếu | CHECKING | Lưu từng nguồn, người xem, thời điểm | BR-20, D-056 | US-CSH-01 AC6, AC7 |
+| 3 | PENDING, CHECKING | Chốt [đã chọn kết luận; người chốt ≠ thu ngân của ca] | CLOSED | Lưu kết luận, người, thời điểm; "Không rõ, ghi vào thu khác" → tạo thu khác | BR-20, Q4 | T06-10, T06-12, T06-13 |
+| 4 | CLOSED | Mở lại [có lý do] | CHECKING | Nhật ký giữ lần chốt cũ; gỡ thu khác đã ghi (nếu có) | BR-20 | T06-14 |
 
 ## 5. Yêu cầu của nhân viên
 
@@ -190,7 +214,7 @@ Bổ sung cho 11 bất biến trong data dictionary; mỗi dòng là một ràng
 |---|---|---|
 | SI-1 | Mỗi máy bán hàng có tối đa một ca thu ngân chưa CLOSED | Mới: `UNIQUE (branch_id, register_code) WHERE status <> 'CLOSED'` trên `cash_shift` (BR-07) |
 | SI-2 | Mỗi kỳ công có tối đa một bảng lương | Đã có trong ERD: `payroll_run.timesheet_period_id` unique |
-| SI-3 | Mỗi ca mỗi ngày chỉ có một checklist | Đã có trong ERD: `shift_checklist (branch_id, work_date, shift_template_id)` unique (BR-33) |
+| SI-3 | Mỗi ca thu ngân có tối đa một hồ sơ lệch két | Đã có trong ERD: `cash_discrepancy_case.cash_shift_id` unique (BR-20) |
 | SI-4 | Bảng lương LOCKED / PAID và phiếu của nó không bị UPDATE | Trigger chặn UPDATE khi `status IN ('LOCKED','PAID')` (BR-14) |
 | SI-5 | Phiếu nhận CONFIRMED không bị UPDATE | Trigger như SI-4 (BR-27) |
 
@@ -202,7 +226,7 @@ Bổ sung cho 11 bất biến trong data dictionary; mỗi dòng là một ràng
 | **PO-18** | Lịch tuần đã công bố có sửa được không? | **Có**, với ca chưa có lượt chấm; ghi nhật ký và thông báo lại người bị ảnh hưởng. Ca đã có lượt chấm thì không sửa (đi qua chỉnh công) | SM-12, US-SHF-02 (thêm AC5) |
 | **PO-19** | Phiếu lương đã phản hồi, Chủ trả lời xong, nhân viên có xác nhận lại được không? | **Có** → CONFIRMED; nếu sai thật thì khoản điều chỉnh vẫn ở kỳ sau | SM-09, US-PAY-04 |
 | **PO-20** | Mở lại kỳ công khi bảng lương kỳ đó đang Nháp: bảng nháp xử lý thế nào? | **Hủy bảng nháp**, tính lại sau khi chốt lại — tránh bảng lương dùng số công cũ | SM-07, SM-08 |
-| **DQ-4** | Thêm trạng thái `CLOSING` cho `cash_shift`? | **Có.** Từ lúc bấm Đóng ca tới lúc Quản lý xác nhận có thể vài phút; trong lúc đó máy không được bán tiếp vào ca này (QT-06 K07). Kèm theo: đổi `cash_shift.register_code` (chữ tự do) thành `terminal_id` tham chiếu `store_terminal`, để "một máy một ca" kiểm được bằng khóa ngoại | ERD `cash_shift`, SM-03, SD-03 |
+| **DQ-4** | Thêm trạng thái `CLOSING` cho `cash_shift`? | **Có.** Từ lúc bấm Đóng ca tới lúc đếm xong và ghi lý do có thể vài phút; trong lúc đó máy không được bán tiếp vào ca này (QT-06 K07). Kèm theo: đổi `cash_shift.register_code` (chữ tự do) thành `terminal_id` tham chiếu `store_terminal`, để "một máy một ca" kiểm được bằng khóa ngoại | ERD `cash_shift`, SM-03, SD-03 |
 | **DQ-5** | Thêm trạng thái `SUBMITTED` cho `goods_receipt`? | **Có**, khớp đề xuất PO-15 (Kho không tự xác nhận): Kho gửi → Quản lý quyết → xác nhận | ERD `goods_receipt.status`, SM-11 |
 
 ## Lịch sử phiên bản
@@ -210,3 +234,5 @@ Bổ sung cho 11 bất biến trong data dictionary; mỗi dòng là một ràng
 | Phiên bản | Ngày | Nội dung | Người soạn |
 |---|---|---|---|
 | v1.0 | 18/12/2026 | 12 vòng đời, 5 hình (fig-41a → 41e), nguồn PlantUML, 5 bất biến DB, PO-17 → PO-20, DQ-4, DQ-5 | SA / BA (Claude) |
+| v1.1 | 22/12/2026 | D-056: SM-03 bỏ điều kiện PIN Quản lý; SM-04 thành hồ sơ lệch két ba trạng thái, có mở lại; SI-3 đổi (D-055 bỏ checklist chung) | SA / BA (Claude) |
+| v1.2 | 23/12/2026 | D-063: thêm SM-13 phiếu đổi trả (hình 67). D-062: SM-03 qua bước để tiền lại két | SA / BA (Claude) |

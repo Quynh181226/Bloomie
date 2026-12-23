@@ -18,8 +18,8 @@
 <rect x="249.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
 <text x="258.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
 <rect x="52.8" y="196.9" width="224.4" height="109.0" rx="14" fill="#E8F5EE"/>
-<text x="65.6" y="222.6" font-size="10" fill="#202B26" font-weight="700">Ca sáng 08:30 → 15:00</text>
-<text x="65.6" y="248.2" font-size="8.5" fill="#215B46" font-weight="700">Đã vào ca 08:27 ✓</text>
+<text x="65.6" y="222.6" font-size="10" fill="#202B26" font-weight="700">Ca sáng 06:45 → 14:45</text>
+<text x="65.6" y="248.2" font-size="8.5" fill="#215B46" font-weight="700">Đã vào ca 06:42 ✓</text>
 <text x="65.6" y="268.7" font-size="7" fill="#8C968F">Chấm công tại máy quầy (không chấm trên app)</text>
 <text x="52.8" y="331.5" font-size="9" fill="#202B26" font-weight="700">Việc được giao</text>
 <rect x="52.8" y="344.4" width="224.4" height="41.0" rx="10" fill="#EEF0EC"/>
@@ -83,7 +83,7 @@
 <text x="752.2" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Thu nhập</text>
 <rect x="805.8" y="616.2" width="17.9" height="14.1" rx="6" fill="#D5DAD3"/>
 <text x="814.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
-<text x="608.8" y="207.2" font-size="7.5" fill="#8C968F">Tuần 28/12 → 03/01 · hạn gửi T6 18:00</text>
+<text x="608.8" y="207.2" font-size="7.5" fill="#8C968F">Tuần 28/12 → 03/01 · gửi đến hết T7</text>
 <text x="615.2" y="241.8" font-size="9" fill="#202B26" font-weight="700">T2</text>
 <rect x="653.7" y="225.1" width="83.3" height="28.2" rx="6" fill="#215B46"/>
 <text x="695.4" y="241.9" font-size="7.5" fill="#fff" font-weight="700" text-anchor="middle">Sáng</text>
@@ -122,7 +122,7 @@
 <rect x="608.8" y="568.7" width="224.4" height="33.3" rx="6" fill="#215B46"/>
 <text x="721.0" y="588.6" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Gửi đăng ký</text>
 <text x="596.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-11 · Đăng ký ca rảnh</text>
-<text x="596.0" y="701.0" font-size="10.5" fill="#667085">Nhân viên bán thời gian; hạn gửi theo cài đặt.</text>
+<text x="596.0" y="701.0" font-size="10.5" fill="#667085">Ca có sẵn hoặc giờ riêng; gửi đến hết thứ Bảy (D-053).</text>
 <rect x="873.0" y="119.0" width="252.0" height="543.0" rx="14" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
 <rect x="874.0" y="120.0" width="250.0" height="61.5" rx="0" fill="#FFFFFF"/>
 <text x="889.4" y="164.9" font-size="10" fill="#202B26" font-weight="700">Chấm công của tôi</text>
@@ -140,24 +140,24 @@
 <text x="1092.8" y="641.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
 <rect x="886.8" y="196.9" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="216.2" font-size="8" fill="#202B26" font-weight="700">15/12 · Ca sáng</text>
-<text x="897.1" y="231.5" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<text x="897.1" y="231.5" font-size="7.5" fill="#8C968F">Vào 06:42 · Ra 14:47</text>
 <rect x="886.8" y="250.8" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="270.0" font-size="8" fill="#202B26" font-weight="700">14/12 · Ca sáng</text>
-<text x="897.1" y="285.4" font-size="7.5" fill="#8C968F">Vào 08:27 · chưa chấm ra</text>
+<text x="897.1" y="285.4" font-size="7.5" fill="#8C968F">Vào 06:42 · chưa chấm ra</text>
 <rect x="1034.3" y="262.3" width="55.3" height="14.0" rx="7" fill="#FFFFFF" stroke="#B5543A" stroke-width="1"/>
 <text x="1061.9" y="272.5" font-size="7.5" fill="#B5543A" font-weight="700" text-anchor="middle">Thiếu giờ ra</text>
 <rect x="886.8" y="304.6" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="323.8" font-size="8" fill="#202B26" font-weight="700">13/12 · Ca sáng</text>
-<text x="897.1" y="339.2" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<text x="897.1" y="339.2" font-size="7.5" fill="#8C968F">Vào 06:42 · Ra 14:47</text>
 <rect x="886.8" y="358.5" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="377.7" font-size="8" fill="#202B26" font-weight="700">12/12 · Ca sáng</text>
-<text x="897.1" y="393.1" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<text x="897.1" y="393.1" font-size="7.5" fill="#8C968F">Vào 06:42 · Ra 14:47</text>
 <rect x="886.8" y="412.3" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="431.5" font-size="8" fill="#202B26" font-weight="700">11/12 · Ca sáng</text>
-<text x="897.1" y="446.9" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<text x="897.1" y="446.9" font-size="7.5" fill="#8C968F">Vào 06:42 · Ra 14:47</text>
 <rect x="886.8" y="466.2" width="224.4" height="46.2" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="897.1" y="485.4" font-size="8" fill="#202B26" font-weight="700">10/12 · Ca sáng</text>
-<text x="897.1" y="500.8" font-size="7.5" fill="#8C968F">Vào 08:27 · Ra 15:02</text>
+<text x="897.1" y="500.8" font-size="7.5" fill="#8C968F">Vào 06:42 · Ra 14:47</text>
 <rect x="886.8" y="530.3" width="224.4" height="33.3" rx="6" fill="#215B46"/>
 <text x="999.0" y="550.2" font-size="9" fill="#fff" font-weight="700" text-anchor="middle">Gửi yêu cầu chỉnh công</text>
 <text x="874.0" y="683.0" font-size="12.5" fill="#1E3A5F" font-weight="700">M-12 · Chấm công của tôi</text>
@@ -215,28 +215,28 @@
 <text x="536.8" y="1282.8" font-size="7" fill="#8C968F" text-anchor="middle">Tôi</text>
 <rect x="330.8" y="837.9" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="341.1" y="858.5" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
-<text x="341.1" y="875.1" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<text x="341.1" y="875.1" font-size="7.5" fill="#8C968F">Ra 14:45 (quên chấm)</text>
 <rect x="341.1" y="884.1" width="96.2" height="25.6" rx="6" fill="#215B46"/>
 <text x="389.2" y="899.8" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
 <rect x="446.2" y="884.1" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
 <text x="494.3" y="899.8" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
 <rect x="330.8" y="927.7" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="341.1" y="948.2" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
-<text x="341.1" y="964.9" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<text x="341.1" y="964.9" font-size="7.5" fill="#8C968F">Ra 14:45 (quên chấm)</text>
 <rect x="341.1" y="973.8" width="96.2" height="25.6" rx="6" fill="#215B46"/>
 <text x="389.2" y="989.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
 <rect x="446.2" y="973.8" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
 <text x="494.3" y="989.5" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
 <rect x="330.8" y="1017.4" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="341.1" y="1037.9" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
-<text x="341.1" y="1054.6" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<text x="341.1" y="1054.6" font-size="7.5" fill="#8C968F">Ra 14:45 (quên chấm)</text>
 <rect x="341.1" y="1063.6" width="96.2" height="25.6" rx="6" fill="#215B46"/>
 <text x="389.2" y="1079.3" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
 <rect x="446.2" y="1063.6" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
 <text x="494.3" y="1079.3" font-size="8" fill="#202B26" text-anchor="middle">Từ chối</text>
 <rect x="330.8" y="1107.2" width="224.4" height="80.8" rx="12" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <text x="341.1" y="1127.7" font-size="8" fill="#202B26" font-weight="700">Lê Minh Anh · chỉnh công 15/12</text>
-<text x="341.1" y="1144.4" font-size="7.5" fill="#8C968F">Ra 15:00 (quên chấm)</text>
+<text x="341.1" y="1144.4" font-size="7.5" fill="#8C968F">Ra 14:45 (quên chấm)</text>
 <rect x="341.1" y="1153.3" width="96.2" height="25.6" rx="6" fill="#215B46"/>
 <text x="389.2" y="1169.0" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Duyệt</text>
 <rect x="446.2" y="1153.3" width="96.2" height="25.6" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>

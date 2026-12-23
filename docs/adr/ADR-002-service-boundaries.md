@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | **Đề xuất** (18/12/2026) |
+| Trạng thái | **Đã chốt (PO 20/12/2026)** — D-045 |
 | Liên quan | D-022 (microservices), D-043 (15 phân hệ), hla.md mục 4, hình 46, SD-01 → SD-04, NFR-03, NFR-04, NFR-15 |
 
 ## Bối cảnh

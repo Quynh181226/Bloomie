@@ -2,7 +2,7 @@
 <rect x="0.0" y="0.0" width="1200.0" height="760.0" rx="0" fill="#F5F6F8"/>
 <text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 44 — Chuỗi truy vết và độ phủ yêu cầu (RTM v1)</text>
 <text x="24.0" y="62.0" font-size="12.5" fill="#667085">Mỗi story nối ngược về BRQ (BRD DOC-11) và xuôi tới use case, FR (SRS), màn hình, state machine và kịch bản kiểm thử DOC-09.</text>
-<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Số liệu đếm tự động từ tài liệu nguồn ngày 18/12/2026. Màu cam = Mức 1 (bản đầu); xám = Mức 2.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Số liệu đếm tự động từ tài liệu nguồn ngày 23/12/2026. Màu cam = Mức 1 (bản đầu); xám = Mức 2.</text>
 <rect x="30.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
 <text x="115.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">BRQ</text>
 <text x="115.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">13</text>
@@ -17,14 +17,14 @@
 <line x1="400.0" y1="165.0" x2="424.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <rect x="426.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
 <text x="511.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">AC</text>
-<text x="511.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">122</text>
+<text x="511.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">142</text>
 <text x="511.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">tiêu chí nghiệm thu</text>
 <text x="511.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">DOC-15</text>
 <line x1="598.0" y1="165.0" x2="622.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <rect x="624.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
 <text x="709.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">FR</text>
-<text x="709.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">103</text>
-<text x="709.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">84 Mức 1 · 19 Mức 2</text>
+<text x="709.0" y="170.0" font-size="26" fill="#DC6803" font-weight="700" text-anchor="middle">107</text>
+<text x="709.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">86 Mức 1 · 21 Mức 2</text>
 <text x="709.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">SRS DOC-17</text>
 <line x1="796.0" y1="165.0" x2="820.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <rect x="822.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.6"/>
@@ -35,7 +35,7 @@
 <line x1="994.0" y1="165.0" x2="1018.0" y2="165.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <rect x="1020.0" y="110.0" width="170.0" height="110.0" rx="12" fill="#FEE4E2" stroke="#B42318" stroke-width="1.6"/>
 <text x="1105.0" y="136.0" font-size="13" fill="#1E3A5F" font-weight="700" text-anchor="middle">Kịch bản test</text>
-<text x="1105.0" y="170.0" font-size="26" fill="#B42318" font-weight="700" text-anchor="middle">16 story</text>
+<text x="1105.0" y="170.0" font-size="26" fill="#B42318" font-weight="700" text-anchor="middle">18 story</text>
 <text x="1105.0" y="192.0" font-size="11" fill="#101828" text-anchor="middle">12/25 story Mức 1</text>
 <text x="1105.0" y="210.0" font-size="10.5" fill="#667085" text-anchor="middle">DOC-09</text>
 <text x="30.0" y="252.0" font-size="12.5" fill="#027A48" font-weight="700">Kiểm tra lỗ hổng: 0 story thiếu BRQ / use case / FR / màn hình · 0 FR mồ côi · 0 BR (Must) không có story hoặc FR.</text>
@@ -91,7 +91,7 @@
 <rect x="300.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
 <rect x="360.0" y="620.0" width="56.0" height="20.0" rx="4" fill="#FEF0C7" stroke="#0E7C6B" stroke-width="2"/>
 <text x="426.0" y="635.0" font-size="11" fill="#667085">4 + 0  ·  test 4/4</text>
-<text x="170.0" y="663.0" font-size="12" fill="#101828" text-anchor="end">Việc theo ca</text>
+<text x="170.0" y="663.0" font-size="12" fill="#101828" text-anchor="end">Giao việc</text>
 <rect x="180.0" y="648.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
 <rect x="240.0" y="648.0" width="56.0" height="20.0" rx="4" fill="#EAECF0" stroke="#667085" stroke-width="1"/>
 <text x="306.0" y="663.0" font-size="11" fill="#667085">0 + 2</text>

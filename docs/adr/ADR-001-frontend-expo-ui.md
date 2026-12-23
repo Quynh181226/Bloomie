@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | **Đề xuất** (18/12/2026) — phần "Expo một codebase" đã chốt ở D-023; phần thư viện UI chờ PO |
+| Trạng thái | **Đã chốt (PO 20/12/2026)** — D-045; "Expo một codebase" chốt từ D-023 |
 | Liên quan | D-023, D-024 (Stitch → Figma → code), D-044 (máy quầy chạy web), NFR-10, NFR-11, DOC-21 design system |
 
 ## Bối cảnh

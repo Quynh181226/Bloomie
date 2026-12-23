@@ -4,6 +4,24 @@
 > **Đầu mỗi phiên:** dán `PROJECT_CONTEXT.md` + mục "Bàn giao mới nhất" dưới đây + tài liệu liên quan trực tiếp.
 > **Cuối mỗi phiên:** ghi đè mục "Bàn giao mới nhất", chuyển bản cũ xuống "Lịch sử".
 
+**23/12/2026 · D-060 → D-063 · PO chốt giao diện, cách trả tiền, tiền để lại két, đổi trả.** Figma page 1 → 8 đã theo bản chốt: [mở file](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/); bản xem nhanh là `Bloomie-ban-chot.html`. Đã cập nhật quy tắc (v1.8, 40 BR), SRS (107 FR), story (142 AC), quy trình QT-01 và QT-06, UC-09, UC-14, ERD (vẫn 48 bảng), trạng thái SM-13, design-system v0.5, và sinh lại `RTM.xlsx` v1.2, không thiếu liên kết. Tài liệu mới: `docs/03-analysis/returns-and-refunds.md`, hình 65 → 69. Tên cửa hàng trong tài liệu và sơ đồ đã đổi thành Bloomie. **Còn lại:** POS-05 đổi trả chưa có story, FR và mốc giao; đường đổi trả trên Figma mới dò liên kết, chưa bấm thử; các quy tắc tạm của website (trừ 5 → 7) và thời điểm code website chờ PO.
+
+**23/12/2026 · D-057 · Đã thiết kế website cho khách (PO duyệt giao diện cùng ngày, D-060).** Trước đây tài liệu ghi website bán hàng là ngoài phạm vi nên chưa vẽ. Đã thêm trên [Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/): 32 màn website (page 7: 111 khung máy tính, page 8: 112 khung điện thoại), 7 màn quản lý website và 4 khung giao đơn tại máy quầy; tổng là 86 màn. Thêm ngành Phụ kiện vào hàng hóa và máy quầy. Đã bấm thử đường mua hàng, đổi hàng trên bản máy tính; đường mua tới bước Đặt hàng và đăng nhập tới bước nhập mã trên bản điện thoại; đặt lịch; hai tab quản lý website. Các màn còn lại kiểm bằng cách dò liên kết. Hình sản phẩm là hình vẽ thay ảnh chụp. 12 quy tắc BA đặt tạm và thời điểm code chờ PO: `docs/04-ui-ux/storefront.md`. Chưa sửa SRS, story, RTM (vẫn 47 màn), ERD, API.
+
+**22/12/2026 · Đã bấm thử prototype và sửa lỗi dẫn.** Đã bấm thật các đường chính ở cả ba phần: máy quầy (chấm công, bán hàng, giảm giá, đóng két, chấm ra), quản trị (xếp lịch, duyệt công, làm thêm, chốt công, khóa lương, tạm ứng), app (đăng ký ca, duyệt nhanh, việc của tôi, Chủ duyệt). Các màn còn lại kiểm bằng cách dò liên kết, chưa bấm từng nút. Đã sửa nút dẫn sai và thêm 61 khung cho kết quả sau khi bấm; không thêm màn hay chức năng mới. Còn 0 liên kết hỏng, 0 khung thiếu đường vào, không tính bản màn hình nhỏ. Có 79 điểm bắt đầu, gồm nhóm "Trường hợp" và "Nên có". Giới hạn: bàn phím PIN, nút + / −, ô nhập và một số nút phụ (lưu cài đặt, tuần trước, in) là hình tĩnh.
+
+**22/12/2026 · D-055, D-056 · Việc giao cho từng người; đóng két lệch không cần PIN Quản lý.** Đã bỏ checklist chung: Quản lý giao theo tuần, theo ngày hoặc trong ca, sửa lúc nào cũng được. Lệch két thì thu ngân ghi lý do rồi đóng ca; Quản lý đối chiếu nhiều nguồn ở W-14 rồi mới chốt. Đã sửa Figma (W-02, W-04, W-12, W-14, W-80, W-98, M-20, page 6), quy tắc, SRS, story, quy trình QT-06 và QT-07, ERD (48 bảng) và hình. PO đã xác nhận hai luật và các mặc định BA suy ra. Đã sinh lại `RTM.xlsx` v1.1: 139 AC, 106 FR, 47 màn, không thiếu liên kết.
+
+**22/12/2026 · D-053, D-054 · Nhân viên bán thời gian 4–8 tiếng, cách đóng két và bàn giao.** Đã sửa Figma (W-03, W-71, W-72, M-10, M-11, page 6) và tài liệu. Không còn câu nào chờ PO ở page 6.
+
+**22/12/2026 · D-050 → D-052 · Giờ mở cửa 07:00–22:30, ca Sáng 06:45–14:45, ca Chiều 14:45–22:45.** Đã đổi trên Figma, tài liệu và hình. Đã bỏ ca Full.
+
+**22/12/2026 · UI đủ 47 màn và 12 chức năng "Nên có" trên Figma, chờ PO duyệt:** [file Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/), page 6 có luồng một ngày, cách tính, 59 chức năng. Tài liệu: `docs/04-ui-ux/store-day-flow.md`. Chưa vẽ 10 chức năng "để sau".
+
+**22/12/2026 · Đã dựng UI 32 màn Mức 1 trên Figma, chờ PO duyệt** (theo yêu cầu PO, dựng thẳng, không qua Stitch): [file Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/), màu B2, có trạng thái, hộp thoại, bản màn hình nhỏ và prototype trong từng page. Chi tiết và điểm chờ PO: `04-ui-ux/design-plan.md` mục 7.
+
+**22/12/2026 · D-047 · 9 phối màu cá nhân, B2 mặc định.** Đã cập nhật tài liệu và mẫu thử. Tiếp theo xuất wireframe 32 màn, bắt đầu với 5 màn máy quầy. Stitch MCP đọc được danh sách dự án.
+
 ## Phân vai
 
 | AI | Vai trò | Không giao |
@@ -21,16 +39,16 @@
 **Trạng thái:** Ngày 18/12 Claude làm trước task **21 → 24/12**: T019 (DOC-26, 27), T027 SRS, T028 RTM, T029 HLA + ADR + OpenAPI, T030 backlog (chưa lên GitHub), T022 design system, T020 + T021 wireframe 32 màn Mức 1, tự review UX (một phần T026). **T023 → T025 bị chặn:** Stitch MCP thiếu biến môi trường `STITCH_API_KEY` trong phiên. Tất cả là **nháp chờ PO duyệt**; kiến trúc là **đề xuất** (ADR-001 → 005). Chưa phỏng vấn người thật.
 
 **Nguồn sự thật hiện tại:**
-- Business Rules: `docs/03-analysis/business-rules.md` (**v1.5**, BR-01 → BR-33; v1.5 sửa BR-09 theo D-044).
+- Business Rules: `docs/03-analysis/business-rules.md` (**v1.8**, BR-01 → BR-40; v1.8 viết lại BR-05, thêm BR-37 → BR-40 theo D-061 → D-063). Đổi trả: `docs/03-analysis/returns-and-refunds.md`.
 - Thuật ngữ: `docs/02-discovery/glossary.md`.
-- Quyết định: `docs/DECISION_LOG.md` — D-001 → D-044 **Đã chốt** (D-030 thay bởi D-036; có hai dòng mang mã D-043 — phân hệ và hạn chốt).
+- Quyết định: `docs/DECISION_LOG.md` — D-001 → D-063 **Đã chốt** (D-030 thay bởi D-036; có hai dòng mang mã D-043 — phân hệ và hạn chốt).
 - BPMN As-is: `docs/02-discovery/bpmn/as-is/` (DOC-08 v1.2) — 6 sơ đồ `ASIS-*.bpmn` + `.svg`, `review.md`.
 - BPMN To-be: `docs/02-discovery/bpmn/to-be/` (DOC-09 v1.4, QT-05A sửa theo D-044) — `process-specifications.md` là nguồn nghiệp vụ và **kịch bản kiểm thử T01 → T08**; `review.md` là kết quả review.
 - Phân hệ: `docs/05-system/module-catalog.md` (15 phân hệ M01 → M15, D-043).
-- **Mới (nháp):** BRD `03-analysis/BRD.md` (DOC-11) · Use case `03-analysis/use-case-diagram.md` (DOC-13, UC-01 → UC-30) + `use-cases/` (DOC-14, 8 UC lõi) · User story `03-analysis/user-stories.md` (DOC-15, US-xxx, 122 AC) · Quyền `03-analysis/permission-matrix.md/.xlsx` (DOC-16) · `04-ui-ux/sitemap.md` (màn W-xx web, M-xx app) + `user-flows.md` (UF-01 → UF-06) (DOC-19) · `05-system/erd.dbml` + `data-dictionary.md` (DOC-25, 49 bảng).
-- **Mới 18/12 (nháp):** SRS `03-analysis/SRS.md` (DOC-17, FR-xxx-nn, NFR-01 → 16) · RTM `03-analysis/RTM.xlsx` + `RTM.md` (DOC-18) · `05-system/state-machines.md` (DOC-26, SM-01 → 12) + `sequence-diagrams.md` (DOC-27, SD-01 → 04) · `06-architecture/hla.md` (DOC-29) + `openapi.yaml` (DOC-30 v0.1) · `docs/adr/` ADR-001 → 005 (DOC-31) · `07-planning/product-backlog.md` + `.csv` (DOC-34) · `04-ui-ux/design-system.md` (DOC-21) + `wireframes.md` (DOC-20) + `stitch-prompts-muc1.md`.
+- **Mới (nháp):** BRD `03-analysis/BRD.md` (DOC-11) · Use case `03-analysis/use-case-diagram.md` (DOC-13, UC-01 → UC-30) + `use-cases/` (DOC-14, 8 UC lõi) · User story `03-analysis/user-stories.md` (DOC-15, US-xxx, 142 AC) · Quyền `03-analysis/permission-matrix.md/.xlsx` (DOC-16) · `04-ui-ux/sitemap.md` (màn W-xx web, M-xx app) + `user-flows.md` (UF-01 → UF-06) (DOC-19) · `05-system/erd.dbml` + `data-dictionary.md` (DOC-25, 48 bảng).
+- **Mới 18/12 (nháp):** SRS `03-analysis/SRS.md` (DOC-17, FR-xxx-nn, NFR-01 → 16) · RTM `03-analysis/RTM.xlsx` + `RTM.md` (DOC-18) · `05-system/state-machines.md` (DOC-26, SM-01 → 13) + `sequence-diagrams.md` (DOC-27, SD-01 → 04) · `06-architecture/hla.md` (DOC-29) + `openapi.yaml` (DOC-30 v0.1) · `docs/adr/` ADR-001 → 005 (DOC-31) · `07-planning/product-backlog.md` + `.csv` (DOC-34) · `04-ui-ux/design-system.md` (DOC-21) + `wireframes.md` (DOC-20) + `stitch-prompts-muc1.md`.
 - Câu hỏi mở cho PO: PO-14 → PO-27, DQ-1 → DQ-6 (PO-17 → 21 ở DOC-26/27, PO-22 → 24 ở SRS, PO-25 ở backlog, PO-26 → 27 ở wireframes).
-- Hình: dùng tới fig-56 (`05-system/images/fig-41a → 42d`, `03-analysis/images/fig-43, 44`, `06-architecture/images/fig-45 → 49`, `07-planning/images/fig-50`, `04-ui-ux/images/fig-51 → 56`). Số kế tiếp: **fig-57**.
+- Hình: dùng tới fig-69 (`05-system/images/fig-41a → 42d`, `03-analysis/images/fig-43, 44`, `06-architecture/images/fig-45 → 49`, `07-planning/images/fig-50`, `04-ui-ux/images/fig-51 → 56`). Số kế tiếp: **fig-70**.
 - QT-03 đặt + nhận hàng: `docs/02-discovery/review-qt03-receiving.md` (D-031, E-01 → E-11).
 - Persona: `docs/02-discovery/personas.md` v1.2 · Đối thủ: `docs/01-research/competitors.md` + `feature-matrix.xlsx` · Gap: `docs/01-research/gap-analysis.md` · Pain point As-is: `docs/02-discovery/interview-notes/pain-point-analysis.md` (DOC-07).
 
@@ -51,6 +69,8 @@
 12. **As-is không chứa To-be:** không giữ tồn tự động, FEFO, PIN duyệt, chấm công máy quầy / ảnh webcam, khóa bảng lương, ngưỡng 10%… trong sơ đồ hiện trạng.
 13. **Kiến trúc đề xuất (chưa chốt):** 5 service — identity (M01, M02), commerce (M03 → M09, dashboard M14), workforce (M10 → M12), payroll (M13), notification (M15) — sau Spring Cloud Gateway; bán + trừ tồn + két là **một giao dịch** trong commerce; sự kiện qua outbox + RabbitMQ; mỗi service một schema PostgreSQL. Đổi thì viết ADR mới.
 14. **Stitch:** khóa chỉ lấy từ biến môi trường `STITCH_API_KEY` (`.mcp.json` dùng `${STITCH_API_KEY}`); không đọc `.env`, không chép khóa vào chat hay tài liệu.
+
+**Cập nhật 20/12:** ADR-001 → 005 đã chốt (D-045). Phỏng vấn T006 hiện là **bản mô phỏng** (INT-01_chu-shop_MO-PHONG.md) — không ghi là phỏng vấn thật. Kế hoạch thiết kế: `04-ui-ux/design-plan.md` D-047 · 9 phối màu cá nhân, B2 mặc định (v0.3). Stitch: `.mcp.json` đã sửa về `${STITCH_API_KEY}`. Hình kế tiếp: **fig-65**.
 
 **Việc tiếp theo:**
 0. **Lịch (D-043):** Gate 1 24/12, CP2 31/12, Gate 2 (Mức 1) 12/01, nộp 15/01.

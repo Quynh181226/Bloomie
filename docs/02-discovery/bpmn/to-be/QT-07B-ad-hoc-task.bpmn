@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QT07B" targetNamespace="https://bloomie.local/bpmn/to-be" exporter="Bloomie DOC-09 generator" exporterVersion="1.1">
-  <bpmn:documentation>QT-07B — Giao việc lẻ có hạn chót (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
+  <bpmn:documentation>QT-07B — Giao một việc có hạn chót (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:collaboration id="Collab_QT07B">
-    <bpmn:participant id="Participant_QT07B" name="LAM Boutique" processRef="Process_QT07B" />
+    <bpmn:participant id="Participant_QT07B" name="Cửa hàng Bloomie" processRef="Process_QT07B" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_QT07B" name="QT-07B — Giao việc lẻ có hạn chót (To-be)" isExecutable="false">
+  <bpmn:process id="Process_QT07B" name="QT-07B — Giao một việc có hạn chót (To-be)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_QT07B">
       <bpmn:lane id="QT07B_Lane_nv" name="Nhân viên">
         <bpmn:flowNodeRef>QT07B_W03</bpmn:flowNodeRef>
@@ -76,7 +76,7 @@
     <bpmn:textAnnotation id="QT07B_Note_1"><bpmn:text>Tới hạn mà chưa tích: việc hiện Quá hạn trên bảng theo dõi của Quản lý.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT07B_Assoc_1" sourceRef="QT07B_W04" targetRef="QT07B_Note_1" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_QT07B" name="QT-07B — Giao việc lẻ có hạn chót (To-be)">
+  <bpmndi:BPMNDiagram id="Diagram_QT07B" name="QT-07B — Giao một việc có hạn chót (To-be)">
     <bpmndi:BPMNPlane id="Plane_QT07B" bpmnElement="Collab_QT07B">
       <bpmndi:BPMNShape id="Participant_QT07B_di" bpmnElement="Participant_QT07B" isHorizontal="true"><dc:Bounds x="30" y="92" width="1320" height="448" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="QT07B_Lane_nv_di" bpmnElement="QT07B_Lane_nv" isHorizontal="true"><dc:Bounds x="60" y="92" width="1290" height="112" /></bpmndi:BPMNShape>

@@ -17,7 +17,7 @@
 <text x="830" y="146" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Khách hàng (pool thu gọn)</text>
 <rect x="30" y="184" width="1600" height="560" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="184" width="28" height="560" fill="#1E3A5F"/>
-<text transform="translate(44 464) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 464) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="184" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 296) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">NV bán hàng</text>
 <rect x="86" y="408" width="1544" height="224" fill="#E6F4F1" opacity="0.55"/>
@@ -148,7 +148,7 @@
 <text x="30" y="848" font-size="14" class="sb" style="fill:#1E3A5F">Phần 2 — Kết quả giao hàng, hoàn hàng</text>
 <rect x="30" y="862" width="1600" height="448" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="862" width="28" height="448" fill="#1E3A5F"/>
-<text transform="translate(44 1086) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 1086) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="862" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 918) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">NV bán hàng</text>
 <rect x="86" y="974" width="1544" height="224" fill="#E6F4F1" opacity="0.55"/>

@@ -2,7 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ASIS03" targetNamespace="https://bloomie.local/bpmn/as-is" exporter="Bloomie DOC-08 generator" exporterVersion="1.1">
   <bpmn:documentation>ASIS-03 — Tính lương tháng bằng Excel (hiện trạng) — DOC-08 v1.1. Hiện trạng giả định (chưa phỏng vấn). Nguồn nghiệp vụ: docs/02-discovery/bpmn/as-is/process-specifications.md.</bpmn:documentation>
   <bpmn:collaboration id="Collab_ASIS03">
-    <bpmn:participant id="Participant_ASIS03" name="LAM Boutique" processRef="Process_ASIS03" />
+    <bpmn:participant id="Participant_ASIS03" name="Cửa hàng Bloomie" processRef="Process_ASIS03" />
   </bpmn:collaboration>
   <bpmn:process id="Process_ASIS03" name="ASIS-03 — Tính lương tháng bằng Excel (hiện trạng)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_ASIS03">

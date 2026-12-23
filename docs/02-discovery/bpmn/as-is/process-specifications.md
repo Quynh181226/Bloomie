@@ -8,7 +8,7 @@
 | Trạng thái | **Hypothetical AS-IS — chờ kiểm chứng.** Chưa có phỏng vấn (DOC-07 mục 1) |
 | Dùng để | (1) Nguồn nghiệp vụ duy nhất để Claude sinh 6 sơ đồ `.bpmn` (D-036, thay D-030); (2) Tiêu chí kiểm tra sơ đồ |
 
-> Mọi bước, công cụ, vai trò dưới đây là **giả định** dựa trên bối cảnh LAM Boutique (PROJECT_CONTEXT mục 3–4). Sơ đồ chỉ mô tả **cách làm khi chưa có Bloomie** — không có tự động hóa, không có business rule To-be (giữ hàng, FEFO, PIN duyệt, khóa bảng lương).
+> Mọi bước, công cụ, vai trò dưới đây là **giả định** dựa trên bối cảnh cửa hàng Bloomie (PROJECT_CONTEXT mục 3–4). Sơ đồ chỉ mô tả **cách làm khi chưa có Bloomie** — không có tự động hóa, không có business rule To-be (giữ hàng, FEFO, PIN duyệt, khóa bảng lương).
 
 **Cách đọc bảng bước:** cột *Lane* là vai trò **chịu trách nhiệm chính**. Mỗi bước chỉ thuộc một lane. Cột *Dữ liệu* là Data Object gắn với bước. Cột *PPH* là pain point giả thuyết (DOC-07 mục 5), sẽ thành Text Annotation màu đỏ trong sơ đồ.
 
@@ -45,9 +45,9 @@ Lý do tách thành 6 sơ đồ: xem D-027 và README mục 3.
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
 | Khách hàng | Pool thu gọn (black-box) | Hỏi mua, nhận báo giá, thanh toán, nhận hàng |
-| LAM Boutique › Bán hàng / Thu ngân | Lane | Tư vấn, báo giá, thu tiền, ghi sổ, trừ tồn (tại quầy); nhận tin nhắn, ghi đơn, xử lý tiền (online) |
-| LAM Boutique › Nhân viên kho | Lane | Tìm hàng trong kho, đóng gói, bàn giao cho vận chuyển, nhận hàng hoàn |
-| LAM Boutique › Quản lý | Lane | Quyết định giảm giá vượt mức nhân viên tự quyết |
+| Cửa hàng Bloomie › Bán hàng / Thu ngân | Lane | Tư vấn, báo giá, thu tiền, ghi sổ, trừ tồn (tại quầy); nhận tin nhắn, ghi đơn, xử lý tiền (online) |
+| Cửa hàng Bloomie › Nhân viên kho | Lane | Tìm hàng trong kho, đóng gói, bàn giao cho vận chuyển, nhận hàng hoàn |
+| Cửa hàng Bloomie › Quản lý | Lane | Quyết định giảm giá vượt mức nhân viên tự quyết |
 | Đơn vị vận chuyển | Pool thu gọn (black-box) | Nhận kiện hàng, giao, báo kết quả (chỉ ở ASIS-01B) |
 
 Dùng **pool thu gọn** cho Khách hàng và Đơn vị vận chuyển: tương tác chỉ thể hiện bằng Message Flow, không vẽ quy trình bên trong của họ — tránh việc AI sinh thêm bước không có căn cứ.
@@ -156,8 +156,8 @@ Dùng **pool thu gọn** cho Khách hàng và Đơn vị vận chuyển: tương
 
 | Pool / Lane | Trách nhiệm |
 |---|---|
-| LAM Boutique › Quản lý | Xin lịch rảnh, xếp lịch, duyệt đổi ca, tìm người thay, kiểm tra sổ, chốt bảng công |
-| LAM Boutique › Nhân viên (bán hàng và kho) | Gửi lịch rảnh, xem lịch, xin đổi ca, báo nghỉ, ghi giờ vào/ra, giải trình |
+| Cửa hàng Bloomie › Quản lý | Xin lịch rảnh, xếp lịch, duyệt đổi ca, tìm người thay, kiểm tra sổ, chốt bảng công |
+| Cửa hàng Bloomie › Nhân viên (bán hàng và kho) | Gửi lịch rảnh, xem lịch, xin đổi ca, báo nghỉ, ghi giờ vào/ra, giải trình |
 
 Không có lane Chủ cửa hàng: giả định Chủ không trực tiếp xếp ca, chấm công (PS-01). Nếu phỏng vấn cho thấy chủ kiêm quản lý → gộp lane, ghi chú trong sơ đồ.
 
@@ -262,9 +262,9 @@ Ghi chú: thời điểm kiểm tra sổ (cuối ca / cuối ngày / cuối thá
 
 | Pool / Lane | Trách nhiệm |
 |---|---|
-| LAM Boutique › Quản lý | Thu thập dữ liệu, tính lương và hoa hồng, sửa bảng lương, gửi thông tin lương, đối chiếu thắc mắc, lưu chứng từ |
-| LAM Boutique › Chủ cửa hàng | Kiểm tra, chốt bảng lương, chi trả |
-| LAM Boutique › Nhân viên | Cung cấp thông tin bổ sung, kiểm tra lương, gửi phản hồi |
+| Cửa hàng Bloomie › Quản lý | Thu thập dữ liệu, tính lương và hoa hồng, sửa bảng lương, gửi thông tin lương, đối chiếu thắc mắc, lưu chứng từ |
+| Cửa hàng Bloomie › Chủ cửa hàng | Kiểm tra, chốt bảng lương, chi trả |
+| Cửa hàng Bloomie › Nhân viên | Cung cấp thông tin bổ sung, kiểm tra lương, gửi phản hồi |
 
 ### Dữ liệu đầu vào
 

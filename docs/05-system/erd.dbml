@@ -1,4 +1,4 @@
-// DOC-25 ERD Bloomie v1.0 (16/12/2026, T018) — PostgreSQL
+// DOC-25 ERD Bloomie v1.2 (22/12/2026, D-055, D-056) — PostgreSQL
 // Mở bằng dbdiagram.io (dán toàn bộ file). Giải thích: data-dictionary.md
 // Quy ước: khóa chính uuid; tiền là bigint (đồng, không số lẻ); thời điểm timestamptz;
 // mọi bảng nghiệp vụ có branch_id (sẵn đa chi nhánh, NFR-B6), created_at, created_by.
@@ -6,7 +6,7 @@
 
 Project bloomie {
   database_type: 'PostgreSQL'
-  Note: 'Bloomie retail — mô hình dữ liệu logic v1.0. Bám DOC-12 v1.4 (BR-01 → BR-33).'
+  Note: 'Bloomie retail — mô hình dữ liệu logic v1.2. Bám DOC-12 v1.7 (BR-01 → BR-33).'
 }
 
 // ───────── M01 Nền tảng ─────────
@@ -303,7 +303,8 @@ Table customer {
 // ───────── M07 · M08 · M09 Bán hàng, đơn online, ca thu ngân ─────────
 TableGroup sales [color: #B42318] {
   cash_shift
-  cash_shortage_case
+  cash_discrepancy_case
+  cash_discrepancy_check
   sales_order
   sales_order_line
   payment
@@ -323,17 +324,34 @@ Table cash_shift {
   expected_cash bigint
   counted_cash bigint
   difference bigint [note: 'counted − expected']
+  cash_left bigint [note: 'Tiền để lại két cho ca sau, 950.000đ – 1.050.000đ (BR-40)']
+  cash_deposited bigint [note: 'Tiền nộp; counted_cash = cash_left + cash_deposited']
+  float_approved_by uuid [ref: > employee.id, note: 'Quản lý quyết định khi để lại ngoài mức (BR-40)']
   diff_reason text [note: 'Bắt buộc khi ≠ 0 (BR-15)']
-  confirmed_by uuid [ref: > employee.id, note: 'Thiếu > ngưỡng hoặc thừa']
+  handover_to uuid [ref: > employee.id, note: 'Quản lý nhận bàn giao và đóng thay (BR-36)']
   status varchar(10) [not null, note: 'OPEN | CLOSED']
 }
 
-Table cash_shortage_case {
+Table cash_discrepancy_case {
   id uuid [pk]
   cash_shift_id uuid [not null, unique, ref: - cash_shift.id]
-  amount bigint [not null]
-  status varchar(15) [not null, note: 'PENDING | RESOLVED — không tự trừ lương (BR-20)']
-  resolution_note text
+  amount bigint [not null, note: 'Âm = thiếu, dương = thừa; tạo khi difference ≠ 0 (D-012, D-056)']
+  status varchar(10) [not null, note: 'PENDING | CHECKING | CLOSED — không tự trừ lương (BR-20)']
+  conclusion varchar(20) [note: 'Thiếu: STORE_BEARS | FOUND | COMPENSATE · Thừa: OTHER_INCOME | MISSING_SALE | RETURNED']
+  conclusion_note text
+  concluded_by uuid [ref: > employee.id, note: 'Khác cash_shift.cashier_id']
+  concluded_at timestamptz
+}
+
+Table cash_discrepancy_check {
+  id uuid [pk]
+  case_id uuid [not null, ref: > cash_discrepancy_case.id]
+  source varchar(20) [not null, note: 'OPENING_CASH | CASH_SALES | TRANSFER | RETURN_VOID | OTHER_CASH | RECOUNT | CAMERA | OTHER']
+  recorded_amount bigint [note: 'Bloomie điền sẵn; trống với RECOUNT, CAMERA, OTHER']
+  checked_amount bigint [note: 'Quản lý ghi sau khi xem']
+  note text
+  checked_by uuid [ref: > employee.id]
+  checked_at timestamptz
 }
 
 Table sales_order {
@@ -363,6 +381,7 @@ Table sales_order_line {
   qty int [not null]
   unit_price bigint [not null]
   line_discount bigint [not null, default: 0]
+  order_discount_share bigint [not null, default: 0, note: 'Phần giảm cả đơn chia cho dòng này, ghi lúc bán; dùng khi hoàn tiền (BR-37)']
   unit_cost bigint [not null, note: 'Giá vốn tại thời điểm bán']
 }
 
@@ -370,24 +389,39 @@ Table payment {
   id uuid [pk]
   order_id uuid [not null, ref: > sales_order.id]
   cash_shift_id uuid [ref: > cash_shift.id]
-  method varchar(10) [not null, note: 'CASH | QR | COD']
+  method varchar(10) [not null, note: 'CASH | QR | CARD | EWALLET | COD — mỗi đơn quầy một cách (BR-39)']
   amount bigint [not null]
-  status varchar(10) [not null, note: 'PENDING | CONFIRMED — QR chưa báo có không hoàn tất đơn']
+  status varchar(10) [not null, note: 'PENDING | CONFIRMED | FAILED — chưa CONFIRMED thì không hoàn tất đơn']
+  reference varchar(40) [note: 'Mã giao dịch của máy quẹt thẻ, ví, ngân hàng']
 }
 
 Table sales_return {
   id uuid [pk]
-  order_id uuid [not null, ref: > sales_order.id]
-  returned_at timestamptz [not null, note: 'Kỳ trả quyết kỳ giảm hoa hồng (BR-11)']
-  amount bigint [not null]
+  code varchar(20) [not null, unique, note: 'Ví dụ TH-0039']
+  order_id uuid [not null, ref: > sales_order.id, note: 'Hóa đơn gốc']
+  place varchar(10) [not null, note: 'COUNTER | ONLINE — nơi lập phiếu']
+  kind varchar(10) [not null, note: 'REFUND | EXCHANGE']
+  reason varchar(20) [not null, note: 'CHANGE_MIND | NOT_FIT | DEFECT | WRONG_ITEM']
+  status varchar(20) [not null, note: 'DRAFT | PENDING | NEED_INFO | AWAITING_GOODS | INSPECTING | AWAITING_REFUND | DONE | REJECTED | CANCELLED']
+  amount bigint [not null, note: 'Tiền hoàn theo BR-37; âm = khách trả thêm khi đổi món đắt hơn']
+  refund_method varchar(10) [note: 'Đúng cách khách đã trả (BR-37)']
+  refund_status varchar(12) [not null, note: 'NOT_DUE | WAITING | PROCESSING | REFUNDED | FAILED']
+  refund_reference varchar(40) [note: 'Mã giao dịch hoàn']
+  cash_shift_id uuid [ref: > cash_shift.id, note: 'Ca đang mở lúc hoàn tiền mặt (BR-38)']
+  created_by uuid [ref: > employee.id, note: 'Trống khi khách tự gửi trên website']
+  approved_by uuid [ref: > employee.id, note: 'Khác created_by; trên 500.000đ là Chủ (BR-38)']
+  decision_note text [note: 'Bắt buộc khi từ chối']
+  returned_at timestamptz [note: 'Lúc hoàn tất; ngày trừ doanh thu và kỳ giảm hoa hồng (BR-11)']
 }
 
 Table sales_return_line {
   id uuid [pk]
   return_id uuid [not null, ref: > sales_return.id]
   order_line_id uuid [not null, ref: > sales_order_line.id]
-  qty int [not null]
-  restock boolean [not null]
+  qty int [not null, note: 'Cộng dồn các phiếu ≤ số đã mua']
+  refund_amount bigint [not null, note: 'Phần tiền hoàn của dòng này, cơ sở giảm hoa hồng']
+  exchange_variant_id uuid [ref: > product_variant.id, note: 'Món đổi sang, khi kind = EXCHANGE']
+  stock_destination varchar(20) [note: 'SALEABLE | RETURN_SUPPLIER | HOLD | DISPOSE — chọn lúc kiểm hàng']
 }
 
 // ───────── M10 · M11 Ca làm, chấm công ─────────
@@ -404,10 +438,12 @@ TableGroup workforce [color: #027A48] {
 Table shift_template {
   id uuid [pk]
   branch_id uuid [not null, ref: > branch.id]
-  name varchar(30) [not null, note: 'Sáng | Chiều | Full']
+  name varchar(30) [not null, note: 'Sáng | Chiều | tên ca ngắn']
+  kind varchar(5) [not null, note: 'MAIN | SHORT (D-053)']
   start_time time [not null]
-  end_time time [not null, note: '> start_time, ≤ 22:00 (A-06)']
-  headcount smallint [not null, note: '≥ 1']
+  end_time time [not null, note: '> start_time, cùng ngày (D-050)']
+  headcount_weekday smallint [note: '≥ 1, chỉ ca MAIN (BR-35)']
+  headcount_weekend smallint [note: '≥ 1, chỉ ca MAIN (BR-35)']
 }
 
 Table weekly_schedule {
@@ -424,7 +460,9 @@ Table shift_availability {
   id uuid [pk]
   employee_id uuid [not null, ref: > employee.id]
   work_date date [not null]
-  template_id uuid [not null, ref: > shift_template.id]
+  start_time time [not null]
+  end_time time [not null, note: 'Cách start_time ít nhất 4 tiếng (BR-34)']
+  indexes { (employee_id, work_date) [unique] }
 }
 
 Table shift_assignment {
@@ -432,7 +470,9 @@ Table shift_assignment {
   schedule_id uuid [not null, ref: > weekly_schedule.id]
   employee_id uuid [not null, ref: > employee.id]
   work_date date [not null]
-  template_id uuid [not null, ref: > shift_template.id]
+  template_id uuid [ref: > shift_template.id, note: 'Trống khi nhập giờ riêng']
+  start_time time [not null, note: 'Giờ được xếp, dùng để chấm công (BR-10)']
+  end_time time [not null, note: 'Bán thời gian: dài 4–8 tiếng (BR-34)']
   Note: 'Không chồng giờ cho cùng nhân viên (US-SHF-02 AC3)'
 }
 
@@ -478,55 +518,34 @@ Table timesheet_period {
 
 // ───────── M12 Công việc ─────────
 TableGroup tasks [color: #7A5AF8] {
-  checklist_template
-  checklist_template_item
-  shift_checklist
-  shift_checklist_item
+  task_template
   task
 }
 
-Table checklist_template {
-  id uuid [pk]
-  shift_template_id uuid [not null, ref: > shift_template.id]
-  name varchar(80) [not null]
-}
-
-Table checklist_template_item {
-  id uuid [pk]
-  template_id uuid [not null, ref: > checklist_template.id]
-  content varchar(200) [not null]
-  photo_required boolean [not null, default: false]
-  sort smallint
-}
-
-Table shift_checklist {
+Table task_template {
   id uuid [pk]
   branch_id uuid [not null, ref: > branch.id]
-  work_date date [not null]
-  shift_template_id uuid [not null, ref: > shift_template.id]
-  Note: 'Một checklist / ca / ngày, tạo khi người đầu tiên vào ca (BR-33)'
-  indexes { (branch_id, work_date, shift_template_id) [unique] }
-}
-
-Table shift_checklist_item {
-  id uuid [pk]
-  checklist_id uuid [not null, ref: > shift_checklist.id]
-  template_item_id uuid [not null, ref: > checklist_template_item.id]
-  done_by uuid [ref: > employee.id]
-  done_at timestamptz
-  photo_url text
+  content varchar(160) [not null]
+  suggested_part varchar(10) [note: 'START | DURING | END — nên làm đầu / trong / cuối ca']
+  photo_required boolean [not null, default: false]
+  active boolean [not null, default: true]
+  Note: 'Việc mẫu để giao nhanh; hệ thống không tự giao (BR-33)'
 }
 
 Table task {
   id uuid [pk]
   branch_id uuid [not null, ref: > branch.id]
-  assignee_id uuid [not null, ref: > employee.id]
+  assignee_id uuid [ref: > employee.id, note: 'Một việc một người; trống = chưa có người làm (BR-33)']
+  shift_assignment_id uuid [ref: > shift_assignment.id, note: 'Ca của người làm; trống khi lịch đổi']
+  work_date date [not null]
   title varchar(160) [not null]
   due_at timestamptz [not null]
   photo_required boolean [not null, default: false]
-  status varchar(10) [not null, note: 'OPEN | DONE']
+  repeat_group uuid [note: 'Các việc tạo từ một lần giao lặp lại']
+  status varchar(10) [not null, note: 'TODO | DONE | MISSED | CANCELLED']
   done_at timestamptz
   photo_url text
+  return_note text [note: 'Lý do khi Quản lý trả lại việc']
 }
 
 // ───────── M13 Lương ─────────

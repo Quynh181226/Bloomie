@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Thuộc | DOC-09 BPMN To-be — xem [README.md](README.md) |
-| Phiên bản | v1.4 (QT-01 → QT-04 Day 04; QT-05 → QT-08 Day 05; QT-05A sửa theo D-044) |
-| Ngày cập nhật | 16/12/2026 (ngày thật) |
-| Trạng thái | **Đủ 8 quy trình, 12 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh (D-036).** Bám DOC-12 v1.5, D-001 → D-044. PO-5 → PO-8 đã quyết (D-032 → D-035); PO-9 → PO-13 đã quyết (D-038 → D-042, mục cuối) |
+| Phiên bản | v1.7 (QT-01 theo D-061, QT-06 theo D-062) |
+| Ngày cập nhật | 23/12/2026 |
+| Trạng thái | **Đủ 8 quy trình, 12 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh (D-036).** Bám DOC-12 v1.8, D-001 → D-063. PO-5 → PO-8 đã quyết (D-032 → D-035); PO-9 → PO-13 đã quyết (D-038 → D-042, mục cuối) |
 | Dùng để | (1) Nguồn nghiệp vụ duy nhất của 12 sơ đồ — sửa đặc tả trước rồi sinh lại sơ đồ (D-036); (2) Tiêu chí review; (3) Đầu vào use case DOC-13, user story, DOC-24 |
 
 > Mọi số liệu (ngưỡng 10%, 60 ngày, giờ ca, ví dụ tồn) là **giá trị mặc định giả định**, chỉnh trong Cài đặt (DOC-12 mục 1). Chưa phỏng vấn người thật (dời 18–19/12): sau INT-01, các bước có ghi *Giả định* có thể phải sửa.
@@ -26,14 +26,14 @@
 | QT-05 | QT-05A | Chấm công một ca | Tới giờ vào ca | [svg](QT-05A-check-in-out.svg) · [bpmn](QT-05A-check-in-out.bpmn) |
 | QT-05 | QT-05B | Yêu cầu chỉnh công | Nhân viên phát hiện quên / sai lượt chấm | [svg](QT-05B-attendance-correction.svg) · [bpmn](QT-05B-attendance-correction.bpmn) |
 | QT-06 | QT-06 | Ca thu ngân | Thu ngân bắt đầu đứng két | [svg](QT-06-cashier-shift.svg) · [bpmn](QT-06-cashier-shift.bpmn) |
-| QT-07 | QT-07A | Checklist tự giao khi vào ca | Message: nhân viên đã vào ca (QT-05A) | [svg](QT-07A-shift-checklist.svg) · [bpmn](QT-07A-shift-checklist.bpmn) |
-| QT-07 | QT-07B | Việc lẻ có hạn chót | Quản lý có việc cần giao | [svg](QT-07B-ad-hoc-task.svg) · [bpmn](QT-07B-ad-hoc-task.bpmn) |
+| QT-07 | QT-07A | Giao việc cho từng người | Quản lý cần giao việc cho tuần, ngày hoặc ca | [svg](QT-07A-shift-checklist.svg) · [bpmn](QT-07A-shift-checklist.bpmn) |
+| QT-07 | QT-07B | Một việc có hạn chót | Quản lý có việc cần giao | [svg](QT-07B-ad-hoc-task.svg) · [bpmn](QT-07B-ad-hoc-task.bpmn) |
 | QT-08 | QT-08A | Chốt công, tính, khóa bảng lương | Timer: cuối kỳ lương | [svg](QT-08A-monthly-payroll.svg) · [bpmn](QT-08A-monthly-payroll.bpmn) |
 | QT-08 | QT-08B | Phiếu lương một nhân viên | Message: phiếu lương phát hành (QT-08A) | [svg](QT-08B-payslip-feedback.svg) · [bpmn](QT-08B-payslip-feedback.bpmn) |
 
 Hình fig-27 → fig-30 (`../../images/`) là bản tham chiếu Day 04 chia nhiều phần; sơ đồ chính thức là các file trên (một pool, đọc trái → phải).
 
-QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận hàng là hai *process instance* khác nhau (một đơn đặt có thể nhận nhiều đợt, BR-23). PO đã chốt ở **D-035** (PO-8). QT-05, QT-07, QT-08 tách theo đúng nguyên tắc đó: mỗi sơ đồ là một loại lần chạy (một ca / một yêu cầu chỉnh công; một lần vào ca / một việc lẻ; một kỳ lương / một phiếu lương).
+QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận hàng là hai *process instance* khác nhau (một đơn đặt có thể nhận nhiều đợt, BR-23). PO đã chốt ở **D-035** (PO-8). QT-05, QT-07, QT-08 tách theo đúng nguyên tắc đó: mỗi sơ đồ là một loại lần chạy (một ca / một yêu cầu chỉnh công; một lượt giao việc / một việc; một kỳ lương / một phiếu lương).
 
 ---
 
@@ -49,16 +49,16 @@ QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận 
 | Chức năng | POS-01 → POS-04, PRD-02, PRD-03, INV-02, CSH-01, CUS-01 |
 | Quy tắc | BR-01, BR-03, BR-06, BR-07, BR-08 (gồm hiệu lực duyệt, D-034), BR-11, BR-21 |
 | Giải quyết PPH | PPH-04, PPH-16, PPH-22, PPH-25, PPH-28 (DOC-07) |
-| Ngoài sơ đồ | Mở / đóng ca thu ngân → QT-06 (Day 05). Đổi trả (POS-05, Should, BR-05) → không vẽ |
+| Ngoài sơ đồ | Mở / đóng ca thu ngân → QT-06 (Day 05). Đổi trả (POS-05, Should) → không vẽ BPMN, đặc tả ở [returns-and-refunds.md](../../../03-analysis/returns-and-refunds.md) |
 
 ### Participants
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
 | Khách hàng | Pool thu gọn | Yêu cầu mua, trả tiền, nhận hàng + hóa đơn |
-| LAM Boutique › Quản lý | Lane | Duyệt giảm giá vượt ngưỡng bằng PIN |
-| LAM Boutique › Thu ngân | Lane | Chọn hàng, gắn khách và người tư vấn, nhập giảm giá, nhận tiền, in hóa đơn |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Kiểm tra ca thu ngân, tồn khả dụng, FEFO, ngưỡng giảm giá; ghi đơn, trừ tồn, ghi doanh số và tiền theo ca |
+| Cửa hàng Bloomie › Quản lý | Lane | Duyệt giảm giá vượt ngưỡng bằng PIN |
+| Cửa hàng Bloomie › Thu ngân | Lane | Chọn hàng, gắn khách và người tư vấn, nhập giảm giá, nhận tiền, in hóa đơn |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Kiểm tra ca thu ngân, tồn khả dụng, FEFO, ngưỡng giảm giá; ghi đơn, trừ tồn, ghi doanh số và tiền theo ca |
 
 ### Phần 1 — Ca thu ngân, chọn hàng, tồn, giảm giá
 
@@ -97,7 +97,7 @@ QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận 
 | G08 | Thu ngân | Gateway | Khách vẫn mua? Có (sửa giỏ) → Link B · Không → E04 | | |
 | LB | Thu ngân | Link Throw | Về phần 1 (B) → S03: kiểm tra lại tồn **và** ngưỡng giảm giá (giỏ đã đổi) | | BR-08, D-034 |
 | E04 | Thu ngân | End Event | Khách không mua | | |
-| S10 | Thu ngân | User Task | Chọn tiền mặt / QR chuyển khoản / kết hợp; nhận tiền *(Message Flow từ Khách hàng)* | Khoản thu | POS-03 |
+| S10 | Thu ngân | User Task | Chọn một cách trả: tiền mặt, QR chuyển khoản, thẻ hoặc ví (BR-39); nhận tiền *(Message Flow từ Khách hàng)* | Khoản thu | POS-03 |
 | G09 | Thu ngân | Gateway | Đã nhận đủ tiền (tiền mặt đếm đủ, chuyển khoản đã xác nhận)? Đủ → S12 · Chưa → G10 | | |
 | G10 | Thu ngân | Gateway | Khách thanh toán lại? Có → S10 · Không → S11 | | |
 | S11 | Thu ngân | User Task | Hoàn khoản đã nhận một phần (nếu có) | Khoản thu | |
@@ -121,8 +121,9 @@ QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận 
 | T01-5 | Quản lý từ chối, thu ngân giảm còn 8%, khách đồng ý | G05 → S07 → G06 → G04 | Không cần duyệt lại, sang phần 2 |
 | T01-6 | Đã hiện QR nhưng tiền chưa báo có | G09 | Chưa hoàn tất, chưa trừ tồn, chưa ghi doanh số |
 | T01-7 | Giữa lúc tính tiền, đơn online giữ mất hàng | S08 → G07 → S09 | Báo khách, sửa giỏ, quay lại S03 và kiểm tra lại ngưỡng giảm giá |
-| T01-8 | Khách trả 300.000đ tiền mặt + 500.000đ chuyển khoản | S10 → S12 | Hai khoản đều gắn ca; chỉ 300.000đ cộng vào tiền két dự kiến |
+| T01-8 | Đơn 800.000đ, khách đưa 1.000.000đ tiền mặt | S10 → S12 | Thối 200.000đ; 800.000đ gắn ca và cộng vào tiền két dự kiến |
 | T01-9 | Đơn 1.000.000đ giảm 120.000đ đã được duyệt; khách bớt một món còn 800.000đ, vẫn giảm 120.000đ (15%) | Link B → S03 → G04 | Phê duyệt cũ mất hiệu lực; 15% > 10% → cần PIN lại (D-034) |
+| T01-10 | Đơn 800.000đ trả bằng thẻ, máy quẹt báo từ chối | S10 → G09 → G10 | Chưa hoàn tất, chưa trừ tồn; khách thử lại hoặc đổi cách trả cho cả đơn |
 
 ---
 
@@ -145,9 +146,9 @@ QT-03 tách 2 sơ đồ theo cùng nguyên tắc D-027: đặt hàng và nhận 
 |---|---|---|
 | Khách hàng | Pool thu gọn | Chốt đơn, đổi hoặc hủy đơn |
 | Đơn vị vận chuyển | Pool thu gọn | Nhận kiện, giao, báo kết quả, trả hàng hoàn |
-| LAM Boutique › NV bán hàng | Lane | Nhập đơn, trao đổi với khách, đối soát tiền khi giao xong |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Kiểm tra tồn, giữ tồn, đổi trạng thái, trừ / cộng tồn, ghi doanh thu và doanh số |
-| LAM Boutique › Nhân viên kho | Lane | Đóng gói, bàn giao, nhận và kiểm hàng hoàn |
+| Cửa hàng Bloomie › NV bán hàng | Lane | Nhập đơn, trao đổi với khách, đối soát tiền khi giao xong |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Kiểm tra tồn, giữ tồn, đổi trạng thái, trừ / cộng tồn, ghi doanh thu và doanh số |
+| Cửa hàng Bloomie › Nhân viên kho | Lane | Đóng gói, bàn giao, nhận và kiểm hàng hoàn |
 
 ### Phần 1 — Tạo đơn, giữ tồn, đóng gói, bàn giao
 
@@ -226,9 +227,9 @@ Thêm: **T02-1** tồn khả dụng 2, khách đặt 3 → G01 Không, chưa gi�
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
 | Nhà cung cấp | Pool thu gọn | Nhận đơn đặt (qua Zalo / điện thoại, A-09), giao hàng kèm phiếu giao |
-| LAM Boutique › Quản lý | Lane | Lập đơn đặt, quyết điểm ngoại lệ khi nhận, xác nhận phiếu, đóng đơn đặt |
-| LAM Boutique › Nhân viên kho | Lane | Tìm đơn đặt, kiểm đếm, ghi lô/HSD, bổ sung thông tin thiếu |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Lưu đơn đặt, hiện hàng dự kiến, kiểm tra phiếu, tính SL nhập kho, khóa phiếu, cập nhật tồn, giá vốn, trạng thái đơn đặt |
+| Cửa hàng Bloomie › Quản lý | Lane | Lập đơn đặt, quyết điểm ngoại lệ khi nhận, xác nhận phiếu, đóng đơn đặt |
+| Cửa hàng Bloomie › Nhân viên kho | Lane | Tìm đơn đặt, kiểm đếm, ghi lô/HSD, bổ sung thông tin thiếu |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Lưu đơn đặt, hiện hàng dự kiến, kiểm tra phiếu, tính SL nhập kho, khóa phiếu, cập nhật tồn, giá vốn, trạng thái đơn đặt |
 
 ### QT-03A — Đặt hàng nhà cung cấp
 
@@ -322,9 +323,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | Thay cho As-is | ASIS-02A (fig-21), phần xếp ca; đổi ca (SHF-04, Should) tách quy trình riêng sau |
 | Trigger | Timer: đầu tuần, chuẩn bị lịch tuần sau |
 | Output | Lịch tuần sau đã công bố; nhân viên nhận thông báo và xem được ca của mình |
-| Ca mẫu (giả định) | Sáng 08:30–15:00 · Chiều 15:00–22:00 · Full 09:00–21:00 (DOC-01 mục 5) |
+| Ca mẫu | Ca chính: Sáng 06:45–14:45 · Chiều 14:45–22:45 (D-051, D-052). Ca ngắn cho nhân viên bán thời gian (D-053, giờ mẫu): Đầu sáng 06:45–10:45 · Trưa 10:45–14:45 · Đầu chiều 14:45–18:45 · Tối 18:45–22:45 · Chiều tối 16:45–22:45 |
 | Chức năng | SHF-01 (ca mẫu, định mức), SHF-02 (xếp ca, sao chép tuần trước, công bố), SHF-03 (đăng ký ca rảnh, xem lịch), SYS-04 (thông báo) |
-| Quy tắc | BR-30 (công bố khi thiếu người phải ghi lý do); lịch đã công bố là đầu vào BR-09, BR-10 (QT-05 Chấm công) |
+| Quy tắc | BR-30 (công bố khi thiếu người phải ghi lý do), BR-34 (bán thời gian 4–8 tiếng), BR-35 (định mức theo khung giờ); lịch đã công bố là đầu vào BR-09, BR-10 (QT-05 Chấm công) |
 | Giải quyết PPH | PPH-07, PPH-08, PPH-13 |
 | Lưu ý | **Ca làm (Shift) ≠ Ca thu ngân (Cashier Shift)** — QT-04 không mở ca thu ngân |
 
@@ -332,9 +333,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Quản lý | Lane | Kiểm tra ca mẫu, xếp lịch, xử lý cảnh báo, công bố |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Mở đăng ký, tổng hợp ca rảnh, kiểm tra định mức, gửi thông báo |
-| LAM Boutique › NV bán thời gian | Lane | Đăng ký ca rảnh, xem lịch của mình |
+| Cửa hàng Bloomie › Quản lý | Lane | Kiểm tra ca mẫu, xếp lịch, xử lý cảnh báo, công bố |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Mở đăng ký, tổng hợp ca rảnh, kiểm tra định mức, gửi thông báo |
+| Cửa hàng Bloomie › NV bán thời gian | Lane | Đăng ký ca rảnh, xem lịch của mình |
 
 ![QT-04](../../images/fig-30-tobe-qt04-shift-scheduling.svg)
 
@@ -343,21 +344,21 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | SE | Quản lý | Timer Start | Đầu tuần: lập lịch tuần sau | | |
 | L01 | Quản lý | User Task | Kiểm tra ca mẫu và định mức người mỗi ca | Ca mẫu | SHF-01 |
 | L02 | Bloomie | Service Task | Mở đăng ký ca rảnh, gửi thông báo | Thông báo | SYS-04 |
-| L03 | NV bán thời gian | User Task (multi-instance song song) | Đăng ký ca rảnh trên app — mỗi nhân viên một lượt; hoàn tất khi hết hạn đăng ký | Đăng ký ca rảnh | SHF-03 |
-| L04 | Bloomie | Service Task | Hết hạn đăng ký (trước thứ Năm): tổng hợp ca rảnh lên lưới để tham khảo | Đăng ký ca rảnh | SHF-03 |
+| L03 | NV bán thời gian | User Task (multi-instance song song) | Đăng ký ca rảnh trên app: chọn ca có sẵn hoặc nhập giờ riêng — mỗi nhân viên một lượt; hoàn tất khi hết hạn đăng ký | Đăng ký ca rảnh | SHF-03 |
+| L04 | Bloomie | Service Task | Hết hạn đăng ký (hết thứ Bảy): khóa sửa, tổng hợp giờ rảnh lên lưới | Đăng ký ca rảnh | SHF-03 |
 | L05 | Quản lý | User Task | Xếp lịch tuần trên lưới NV × ngày, có thể sao chép tuần trước rồi sửa | Lịch tuần (Nháp) | SHF-02 |
-| L06 | Bloomie | Service Task | So số người từng ca với định mức, cảnh báo ca thiếu người | | SHF-01 |
+| L06 | Bloomie | Service Task | So số người với định mức theo từng khung giờ, cảnh báo khung giờ thiếu người | | SHF-01, BR-35 |
 | G01 | Bloomie | Gateway | Có ca thiếu người? Không → L07 · Có → G02 | | |
 | G02 | Quản lý | Gateway | Quản lý xử lý? Bổ sung người → L05 · Giữ Nháp → E02 · Công bố dù thiếu → L07 (bắt buộc ghi lý do) | | BR-30 |
 | E02 | Quản lý | End Event | Lịch còn Nháp (chưa công bố, chưa gửi thông báo) | | |
-| L07 | Quản lý | User Task | Công bố lịch tuần (nếu còn ca thiếu: nhập lý do, cảnh báo vẫn hiện trên lịch) | Lịch tuần | SHF-02, BR-30 |
+| L07 | Quản lý | User Task | Công bố lịch tuần vào Chủ nhật (D-053; nếu còn ca thiếu: nhập lý do, cảnh báo vẫn hiện trên lịch) | Lịch tuần | SHF-02, BR-30 |
 | L08 | Bloomie | Service Task | Lưu lịch đã công bố, gửi thông báo cho từng nhân viên có ca | Lịch tuần, Thông báo | SYS-04 |
 | L09 | NV bán thời gian | User Task | Xem ca của mình trên app | | SHF-03 |
 | E01 | NV bán thời gian | End Event | Lịch tuần đã công bố | | |
 
-**Ghi chú mô hình:** đăng ký ca rảnh là tham khảo — Quản lý vẫn có thể xếp người vào ca họ không đăng ký (DOC-01 mục 5 không có quy tắc chặn). Nhân viên toàn thời gian không đăng ký, Quản lý xếp trực tiếp ở L05. L09 vẽ cho nhân viên bán thời gian; nhân viên toàn thời gian cũng nhận thông báo L08.
+**Ghi chú mô hình:** đăng ký ca rảnh là tham khảo — Quản lý vẫn có thể xếp người vào ca họ không đăng ký (hệ thống chỉ cảnh báo, BR-34). Nhân viên toàn thời gian không đăng ký, Quản lý xếp trực tiếp ở L05. L09 vẽ cho nhân viên bán thời gian; nhân viên toàn thời gian cũng nhận thông báo L08.
 
-**Đặc tả sau:** giờ chốt đăng ký cụ thể và đăng ký muộn; cảnh báo một người bị xếp hai ca chồng giờ; sửa lịch đã công bố (gửi lại thông báo); đổi ca giữa hai nhân viên (SHF-04, Should — quy trình riêng).
+**Đặc tả sau:** đổi ca giữa hai nhân viên (SHF-04, Should — quy trình riêng).
 
 ### Kịch bản kiểm thử QT-04
 
@@ -369,6 +370,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | T04-4 | Sao chép tuần trước, sửa một ca | Thay đổi chỉ áp dụng cho tuần mới |
 | T04-5 | Quản lý chọn "Giữ Nháp" | E02: không có thông báo nào được gửi |
 | T04-6 | Ca chiều thiếu 1 người, Quản lý chọn công bố | Không nhập lý do thì không công bố được; có lý do → công bố, ca chiều vẫn mang cảnh báo (BR-30) |
+| T04-7 | Xếp nhân viên bán thời gian 18:45–21:45 | Không lưu: mới 3 tiếng, tối thiểu 4 tiếng (BR-34) |
+| T04-8 | Linh rảnh 17:00–22:45, Quản lý xếp 16:45–22:45 | Cảnh báo ngoài giờ rảnh; xác nhận thì lưu (BR-34) |
+| T04-9 | Ca chiều thứ Bảy định mức 4, có 3 người cả ca và một người 14:45–18:45 | L06 báo thiếu 1 từ 18:45 đến 22:45 (BR-35) |
 
 ---
 
@@ -379,7 +383,7 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | Process Owner | Quản lý cửa hàng |
 | Thay cho As-is | ASIS-02B (chấm công bằng sổ), phần sửa công của ASIS-02C |
 | Sơ đồ | **QT-05A** chấm công một ca (mỗi ca, mỗi nhân viên một lần chạy) · **QT-05B** yêu cầu chỉnh công (mỗi yêu cầu một lần chạy) — tách theo nguyên tắc D-027 / D-035 |
-| Output | Lượt vào / ra hợp lệ; số phút muộn, về sớm, giờ công của ca; sự kiện "đã vào ca" cho QT-07A; dữ liệu cho bảng công (QT-08A) |
+| Output | Lượt vào / ra hợp lệ; số phút muộn, về sớm, giờ công của ca; trạng thái "đã vào ca" để mở ca thu ngân (QT-06); dữ liệu cho bảng công (QT-08A) |
 | Chức năng | ATT-01 (vào/ra tại máy chấm công ở quầy, PIN + ảnh webcam — D-044), ATT-02 (tự tính muộn, về sớm, giờ công), ATT-03 (yêu cầu chỉnh công), ATT-05 (bảng công, chốt công), SHF-02 (lịch đã công bố), SYS-04 |
 | Quy tắc | BR-09, BR-10, BR-17 (giờ ngoài ca chỉ tính khi làm thêm đã duyệt), BR-18; ràng buộc C-01 (không phạt tiền) |
 | Giải quyết PPH | PPH-09, PPH-14 |
@@ -388,9 +392,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Nhân viên | Lane | Chấm Vào ca / Ra ca tại máy quầy bằng PIN; gửi yêu cầu chỉnh công (trên app) |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Đối chiếu ca được phân, máy + PIN, ảnh webcam, giờ; tính muộn, về sớm, giờ công; thông báo |
-| LAM Boutique › Quản lý | Lane | Duyệt hoặc từ chối yêu cầu chỉnh công (QT-05B) |
+| Cửa hàng Bloomie › Nhân viên | Lane | Chấm Vào ca / Ra ca tại máy quầy bằng PIN; gửi yêu cầu chỉnh công (trên app) |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Đối chiếu ca được phân, máy + PIN, ảnh webcam, giờ; tính muộn, về sớm, giờ công; thông báo |
+| Cửa hàng Bloomie › Quản lý | Lane | Duyệt hoặc từ chối yêu cầu chỉnh công (QT-05B) |
 
 ### QT-05A — Chấm công một ca
 
@@ -408,12 +412,12 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | E02 | Bloomie | End Event | Từ chối: sai PIN (sai 5 lần khóa PIN 15 phút) hoặc máy chưa đăng ký — báo lý do; thử lại là một lần chạy mới | | D-044 |
 | G03 | Bloomie | Gateway | Bấm sớm hơn giờ bắt đầu ca **quá 30 phút**? Có → E03 · Không → C04 | | BR-09 |
 | E03 | Bloomie | End Event | Từ chối: chưa tới giờ vào ca | | |
-| C04 | Bloomie | Service Task | Ghi giờ vào thực tế; trễ **quá 5 phút** ân hạn → đánh dấu đi muộn và số phút muộn; báo QT-07A "đã vào ca" | Lượt chấm, Ca làm | BR-10, BR-18, TSK-01 |
+| C04 | Bloomie | Service Task | Ghi giờ vào thực tế; trễ **quá 5 phút** ân hạn → đánh dấu đi muộn và số phút muộn | Lượt chấm, Ca làm | BR-10, BR-18 |
 | G04 | Bloomie | Gateway | Lần muộn này là lần thứ **3** trong tháng? Có → C05 · Không → M01 | | BR-18 |
 | C05 | Bloomie | Service Task | Gửi cảnh báo cho Quản lý — **không** tạo khoản phạt tiền | Thông báo | BR-18, SYS-04, C-01 |
 | M01 | Bloomie | Gateway (gộp) | Gộp nhánh | | |
 | C06 | Nhân viên | User Task | Hết ca: tại máy quầy bấm Chấm công, nhập PIN | Lượt chấm | ATT-01 |
-| C07 | Bloomie | Service Task | Kiểm tra máy + PIN, chụp ảnh webcam như C03 | | BR-09 |
+| C07 | Bloomie | Service Task | Kiểm tra máy + PIN, chụp ảnh webcam như C03; ca thu ngân của mình còn mở thì chưa ghi giờ ra | | BR-09, BR-36 |
 | G05 | Bloomie | Gateway | Hợp lệ? Không → C08 · Có → C09 | | |
 | C08 | Bloomie | Service Task | Báo lý do, chưa ghi giờ ra → nhân viên chấm lại (C06) | | ATT-01 |
 | C09 | Bloomie | Service Task | Ghi giờ ra; tính về sớm; **giờ công = từ max(giờ bắt đầu ca, giờ vào) tới min(giờ kết thúc ca, giờ ra)**, theo phút; phần ngoài ca chỉ tính khi có làm thêm đã duyệt | Ca làm | BR-10, BR-17, ATT-02 |
@@ -441,23 +445,24 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | K07 | Bloomie | Service Task | Báo nhân viên bị từ chối; công giữ nguyên | Thông báo | SYS-04 |
 | E03 | Bloomie | End Event | Yêu cầu bị từ chối | | |
 
-### Kịch bản kiểm thử QT-05 (ca Sáng 08:30–15:00, ân hạn 5 phút, số giả lập)
+### Kịch bản kiểm thử QT-05 (ca Sáng 06:45–14:45, ân hạn 5 phút, số giả lập)
 
 | # | Tình huống | Bước | Kết quả mong đợi |
 |---|---|---|---|
-| T05-1 | Bấm Vào ca 07:59 | G03 | Sớm 31 phút → E03, chưa ghi lượt vào |
-| T05-2 | Bấm Vào ca 08:00 | G03 → C04 | Hợp lệ; lưu giờ vào 08:00, giờ công tính từ 08:30 |
-| T05-3 | Vào 08:35 / 08:36 | C04 | 08:35 không muộn, công từ 08:30; 08:36 muộn 6 phút, công từ 08:36 |
+| T05-1 | Bấm Vào ca 06:14 | G03 | Sớm 31 phút → E03, chưa ghi lượt vào |
+| T05-2 | Bấm Vào ca 06:15 | G03 → C04 | Hợp lệ; lưu giờ vào 06:15, giờ công tính từ 06:45 |
+| T05-3 | Vào 06:50 / 06:51 | C04 | 06:50 không muộn, công từ 06:45; 06:51 muộn 6 phút, công từ 06:51 |
 | T05-4 | Vy chấm ở máy quầy đã đăng ký, PIN đúng | C03 → G02 | Hợp lệ; lượt chấm có ảnh webcam |
 | T05-5 | Nhập sai PIN (lần thứ 5 liên tiếp: khóa PIN 15 phút); hoặc mở trang chấm công trên điện thoại / máy chưa đăng ký | G02 | E02, dữ liệu công không đổi |
 | T05-6 | PIN đúng nhưng webcam lỗi | C03 | Vẫn ghi lượt, gắn cờ "thiếu ảnh"; Quản lý nhận thông báo |
-| T05-7 | Vào 08:30, ra 14:50 | C09 | Về sớm 10 phút; giờ công 380 phút (6 giờ 20) |
-| T05-8 | Vào 08:30, ra 15:20, không có làm thêm đã duyệt | C09 | Giờ công tính tới 15:00 (390 phút) |
+| T05-7 | Vào 06:45, ra 14:35 | C09 | Về sớm 10 phút; giờ công 470 phút (7 giờ 50) |
+| T05-8 | Vào 06:45, ra 15:05, không có làm thêm đã duyệt | C09 | Giờ công tính tới 14:45 (480 phút) |
 | T05-9 | Lần muộn thứ 3 trong tháng | G04 → C05 | Quản lý nhận cảnh báo; không phát sinh khoản trừ |
 | T05-10 | Không có ca được phân hôm nay | G01 | E01 |
-| T05-11 | Quên Ra ca, gửi chỉnh công giờ ra 15:00, Quản lý duyệt | QT-05B K05 | Giờ ra 15:00, giờ công tính lại; lưu "trống → 15:00", người duyệt |
+| T05-11 | Quên Ra ca, gửi chỉnh công giờ ra 14:45, Quản lý duyệt | QT-05B K05 | Giờ ra 14:45, giờ công tính lại; lưu "trống → 14:45", người duyệt |
 | T05-12 | Quản lý từ chối | QT-05B K06 → K07 | Ca vẫn thiếu giờ ra; nhân viên thấy lý do |
 | T05-13 | Gửi chỉnh công cho ca thuộc kỳ đã chốt | QT-05B G01 | E01 (BR-32) |
+| T05-14 | Vy bấm Ra ca lúc 14:45 khi ca thu ngân của mình còn mở | C07 | Chưa ghi giờ ra, nhắc đóng két trước; Quản lý nhập PIN nhận bàn giao thì cho ra (BR-36) |
 
 ---
 
@@ -468,9 +473,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | Process Owner | Quản lý cửa hàng |
 | Thay cho As-is | ASIS-01A S07 (tiền không gắn ca, thu ngân) |
 | Sơ đồ | **QT-06** — một ca thu ngân từ mở tới đóng là một lần chạy |
-| Output | Ca thu ngân đã đóng: tiền đầu ca, tiền mặt dự kiến, số đếm, chênh lệch, lý do, người xác nhận; hồ sơ thiếu tiền (nếu có) |
-| Chức năng | CSH-01 (mở, đóng ca, đếm theo mệnh giá, chênh lệch), CSH-02 (phiếu thu / chi ngoài bán hàng — Should), POS-03 (thanh toán tiền mặt / chuyển khoản / kết hợp) |
-| Quy tắc | BR-07, BR-15, BR-20; giả định A-04 (một máy bán hàng); ràng buộc C-01 → C-03 |
+| Output | Ca thu ngân đã đóng: tiền đầu ca, tiền mặt dự kiến, số đếm, chênh lệch, lý do; hồ sơ lệch két đã chốt (nếu lệch) |
+| Chức năng | CSH-01 (mở, đóng ca, đếm theo mệnh giá, chênh lệch), CSH-02 (phiếu thu / chi ngoài bán hàng — Should), POS-03 (thanh toán tiền mặt / chuyển khoản / thẻ / ví) |
+| Quy tắc | BR-07, BR-15, BR-20, BR-40; giả định A-04 (một máy bán hàng); ràng buộc C-01 → C-03 |
 | Giải quyết PPH | PPH-04, PPH-12 |
 | Lưu ý | **Ca thu ngân ≠ Ca làm** (QT-04): ca thu ngân gắn với máy và két, ca làm gắn với lịch của nhân viên |
 
@@ -478,9 +483,9 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Quản lý | Lane | Xác nhận chênh lệch lớn; kết luận hồ sơ thiếu tiền |
-| LAM Boutique › Thu ngân | Lane | Mở ca, nhập tiền đầu ca, đếm tiền khi đóng, ghi lý do chênh lệch |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Chặn ca mở thứ hai, gắn giao dịch vào ca, tính dự kiến và chênh lệch, lưu kết quả |
+| Cửa hàng Bloomie › Quản lý | Lane | Sau khi ca đã đóng: đối chiếu từng nguồn rồi chốt hồ sơ lệch két |
+| Cửa hàng Bloomie › Thu ngân | Lane | Mở ca, nhập tiền đầu ca, đếm tiền khi đóng, ghi lý do chênh lệch |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Chặn ca mở thứ hai, gắn giao dịch vào ca, tính dự kiến và chênh lệch, lưu kết quả |
 
 ![QT-06](QT-06-cashier-shift.svg)
 
@@ -493,44 +498,50 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | E01 | Bloomie | End Event | Không mở: chưa vào ca làm, hoặc máy còn ca cũ chưa đóng (đổi người đứng két phải đóng ca cũ trước); báo đúng lý do | | BR-07 |
 | K03 | Thu ngân | User Task | Đếm, nhập tiền đầu ca | Ca thu ngân | CSH-01 |
 | K04 | Bloomie | Service Task | Mở ca: máy, thu ngân, giờ mở, tiền đầu ca → QT-01 S01 cho phép bán | Ca thu ngân | BR-07 |
-| K05 | Bloomie | Service Task | Gắn mọi giao dịch trong ca: tiền mặt và chuyển khoản ghi riêng (QT-01 S12); phiếu thu / chi tiền mặt ngoài bán hàng | Thanh toán, Phiếu thu chi | POS-03, CSH-02 |
-| K06 | Thu ngân | User Task | Bấm Đóng ca, đếm tiền theo mệnh giá | Bảng đếm | CSH-01 |
-| K07 | Bloomie | Service Task | Ngừng nhận giao dịch mới; tính **tiền mặt dự kiến = tiền đầu ca + tiền mặt bán hàng + thu tiền mặt khác − chi tiền mặt**; **chênh lệch = số đếm − dự kiến** | Ca thu ngân | BR-07, BR-15 |
+| K05 | Bloomie | Service Task | Gắn mọi giao dịch trong ca: tiền mặt, chuyển khoản, thẻ, ví ghi riêng (QT-01 S12); khoản hoàn tiền mặt; phiếu thu / chi tiền mặt ngoài bán hàng | Thanh toán, Phiếu thu chi | POS-03, CSH-02 |
+| K06 | Thu ngân | User Task | Bấm Đóng ca, đếm tiền theo mệnh giá: **để lại két** 950.000đ – 1.050.000đ, tờ nhỏ trước, rồi đếm **tiền nộp**. Ngoài mức thì Quản lý quyết định | Bảng đếm | CSH-01, BR-40 |
+| K07 | Bloomie | Service Task | Ngừng nhận giao dịch mới; tính **tiền mặt dự kiến = tiền đầu ca + tiền mặt bán hàng + thu tiền mặt khác − hoàn tiền mặt − chi tiền mặt**; **chênh lệch = số đếm (để lại + nộp) − dự kiến** | Ca thu ngân | BR-07, BR-15 |
 | G02 | Bloomie | Gateway | Có chênh lệch? Có → K08 · Không → M01 | | |
-| K08 | Thu ngân | User Task | Nhập lý do chênh lệch (bắt buộc với mọi khoản khác 0) | | BR-15 |
-| G03 | Bloomie | Gateway | Chênh lệch (thiếu hoặc thừa) **> 200.000đ**? Có → K09 · Không → M01 | | BR-15 |
-| K09 | Quản lý | User Task | Đếm lại cùng thu ngân, xác nhận chênh lệch ngay khi đóng ca | | BR-15 |
+| K08 | Thu ngân | User Task | Nhập lý do chênh lệch (bắt buộc với mọi khoản khác 0). Không cần Quản lý xác nhận, dù lệch bao nhiêu | | BR-15 (D-056) |
 | M01 | Bloomie | Gateway (gộp) | Gộp nhánh | | |
-| K10 | Bloomie | Service Task | Đóng ca: lưu dự kiến, số đếm, chênh lệch, lý do, người xác nhận; đếm số lần lệch của thu ngân trong tháng, đủ **3 lần** → cảnh báo Chủ | Ca thu ngân | BR-15, BR-20 |
-| G05 | Bloomie | Gateway | Kết quả? Không lệch → E02 · Thừa → K12 · Thiếu → K11 | | BR-20 |
+| K10 | Bloomie | Service Task | Đóng ca: lưu dự kiến, số đếm, chênh lệch, lý do; đếm số lần lệch của thu ngân trong tháng, đủ **3 lần** → cảnh báo Chủ | Ca thu ngân | BR-15, BR-20 |
+| G05 | Bloomie | Gateway | Kết quả? Không lệch → E02 · Thiếu hoặc thừa → K11 | | BR-20 |
 | E02 | Thu ngân | End Event | Ca đã đóng | | |
+| K11 | Bloomie | Service Task | Tạo hồ sơ lệch két **Chờ kiểm tra** (thiếu hay thừa, mọi số tiền), báo Quản lý; lệch > **200.000đ** thì báo ngay | Hồ sơ lệch két | BR-15, BR-20 (D-012) |
+| K13 | Quản lý | User Task | Đối chiếu từng nguồn và ghi kết quả: tiền đầu ca, hóa đơn tiền mặt, chuyển khoản với sao kê, trả hàng và hủy hóa đơn, thu chi khác, đếm lại két, camera, lý do của thu ngân, nguồn khác | Hồ sơ lệch két | BR-20 (D-056) |
+| G06 | Quản lý | Gateway | Đủ căn cứ? Chưa → K14 · Đủ → K15 | | BR-20 |
+| K14 | Quản lý | User Task | Lưu tạm (**Đang kiểm tra**), hỏi thêm hoặc chờ thêm nguồn → K13 | Hồ sơ lệch két | BR-20 |
+| K15 | Quản lý | User Task | Chọn một kết luận, ghi chú, **Chốt**. Người chốt phải khác người đứng ca. *Thiếu:* Lỗi thao tác, cửa hàng chịu / Đã tìm thấy tiền / Cần bồi thường, lập biên bản. *Thừa:* Không rõ, ghi vào thu khác / Quên ghi hóa đơn, đã bổ sung / Khách đưa dư, đã trả lại | Hồ sơ lệch két | BR-20 |
+| G07 | Quản lý | Gateway | Kết luận? Cần bồi thường → E04 · Thừa, không rõ → K12 · Còn lại → E05 | | BR-20 |
 | K12 | Bloomie | Service Task | Ghi tiền thừa vào **thu khác của cửa hàng**, không trả cho nhân viên | | BR-20 |
-| E03 | Bloomie | End Event | Ca đóng, tiền thừa ghi thu khác | | |
-| K11 | Bloomie | Service Task | Tạo hồ sơ thiếu tiền trạng thái **Chờ xử lý** (mọi khoản thiếu, không có ngưỡng tự đóng), báo Quản lý | Hồ sơ chênh lệch | BR-20 (D-012) |
-| K13 | Quản lý | User Task | Kiểm tra giao dịch ca, ghi kết luận: *Không xác định được lỗi* / *Lỗi hệ thống hoặc nhầm lẫn đã tìm ra* / *Xác định lỗi của nhân viên* | Hồ sơ chênh lệch | BR-20 |
-| G06 | Quản lý | Gateway | Lỗi của nhân viên? Có → E04 · Không → E05 | | BR-20 |
-| E04 | Quản lý | End Event | Chuyển xử lý bồi thường có biên bản — **ngoài phần mềm**, Bloomie không tự trừ lương | | BR-20, BR-22, C-03 |
-| E05 | Quản lý | End Event | Hồ sơ đã kết luận | | |
+| E03 | Bloomie | End Event | Đã chốt, tiền thừa ghi thu khác | | |
+| E04 | Quản lý | End Event | Đã chốt, lập biên bản bồi thường — **ngoài phần mềm**, Bloomie không tự trừ lương | | BR-20, BR-22, C-03 |
+| E05 | Quản lý | End Event | Đã chốt. Cần xem lại thì **Mở lại**, bắt buộc lý do; giữ cả hai lần chốt | | BR-20 |
 
-**Ghi chú mô hình:** từ K06, ca không còn "đang mở" nên QT-01 không bán tiếp được (BR-07) cho tới khi có ca mới. Hoàn tiền mặt khi trả hàng (POS-05, Should) sẽ là một dòng trừ trong công thức dự kiến khi chức năng đó vào phạm vi. Bồi thường, nếu có, do Chủ nhập ở QT-08A P06 kèm số biên bản (BR-22).
+**Ghi chú mô hình:** từ K06, ca không còn "đang mở" nên QT-01 không bán tiếp được (BR-07) cho tới khi có ca mới. Hoàn tiền mặt khi trả hàng (POS-05) là một dòng trừ trong công thức dự kiến của ca đang mở (BR-38). Bồi thường, nếu có, do Chủ nhập ở QT-08A P06 kèm số biên bản (BR-22).
 
 ### Kịch bản kiểm thử QT-06 (số giả lập)
 
-Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển khoản 800.000đ, một phiếu chi tiền mặt 100.000đ → **tiền mặt dự kiến 1.800.000đ** (chuyển khoản không vào két).
+Ca có tiền đầu ca 1.000.000đ, bán tiền mặt 900.000đ, chuyển khoản 800.000đ, một phiếu chi tiền mặt 100.000đ → **tiền mặt dự kiến 1.800.000đ** (chuyển khoản không vào két).
 
 | # | Tình huống | Bước | Kết quả mong đợi |
 |---|---|---|---|
 | T06-1 | Đếm được 1.800.000đ | G02 → M01 → K10 → G05 | Chênh lệch 0 → E02 |
-| T06-2 | Đếm 1.750.000đ | K08 → G03 → K10 → K11 | Thiếu 50.000đ: ghi lý do, không cần Quản lý xác nhận ngay; vẫn tạo hồ sơ Chờ xử lý (BR-20) |
-| T06-3 | Đếm 1.600.000đ | G03 | Thiếu đúng 200.000đ: không vượt ngưỡng, chỉ ghi lý do; hồ sơ Chờ xử lý |
-| T06-4 | Đếm 1.590.000đ | G03 → K09 | Thiếu 210.000đ: Quản lý xác nhận rồi mới đóng; hồ sơ Chờ xử lý |
-| T06-5 | Đếm 2.010.000đ | G03 → K09 → K12 | Thừa 210.000đ: Quản lý xác nhận; ghi thu khác của cửa hàng |
+| T06-2 | Đếm 1.750.000đ | K08 → K10 → K11 | Thiếu 50.000đ: ghi lý do rồi đóng ngay; tạo hồ sơ Chờ kiểm tra (BR-20) |
+| T06-3 | Đếm 1.600.000đ | K10 → K11 | Thiếu đúng 200.000đ: đóng ngay; hồ sơ Chờ kiểm tra, chưa tới mức báo gấp |
+| T06-4 | Đếm 1.590.000đ | K10 → K11 | Thiếu 210.000đ: vẫn đóng ngay, không hỏi PIN Quản lý; Quản lý nhận thông báo ngay |
+| T06-5 | Đếm 2.010.000đ | K10 → K11 | Thừa 210.000đ: đóng ngay; hồ sơ Chờ kiểm tra, chưa ghi thu khác |
 | T06-6 | Máy đang có ca mở, người khác bấm Mở ca | G01 | E01 |
-| T06-7 | Đổi người đứng két lúc 15:00 | QT-06 hai lần | Đóng ca của người cũ (đối soát), người mới mở ca mới (BR-07) |
-| T06-8 | Thanh toán kết hợp 300.000đ tiền mặt + 500.000đ chuyển khoản | K05 | Chỉ 300.000đ cộng vào tiền mặt dự kiến (khớp T01-8) |
+| T06-7 | Đổi người đứng két lúc 14:45 | QT-06 hai lần | Đóng ca của người cũ (đối soát), người mới mở ca mới (BR-07) |
+| T06-8 | Trong ca có một đơn 800.000đ tiền mặt và một đơn 800.000đ trả thẻ | K05 | Chỉ 800.000đ của đơn tiền mặt cộng vào dự kiến (khớp T01-8) |
 | T06-9 | Lần lệch thứ 3 của thu ngân trong tháng | K10 | Cảnh báo Chủ; không tự trừ lương |
-| T06-10 | Quản lý kết luận "Xác định lỗi của nhân viên" | G06 → E04 | Không có khoản trừ tự động; bồi thường đi theo biên bản |
-| T06-11 | Vy bấm Mở ca lúc 08:15 nhưng chưa chấm vào ca làm | K02 → G01 | E01 "chưa vào ca làm"; Vy chấm vào (QT-05A) rồi mở ca (D-040) |
+| T06-10 | Quản lý chốt "Cần bồi thường, lập biên bản" | K15 → G07 → E04 | Không có khoản trừ tự động; bồi thường đi theo biên bản |
+| T06-11 | Vy bấm Mở ca lúc 06:30 nhưng chưa chấm vào ca làm | K02 → G01 | E01 "chưa vào ca làm"; Vy chấm vào (QT-05A) rồi mở ca (D-040) |
+| T06-12 | Quản lý chốt ca thừa 210.000đ là "Không rõ, ghi vào thu khác" | G07 → K12 → E03 | Thu khác của cửa hàng +210.000đ |
+| T06-13 | Quản lý đứng két ca đó rồi tự chốt | K15 | Không cho; người khác có quyền phải chốt |
+| T06-14 | Mở lại hồ sơ đã chốt | E05 → K13 | Bắt buộc lý do; nhật ký giữ cả hai lần chốt |
+| T06-15 | Để lại két 993.000đ; đầu ca 980.000đ, bán tiền mặt 4.712.000đ, hoàn tiền mặt 349.000đ | K06 → K07 | Trong mức cho phép; phải nộp 980.000 + 4.712.000 − 349.000 − 993.000 = 4.350.000đ |
+| T06-16 | Trong két chỉ còn 593.000đ | K06 | Không đi tiếp; Quản lý nhập PIN, bỏ thêm 407.000đ hoặc để ít hơn kèm lý do |
 
 ---
 
@@ -540,70 +551,77 @@ Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển kho�
 |---|---|
 | Process Owner | Quản lý cửa hàng |
 | Thay cho As-is | Không có sơ đồ As-is riêng; nhu cầu từ PPH-10 (giao việc qua Zalo, khó theo dõi) |
-| Sơ đồ | **QT-07A** checklist tự giao khi vào ca (mỗi lần vào ca) · **QT-07B** việc lẻ có hạn chót (mỗi việc) |
-| Output | Checklist của ca và việc lẻ có trạng thái, người làm, giờ hoàn thành, ảnh xác nhận |
-| Chức năng | TSK-01 (checklist mẫu theo ca, tự giao khi vào ca), TSK-02 (việc lẻ có hạn, ảnh xác nhận), SHF-01 (ca mẫu), SYS-04. TSK-03 (bình luận, Kanban) là Could — ngoài phạm vi |
-| Quy tắc | Không có BR riêng; dùng sự kiện vào ca hợp lệ của QT-05A (BR-09) |
+| Sơ đồ | **QT-07A** Quản lý giao việc cho từng người (mỗi lượt giao) · **QT-07B** một việc có hạn chót (mỗi việc) |
+| Output | Danh sách việc riêng của từng người, có hạn, trạng thái, giờ hoàn thành, ảnh xác nhận |
+| Chức năng | TSK-01 (giao việc theo tuần cho từng người, việc mẫu), TSK-02 (giao thêm, sửa việc, ảnh xác nhận), SHF-02 (lịch tuần), SYS-04. TSK-03 (bình luận, Kanban) là Could — ngoài phạm vi |
+| Quy tắc | BR-33 (D-055) |
 | Giải quyết PPH | PPH-10 |
 
 ### Participants
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Nhân viên | Lane | Làm việc, tích hoàn thành, chụp ảnh khi việc yêu cầu |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Giao checklist khi vào ca, ghi kết quả, so hạn chót, thông báo |
-| LAM Boutique › Quản lý | Lane | Tạo checklist mẫu (cấu hình), giao việc lẻ, kiểm tra kết quả |
+| Cửa hàng Bloomie › Nhân viên | Lane | Làm việc, tích hoàn thành, chụp ảnh khi việc yêu cầu |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Lấy người có ca từ lịch, lưu việc theo từng người, ghi kết quả, so hạn chót, thông báo |
+| Cửa hàng Bloomie › Quản lý | Lane | Giao việc cho từng người, sửa, đổi người, bỏ việc, xử lý việc dở |
 
-### QT-07A — Checklist tự giao khi vào ca
+### QT-07A — Giao việc cho từng người
 
 ![QT-07A](QT-07A-shift-checklist.svg)
 
 | ID | Lane | Loại | Hoạt động | Dữ liệu | Quy tắc / chức năng |
 |---|---|---|---|---|---|
-| SE | Bloomie | Message Start | Nhận sự kiện "nhân viên đã vào ca" từ QT-05A C04 | Ca làm | TSK-01 |
-| V01 | Bloomie | Service Task | Tìm checklist mẫu gắn với ca mẫu của ca này | Checklist mẫu | TSK-01 |
-| G01 | Bloomie | Gateway | Có mẫu? Không → E01 · Có → V02 | | |
-| E01 | Bloomie | End Event | Không có checklist tự giao (Quản lý vẫn giao việc lẻ được) | | |
-| V02 | Bloomie | Service Task | Tạo checklist của ca nếu chưa có, giao cho nhân viên vừa vào ca, thông báo | Checklist ca | TSK-01, SYS-04; BR-33 |
-| V03 | Nhân viên | User Task | Làm và tích từng việc; chụp ảnh nếu việc được đánh dấu "cần ảnh" (thiếu ảnh thì không tích được) | Việc, Ảnh | TSK-01, TSK-02 |
-| B1 | Nhân viên | Timer Boundary (gắn V03) | Hết giờ ca mà còn việc chưa tích → V05 | | |
-| V04 | Bloomie | Service Task | Ghi người, giờ, ảnh từng việc; đủ việc → checklist **Hoàn thành** | Checklist ca | TSK-01 |
-| E02 | Bloomie | End Event | Checklist hoàn thành | | |
-| V05 | Bloomie | Service Task | Đánh dấu việc chưa tích là **Chưa hoàn thành**, hiện trên bảng theo dõi | Checklist ca | TSK-01 |
-| V06 | Quản lý | User Task | Xem việc chưa xong; giao lại thành việc lẻ nếu cần (QT-07B) | | TSK-02 |
-| E03 | Quản lý | End Event | Checklist đóng, còn việc chưa xong | | |
+| SE | Quản lý | Start | Cần giao việc: cho cả tuần sau khi công bố lịch, cho một ngày, một ca, hoặc ngay trong ca | | BR-33 |
+| V01 | Quản lý | User Task | Chọn tuần hoặc ngày, mở lưới nhân viên × ngày | | TSK-01 |
+| V02 | Bloomie | Service Task | Lấy lịch đã công bố: ai làm, ca nào | Lịch tuần | SHF-02 |
+| G01 | Bloomie | Gateway | Lịch đã công bố? Chưa → E01 · Rồi → V03 | | |
+| E01 | Bloomie | End Event | Chưa giao được; công bố lịch trước (QT-04) | | |
+| V03 | Quản lý | User Task | Giao việc cho từng người: nội dung (gõ tay hoặc lấy từ việc mẫu), hạn, có cần ảnh, lặp lại. Giao cho nhiều người thì mỗi người một việc riêng | Việc | TSK-01, BR-33 |
+| V04 | Bloomie | Service Task | Lưu việc theo từng người, báo người làm | Việc | TSK-01, SYS-04 |
+| V05 | Nhân viên | User Task | Xem việc của mình trên app hoặc máy quầy; làm, nhập PIN của mình để tích; chụp ảnh nếu việc cần ảnh | Việc, Ảnh | TSK-01, TSK-02 |
+| B1 | Nhân viên | Timer Boundary (gắn V05) | Hết giờ ca mà việc chưa tích → V07 | | |
+| V06 | Bloomie | Service Task | Ghi giờ xong, ảnh; việc **Đã xong** | Việc | TSK-01 |
+| E02 | Bloomie | End Event | Việc đã xong | | |
+| V07 | Bloomie | Service Task | Ghi **Chưa hoàn thành**, báo Quản lý; không ảnh hưởng lương | Việc | TSK-01, BR-33 |
+| V08 | Quản lý | User Task | Giao lại, dời ngày (quay lại V03) hoặc bỏ | Việc | TSK-02 |
+| E03 | Quản lý | End Event | Việc dở đã xử lý | | |
 
-### QT-07B — Giao việc lẻ có hạn chót
+**Sửa giữa chừng:** trước khi việc xong, Quản lý mở lại V03 để đổi người, đổi hạn, sửa nội dung hoặc bỏ việc, kể cả khi đang trong ca. Người cũ và người mới đều được báo. Lịch đổi mà người làm không còn ca đó thì việc thành **chưa có người làm** và Quản lý chọn người khác.
+
+### QT-07B — Giao một việc có hạn chót
 
 ![QT-07B](QT-07B-ad-hoc-task.svg)
 
 | ID | Lane | Loại | Hoạt động | Dữ liệu | Quy tắc / chức năng |
 |---|---|---|---|---|---|
 | SE | Quản lý | Start | Có việc phát sinh cần giao | | |
-| W01 | Quản lý | User Task | Tạo việc: nội dung, người làm, hạn chót, có cần ảnh | Việc lẻ | TSK-02 |
-| W02 | Bloomie | Service Task | Lưu việc **Đang làm**, thông báo nhân viên | Việc lẻ | TSK-02, SYS-04 |
-| W03 | Nhân viên | User Task | Làm việc, tích hoàn thành (kèm ảnh nếu yêu cầu) | Việc lẻ, Ảnh | TSK-02 |
-| W04 | Bloomie | Service Task | Ghi giờ hoàn thành; so hạn chót → **Đúng hạn / Trễ hạn**. Tới hạn mà chưa tích → hiện **Quá hạn** trên bảng theo dõi | Việc lẻ | TSK-02 |
+| W01 | Quản lý | User Task | Tạo việc: nội dung, người làm, hạn chót, có cần ảnh | Việc | TSK-02 |
+| W02 | Bloomie | Service Task | Lưu việc **Đang làm**, thông báo nhân viên | Việc | TSK-02, SYS-04 |
+| W03 | Nhân viên | User Task | Làm việc, tích hoàn thành (kèm ảnh nếu yêu cầu) | Việc, Ảnh | TSK-02 |
+| W04 | Bloomie | Service Task | Ghi giờ hoàn thành; so hạn chót → **Đúng hạn / Trễ hạn**. Tới hạn mà chưa tích → hiện **Quá hạn** trên bảng theo dõi | Việc | TSK-02 |
 | W05 | Quản lý | User Task | Kiểm tra kết quả | | TSK-02 |
 | G01 | Quản lý | Gateway | Đạt? Đạt → E01 · Chưa đạt → W06 | | |
-| W06 | Quản lý | User Task | Ghi lý do, trả lại việc cho nhân viên → W03 | Việc lẻ | TSK-02 |
+| W06 | Quản lý | User Task | Ghi lý do, trả lại việc cho nhân viên → W03 | Việc | TSK-02 |
 | E01 | Quản lý | End Event | Việc hoàn thành | | |
 
-**Đặc tả sau:** sửa checklist mẫu sau khi đã giao (chỉ áp dụng cho ca sau); nhắc trước hạn chót; việc lẻ giao cho cả ca thay vì một người.
+**Đặc tả sau:** nhắc trước hạn chót; bình luận trong việc (TSK-03).
 
 ### Kịch bản kiểm thử QT-07
 
 | # | Tình huống | Bước | Kết quả mong đợi |
 |---|---|---|---|
-| T07-1 | Ca Sáng có mẫu "Mở cửa" 5 việc; Vy vào ca 08:20 hợp lệ | QT-07A V01 → V02 | Vy nhận checklist 5 việc |
-| T07-2 | Chấm vào bị từ chối (QT-05A E02) | — | Không có sự kiện vào ca, không giao checklist |
-| T07-3 | Minh vào cùng ca Sáng lúc 08:28 | V02 | Không tạo bản thứ hai; Minh thấy cùng checklist (BR-33) |
-| T07-4 | Ca Chiều chưa có mẫu | G01 | E01 |
-| T07-5 | Việc "Chụp kệ son" cần ảnh, nhân viên tích không có ảnh | V03 | Không cho tích |
-| T07-6 | Hết ca còn 1 việc chưa tích | B1 → V05 → V06 | Việc đó Chưa hoàn thành; Quản lý thấy và có thể giao lại |
-| T07-7 | Việc lẻ "Kiểm kê kệ son trước 18:00", tích lúc 18:10 | QT-07B W04 | Trễ hạn |
+| T07-1 | Lịch tuần 28/12 đã công bố; Quản lý giao 3 việc cho Vy, ca Sáng thứ Ba | QT-07A V03 → V04 | Vy nhận thông báo, thấy 3 việc của mình trên app |
+| T07-2 | Quản lý giao "Lau quầy" cho cả Vy và Minh | V03 → V04 | Tạo 2 việc riêng; Vy tích không làm việc của Minh thành xong |
+| T07-3 | Vy và Minh cùng ca Sáng, mở W-04 | V05 | Hai danh sách riêng, không có danh sách chung (BR-33) |
+| T07-4 | Lịch tuần 04/01 chưa công bố | G01 | E01 |
+| T07-5 | Việc "Chụp kệ son" cần ảnh, nhân viên tích không có ảnh | V05 | Không cho tích |
+| T07-6 | Hết ca còn 1 việc chưa tích | B1 → V07 → V08 | Việc Chưa hoàn thành; Quản lý giao lại, dời ngày hoặc bỏ; lương không đổi |
+| T07-7 | Việc "Kiểm kê kệ son trước 18:00", tích lúc 18:10 | QT-07B W04 | Trễ hạn |
 | T07-8 | 18:05 việc vẫn chưa tích | W04 | Bảng theo dõi hiện Quá hạn |
 | T07-9 | Quản lý thấy kết quả chưa đạt | G01 → W06 → W03 | Việc trở lại Đang làm, nhân viên thấy lý do |
+| T07-10 | Minh nhập PIN để tích việc của Vy | V05 | Không cho; Quản lý đổi người nếu Minh làm thay |
+| T07-11 | Vy có 3 việc thứ Năm rồi đổi ca cho Long | V04 | 3 việc thành "chưa có người làm", Quản lý được báo |
+| T07-12 | Đang trong ca, Quản lý đổi việc từ Vy sang Minh | V03 → V04 | Cả hai nhận thông báo; việc chuyển sang danh sách của Minh |
 
 ---
 
@@ -624,10 +642,10 @@ Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển kho�
 
 | Pool / Lane | Loại | Trách nhiệm |
 |---|---|---|
-| LAM Boutique › Quản lý | Lane | Xử lý chỉnh công tồn, chốt công tháng |
-| LAM Boutique › Bloomie | Lane (hệ thống) | Tổng hợp công, tính bảng lương, kiểm tra khấu trừ, khóa, phát hành phiếu |
-| LAM Boutique › Chủ cửa hàng | Lane | Rà, điều chỉnh, duyệt khóa, chi lương, trả lời phản hồi |
-| LAM Boutique › Nhân viên | Lane (QT-08B) | Xem phiếu của mình, xác nhận hoặc phản hồi |
+| Cửa hàng Bloomie › Quản lý | Lane | Xử lý chỉnh công tồn, chốt công tháng |
+| Cửa hàng Bloomie › Bloomie | Lane (hệ thống) | Tổng hợp công, tính bảng lương, kiểm tra khấu trừ, khóa, phát hành phiếu |
+| Cửa hàng Bloomie › Chủ cửa hàng | Lane | Rà, điều chỉnh, duyệt khóa, chi lương, trả lời phản hồi |
+| Cửa hàng Bloomie › Nhân viên | Lane (QT-08B) | Xem phiếu của mình, xác nhận hoặc phản hồi |
 
 ### QT-08A — Chốt công, tính, duyệt và khóa bảng lương
 
@@ -729,14 +747,14 @@ Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển kho�
 | BR-13 | Tạm ứng ≤ 50% công đã làm, cộng dồn trong tháng (D-042) | QT-08A P04 (khấu trừ); kiểm tra lúc ứng ở PAY-02 |
 | BR-31 | Không có ca được phân → không chấm công | QT-05A G01 → E01 |
 | BR-32 | Không chỉnh công sau chốt | QT-05B K02, G01 → E01 |
-| BR-33 | Checklist dùng chung cho ca | QT-07A V02 |
+| BR-33 | Quản lý giao việc cho từng người (D-055) | QT-07A V03 → V08 |
 | BR-14 | Bảng đã khóa không sửa, điều chỉnh kỳ sau | QT-08A P08, P09; QT-08B R06 |
-| BR-15 | Lệch két ghi lý do; > 200.000đ Quản lý xác nhận | QT-06 K07, K08, G03, K09, K10 |
+| BR-15 | Lệch két ghi lý do rồi đóng ngay; > 200.000đ báo gấp (D-056) | QT-06 K07, K08, K10, K11 |
 | BR-16 | Người chốt đơn online, chỉ khi Hoàn thành | QT-02 O01, O11; QT-08A P04 |
 | BR-17 | Hệ số làm thêm, đêm, lễ; ngoài ca phải duyệt | QT-05A C09; QT-08A P04 |
 | BR-18 | Đếm lần muộn, cảnh báo lần thứ 3, không phạt | QT-05A C04, G04, C05 |
 | BR-19 | Thưởng chuyên cần (mặc định tắt) | QT-08A P04 |
-| BR-20 | Thừa → thu khác; thiếu → hồ sơ Chờ xử lý; 3 lần → cảnh báo Chủ | QT-06 K10, G05, K11, K12, K13, G06 |
+| BR-20 | Lệch thiếu hay thừa → Chờ kiểm tra → Quản lý đối chiếu, chốt; 3 lần → cảnh báo Chủ | QT-06 K10, G05, K11, K13, G06, K14, K15, G07, K12 |
 | BR-21 | Tester không thuộc tồn khả dụng | QT-01 S03; QT-02 O02 |
 | BR-22 | Chỉ 2 loại khấu trừ; bồi thường ≤ 30% | QT-06 E04; QT-08A P06, P07 |
 | BR-23 | Không ghi đè SL đặt; Nhận một phần | QT-03A D05; QT-03B G06, G07, N09 |
@@ -748,7 +766,7 @@ Ca có tiền đầu ca 500.000đ, bán tiền mặt 1.400.000đ, chuyển kho�
 | BR-29 | Lô đã hết hạn khi nhận bị từ chối | QT-03B N04 |
 | BR-30 | Công bố lịch thiếu người phải ghi lý do | QT-04 G02, L07 |
 
-BR-05 (đổi trả) thuộc POS-05 (Should), chưa có sơ đồ. Mọi quy tắc khác trong BR-01 → BR-30 đều có bước trong DOC-09.
+BR-05, BR-37, BR-38 (đổi trả) thuộc POS-05 (Should), đặc tả ở [returns-and-refunds.md](../../../03-analysis/returns-and-refunds.md). BR-39 ở QT-01 S10, BR-40 ở QT-06 K06. Mọi quy tắc khác trong BR-01 → BR-30 đều có bước trong DOC-09.
 
 ## Liên kết As-is → To-be
 
@@ -792,7 +810,7 @@ PO chốt cả 5 câu theo phương án đề xuất ngày 18/12/2026 → D-038 
 | PO-9 | Nhân viên làm đột xuất (không có trong lịch đã công bố) chấm công thế nào? | Từ chối chấm; Quản lý thêm ca vào lịch (SHF-02) rồi nhân viên chấm | D-038, BR-31 | QT-05A G01, E01 |
 | PO-10 | Yêu cầu chỉnh công cho ca thuộc kỳ **đã chốt công**? | Không nhận. Bảng lương chưa khóa → Quản lý mở lại chốt công; đã khóa → điều chỉnh kỳ sau | D-039, BR-32, BR-14 | QT-05B K02, G01; QT-08A |
 | PO-11 | Mở ca thu ngân có bắt buộc thu ngân **đã vào ca làm** hôm đó? | Bắt buộc | D-040, BR-07 | QT-06 K02; DOC-24 F04 |
-| PO-12 | Checklist của ca dùng chung hay mỗi nhân viên một bản? | Dùng chung; mỗi việc ghi người tích | D-041, BR-33 | QT-07A V02 |
+| PO-12 | Checklist của ca dùng chung hay mỗi nhân viên một bản? | ~~Dùng chung; mỗi việc ghi người tích~~ → 22/12: Quản lý giao cho từng người | D-041 → **D-055**, BR-33 | QT-07A V03 |
 | PO-13 | Hạn mức tạm ứng 50% tính từng lần hay cộng dồn? | Cộng dồn trong tháng. Ví dụ: công tới 15/12 = 1.200.000đ → trần 600.000đ; đã ứng 400.000đ → lần sau tối đa 200.000đ | D-042, BR-13 | PAY-02; QT-08A P04 |
 
 ## Lịch sử phiên bản
@@ -804,3 +822,6 @@ PO chốt cả 5 câu theo phương án đề xuất ngày 18/12/2026 → D-038 
 | v1.2 | 18/12/2026 | Day 05: thêm QT-05 → QT-08 (7 sơ đồ 05A, 05B, 06, 07A, 07B, 08A, 08B), kịch bản T05 → T08, truy vết BR-09 → BR-22, câu hỏi PO-9 → PO-13; danh sách 12 sơ đồ chính thức `.bpmn` + `.svg` (D-036) | BA (Claude) |
 | v1.3 | 18/12/2026 | PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4): BR-31 ở QT-05A, BR-32 ở QT-05B, BR-07 ở QT-06 K02, BR-33 ở QT-07A, BR-13 cộng dồn; sinh lại 05A, 05B, 06, 07A | BA (Claude) |
 | v1.4 | 16/12/2026 | QT-05A theo D-044 (BR-09 v1.5): chấm công tại máy chấm công đã đăng ký ở quầy bằng PIN + ảnh webcam, bỏ Wi-Fi / GPS; sửa C01, C03, G02, E02, C06, C07, kịch bản T05-4 → T05-6; sinh lại QT-05A | BA (Claude) |
+| v1.5 | 22/12/2026 | QT-06 theo D-056: bỏ G03, K09 (Quản lý xác nhận tại máy); thêm K14, K15, G07 (đối chiếu nhiều nguồn, lưu tạm, chốt), T06-12 → T06-14. QT-07A theo D-055: viết lại thành giao việc cho từng người, T07-10 → T07-12. Vẽ lại QT-06, QT-07A | BA (Claude) |
+| v1.6 | 22/12/2026 | QT-05: thêm kịch bản T05-14, đóng két trước khi chấm ra (BR-36, D-054) | BA (Claude) |
+| v1.7 | 23/12/2026 | QT-01 S10: một cách trả mỗi đơn, thêm T01-10 (D-061). QT-06 K06, K07: để tiền lại két, trừ hoàn tiền mặt, đổi số ví dụ, thêm T06-15, T06-16 (D-062). Dẫn sang đặc tả đổi trả (D-063) | BA (Claude) |

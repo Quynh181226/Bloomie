@@ -62,29 +62,33 @@ state "Đang đóng" as CLOSING
 CLOSING : vào: ngừng nhận giao dịch; dự kiến = đầu ca + tiền mặt bán + thu khác − chi
 CLOSING : lệch = số đếm − dự kiến
 state "Đã đóng" as CLOSED
-CLOSED : vào: lưu dự kiến, số đếm, lệch, lý do, người xác nhận
-CLOSED : thiếu → tạo hồ sơ SM-04 · thừa → thu khác
+CLOSED : vào: lưu dự kiến, số đếm, lệch, lý do
+CLOSED : lệch ≠ 0 → mở hồ sơ SM-04
 CLOSED : lần lệch thứ 3 trong tháng → cảnh báo Chủ
 [*] --> OPEN : Mở ca [đã chấm vào ca làm hôm nay; máy chưa có ca OPEN]
 OPEN --> CLOSING : Bấm Đóng ca
 CLOSING --> CLOSED : Lệch = 0
-CLOSING --> CLOSED : 0 < |lệch| ≤ 200.000đ [có lý do]
-CLOSING --> CLOSED : |lệch| > 200.000đ [có lý do, Quản lý nhập PIN xác nhận]
+CLOSING --> CLOSED : Lệch ≠ 0 [có lý do]; > 200.000đ thì báo Quản lý ngay
 CLOSING --> OPEN : Hủy đóng ca (chưa gửi số đếm)
 CLOSED --> [*]
 @enduml
 
-' SM-04 — SM-04 Hồ sơ thiếu tiền (cash_shortage_case) — BR-20, D-012
+' SM-04 — SM-04 Hồ sơ lệch két (cash_discrepancy_case) — BR-20, D-012, D-056
 @startuml SM-04
 hide empty description
-state "Chờ xử lý" as PENDING
+state "Chờ kiểm tra" as PENDING
 PENDING : vào: báo Quản lý; hiện trên dashboard Chủ (RPT-04)
-state "Đã kết luận" as RESOLVED
-RESOLVED : kết luận ∈ {Không xác định được lỗi · Lỗi hệ thống / nhầm lẫn đã tìm ra · Xác định lỗi của nhân viên}
-RESOLVED : ghi người kết luận, thời điểm, ghi chú
-[*] --> PENDING : Đóng ca thiếu tiền
-PENDING --> RESOLVED : Quản lý ghi kết luận [không phải thu ngân của ca, Q4]
-RESOLVED --> [*]
+state "Đang kiểm tra" as CHECKING
+CHECKING : lưu kết quả từng nguồn: đầu ca, hóa đơn, sao kê, trả và hủy, thu chi, đếm lại, camera
+state "Đã chốt" as CLOSED
+CLOSED : thiếu ∈ {Lỗi thao tác, cửa hàng chịu · Đã tìm thấy tiền · Cần bồi thường, lập biên bản}
+CLOSED : thừa ∈ {Không rõ, ghi vào thu khác · Quên ghi hóa đơn, đã bổ sung · Khách đưa dư, đã trả lại}
+[*] --> PENDING : Đóng ca có lệch
+PENDING --> CHECKING : Lưu tạm
+PENDING --> CLOSED : Chốt [không phải thu ngân của ca, Q4]
+CHECKING --> CLOSED : Chốt [không phải thu ngân của ca, Q4]
+CLOSED --> CHECKING : Mở lại [có lý do]
+CLOSED --> [*]
 @enduml
 
 ' SM-05 — SM-05 Yêu cầu chỉnh công (attendance_adjustment) — QT-05B, BR-32, D-039, Q4
@@ -215,4 +219,25 @@ PUBLISHED : vào: thông báo từng nhân viên; ca thiếu người vẫn hi�
 [*] --> DRAFT
 DRAFT --> PUBLISHED : Công bố [đủ định mức, hoặc có lý do (BR-30)]
 PUBLISHED --> PUBLISHED : Sửa ca
+@enduml
+
+@startuml SM-13
+title SM-13 Phiếu đổi trả (sales_return)
+[*] --> DRAFT
+DRAFT --> PENDING : Gửi [cần duyệt]
+DRAFT --> INSPECTING : Gửi [đổi ngang giá ở quầy]
+PENDING --> NEED_INFO : Hỏi thêm
+NEED_INFO --> PENDING : Khách gửi thêm
+PENDING --> AWAITING_GOODS : Duyệt [website]
+PENDING --> INSPECTING : Duyệt [quầy]
+PENDING --> REJECTED : Từ chối [có lý do]
+AWAITING_GOODS --> INSPECTING : Hàng tới cửa hàng
+INSPECTING --> REJECTED : Hàng không đạt [có lý do]
+INSPECTING --> AWAITING_REFUND : Hàng đạt [phải hoàn tiền]
+INSPECTING --> DONE : Hàng đạt [không hoàn tiền]
+AWAITING_REFUND --> DONE : Tiền đã tới khách
+DRAFT --> CANCELLED : Khách đổi ý
+PENDING --> CANCELLED : Khách đổi ý
+NEED_INFO --> CANCELLED : Khách đổi ý
+AWAITING_GOODS --> CANCELLED : Đổi ý / quá hạn
 @enduml

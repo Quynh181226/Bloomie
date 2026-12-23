@@ -20,7 +20,7 @@ Trạng thái: ⬜ Chưa kiểm chứng · ✅ Xác nhận · ❌ Bác bỏ · �
 | A-03 | Không tính BHXH, TNCN ở bản đầu | O-13 | ⬜ |
 | A-04 | 1 máy bán hàng, 1 kho mỗi cửa hàng | O-02 | ⬜ |
 | A-05 | Mỗi đơn tại quầy có 1 người tư vấn | O-10, S-04 | ⬜ |
-| A-06 | Không làm ca qua 22:00 | O-11 | ⬜ |
+| A-06 | ~~Không làm ca qua 22:00~~ PO chốt: mở cửa 07:00–22:30, ca Chiều tới 22:45 (D-050, D-051) | O-11 | ❌ |
 | A-07 | Shop có dùng tester, chưa theo dõi chi phí | O-06 | ⬜ |
 
 ## 2. Giả định persona (DOC-05 mục 5)

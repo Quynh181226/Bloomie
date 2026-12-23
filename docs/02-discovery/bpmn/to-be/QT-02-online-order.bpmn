@@ -3,7 +3,7 @@
   <bpmn:documentation>QT-02 — Đơn online Facebook/Zalo (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:message id="QT02_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_QT02">
-    <bpmn:participant id="Participant_QT02" name="LAM Boutique" processRef="Process_QT02" />
+    <bpmn:participant id="Participant_QT02" name="Cửa hàng Bloomie" processRef="Process_QT02" />
     <bpmn:participant id="Participant_QT02_Top" name="Khách hàng" />
     <bpmn:participant id="Participant_QT02_Bot" name="Đơn vị vận chuyển" />
     <bpmn:messageFlow id="QT02_MsgFlow_1" name="Chốt đơn" sourceRef="Participant_QT02_Top" targetRef="QT02_SE" />

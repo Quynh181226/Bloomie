@@ -26,7 +26,7 @@ Prompt viết bằng tiếng Anh (AI hiểu ký pháp BPMN tốt hơn), **nhãn 
 You are a senior business process analyst and BPMN 2.0 expert.
 Create ONE editable BPMN 2.0 collaboration diagram (not a flowchart, not a UML activity diagram).
 
-PROJECT: Bloomie — AS-IS (current state) of LAM Boutique, a fictional fashion + cosmetics store.
+PROJECT: Bloomie — AS-IS (current state) of the Bloomie store, a fictional fashion + cosmetics store.
 Bloomie software does NOT exist yet in this process.
 Status label to show on the diagram: "Hypothetical AS-IS – Pending Validation".
 
@@ -60,7 +60,7 @@ TITLE: "ASIS-01A — Bán hàng tại quầy (hiện trạng giả định)"
 
 POOLS AND LANES
 - Collapsed pool: "Khách hàng"
-- Pool "LAM Boutique" with lanes (top to bottom): "Quản lý", "Bán hàng / Thu ngân", "Nhân viên kho"
+- Pool "Cửa hàng Bloomie" with lanes (top to bottom): "Quản lý", "Bán hàng / Thu ngân", "Nhân viên kho"
 
 FLOW (ID | lane | element | label)
 SE  | Bán hàng / Thu ngân | Start event | "Khách có nhu cầu mua"
@@ -118,7 +118,7 @@ TITLE: "ASIS-01B — Đơn Facebook/Zalo (hiện trạng giả định)"
 
 POOLS AND LANES
 - Collapsed pool: "Khách hàng"
-- Pool "LAM Boutique" with lanes: "Bán hàng online", "Nhân viên kho"
+- Pool "Cửa hàng Bloomie" with lanes: "Bán hàng online", "Nhân viên kho"
 - Collapsed pool: "Đơn vị vận chuyển"
 
 FLOW (ID | lane | element | label)
@@ -185,7 +185,7 @@ DIAGRAM ID: ASIS-02A
 TITLE: "ASIS-02A — Xếp ca tuần qua Zalo + Excel (hiện trạng giả định)"
 
 POOL AND LANES
-- Pool "LAM Boutique" with lanes: "Quản lý", "Nhân viên (bán hàng, kho)". No external pools.
+- Pool "Cửa hàng Bloomie" with lanes: "Quản lý", "Nhân viên (bán hàng, kho)". No external pools.
 
 FLOW (ID | lane | element | label)
 SE  | Quản lý | Timer start event | "Đến kỳ lập lịch tuần mới"
@@ -232,7 +232,7 @@ TITLE: "ASIS-02B — Chấm công bằng sổ trong một ca (hiện trạng gi�
 NOTE ON DIAGRAM: "Quy trình lặp lại cho mỗi ca làm."
 
 POOL AND LANES
-- Pool "LAM Boutique" with lanes: "Nhân viên", "Quản lý". No external pools.
+- Pool "Cửa hàng Bloomie" with lanes: "Nhân viên", "Quản lý". No external pools.
 
 FLOW (ID | lane | element | label)
 SE  | Nhân viên | Start event | "Đến ca làm theo lịch"
@@ -276,7 +276,7 @@ DIAGRAM ID: ASIS-02C
 TITLE: "ASIS-02C — Chốt bảng công cuối tháng (hiện trạng giả định)"
 
 POOL AND LANES
-- Pool "LAM Boutique" with lanes: "Quản lý", "Nhân viên". No external pools.
+- Pool "Cửa hàng Bloomie" with lanes: "Quản lý", "Nhân viên". No external pools.
 
 FLOW (ID | lane | element | label)
 SE  | Quản lý | Timer start event | "Cuối tháng — kỳ chốt công"
@@ -309,7 +309,7 @@ DIAGRAM ID: ASIS-03
 TITLE: "ASIS-03 — Tính lương cuối tháng bằng Excel (hiện trạng giả định)"
 
 POOL AND LANES
-- Pool "LAM Boutique" with lanes (top to bottom): "Chủ cửa hàng", "Quản lý", "Nhân viên". No external pools.
+- Pool "Cửa hàng Bloomie" with lanes (top to bottom): "Chủ cửa hàng", "Quản lý", "Nhân viên". No external pools.
 
 FLOW (ID | lane | element | label)
 SE  | Quản lý | Timer start event | "Đến kỳ tính lương"

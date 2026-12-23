@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-24, bản nháp Day 05 (bản chính System Context Diagram làm ở Tuần 3) |
-| Phiên bản | v1.0 |
-| Ngày cập nhật | 18/12/2026 |
+| Phiên bản | v1.2 |
+| Ngày cập nhật | 23/12/2026 |
 | Trạng thái | **Đã chốt cách chia 15 phân hệ** (D-043, PO duyệt 18/12/2026). Là danh mục **nghiệp vụ**: chưa phải danh sách microservice (DOC-29, Tuần 4, D-022), chưa phải bảng database (DOC-25) |
 | Nguồn | DOC-09 v1.3 (12 sơ đồ To-be), DOC-12 v1.4, danh sách chức năng DOC-01 mục 6 + D-031, Master Plan mục 5.3 và Phase 5 |
 | Vai trò | SA (Claude) soạn · PO duyệt 18/12/2026 |
@@ -40,12 +40,12 @@
 | M04 | Mua hàng | Danh mục nhà cung cấp, đơn đặt hàng NCC, theo dõi SL đặt / đã nhận | PUR-01, PUR-02 | Nhà cung cấp, Đơn đặt hàng, Dòng đặt | M03 (SKU) ; M05 (SL đã nhận) |
 | M05 | Kho | Phiếu nhận hàng, tồn thực / tồn giữ / tồn khả dụng, lô–HSD, FEFO, điều chỉnh, tester, trả NCC, giá vốn bình quân | INV-01 → INV-08 | Phiếu nhận, Tồn theo SKU/lô, Lô, Phiếu điều chỉnh, Phiếu tester, Giá vốn | M03 (SKU), M04 (đơn đặt), M07 / M08 (bán, giữ, hoàn) |
 | M06 | Khách hàng | Thông tin khách, lịch sử mua | CUS-01 | Khách hàng | M07, M08 (đơn của khách) |
-| M07 | Bán tại quầy | Giỏ hàng, giảm giá + duyệt PIN, thanh toán tiền mặt / chuyển khoản / kết hợp, hóa đơn, người tư vấn, trả hàng (Should) | POS-01 → POS-05 | Đơn quầy, Dòng đơn, Duyệt giảm giá, Thanh toán | M09 (ca đang mở), M05 (tồn khả dụng, lô), M03 (SKU, giá), M06, M02 (người tư vấn) |
+| M07 | Bán tại quầy | Giỏ hàng, giảm giá + duyệt PIN, thanh toán tiền mặt / chuyển khoản / thẻ / ví, hóa đơn, người tư vấn, đổi trả và hoàn tiền (Should) | POS-01 → POS-05 | Đơn quầy, Dòng đơn, Duyệt giảm giá, Thanh toán | M09 (ca đang mở), M05 (tồn khả dụng, lô), M03 (SKU, giá), M06, M02 (người tư vấn) |
 | M08 | Đơn online | Đơn Facebook/Zalo, trạng thái Mới → Hoàn thành / Hủy / Hoàn hàng, giao vận, người chốt đơn | ORD-01 → ORD-04 | Đơn online, Dòng đơn, Vận đơn | M05 (giữ / xuất / nhập hoàn), M03, M06, M02 (người chốt đơn) |
-| M09 | Ca thu ngân | Mở / đóng ca theo máy, tiền đầu ca, đếm theo mệnh giá, chênh lệch, hồ sơ thiếu tiền, phiếu thu / chi | CSH-01, CSH-02 | Ca thu ngân, Bảng đếm, Hồ sơ chênh lệch, Phiếu thu chi | M07 (thanh toán), M11 (đã vào ca — D-040) |
-| M10 | Ca làm | Ca mẫu, định mức người, đăng ký ca rảnh, lịch tuần, công bố, đổi ca (Should) | SHF-01 → SHF-04 | Ca mẫu, Định mức, Đăng ký rảnh, Lịch tuần / phân công | M02 (nhân viên) |
+| M09 | Ca thu ngân | Mở / đóng ca theo máy, tiền đầu ca, để tiền lại két, đếm theo mệnh giá, chênh lệch, kiểm tra và chốt lệch két từ nhiều nguồn, phiếu thu / chi | CSH-01, CSH-02 | Ca thu ngân, Bảng đếm, Hồ sơ lệch két, Kết quả đối chiếu, Phiếu thu chi | M07 (thanh toán), M11 (đã vào ca — D-040) |
+| M10 | Ca làm | Ca mẫu (ca chính, ca ngắn), định mức theo khung giờ, đăng ký giờ rảnh, lịch tuần, công bố, đổi ca (Should) | SHF-01 → SHF-04 | Ca mẫu, Định mức, Đăng ký rảnh, Lịch tuần / phân công | M02 (nhân viên) |
 | M11 | Chấm công | Lượt vào / ra (máy chấm công ở quầy, PIN + ảnh webcam — D-044), muộn, về sớm, giờ công, yêu cầu chỉnh công, bảng công tháng, chốt công | ATT-01 → ATT-05 | Lượt chấm, Yêu cầu chỉnh công, Bảng công, Kỳ công | M10 (ca được phân), M01 (cài đặt bán kính, ân hạn) |
-| M12 | Công việc | Checklist mẫu theo ca, checklist của ca, việc lẻ có hạn, ảnh xác nhận | TSK-01, TSK-02 | Checklist mẫu, Checklist ca, Việc lẻ, Ảnh | M11 (đã vào ca), M10 (ca mẫu) |
+| M12 | Công việc | Giao việc cho từng người theo tuần, ngày, ca; việc mẫu; sửa, đổi người, xử lý việc dở; ảnh xác nhận | TSK-01, TSK-02 | Việc của từng người, Việc mẫu, Ảnh | M10 (lịch đã công bố, ai làm ca nào) |
 | M13 | Lương | Chính sách lương, % hoa hồng, tạm ứng, bảng lương, khấu trừ hợp lệ, phiếu lương, phản hồi, trạng thái Đã trả | PAY-01 → PAY-04 | Chính sách lương, Tạm ứng, Bảng lương, Dòng lương, Phiếu lương, Phản hồi | M11 (bảng công đã chốt), M02 (mức lương, loại hình), M07 / M08 (doanh thu thuần theo người) |
 | M14 | Báo cáo | Dashboard doanh thu, doanh số theo NV, chi phí lương / doanh thu, lợi nhuận gộp, dashboard rút gọn cho chủ | RPT-01 → RPT-04 | Định nghĩa chỉ số, cấu hình báo cáo (không sở hữu dữ liệu nghiệp vụ) | M07, M08, M05, M09, M13 |
 | M15 | Thông báo | Gửi thông báo đẩy: lịch ca, duyệt, cảnh báo, phiếu lương | SYS-04 | Thông báo, Trạng thái gửi | Mọi phân hệ gửi yêu cầu |
@@ -58,7 +58,7 @@
 |---|---|---|---|---|---|
 | F01 | M02 Nhân sự | M10 Ca làm | Nhân viên đang làm, loại hình | Khi xếp lịch | QT-04 |
 | F02 | M10 Ca làm | M11 Chấm công | Ca được phân đã công bố | Mỗi lượt chấm | QT-05A C02 |
-| F03 | M11 Chấm công | M12 Công việc | Sự kiện "nhân viên đã vào ca" | Khi chấm vào hợp lệ | QT-05A C04 → QT-07A |
+| F03 | M10 Ca làm | M12 Công việc | Lịch đã công bố; lịch thay đổi | Khi giao việc; khi sửa lịch | QT-04 → QT-07A, BR-33 (D-055) |
 | F04 | M11 Chấm công | M09 Ca thu ngân | Thu ngân đã vào ca làm hôm nay | Khi mở ca thu ngân | QT-06 K02, BR-07 (D-040) |
 | F05 | M09 Ca thu ngân | M07 Bán tại quầy | Ca thu ngân đang mở của máy | Mỗi lần bán | QT-01 S01, BR-07 |
 | F06 | M07 Bán tại quầy | M09 Ca thu ngân | Thanh toán theo phương thức (tiền mặt / chuyển khoản) | Khi đơn hoàn tất | QT-01 S12 → QT-06 K05 |
@@ -75,16 +75,16 @@
 
 ## 5. Một kịch bản đi xuyên phân hệ (số giả lập)
 
-**Vy** là thu ngân, **Minh** là nhân viên tư vấn, ca Sáng 08:30–15:00.
+**Vy** là thu ngân, **Minh** là nhân viên tư vấn, ca Sáng 06:45–14:45.
 
 | # | Việc | Phân hệ | Dữ liệu sinh ra |
 |---|---|---|---|
 | 1 | Lịch tuần công bố: Vy, Minh ca Sáng thứ Sáu | M10 | Phân công |
-| 2 | 08:20 Vy chấm vào tại máy quầy (PIN + ảnh webcam, D-044) | M11 (F02) | Lượt vào 08:20; công tính từ 08:30 |
-| 3 | Checklist "Mở cửa" 5 việc giao cho ca | M12 (F03) | Checklist ca |
-| 4 | Vy mở ca thu ngân máy POS-01, tiền đầu ca 500.000đ | M09 (F04 — đã chấm vào ở bước 2) | Ca thu ngân đang mở |
+| 2 | 06:35 Vy chấm vào tại máy quầy (PIN + ảnh webcam, D-044) | M11 (F02) | Lượt vào 06:35; công tính từ 06:45 |
+| 3 | Vy thấy 3 việc của mình, Minh thấy 4 việc; Quản lý giao từ Chủ nhật sau khi công bố lịch | M12 (F03) | Việc của từng người |
+| 4 | Vy mở ca thu ngân máy POS-01, tiền đầu ca 1.000.000đ | M09 (F04 — đã chấm vào ở bước 2) | Ca thu ngân đang mở |
 | 5 | Minh tư vấn, Vy thu 1.000.000đ tiền mặt, chọn Minh là người tư vấn | M07 (F05) | Đơn quầy; trừ tồn (F11); thanh toán vào ca (F06) |
-| 6 | 15:00 Vy đóng ca, đếm 1.500.000đ | M09 | Dự kiến 1.500.000đ, lệch 0 |
+| 6 | 14:45 Vy đóng ca, để lại két 1.000.000đ, nộp 1.000.000đ | M09 | Dự kiến 2.000.000đ, lệch 0 |
 | 7 | Cuối tháng | M11 → M13 (F07); M07 → M13 (F09) | Giờ công của Vy và Minh; hoa hồng 1.000.000đ × % nhóm hàng cho **Minh**, không cho Vy |
 
 ## 6. Rà ranh giới và chồng chéo
@@ -104,7 +104,7 @@
 | # | Câu hỏi | Ở đâu trả lời |
 |---|---|---|
 | 1 | Một lần bán tại quầy ghi đồng thời Bán hàng + Kho + Ca thu ngân: cùng một service hay nhiều service với saga / outbox? | DOC-29, ADR Tuần 4 (D-022, rủi ro R16) |
-| 2 | Sự kiện "đã vào ca" (F03), "phiếu lương phát hành" gửi đồng bộ hay qua hàng đợi? | DOC-29 |
+| 2 | Sự kiện "lịch thay đổi" (F03), "phiếu lương phát hành" gửi đồng bộ hay qua hàng đợi? | DOC-29 |
 | 3 | Báo cáo đọc trực tiếp từ các phân hệ hay từ kho dữ liệu tổng hợp? | DOC-29, DOC-25 |
 | 4 | Định danh dùng chung: mã chi nhánh, mã nhân viên, mã ca, mã kỳ lương | DOC-25 ERD |
 
@@ -112,5 +112,7 @@
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
+| v1.2 | 23/12/2026 | M07 bốn cách trả tiền, đổi trả có hoàn tiền (D-061, D-063); M09 để tiền lại két, số ví dụ mới (D-062) | SA (Claude) |
+| v1.1 | 22/12/2026 | M12, F03 theo D-055 (việc giao cho từng người, lấy từ lịch thay vì sự kiện vào ca); M09 theo D-056 | SA (Claude) |
 | v1.0 | 18/12/2026 | PO chốt cách chia 15 phân hệ và 4 điểm ranh giới mục 6 (D-043) | SA (Claude) · PO duyệt |
 | v0.1 | 18/12/2026 | Bản nháp Day 05: 15 phân hệ, 16 luồng dữ liệu, kịch bản xuyên phân hệ, rà ranh giới; sửa nháp GPT (thêm Mua hàng, gộp Nền tảng, bỏ "phạt" khỏi Lương); hình fig-31 | SA (Claude) |

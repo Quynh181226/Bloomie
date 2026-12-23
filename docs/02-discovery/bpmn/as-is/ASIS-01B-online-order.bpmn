@@ -3,7 +3,7 @@
   <bpmn:documentation>ASIS-01B — Đơn Facebook/Zalo (hiện trạng) — DOC-08 v1.1. Hiện trạng giả định (chưa phỏng vấn). Nguồn nghiệp vụ: docs/02-discovery/bpmn/as-is/process-specifications.md.</bpmn:documentation>
   <bpmn:message id="ASIS01B_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_ASIS01B">
-    <bpmn:participant id="Participant_ASIS01B" name="LAM Boutique" processRef="Process_ASIS01B" />
+    <bpmn:participant id="Participant_ASIS01B" name="Cửa hàng Bloomie" processRef="Process_ASIS01B" />
     <bpmn:participant id="Participant_ASIS01B_Top" name="Khách hàng" />
     <bpmn:participant id="Participant_ASIS01B_Bot" name="Đơn vị vận chuyển" />
     <bpmn:messageFlow id="ASIS01B_MsgFlow_1" name="Tin nhắn" sourceRef="Participant_ASIS01B_Top" targetRef="ASIS01B_SE" />

@@ -21,7 +21,7 @@ Nhân viên chấm công **tại máy quầy của cửa hàng** bằng mã PIN 
 |---|---|
 | Kích hoạt | Tới giờ vào ca / hết ca |
 | Tiền điều kiện | Máy quầy đã được Chủ / Quản lý **đăng ký làm máy chấm công** của chi nhánh; nhân viên đã có mã PIN; có **ca được phân** trong lịch đã công bố hôm nay (BR-31) |
-| Hậu điều kiện thành công | Lượt vào và ra lưu giờ thực tế, mã máy chấm công, ảnh webcam; tính số phút muộn, về sớm, giờ công; Quản lý / Bloomie biết nhân viên "đã vào ca" (mở ca thu ngân BR-07, checklist QT-07A) |
+| Hậu điều kiện thành công | Lượt vào và ra lưu giờ thực tế, mã máy chấm công, ảnh webcam; tính số phút muộn, về sớm, giờ công; Quản lý / Bloomie biết nhân viên "đã vào ca" (mở ca thu ngân BR-07) |
 | Hậu điều kiện thất bại | Không ghi lượt chấm; công không đổi; nhân viên thấy lý do |
 
 ## 3. Luồng chính
@@ -34,6 +34,8 @@ Nhân viên chấm công **tại máy quầy của cửa hàng** bằng mã PIN 
 | 4 | | Ghi giờ vào thực tế. Trễ **quá 5 phút** ân hạn → đánh dấu đi muộn, số phút muộn (BR-10, BR-18). Báo "đã vào ca" |
 | 5 | Hết ca: tại máy quầy bấm **Chấm công**, nhập PIN | Kiểm tra máy + PIN, chụp ảnh webcam như bước 2; nhận ra đây là lượt **ra ca** |
 | 6 | | Ghi giờ ra; tính về sớm; **giờ công = từ max(giờ bắt đầu ca, giờ vào) tới min(giờ kết thúc ca, giờ ra)**, theo phút (BR-10) |
+
+*Giờ bắt đầu và kết thúc ca là giờ được xếp của từng người, kể cả ca ngắn 4–8 tiếng (D-053).*
 
 ## 4. Luồng thay thế
 
@@ -54,15 +56,16 @@ Nhân viên chấm công **tại máy quầy của cửa hàng** bằng mã PIN 
 | E3 | Bấm Vào ca sớm hơn 30 phút | Từ chối "Chưa tới giờ vào ca" |
 | E4 | Ra ca không hợp lệ (sai PIN) | Báo lý do, chưa ghi giờ ra; chấm lại |
 | E5 | Bấm Vào ca hai lần | Lượt thứ hai không ghi đè lượt đầu |
+| E6 | Chấm ra khi ca thu ngân của mình còn mở | Chưa ghi giờ ra. Nhắc đóng két trước, hoặc để Quản lý nhập PIN nhận bàn giao (BR-36, D-054) |
 
-## 6. Ví dụ (ca Sáng 08:30–15:00, ân hạn 5 phút — khớp T05-2, T05-3, T05-7)
+## 6. Ví dụ (ca Sáng 06:45–14:45, ân hạn 5 phút — khớp T05-2, T05-3, T05-7)
 
 | Vào | Ra | Muộn | Về sớm | Giờ công |
 |---|---|---|---|---|
-| 08:00 | 15:00 | Không | Không | 08:30 → 15:00 = **390 phút** |
-| 08:35 | 15:00 | Không (trong ân hạn) | Không | 08:30 → 15:00 = **390 phút** |
-| 08:36 | 15:00 | **6 phút** | Không | 08:36 → 15:00 = **384 phút** |
-| 08:30 | 14:50 | Không | **10 phút** | 08:30 → 14:50 = **380 phút** |
+| 06:15 | 14:45 | Không | Không | 06:45 → 14:45 = **480 phút** |
+| 06:50 | 14:45 | Không (trong ân hạn) | Không | 06:45 → 14:45 = **480 phút** |
+| 06:51 | 14:45 | **6 phút** | Không | 06:51 → 14:45 = **474 phút** |
+| 06:45 | 14:35 | Không | **10 phút** | 06:45 → 14:35 = **470 phút** |
 
 ## 7. Yêu cầu phi chức năng liên quan
 
@@ -72,4 +75,4 @@ Nhân viên chấm công **tại máy quầy của cửa hàng** bằng mã PIN 
 
 ## 8. Kiểm thử
 
-T05-1 → T05-10 trong [DOC-09](../../02-discovery/bpmn/to-be/process-specifications.md#kịch-bản-kiểm-thử-qt-05-ca-sáng-0830150000-ân-hạn-5-phút-số-giả-lập). Tiêu chí nghiệm thu: DOC-15 US-ATT-01, US-ATT-02.
+T05-1 → T05-10, T05-14 trong [DOC-09](../../02-discovery/bpmn/to-be/process-specifications.md#kịch-bản-kiểm-thử-qt-05-ca-sáng-0830150000-ân-hạn-5-phút-số-giả-lập). Tiêu chí nghiệm thu: DOC-15 US-ATT-01, US-ATT-02.

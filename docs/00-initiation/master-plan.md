@@ -58,7 +58,7 @@
 | Người dùng | Chủ cửa hàng · Quản lý cửa hàng · Thu ngân/nhân viên bán hàng · Nhân viên kho |
 | Nền tảng | Web (quản lý + máy bán hàng tại quầy) · App điện thoại riêng cho nhân viên |
 | Quy mô | Dữ liệu thiết kế sẵn đa chi nhánh, giao diện bản đầu cho 1 cửa hàng |
-| Bối cảnh giả lập | "LAM Boutique", TP.HCM, 12 nhân viên, ~600 mã hàng, 40% doanh thu từ Facebook/Zalo |
+| Bối cảnh giả lập | "Bloomie", TP.HCM, 12 nhân viên, ~600 mã hàng, 40% doanh thu từ Facebook/Zalo |
 | Mục đích | Portfolio cho vị trí **BA** (trọng tâm), có thêm góc nhìn SA, Developer, QA, DA, DevOps |
 | Phạm vi bản đầu | 37 chức năng Bắt buộc (34 trong tài liệu phân tích mục 6 + RPT-04 theo D-020 + PUR-01, PUR-02 theo D-031) |
 
@@ -80,7 +80,7 @@ Vì chưa chốt ngày bảo vệ cố định, dự án chia thành 3 mức. **
 ### Mức 2 — Sản phẩm đầy đủ MVP (MỤC TIÊU CHÍNH, hạn 21/3/2027)
 
 - Đủ 37 chức năng Bắt buộc (D-031), gồm máy quầy cảm ứng (bán hàng, chấm công PIN + ảnh webcam — D-044) và app điện thoại nhân viên (lịch ca, việc, phiếu lương, thông báo).
-- Dashboard báo cáo, đơn online, checklist theo ca.
+- Dashboard báo cáo, đơn online, giao việc cho từng người (D-055).
 - Kiểm thử UAT theo RTM, có Test Report.
 
 ### Mức 3 — Làm tối đa (NẾU CÒN THỜI GIAN, hạn 4/4/2027)
@@ -291,10 +291,10 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-12 | Business Rules BR-xx | 3 | 1–2 | Markdown | Bạn chốt / Claude review | `docs/03-analysis/business-rules.md` | ✅ v1.1 — PO duyệt 14/12 (giả định chờ phỏng vấn) |
 | DOC-13 | Use Case Diagram | 3 | 1 | Visual Paradigm (D-025) | Bạn / Claude review | `docs/03-analysis/` (ảnh + nguồn VP) | 🟨 v1.0 nháp: `use-case-diagram.md` + `.puml`, 30 UC (16/12) |
 | DOC-14 | Use Case Specifications | 3 | 2 | Markdown | GPT / Claude | `docs/03-analysis/use-cases/UC-xx.md` | 🟨 v1.0 nháp: 8 UC lõi (16/12) |
-| DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | 🟨 v1.0 nháp: 37 story, 122 AC (16/12) |
+| DOC-15 | User Stories + AC | 3 | 2 | Markdown → GitHub Projects | GPT / Claude | `docs/03-analysis/user-stories.md` | 🟨 v1.4 nháp: 37 story, 142 AC (23/12) |
 | DOC-16 | Permission Matrix | 3 | 1 | Excel | GPT / Claude | `docs/03-analysis/permission-matrix.xlsx` | 🟨 v1.0 nháp, chờ PO-14 → PO-16 (16/12) |
-| DOC-17 | SRS | 3 | 3 | Docs/Word | GPT / Claude | `docs/03-analysis/SRS.md` | 🟨 v1.0 nháp: 103 FR, NFR-01 → 16, đặc tả 32 màn Mức 1 (18/12) |
-| DOC-18 | RTM | 3, 10 | 3 → 15 | Excel | Claude / bạn | `docs/03-analysis/RTM.xlsx` | 🟨 v1 nháp + `RTM.md`: 37 story ↔ 103 FR ↔ 47 màn, 0 lỗ hổng (18/12) |
+| DOC-17 | SRS | 3 | 3 | Docs/Word | GPT / Claude | `docs/03-analysis/SRS.md` | 🟨 v1.2 nháp: 107 FR, NFR-01 → 16, đặc tả 32 màn Mức 1 (23/12) |
+| DOC-18 | RTM | 3, 10 | 3 → 15 | Excel | Claude / bạn | `docs/03-analysis/RTM.xlsx` | 🟨 v1.2 nháp + `RTM.md`: 37 story ↔ 107 FR ↔ 47 màn, 0 lỗ hổng (23/12) |
 | DOC-19 | Sitemap + User Flow | 4 | 3 | FigJam | GPT / Claude | Figma + `docs/04-ui-ux/` | 🟨 v1.0 nháp: `sitemap.md`, `user-flows.md` (16/12) |
 | DOC-20 | Wireframe | 4 | 4 | Figma | Bạn / Claude | Figma | 🟨 low-fi 32 màn Mức 1 (SVG): `docs/04-ui-ux/wireframes.md` (18/12); Figma chưa |
 | DOC-21 | Design System Bloomie | 4 | 4 | Figma, Markdown | Claude / bạn | Figma + `docs/04-ui-ux/design-system.md` | 🟨 v0.1 nháp Markdown: token, component, khối DESIGN.md (18/12); Figma chưa |
@@ -306,7 +306,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong. Đường dẫn t�
 | DOC-27 | Sequence Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/sequence-diagrams.md` + `.puml` | 🟨 v1.0 nháp: SD-01 → 04 (18/12) |
 | DOC-28 | Activity Diagrams | 5 | 3 | draw.io | GPT / Claude | `docs/05-system/act-*.drawio` | ⬜ |
 | DOC-29 | High-Level Architecture | 6 | 4 | draw.io | GPT / Claude | `docs/06-architecture/hla.md` | 🟨 v1.0 nháp: 5 service + gateway (18/12) |
-| DOC-30 | API Specification | 6 | 4 | Swagger | GPT / Claude | `docs/06-architecture/openapi.yaml` | 🟨 v0.1 phác: 30 thao tác Mức 1, đã validate (18/12) |
+| DOC-30 | API Specification | 6 | 4 | Swagger | GPT / Claude | `docs/06-architecture/openapi.yaml` | 🟨 v0.2 phác: 30 thao tác Mức 1, đã validate (18/12) |
 | DOC-31 | ADR (quyết định kiến trúc) | 6 | 4 | Markdown | GPT / Claude | `docs/adr/ADR-xxx.md` | 🟨 ADR-001 → 005 Đề xuất (18/12) |
 | DOC-32 | Security & RBAC Design | 6 | 4 | Markdown | GPT / Claude | `docs/06-architecture/security.md` | ⬜ |
 | DOC-33 | Deployment Diagram | 6 | 4 | draw.io | GPT / Claude | `docs/06-architecture/deployment.drawio` | ⬜ |
@@ -348,7 +348,7 @@ Bắt đầu Thứ 2, 14/12/2026 · Kết thúc Chủ nhật, 4/4/2027 · ~40 gi
 | 8 | 1–7/2 | Đơn online + ca làm | Đơn online + giữ tồn, danh mục ca, lưới xếp ca *(làm đến khoảng 4/2, sau đó nghỉ Tết)* | Codex | |
 | 9 | 8–14/2 | **Tết** — nhẹ | Review tài liệu, cập nhật RTM, test thủ công những gì đã có | Bạn | |
 | 10 | 15–21/2 | App nhân viên + chấm công | App: đăng nhập, lịch ca, đăng ký ca; máy quầy: vào/ra ca bằng PIN + ảnh webcam (D-044); tính muộn/giờ công | Codex | |
-| 11 | 22–28/2 | Bảng công + việc + lương (1) | Chỉnh công, bảng công tháng, checklist/giao việc, chính sách lương, tạm ứng | Codex | |
+| 11 | 22–28/2 | Bảng công + việc + lương (1) | Chỉnh công, bảng công tháng, giao việc, chính sách lương, tạm ứng | Codex | |
 | 12 | 1–7/3 | Lương (2) + deploy staging | Engine tính lương + test, bảng lương duyệt/khóa, phiếu lương app, thông báo; deploy staging; video Mức 1 | Codex + Claude | **Gate 2 (Mức 1)** |
 | 13 | 8–14/3 | Báo cáo + hoàn thiện MVP | Dashboard, doanh số NV, lợi nhuận gộp; seed data; dọn lỗi | Codex | |
 | 14 | 15–21/3 | Kiểm thử + Nên có | Test case theo RTM, Playwright luồng lõi, UAT vòng 1; đổi trả, kiểm kê, nghỉ phép (nếu kịp) | GPT + Codex + Claude | **Gate 3 (Mức 2)** |

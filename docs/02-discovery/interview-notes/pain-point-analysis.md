@@ -11,7 +11,7 @@
 | Liên quan | DOC-04 Stakeholders, DOC-05 Personas (PPH-xx), DOC-06 Interview Plan (O-/S-xx), DOC-03 Gap Analysis (GAP-xx), DOC-08 BPMN As-is, DOC-12 Business Rules v1.2 |
 | File kèm | [INT-01_chu-shop_TEMPLATE.md](INT-01_chu-shop_TEMPLATE.md) · [validation-questions.md](../validation-questions.md) (thêm V-05 → V-15) |
 
-> **Nguyên tắc trung thực (DOC-06):** tài liệu này **không chứa kết quả phỏng vấn**. Mọi pain point, nguyên nhân và quy trình là **giả thuyết** dựng từ bối cảnh giả lập LAM Boutique. Chỉ chuyển sang *Xác nhận* khi có biên bản INT-0x làm bằng chứng.
+> **Nguyên tắc trung thực (DOC-06):** tài liệu này **không chứa kết quả phỏng vấn**. Mọi pain point, nguyên nhân và quy trình là **giả thuyết** dựng từ bối cảnh giả lập cửa hàng Bloomie. Chỉ chuyển sang *Xác nhận* khi có biên bản INT-0x làm bằng chứng.
 
 ---
 
@@ -28,9 +28,9 @@
 
 | Mã | Ngày | Nguồn | Bối cảnh | Nội dung ghi nhận | Dùng cho |
 |---|---|---|---|---|---|
-| OBS-01 | 16/12/2026 | Kinh nghiệm thực tế của PO, mô tả lại qua bản phân tích GPT | **Cửa hàng thuộc chuỗi bán lẻ** nhận hàng theo đơn — *không phải LAM Boutique* | Hàng về kèm tập chứng từ (phiếu giao hàng / danh sách đóng gói theo thùng, kiện). Nhân viên tra đơn trên máy cầm tay bằng quét mã hoặc nhập mã đơn / 3 số cuối → hệ thống hiện sẵn hàng dự kiến nhận (SKU, số lượng, kiện, lô, HSD) → kiểm đếm, đối chiếu → khớp thì xác nhận; lệch thì sửa **số lượng thực nhận** (không sửa số đặt) → xác nhận ngày nhận → hệ thống tạo phiếu nhận và cập nhật tồn | Rà soát QT-03 ([review-qt03-receiving.md](../review-qt03-receiving.md)), D-031 |
+| OBS-01 | 16/12/2026 | Kinh nghiệm thực tế của PO, mô tả lại qua bản phân tích GPT | **Cửa hàng thuộc chuỗi bán lẻ** nhận hàng theo đơn — *không phải cửa hàng Bloomie* | Hàng về kèm tập chứng từ (phiếu giao hàng / danh sách đóng gói theo thùng, kiện). Nhân viên tra đơn trên máy cầm tay bằng quét mã hoặc nhập mã đơn / 3 số cuối → hệ thống hiện sẵn hàng dự kiến nhận (SKU, số lượng, kiện, lô, HSD) → kiểm đếm, đối chiếu → khớp thì xác nhận; lệch thì sửa **số lượng thực nhận** (không sửa số đặt) → xác nhận ngày nhận → hệ thống tạo phiếu nhận và cập nhật tồn | Rà soát QT-03 ([review-qt03-receiving.md](../review-qt03-receiving.md)), D-031 |
 
-> OBS-01 là **bằng chứng về thông lệ ngành**, không phải lời của người dùng mục tiêu → không tạo PP-xx từ nguồn này. PO cần xác nhận nội dung mô tả đúng trải nghiệm của mình. Kiểm chứng với LAM Boutique qua V-16 → V-20.
+> OBS-01 là **bằng chứng về thông lệ ngành**, không phải lời của người dùng mục tiêu → không tạo PP-xx từ nguồn này. PO cần xác nhận nội dung mô tả đúng trải nghiệm của mình. Kiểm chứng với cửa hàng Bloomie qua V-16 → V-20.
 
 ---
 
@@ -157,7 +157,7 @@ Bảng dưới gom các PPH của DOC-05 theo **bước trong quy trình As-is**
 | PPH-28 | PS-03, PS-04 | Chọn đúng biến thể có SKU riêng | PRD-02, POS-01 (BR-01) |
 | PPH-29 | PS-03 | Mọi đơn online nằm trong một danh sách có trạng thái | ORD-01, ORD-02 |
 
-**Thêm sau rà soát QT-03 (D-031, 16/12/2026)** — không thuộc 3 quy trình As-is đã vẽ; nguồn là OBS-01 (mục 1b), vẫn là **giả thuyết** với LAM Boutique:
+**Thêm sau rà soát QT-03 (D-031, 16/12/2026)** — không thuộc 3 quy trình As-is đã vẽ; nguồn là OBS-01 (mục 1b), vẫn là **giả thuyết** với cửa hàng Bloomie:
 
 | Mã | Persona | Pain point | GAP | Chức năng | Câu hỏi kiểm chứng |
 |---|---|---|---|---|---|

@@ -17,7 +17,7 @@
 <text x="780" y="146" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Nhà cung cấp (pool thu gọn)</text>
 <rect x="30" y="184" width="1500" height="336" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="184" width="28" height="336" fill="#1E3A5F"/>
-<text transform="translate(44 352) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 352) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="184" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 296) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
 <rect x="86" y="408" width="1444" height="112" fill="#E6F4F1" opacity="0.55"/>
@@ -83,7 +83,7 @@
 <text x="780" y="600" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Nhà cung cấp (pool thu gọn)</text>
 <rect x="30" y="638" width="1500" height="336" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="638" width="28" height="336" fill="#1E3A5F"/>
-<text transform="translate(44 806) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 806) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="638" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 750) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Nhân viên kho</text>
 <rect x="86" y="862" width="1444" height="112" fill="#E6F4F1" opacity="0.55"/>
@@ -167,7 +167,7 @@
 <text x="30" y="1018" font-size="14" class="sb" style="fill:#1E3A5F">QT-03B — Nhận hàng, phần 2: Quản lý quyết, xác nhận, cập nhật tồn và đơn đặt</text>
 <rect x="30" y="1032" width="1500" height="560" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="1032" width="28" height="560" fill="#1E3A5F"/>
-<text transform="translate(44 1312) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 1312) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="1032" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 1088) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Nhân viên kho</text>
 <rect x="86" y="1144" width="1444" height="224" fill="#E6F4F1" opacity="0.55"/>

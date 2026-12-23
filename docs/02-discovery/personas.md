@@ -43,7 +43,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 ![4 persona Bloomie (hình tự vẽ, không phải ảnh người thật)](images/fig-01-personas.svg)
 
-### PS-01 — Owner · Chị Lan, chủ LAM Boutique
+### PS-01 — Owner · Chị Lan, chủ cửa hàng Bloomie
 
 > *"Tôi muốn biết cửa hàng hôm nay hoạt động thế nào mà không phải gọi điện hỏi từng người."* (câu nói giả định)
 
@@ -82,12 +82,12 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Persona ID | PS-02 · Stakeholder SH-02 |
 | Demographics | 28 tuổi, quản lý vận hành |
 | Background | Điều phối nhân viên, xử lý tình huống phát sinh, giám sát kho, báo cáo cho chủ; vẫn đứng quầy thu ngân khi đông khách (một người nhiều vai trò) |
-| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo đơn đặt hàng NCC và duyệt chênh lệch khi nhận (D-031), kiểm kho, chốt công, xác nhận lệch két > 200.000đ và kết luận mọi hồ sơ thiếu tiền (BR-15, BR-20, D-012) |
+| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo đơn đặt hàng NCC và duyệt chênh lệch khi nhận (D-031), kiểm kho, chốt công, kiểm tra và chốt mọi ca lệch két (BR-15, BR-20, D-056) |
 | Goals | Cửa hàng không gián đoạn; đủ người mỗi ca; chốt công nhanh cuối tháng |
 | Motivations | Giảm thao tác thủ công, giảm sai sót, được chủ tin tưởng |
 | Pain Points | PPH-07 → PPH-12 |
 | User Needs | Lưới xếp ca theo tuần + cảnh báo thiếu người; hàng đợi "việc chờ duyệt"; bảng công tổng hợp |
-| Behavior | Kiểm tra đầu ca, giữa ca, cuối ca; xếp lịch tuần sau vào thứ Năm–thứ Sáu (QT-04) |
+| Behavior | Kiểm tra đầu ca, giữa ca, cuối ca; cân đối lịch tuần sau khi nhân viên gửi giờ rảnh, công bố Chủ nhật (QT-04, D-053) |
 | Technology Proficiency | Khá — Excel, Zalo, đã từng dùng app quản lý |
 | Devices | Laptop (chính), điện thoại |
 | Usage Context | Tại quầy/kho trong giờ làm; thường bị gián đoạn, cần xử lý nhanh |
@@ -111,7 +111,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 |---|---|
 | Persona ID | PS-03 · Stakeholder SH-03 |
 | Demographics | 21 tuổi, sinh viên làm bán thời gian, lương theo giờ (A-02) |
-| Background | Tư vấn khách, bán hàng, thu ngân, nhập đơn Facebook/Zalo, làm checklist ca |
+| Background | Tư vấn khách, bán hàng, thu ngân, nhập đơn Facebook/Zalo, làm việc được giao trong ca |
 | Responsibilities | Chấm công; mở/đóng ca thu ngân; bán tại quầy; tạo đơn online; làm việc theo ca |
 | Goals | Bán nhanh, không nhầm; lịch làm phù hợp lịch học; nhận đủ lương + hoa hồng |
 | Motivations | Thu nhập minh bạch, lịch linh hoạt |
@@ -178,7 +178,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PPH-07 | PS-02 | Xếp ca qua nhóm Zalo dễ nhầm | Lịch ca tập trung | GAP-04 | SHF-02 |
 | PPH-08 | PS-02 | Không thấy trước ca thiếu người | Cảnh báo định mức | GAP-04 | SHF-01, SHF-02 |
 | PPH-09 | PS-02 | Nhân viên quên chấm công, sửa công không có dấu vết | Yêu cầu chỉnh công có duyệt | GAP-06 | ATT-03 |
-| PPH-10 | PS-02 | Khó theo dõi việc đã giao | Checklist + trạng thái | GAP-07 | TSK-01, TSK-02 |
+| PPH-10 | PS-02 | Khó theo dõi việc đã giao | Giao việc cho từng người + trạng thái | GAP-07 | TSK-01, TSK-02 |
 | PPH-11 | PS-02 | Mất thời gian chốt công | Bảng công tổng hợp | GAP-05 | ATT-05 |
 | PPH-12 | PS-02 | Khó phát hiện giao dịch bất thường | Danh sách cần xử lý (giảm giá vượt ngưỡng, lệch két) | GAP-11 | POS-02, CSH-01 |
 | PPH-13 | PS-03 | Không biết lịch ca mới nhất | Lịch + thông báo | GAP-04 | SHF-03, SYS-04 |

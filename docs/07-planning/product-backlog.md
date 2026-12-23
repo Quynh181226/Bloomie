@@ -69,7 +69,7 @@ Thứ tự: sprint → việc nền trước → epic. Mức 2 xếp sau 15/01 (
 | US-POS-02 | E07 Bán tại quầy | Giảm giá, duyệt khi vượt ngưỡng | 1 | 5 | S2 | T053 |
 | US-POS-03 | E07 Bán tại quầy | Thanh toán và in hóa đơn | 1 | 8 | S2 | T054 |
 | US-POS-04 | E07 Bán tại quầy | Gắn nhân viên tư vấn | 1 | 3 | S2 | T051 |
-| US-CSH-01 | E09 Ca thu ngân | Mở / đóng ca thu ngân | 1 | 13 | S2 | T055 |
+| US-CSH-01 | E09 Ca thu ngân | Mở / đóng ca thu ngân, kiểm tra lệch két | 1 | 13 | S2 | T055 |
 | US-SHF-01 | E10 Lịch ca | Danh mục ca mẫu | 1 | 3 | S2 | T060 |
 | US-SHF-02 | E10 Lịch ca | Xếp ca tuần | 1 | 8 | S2 | T061 |
 | US-SHF-03 | E10 Lịch ca | Đăng ký ca rảnh, xem lịch (app) | 1 | 5 | S2 | T062 |
@@ -91,8 +91,8 @@ Thứ tự: sprint → việc nền trước → epic. Mức 2 xếp sau 15/01 (
 | US-CUS-01 | E06 Khách hàng | Khách hàng, lịch sử mua | 2 | 5 | Sau 15/01 | T048 |
 | US-ORD-01 | E08 Đơn online | Tạo đơn online, giữ tồn | 2 | 5 | Sau 15/01 | T056 |
 | US-ORD-02 | E08 Đơn online | Trạng thái đơn online | 2 | 5 | Sau 15/01 | T057 |
-| US-TSK-01 | E12 Việc theo ca | Checklist theo ca | 2 | 5 | Sau 15/01 | T068 |
-| US-TSK-02 | E12 Việc theo ca | Giao việc lẻ có hạn | 2 | 5 | Sau 15/01 | T069 |
+| US-TSK-01 | E12 Việc theo ca | Giao việc theo tuần cho từng người | 2 | 5 | Sau 15/01 | T068 |
+| US-TSK-02 | E12 Việc theo ca | Giao thêm, sửa và xử lý việc dở | 2 | 5 | Sau 15/01 | T069 |
 | US-PAY-02 | E13 Lương | Tạm ứng | 2 | 3 | Sau 15/01 | T071 |
 | US-RPT-02 | E14 Báo cáo | Doanh số theo nhân viên, chi phí lương | 2 | 5 | Sau 15/01 | T078 |
 | US-RPT-04 | E14 Báo cáo | Dashboard rút gọn trên app chủ | 2 | 2 | Sau 15/01 | — |
@@ -110,8 +110,8 @@ Excel kế hoạch đang có hạn trước Gate 2 cho **10 story Mức 2** (56 
 | US-CUS-01 | Khách hàng, lịch sử mua | T048 | S1 | 3 |
 | US-ORD-01 | Tạo đơn online, giữ tồn | T056 | S2 | 8 |
 | US-ORD-02 | Trạng thái đơn online | T057 | S2 | 6 |
-| US-TSK-01 | Checklist theo ca | T068 | S3 | 6 |
-| US-TSK-02 | Giao việc lẻ có hạn | T069 | S3 | 6 |
+| US-TSK-01 | Giao việc theo tuần cho từng người | T068 | S3 | 6 |
+| US-TSK-02 | Giao thêm, sửa và xử lý việc dở | T069 | S3 | 6 |
 | US-PAY-02 | Tạm ứng | T071 | S3 | 4 |
 
 **PO-25:** Chuyển 10 story trên sang sau 15/01 và đặt T077 vào S3 (10 → 11/01)? *Đề xuất:* có. Lý do: D-043 chốt mục tiêu đến 15/01 là Mức 1; S2 đã 84 SP. Nếu tốc độ ở CP2 tốt, kéo lại từng story vào S3 theo thứ tự CUS-01, INV-03, ORD-01. Nếu PO đồng ý, AI cập nhật cột "Hạn hoàn thành" trong Excel.

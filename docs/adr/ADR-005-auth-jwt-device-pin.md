@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | **Đề xuất** (18/12/2026) |
+| Trạng thái | **Đã chốt (PO 20/12/2026)** — D-045 |
 | Liên quan | D-044 (chấm công ở máy quầy đã đăng ký), DOC-16 Permission Matrix, NFR-07, NFR-08, FR-SYS-01 → FR-SYS-05, hình 48; chi tiết ở DOC-32 |
 
 ## Bối cảnh
@@ -21,7 +21,7 @@ Nhiều service phải tự kiểm quyền mà không gọi identity-service m�
 
 1. identity-service phát **JWT ký bất đối xứng** (RS256 hoặc EdDSA); gateway và service kiểm bằng khóa công khai (JWKS).
 2. **Người dùng:** access token 15 phút + refresh token (app 30 ngày, quản trị 8 giờ — NFR-07). Token chứa `sub`, `roles`, `branch_ids`. Khóa tài khoản / đổi vai trò → thu hồi refresh token.
-3. **Máy quầy:** Chủ đăng ký máy ở W-98 → identity-service cấp **token thiết bị** dài hạn gắn `store_terminal`. Token thiết bị chỉ mở các API kiosk (chấm công, bán, ca thu ngân, checklist); không có quyền quản trị. Thu hồi máy → mọi phiên trên máy dừng.
+3. **Máy quầy:** Chủ đăng ký máy ở W-98 → identity-service cấp **token thiết bị** dài hạn gắn `store_terminal`. Token thiết bị chỉ mở các API kiosk (chấm công, bán, ca thu ngân, việc của ca); không có quyền quản trị. Thu hồi máy → mọi phiên trên máy dừng.
 4. **PIN:** gửi kèm token thiết bị → phiên quầy ngắn (thu ngân: tới khi đóng ca hoặc 15 phút không thao tác). PIN Quản lý để duyệt chỉ xác thực một lần, không mở phiên. Sai PIN 5 lần liên tiếp → khóa 15 phút (FR-SYS-06). PIN 6 số (*đề xuất*, FR-SYS-05).
 5. Mật khẩu và PIN băm **Argon2id**. Khóa ký, mật khẩu DB, khóa MinIO chỉ ở biến môi trường / secret store, không trong repo.
 6. Gọi giữa service dùng **token dịch vụ** (client credentials do identity-service phát), không chuyển tiếp token người dùng khi chạy job (ví dụ tính lương).

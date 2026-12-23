@@ -3,10 +3,10 @@
   <bpmn:documentation>QT-01 — Bán hàng tại quầy (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:message id="QT01_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_QT01">
-    <bpmn:participant id="Participant_QT01" name="LAM Boutique" processRef="Process_QT01" />
+    <bpmn:participant id="Participant_QT01" name="Cửa hàng Bloomie" processRef="Process_QT01" />
     <bpmn:participant id="Participant_QT01_Top" name="Khách hàng" />
     <bpmn:messageFlow id="QT01_MsgFlow_1" name="Yêu cầu mua" sourceRef="Participant_QT01_Top" targetRef="QT01_SE" />
-    <bpmn:messageFlow id="QT01_MsgFlow_2" name="Tiền mặt / chuyển khoản" sourceRef="Participant_QT01_Top" targetRef="QT01_S10" />
+    <bpmn:messageFlow id="QT01_MsgFlow_2" name="Tiền khách trả" sourceRef="Participant_QT01_Top" targetRef="QT01_S10" />
     <bpmn:messageFlow id="QT01_MsgFlow_3" name="Hóa đơn, hàng" sourceRef="QT01_S13" targetRef="Participant_QT01_Top" />
   </bpmn:collaboration>
   <bpmn:process id="Process_QT01" name="QT-01 — Bán hàng tại quầy (To-be)" isExecutable="false">
@@ -174,7 +174,7 @@
     <bpmn:endEvent id="QT01_E04" name="Khách không mua">
       <bpmn:incoming>QT01_Flow_27</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="QT01_S10" name="S10 Chọn tiền mặt / QR chuyển khoản / kết hợp, nhận tiền">
+    <bpmn:userTask id="QT01_S10" name="S10 Chọn tiền mặt / chuyển khoản / thẻ / ví, nhận tiền">
       <bpmn:documentation>POS-03</bpmn:documentation>
       <bpmn:incoming>QT01_Flow_28</bpmn:incoming>
       <bpmn:incoming>QT01_Flow_31</bpmn:incoming>

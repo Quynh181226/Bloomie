@@ -7,7 +7,7 @@
 <text x="222" y="150" font-size="12" font-weight="700" fill="#1E3A5F">Máy quầy</text>
 <rect x="222" y="158" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="230" y="174" font-size="10.5" fill="#101828"><tspan font-weight="700">W-02</tspan> Màn chờ máy quầy</text><text x="230" y="190" font-size="9.5" fill="#667085">Tất cả có ca</text>
 <rect x="222" y="204" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="230" y="220" font-size="10.5" fill="#101828"><tspan font-weight="700">W-03</tspan> Chấm công</text><text x="230" y="236" font-size="9.5" fill="#667085">Có ca</text>
-<rect x="222" y="250" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="230" y="266" font-size="10.5" fill="#101828"><tspan font-weight="700">W-04</tspan> Checklist của ca đang làm</text><text x="230" y="282" font-size="9.5" fill="#667085">Có ca</text>
+<rect x="222" y="250" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="230" y="266" font-size="10.5" fill="#101828"><tspan font-weight="700">W-04</tspan> Việc của ca</text><text x="230" y="282" font-size="9.5" fill="#667085">Có ca</text>
 <text x="414" y="150" font-size="12" font-weight="700" fill="#1E3A5F">Tổng quan</text>
 <rect x="414" y="158" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="422" y="174" font-size="10.5" fill="#101828"><tspan font-weight="700">W-01</tspan> Dashboard</text><text x="422" y="190" font-size="9.5" fill="#667085">C, Q</text>
 <text x="606" y="150" font-size="12" font-weight="700" fill="#1E3A5F">Bán hàng</text>
@@ -15,7 +15,7 @@
 <rect x="606" y="204" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="614" y="220" font-size="10.5" fill="#101828"><tspan font-weight="700">W-11</tspan> Mở ca thu ngân</text><text x="614" y="236" font-size="9.5" fill="#667085">T, Q</text>
 <rect x="606" y="250" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="614" y="266" font-size="10.5" fill="#101828"><tspan font-weight="700">W-12</tspan> Đóng ca thu ngân</text><text x="614" y="282" font-size="9.5" fill="#667085">T, Q</text>
 <rect x="606" y="296" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="614" y="312" font-size="10.5" fill="#101828"><tspan font-weight="700">W-13</tspan> Lịch sử hóa đơn, in lại</text><text x="614" y="328" font-size="9.5" fill="#667085">C, Q, T</text>
-<rect x="606" y="342" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="614" y="358" font-size="10.5" fill="#101828"><tspan font-weight="700">W-14</tspan> Ca thu ngân và hồ sơ thi…</text><text x="614" y="374" font-size="9.5" fill="#667085">C, Q</text>
+<rect x="606" y="342" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="614" y="358" font-size="10.5" fill="#101828"><tspan font-weight="700">W-14</tspan> Ca thu ngân, lệch két</text><text x="614" y="374" font-size="9.5" fill="#667085">C, Q</text>
 <text x="798" y="150" font-size="12" font-weight="700" fill="#1E3A5F">Đơn online</text>
 <rect x="798" y="158" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="806" y="174" font-size="10.5" fill="#101828"><tspan font-weight="700">W-20</tspan> Danh sách đơn theo trạng…</text><text x="806" y="190" font-size="9.5" fill="#667085">C, Q, T, K</text>
 <rect x="798" y="204" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="806" y="220" font-size="10.5" fill="#101828"><tspan font-weight="700">W-21</tspan> Tạo / chi tiết đơn online</text><text x="806" y="236" font-size="9.5" fill="#667085">Q, T</text>
@@ -41,7 +41,7 @@
 <rect x="30" y="356" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="38" y="372" font-size="10.5" fill="#101828"><tspan font-weight="700">W-73</tspan> Bảng công tháng, chốt cô…</text><text x="38" y="388" font-size="9.5" fill="#667085">C, Q</text>
 <rect x="30" y="402" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="38" y="418" font-size="10.5" fill="#101828"><tspan font-weight="700">W-74</tspan> Duyệt yêu cầu chỉnh công</text><text x="38" y="434" font-size="9.5" fill="#667085">C, Q</text>
 <text x="798" y="348" font-size="12" font-weight="700" fill="#1E3A5F">Công việc</text>
-<rect x="798" y="356" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="806" y="372" font-size="10.5" fill="#101828"><tspan font-weight="700">W-80</tspan> Checklist mẫu theo ca, v…</text><text x="806" y="388" font-size="9.5" fill="#667085">C, Q</text>
+<rect x="798" y="356" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="806" y="372" font-size="10.5" fill="#101828"><tspan font-weight="700">W-80</tspan> Giao việc</text><text x="806" y="388" font-size="9.5" fill="#667085">C, Q</text>
 <text x="222" y="394" font-size="12" font-weight="700" fill="#1E3A5F">Lương</text>
 <rect x="222" y="402" width="168" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="230" y="418" font-size="10.5" fill="#101828"><tspan font-weight="700">W-90</tspan> Chính sách lương từng nh…</text><text x="230" y="434" font-size="9.5" fill="#667085">C</text>
 <rect x="222" y="448" width="168" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="230" y="464" font-size="10.5" fill="#101828"><tspan font-weight="700">W-91</tspan> Tạm ứng</text><text x="230" y="480" font-size="9.5" fill="#667085">C</text>
@@ -61,7 +61,7 @@
 <rect x="171" y="742" width="132" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="179" y="758" font-size="10.5"><tspan font-weight="700">M-11</tspan> Đăng ký ca rảnh t…</text><text x="179" y="774" font-size="9.5" fill="#667085">Bán thời gian</text>
 <rect x="171" y="788" width="132" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="179" y="804" font-size="10.5"><tspan font-weight="700">M-12</tspan> Lịch sử chấm công…</text><text x="179" y="820" font-size="9.5" fill="#667085">Có ca</text>
 <text x="312" y="688" font-size="12" font-weight="700" fill="#1E3A5F">Việc</text>
-<rect x="312" y="696" width="132" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="320" y="712" font-size="10.5"><tspan font-weight="700">M-20</tspan> Việc lẻ được giao</text><text x="320" y="728" font-size="9.5" fill="#667085">Có ca</text>
+<rect x="312" y="696" width="132" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="320" y="712" font-size="10.5"><tspan font-weight="700">M-20</tspan> Việc của tôi</text><text x="320" y="728" font-size="9.5" fill="#667085">Có ca</text>
 <text x="453" y="688" font-size="12" font-weight="700" fill="#1E3A5F">Thu nhập</text>
 <rect x="453" y="696" width="132" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3"/><text x="461" y="712" font-size="10.5"><tspan font-weight="700">M-30</tspan> Doanh số và hoa h…</text><text x="461" y="728" font-size="9.5" fill="#667085">T, Q</text>
 <rect x="453" y="742" width="132" height="40" rx="6" fill="#FEF0C7" stroke="#DC6803"/><text x="461" y="758" font-size="10.5"><tspan font-weight="700">M-31</tspan> Phiếu lương, xác …</text><text x="461" y="774" font-size="9.5" fill="#667085">Mọi nhân viên</text>

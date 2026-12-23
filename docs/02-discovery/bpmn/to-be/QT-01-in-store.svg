@@ -16,7 +16,7 @@
 <text x="1763" y="114" font-size="13" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#344054">Khách hàng (pool thu gọn)</text>
 <rect x="30" y="152" width="3466" height="560" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4" filter="url(#sh)"/>
 <rect x="30" y="152" width="28" height="560" fill="#1E3A5F"/>
-<text transform="translate(44 432) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">LAM Boutique</text>
+<text transform="translate(44 432) rotate(-90)" font-size="13" text-anchor="middle" dominant-baseline="middle" class="w b">Cửa hàng Bloomie</text>
 <rect x="58" y="152" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 208) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
 <rect x="58" y="264" width="28" height="224" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
@@ -32,7 +32,7 @@
 <path d="M156 136 L156 303" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
 <text x="162.0" y="156.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Yêu cầu mua</text>
 <path d="M2376 136 L2376 280" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
-<text x="2382.0" y="156.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Tiền mặt / chuyển khoản</text>
+<text x="2382.0" y="156.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Tiền khách trả</text>
 <path d="M3156 280 L3156 136" fill="none" stroke="#667085" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#mstart)" marker-end="url(#mend)"/>
 <text x="3162.0" y="156.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" class="i s">Hóa đơn, hàng</text>
 <path d="M173.0 320.0 L306.0 320.0 L306.0 504.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
@@ -219,9 +219,9 @@
 <text x="2106" y="297" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Khách không mua</text>
 <rect x="2344" y="280" width="124" height="80" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="2350" y="291" font-size="9.5" class="b" style="fill:#1E3A5F">S10</text>
-<text x="2406.0" y="304.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Chọn tiền mặt / QR</text>
-<text x="2406.0" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle">chuyển khoản / kết</text>
-<text x="2406.0" y="331.5" font-size="11" text-anchor="middle" dominant-baseline="middle">hợp, nhận tiền</text>
+<text x="2406.0" y="304.5" font-size="11" text-anchor="middle" dominant-baseline="middle">Chọn tiền mặt /</text>
+<text x="2406.0" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle">chuyển khoản / thẻ</text>
+<text x="2406.0" y="331.5" font-size="11" text-anchor="middle" dominant-baseline="middle">/ ví, nhận tiền</text>
 <text x="2406" y="352" font-size="9.5" text-anchor="middle" class="sb" style="fill:#0E7C6B">POS-03</text>
 <g transform="translate(2451 343)" fill="none" stroke="#1E3A5F" stroke-width="1.1"><circle cx="6" cy="4" r="3"/><path d="M1 13 Q6 6 11 13"/></g>
 <path d="M2556 297 L2579 320 L2556 343 L2533 320 Z" fill="#FFFBEB" stroke="#1E3A5F" stroke-width="1.3"/>

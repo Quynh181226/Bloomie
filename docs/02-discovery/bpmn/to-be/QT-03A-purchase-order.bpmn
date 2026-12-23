@@ -3,7 +3,7 @@
   <bpmn:documentation>QT-03A — Đặt hàng nhà cung cấp (To-be) — DOC-09 v1.3. Nguồn nghiệp vụ: docs/02-discovery/bpmn/to-be/process-specifications.md. Số liệu là giả định.</bpmn:documentation>
   <bpmn:message id="QT03A_Msg" name="Thông điệp" />
   <bpmn:collaboration id="Collab_QT03A">
-    <bpmn:participant id="Participant_QT03A" name="LAM Boutique" processRef="Process_QT03A" />
+    <bpmn:participant id="Participant_QT03A" name="Cửa hàng Bloomie" processRef="Process_QT03A" />
     <bpmn:participant id="Participant_QT03A_Top" name="Nhà cung cấp" />
     <bpmn:messageFlow id="QT03A_MsgFlow_1" name="Đơn đặt hàng" sourceRef="QT03A_D04" targetRef="Participant_QT03A_Top" />
   </bpmn:collaboration>
