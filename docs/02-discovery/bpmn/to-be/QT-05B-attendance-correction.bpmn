@@ -95,7 +95,7 @@
     <bpmn:sequenceFlow id="QT05B_Flow_10" sourceRef="QT05B_K06" targetRef="QT05B_K07" />
     <bpmn:sequenceFlow id="QT05B_Flow_11" sourceRef="QT05B_K05" targetRef="QT05B_E02" />
     <bpmn:sequenceFlow id="QT05B_Flow_12" sourceRef="QT05B_K07" targetRef="QT05B_E03" />
-    <bpmn:textAnnotation id="QT05B_Note_1"><bpmn:text>Quyết định PO (D-039, BR-32): kỳ công đã chốt → không nhận; bảng lương chưa khóa thì Quản lý mở lại chốt công, đã khóa thì điều chỉnh kỳ sau (BR-14).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="QT05B_Note_1"><bpmn:text>Quyết định PO (D-039, BR-32): kỳ công đã chốt → không nhận; bảng lương chưa khóa thì Quản lý mở lại chốt công, bảng lương đã khóa thì không sửa (BR-14).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT05B_Assoc_1" sourceRef="QT05B_G01" targetRef="QT05B_Note_1" />
     <bpmn:textAnnotation id="QT05B_Note_2"><bpmn:text>Giữ dấu vết sửa công (As-is 02B: sổ bị sửa không dấu vết).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT05B_Assoc_2" sourceRef="QT05B_K05" targetRef="QT05B_Note_2" />
@@ -131,10 +131,10 @@
       <bpmndi:BPMNEdge id="QT05B_Flow_10_di" bpmnElement="QT05B_Flow_10"><di:waypoint x="1136" y="444" /><di:waypoint x="1136" y="412" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="QT05B_Flow_11_di" bpmnElement="QT05B_Flow_11"><di:waypoint x="1198" y="260" /><di:waypoint x="1259" y="260" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="QT05B_Flow_12_di" bpmnElement="QT05B_Flow_12"><di:waypoint x="1198" y="372" /><di:waypoint x="1259" y="372" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="QT05B_Note_1_di" bpmnElement="QT05B_Note_1"><dc:Bounds x="276" y="121" width="300" height="54" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="QT05B_Assoc_1_di" bpmnElement="QT05B_Assoc_1"><di:waypoint x="576" y="260" /><di:waypoint x="426" y="175" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="QT05B_Note_2_di" bpmnElement="QT05B_Note_2"><dc:Bounds x="1246" y="90" width="240" height="40" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="QT05B_Assoc_2_di" bpmnElement="QT05B_Assoc_2"><di:waypoint x="1136" y="260" /><di:waypoint x="1366" y="130" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT05B_Note_1_di" bpmnElement="QT05B_Note_1"><dc:Bounds x="496" y="121" width="300" height="54" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT05B_Assoc_1_di" bpmnElement="QT05B_Assoc_1"><di:waypoint x="576" y="260" /><di:waypoint x="646" y="175" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="QT05B_Note_2_di" bpmnElement="QT05B_Note_2"><dc:Bounds x="1200" y="100" width="240" height="40" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="QT05B_Assoc_2_di" bpmnElement="QT05B_Assoc_2"><di:waypoint x="1136" y="260" /><di:waypoint x="1320" y="140" /></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

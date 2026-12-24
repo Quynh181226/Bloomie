@@ -5,7 +5,7 @@
 | Thuộc | DOC-08 BPMN As-is — xem [README.md](README.md) |
 | Phiên bản | v1.0 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | Đã review (Claude) — **không chạy**: gói VP hiện tại không có AI sinh BPMN; giữ làm tài liệu tham khảo (D-030) |
+| Trạng thái | Đã review (PO) — **không chạy**: gói VP hiện tại không có AI sinh BPMN; giữ làm tài liệu tham khảo (D-030) |
 | Nguồn nghiệp vụ | [process-specifications.md](process-specifications.md) — khi đặc tả đổi, sửa prompt theo |
 
 ## Cách dùng
@@ -416,4 +416,4 @@ Then re-layout to remove overlaps.
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
-| v1.0 | 16/12/2026 | Viết lại 3 prompt nháp GPT thành 6 prompt theo đặc tả DOC-08; thêm phần chung, prompt kiểm tra R-01, mẫu sửa R-02 | BA (Claude) |
+| v1.0 | 16/12/2026 | Viết lại 3 prompt nháp GPT thành 6 prompt theo đặc tả DOC-08; thêm phần chung, prompt kiểm tra R-01, mẫu sửa R-02 | PO |

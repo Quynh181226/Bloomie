@@ -1,25 +1,26 @@
 ' DOC-26 — State machines Bloomie (sinh tự động cùng fig-41a → fig-41e)
 ' Mở bằng plantuml.com, VS Code PlantUML hoặc Visual Paradigm (Tools > Code > PlantUML).
 
-' SM-01 — SM-01 Đơn online (sales_order, kênh online) — QT-02, BR-06, BR-16
+' SM-01 — SM-01 Đơn website (sales_order, kênh WEBSITE) — QT-02, BR-06, BR-16
 @startuml SM-01
 hide empty description
 state "Mới" as NEW
-NEW : vào: giữ tồn (giữ +SL, thực giữ nguyên)
-NEW : trong: sửa đơn [đủ khả dụng] / giữ lại theo SL mới
+NEW : COD: giữ tồn ngay (giữ +SL)
+NEW : chuyển khoản: chưa giữ tồn, chờ tiền vào (BR-45)
 state "Đóng gói" as PACKING
-PACKING : Kho lấy hàng, đóng gói
+PACKING : kho tổng lấy hàng, đóng gói; tồn đã giữ
 state "Đang giao" as SHIPPING
 SHIPPING : vào: thực −SL và giữ −SL trong một lần ghi; lưu mã vận đơn
 state "Hoàn thành" as COMPLETED
-COMPLETED : vào: ghi doanh thu (không gồm ship, A-01); doanh số cho người chốt đơn (BR-16)
+COMPLETED : vào: ghi doanh thu (không gồm ship, A-01) vào dòng Website; không hoa hồng (BR-16)
 state "Hủy" as CANCELLED
-CANCELLED : vào: trả tồn giữ; không hoa hồng
+CANCELLED : vào: trả tồn giữ; hoàn đủ tiền nếu khách đã trả
 state "Hoàn hàng" as RETURNED
 RETURNED : vào: chưa cộng tồn; không hoa hồng
-RETURNED : trong: hàng về / Kho nhập hoàn phần còn bán được (thực +)
+RETURNED : trong: hàng về / kho tổng nhập hoàn phần còn bán được (thực +)
 [*] --> NEW
-NEW --> PACKING : Kho bắt đầu đóng gói
+NEW --> PACKING : COD: bắt đầu đóng gói; chuyển khoản: Đã nhận tiền [đủ tồn] / giữ tồn
+NEW --> CANCELLED : Đã nhận tiền [hết hàng] / hoàn đủ tiền
 PACKING --> SHIPPING : Bàn giao + nhập mã vận đơn
 SHIPPING --> COMPLETED : Giao thành công, đã đối soát tiền
 NEW --> CANCELLED : Khách hủy
@@ -37,7 +38,7 @@ state "Giỏ đang bán" as chưa
 chưa : cần ca thu ngân OPEN (BR-07)
 chưa : trong: đổi giỏ / mức giảm → phê duyệt cũ mất hiệu lực (D-034)
 state "Đơn chờ" as HELD
-HELD : tối đa 5 đơn chờ / máy
+HELD : giữ tồn (BR-43); tối đa 5 đơn chờ / máy
 state "Chờ thanh toán" as payment
 payment : QR hiện, chưa báo có: chưa trừ tồn, chưa ghi doanh số (T01-6)
 state "Đã thanh toán" as PAID
@@ -131,13 +132,14 @@ REJECTED --> [*]
 @startuml SM-07
 hide empty description
 state "Đang mở" as OPEN
+OPEN : Quản lý rà công, gửi; mỗi người xác nhận công của mình (BR-44)
 OPEN : nhận lượt chấm, yêu cầu chỉnh công
 state "Đã chốt" as CLOSED
 CLOSED : chỉ đọc; không nhận chỉnh công
 CLOSED : là đầu vào bảng lương
 [*] --> OPEN
-OPEN --> CLOSED : Quản lý chốt [0 yêu cầu chờ duyệt, 0 ca thiếu giờ ra]
-CLOSED --> OPEN : Mở lại [bảng lương kỳ chưa LOCKED] / ghi nhật ký
+OPEN --> CLOSED : Quản lý chốt [0 yêu cầu chờ duyệt, 0 ca thiếu giờ ra, mọi người đã xác nhận công]
+CLOSED --> OPEN : Mở lại [bảng lương kỳ chưa LOCKED] / ghi nhật ký, hủy bảng nháp
 @enduml
 
 ' SM-08 — SM-08 Bảng lương kỳ (payroll_run) — PAY-03, BR-14, BR-22
@@ -146,7 +148,7 @@ hide empty description
 state "Nháp" as DRAFT
 DRAFT : trong: điều chỉnh / tính lại [bồi thường ≤ 30%, có số biên bản]
 state "Đã khóa" as LOCKED
-LOCKED : vào: phát hành phiếu, thông báo; chỉ đọc
+LOCKED : vào: phát hành phiếu, thông báo; chốt hẳn, không mở lại
 state "Đã trả" as PAID
 PAID : Chủ chi lương ngoài phần mềm
 [*] --> DRAFT
@@ -163,12 +165,12 @@ state "Đã phát hành" as ISSUED
 ISSUED : chỉ chủ phiếu và Chủ xem (Q1)
 state "Đã xác nhận" as CONFIRMED
 CONFIRMED : kết thúc
-state "Có phản hồi" as DISPUTED
-DISPUTED : trong: Chủ trả lời; sai thật → khoản điều chỉnh kỳ sau
+state "Có câu hỏi" as DISPUTED
+DISPUTED : trong: Chủ trả lời; bảng lương không đổi (BR-14)
 [*] --> ISSUED
 ISSUED --> CONFIRMED : Nhân viên xác nhận
-ISSUED --> DISPUTED : Gửi phản hồi (khoản sai, lý do)
-DISPUTED --> CONFIRMED : Đã được trả lời, nhân viên xác nhận (đề xuất PO-19)
+ISSUED --> DISPUTED : Gửi câu hỏi về một khoản
+DISPUTED --> CONFIRMED : Đã được trả lời, nhân viên xác nhận
 CONFIRMED --> [*]
 @enduml
 
@@ -177,36 +179,28 @@ CONFIRMED --> [*]
 hide empty description
 state "Nháp" as DRAFT
 state "Đã gửi" as SENT
-state "Nhận một phần" as PARTIAL
-PARTIAL : trong: nhận thêm đợt [vẫn còn thiếu]
-state "Đã nhận đủ" as RECEIVED
-state "Đã đóng thiếu" as CLOSED
-CLOSED : lưu lý do, người đóng
+state "Đã nhận" as RECEIVED
+RECEIVED : lưu số nhận được, kể cả khi thiếu
+state "Đã hủy" as CANCELLED
+CANCELLED : lưu lý do
 [*] --> DRAFT
 DRAFT --> SENT : Gửi NCC
-SENT --> PARTIAL : Phiếu nhận CONFIRMED [còn thiếu]
-PARTIAL --> PARTIAL
-SENT --> RECEIVED : Nhận đủ một lần
-PARTIAL --> RECEIVED : Nhận đủ
-PARTIAL --> CLOSED : Quản lý đóng đơn [lý do]
-SENT --> CLOSED : Đóng khi chưa nhận gì
+SENT --> RECEIVED : Phiếu nhận CONFIRMED
+SENT --> CANCELLED : Không giao nữa [lý do]
 RECEIVED --> [*]
-CLOSED --> [*]
+CANCELLED --> [*]
 @enduml
 
 ' SM-11 — SM-11 Phiếu nhận hàng (goods_receipt) — QT-03B, BR-24 → BR-29
 @startuml SM-11
 hide empty description
 state "Nháp" as DRAFT
-DRAFT : Kho kiểm đếm; lô hết hạn tự vào SL từ chối (BR-29)
-state "Chờ Quản lý" as SUBMITTED
-SUBMITTED : Quản lý quyết: thừa / ngoài đơn (BR-24), HSD dưới ngưỡng (BR-26), không có đơn (BR-28)
+DRAFT : người trong ca đếm, sửa số lượng; lô hết hạn tự vào SL từ chối (BR-29)
+DRAFT : thừa, ngoài đơn, hạn ngắn: người nhận chọn nhận hay trả (BR-24, BR-26)
 state "Đã xác nhận" as CONFIRMED
-CONFIRMED : vào: tồn +SL nhập kho, giá vốn BQ; khóa (BR-27)
+CONFIRMED : vào: tồn +SL nhập kho, tạo đợt giá vốn (BR-41); khóa (BR-27)
 [*] --> DRAFT
-DRAFT --> SUBMITTED : Gửi phiếu
-SUBMITTED --> DRAFT : Trả lại kiểm lại
-SUBMITTED --> CONFIRMED : Xác nhận [mọi điểm cần duyệt đã quyết]
+DRAFT --> CONFIRMED : Người giao đồng ý, người nhận xác nhận
 @enduml
 
 ' SM-12 — SM-12 Lịch tuần (weekly_schedule) — QT-04, BR-30
@@ -218,24 +212,24 @@ state "Đã công bố" as PUBLISHED
 PUBLISHED : vào: thông báo từng nhân viên; ca thiếu người vẫn hiện cảnh báo
 [*] --> DRAFT
 DRAFT --> PUBLISHED : Công bố [đủ định mức, hoặc có lý do (BR-30)]
-PUBLISHED --> PUBLISHED : Sửa ca
+PUBLISHED --> PUBLISHED : Sửa ca chưa có lượt chấm / báo người bị đổi
 @enduml
 
 @startuml SM-13
 title SM-13 Phiếu đổi trả (sales_return)
 [*] --> DRAFT
-DRAFT --> PENDING : Gửi [cần duyệt]
-DRAFT --> INSPECTING : Gửi [đổi ngang giá ở quầy]
+DRAFT --> PENDING : Gửi duyệt [quầy: hàng đạt, đủ tài khoản]
+DRAFT --> DONE : Đổi món ở quầy [không hoàn tiền]
 PENDING --> NEED_INFO : Hỏi thêm
-NEED_INFO --> PENDING : Khách gửi thêm
+NEED_INFO --> PENDING : Gửi lại
+PENDING --> AWAITING_REFUND : Duyệt [quầy]
 PENDING --> AWAITING_GOODS : Duyệt [website]
-PENDING --> INSPECTING : Duyệt [quầy]
-PENDING --> REJECTED : Từ chối [có lý do]
-AWAITING_GOODS --> INSPECTING : Hàng tới cửa hàng
+PENDING --> REJECTED : Từ chối [website, có lý do]
+AWAITING_GOODS --> INSPECTING : Hàng tới kho tổng
 INSPECTING --> REJECTED : Hàng không đạt [có lý do]
 INSPECTING --> AWAITING_REFUND : Hàng đạt [phải hoàn tiền]
 INSPECTING --> DONE : Hàng đạt [không hoàn tiền]
-AWAITING_REFUND --> DONE : Tiền đã tới khách
+AWAITING_REFUND --> DONE : Đã chuyển khoản
 DRAFT --> CANCELLED : Khách đổi ý
 PENDING --> CANCELLED : Khách đổi ý
 NEED_INFO --> CANCELLED : Khách đổi ý

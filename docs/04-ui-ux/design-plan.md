@@ -15,7 +15,7 @@
 |---|---|
 | T019, T020, T021, T022, T027 → T030 | ✅ Nháp xong 18/12 |
 | ADR-001 → 005 | ✅ **Đã chốt 20/12 (D-045)** |
-| T006 phỏng vấn | 🟨 Bản **mô phỏng** chờ PO đọc lại: `02-discovery/interview-notes/INT-01_chu-shop_MO-PHONG.md` |
+| T006 phỏng vấn | ✅ PO chốt INT-02 ngày 24/12/2026 (D-075, D-076). Bản mô phỏng để tham khảo: `02-discovery/interview-notes/INT-01_chu-shop_MO-PHONG.md` |
 | T023 → T025 màn UI | ✅ Dựng thẳng trên Figma thay cho Stitch, **PO duyệt 23/12 (D-060)** |
 | T026 Figma + prototype | ✅ Đã nối, **PO duyệt 23/12 (D-060)**. Đường đổi trả mới chỉ dò liên kết, chưa bấm thử |
 
@@ -36,18 +36,18 @@ Từ 23/12 bảng màu chốt là bảng ở [design-system.md](design-system.md
 
 ## 4. Các bước, ai làm
 
-| Bước | Việc | Bạn | Claude | Stitch / Figma | Ngày |
+| Bước | Việc | PO tự làm | PO chuẩn bị | Stitch / Figma | Ngày |
 |---|---|---|---|---|---|
 | B0 | ~~Chọn màu chủ đạo~~ ✅ B2 mặc định; đọc bản phỏng vấn mô phỏng | Đọc, sửa | ✅ Đã ghi D-047 | — | 20/12 |
 | B1 | ✅ design-system v0.3 + khối DESIGN.md đã đổi màu | — | Cập nhật 22/12 | — | 20/12 |
 | B2 | **Wireframe trên Figma** | Tạo file Figma "Bloomie – Wireframe", kéo thả các SVG vào (SVG thành khung vector sửa được) | Xuất 32 file SVG, mỗi màn một khung 1440 × 900 hoặc 390 × 844, đặt tên theo mã màn | Figma | 21/12 |
-| B3 | Mở khóa Stitch | **Khởi động lại app Claude** (đã sửa `.mcp.json`, biến `STITCH_API_KEY` có sẵn). Nên **tạo khóa mới** và xóa khóa cũ ở Stitch vì khóa cũ từng bị dán thẳng vào file | Kiểm tra `list_projects` | Stitch | 21/12 |
+| B3 | Mở khóa Stitch | **Khởi động lại app** (đã sửa `.mcp.json`, biến `STITCH_API_KEY` có sẵn). Nên **tạo khóa mới** và xóa khóa cũ ở Stitch vì khóa cũ từng bị dán thẳng vào file | Kiểm tra `list_projects` | Stitch | 21/12 |
 | B4 | Sinh màn theo 6 lô (mục 5) | Xem từng lô trên stitch.withgoogle.com | Tạo project "Bloomie Mức 1", nạp DESIGN.md, sinh màn | Stitch | 22–23/12 |
 | B5 | Review mỗi lô | Duyệt hoặc ghi điểm cần sửa | So với wireframe, BR (không chữ "phạt", PIN, 3 loại tồn), tương phản; sửa bằng `edit_screens` | Stitch | 22–23/12 |
-| B6 | Đưa sang Figma + prototype | Đăng nhập Figma trong trình duyệt của app (Claude không đăng nhập thay) | Sau khi bạn đăng nhập: dán màn từ Stitch (Export → Figma), xếp trang, nối prototype theo UF-01 → UF-06 | Figma | 24/12 |
+| B6 | Đưa sang Figma + prototype | Đăng nhập Figma trong trình duyệt của app (PO tự đăng nhập) | Sau khi bạn đăng nhập: dán màn từ Stitch (Export → Figma), xếp trang, nối prototype theo UF-01 → UF-06 | Figma | 24/12 |
 | B7 | Gate 1 | Nghiệm thu, commit | Cập nhật PROGRESS, HANDOFF, Excel | — | 24/12 |
 
-Nếu B3 vẫn lỗi: bạn dán prompt từng lô vào Stitch web; Claude chuẩn bị sẵn prompt theo mẫu Cookora và review ảnh bạn gửi lại.
+Nếu B3 vẫn lỗi: dán prompt từng lô vào Stitch web; chuẩn bị sẵn prompt theo mẫu Cookora và review ảnh bạn gửi lại.
 
 ## 5. Sáu lô Stitch (32 màn Mức 1)
 
@@ -64,7 +64,7 @@ Mỗi prompt: phần chung của nhóm + "Must preserve" (nội dung, nút, tr�
 
 ## 6. Việc bạn cần làm ngay
 
-1. Stitch MCP đã đọc được danh sách dự án trong Codex. Kiểm tra riêng Claude nếu dùng.
+1. Stitch MCP đã đọc được danh sách dự án trong Codex. 
 2. Xem các token còn lại trong design-system v0.3 (màu chủ đạo đã chốt).
 3. Đọc bản phỏng vấn mô phỏng, sửa chỗ chưa giống.
 

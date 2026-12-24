@@ -4,7 +4,7 @@
 |---|---|
 | Thuộc | DOC-14 Use Case Specifications v1.1 — xem [README.md](README.md) |
 | Mức | User goal · ưu tiên **Must** |
-| Actor chính | Thu ngân / Bán hàng |
+| Actor chính | Nhân viên đã mở ca |
 | Actor tham gia | Quản lý (kiểm tra và chốt lệch két sau khi ca đã đóng — UC-15) · Chủ (nhận cảnh báo) |
 | Chức năng | CSH-01 |
 | Quy trình | QT-06 (DOC-09), bước K06 → K13 |
@@ -19,7 +19,7 @@ Kết thúc ca thu ngân: đếm tiền thực tế, so với tiền mặt dự 
 | Loại | Nội dung |
 |---|---|
 | Kích hoạt | Hết giờ đứng két, đổi người đứng két, hoặc cuối ngày |
-| Tiền điều kiện | P1. Thu ngân là người đã mở ca này (UC-13). P2. Ca đang ở trạng thái **Đang mở** |
+| Tiền điều kiện | P1. Là người đã mở ca này (UC-13). P2. Ca đang ở trạng thái **Đang mở** |
 | Hậu điều kiện thành công | Ca chuyển **Đã đóng**; lưu tiền dự kiến, số đếm theo mệnh giá, chênh lệch, lý do; máy không bán được cho tới khi mở ca mới (BR-07) |
 | Hậu điều kiện khi lệch (thiếu hoặc thừa) | Thêm hồ sơ lệch két trạng thái **Chờ kiểm tra**, Quản lý được báo |
 
@@ -27,11 +27,11 @@ Kết thúc ca thu ngân: đếm tiền thực tế, so với tiền mặt dự 
 
 | # | Actor | Hệ thống |
 |---|---|---|
-| 1 | Từ màn chờ bấm Bán hàng, nhập PIN, chọn **Đóng ca thu ngân** (D-054) | Ngừng nhận giao dịch mới trên máy này |
-| 2 | Xem việc còn dở: đơn chờ, đơn chuyển khoản chưa thấy tiền, phiếu tổng kết máy quẹt thẻ | Đơn chờ chuyển cho ca sau |
+| 1 | Từ màn chờ bấm Bán hàng, nhập PIN, chọn **Đóng ca thu ngân** (D-054, D-078) | Ngừng nhận giao dịch mới trên máy này |
+| 2 | Xem việc còn dở: đơn chờ, đơn chuyển khoản chưa thấy tiền, phiếu tổng kết máy quẹt thẻ | Đơn chờ chuyển cho ca sau, vẫn giữ hàng (BR-43). Máy không bán cho tới khi đóng xong (D-069) |
 | 3 | **Để tiền lại két**: đếm số tờ, tờ nhỏ trước, khoảng 1.000.000đ | Kiểm mức **950.000đ – 1.050.000đ** (BR-40) |
 | 4 | **Đếm tiền nộp**: phần còn lại trong két | Tính số đếm = để lại + nộp; chưa hiện số máy ghi |
-| 5 | | Tính **dự kiến = đầu ca + bán tiền mặt + thu khác − hoàn tiền mặt − chi khác**; **chênh lệch = số đếm − dự kiến** |
+| 5 | | Tính **dự kiến = đầu ca + bán tiền mặt + thu khác − chi khác**; **chênh lệch = số đếm − dự kiến** |
 | 6 | | Chênh lệch = 0 → hiện tóm tắt ca: số đơn, tiền mặt, thẻ, ví, chuyển khoản (để đối soát) |
 | 7 | Xác nhận đóng | Lưu kết quả, chuyển ca **Đã đóng**. Kết thúc |
 
@@ -55,14 +55,14 @@ Kết thúc ca thu ngân: đếm tiền thực tế, so với tiền mặt dự 
 
 ![Két lệch: đóng ca trước, kiểm tra sau](../images/fig-16-cash-discrepancy.svg)
 
-*Hình 16 — Thu ngân đóng ca ngay sau khi ghi lý do; Quản lý đối chiếu nhiều nguồn rồi mới chốt.*
+*Hình 16 — Người đứng ca đóng ca ngay sau khi ghi lý do; Quản lý đối chiếu nhiều nguồn rồi mới chốt.*
 
 | Nguồn | Lấy từ đâu |
 |---|---|
 | Tiền đầu ca, hóa đơn tiền mặt, trả hàng và hủy hóa đơn, thu chi khác | Bloomie điền sẵn |
 | Chuyển khoản | Bloomie ghi số tiền; Quản lý so với sao kê ngân hàng |
 | Đếm lại két, camera, nguồn khác | Quản lý xem ngoài phần mềm rồi ghi kết quả |
-| Lý do | Thu ngân đã ghi khi đóng ca |
+| Lý do | Người đứng ca đã ghi khi đóng ca |
 
 Chưa đủ thông tin thì **Lưu tạm** (Đang kiểm tra). Đủ căn cứ thì chọn kết luận và **Chốt**. Người chốt phải khác người đứng ca. Mở lại phải ghi lý do.
 

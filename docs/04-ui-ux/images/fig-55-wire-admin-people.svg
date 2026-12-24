@@ -19,22 +19,22 @@
 <text x="49.3" y="319.3" font-size="8" fill="#202B26">Cài đặt</text>
 <rect x="113.3" y="120.0" width="406.7" height="24.0" rx="0" fill="#FFFFFF"/>
 <line x1="113.3" y1="144.0" x2="520.0" y2="144.0" stroke="#D5DAD3" stroke-width="1.4"/>
-<text x="123.3" y="135.3" font-size="10.5" fill="#202B26" font-weight="700">Nhân viên</text>
+<text x="123.3" y="135.3" font-size="10.5" fill="#202B26" font-weight="700">Nhân sự</text>
 <rect x="436.7" y="125.3" width="73.3" height="14.7" rx="6" fill="#215B46"/>
-<text x="473.3" y="135.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Thêm nhân viên</text>
+<text x="473.3" y="135.7" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">+ Thêm nhân sự</text>
 <rect x="123.3" y="152.0" width="76.7" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
-<text x="129.3" y="163.1" font-size="8.5" fill="#8C968F">Tìm tên, SĐT</text>
+<text x="129.3" y="163.1" font-size="8.5" fill="#8C968F">Tìm tên, mã</text>
 <rect x="206.7" y="152.0" width="60.0" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
-<text x="212.7" y="163.1" font-size="8.5" fill="#8C968F">Vai trò ▾</text>
+<text x="212.7" y="163.1" font-size="8.5" fill="#8C968F">Chức vụ ▾</text>
 <rect x="273.3" y="152.0" width="60.0" height="16.0" rx="5" fill="#FFFFFF" stroke="#8C968F" stroke-width="1"/>
 <text x="279.3" y="163.1" font-size="8.5" fill="#8C968F">Trạng thái ▾</text>
 <rect x="123.3" y="175.3" width="386.7" height="234.7" rx="10" fill="#FFFFFF" stroke="#D5DAD3" stroke-width="1"/>
 <rect x="128.7" y="180.7" width="376.0" height="20.7" rx="3" fill="#D5DAD3"/>
-<text x="134.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Họ tên</text>
-<text x="197.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">SĐT</text>
-<text x="260.0" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Loại hình</text>
-<text x="322.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Vai trò</text>
-<text x="385.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Chi nhánh</text>
+<text x="134.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Mã NV</text>
+<text x="197.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Họ tên</text>
+<text x="260.0" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">SĐT</text>
+<text x="322.7" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Nơi làm</text>
+<text x="385.3" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Loại hình</text>
 <text x="448.0" y="194.7" font-size="7.5" fill="#202B26" font-weight="700">Trạng thái</text>
 <line x1="128.7" y1="222.0" x2="504.7" y2="222.0" stroke="#D5DAD3" stroke-width="0.8"/>
 <rect x="134.7" y="209.2" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
@@ -99,8 +99,8 @@
 <rect x="322.7" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
 <rect x="385.3" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
 <rect x="448.0" y="374.5" width="34.5" height="5.0" rx="2" fill="#EEF0EC"/>
-<text x="40.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-70 · Nhân viên</text>
-<text x="40.0" y="460.0" font-size="10.5" fill="#667085">Hồ sơ + tài khoản + vai trò theo chi nhánh (FR-HR-01, FR-SYS-07).</text>
+<text x="40.0" y="442.0" font-size="12.5" fill="#1E3A5F" font-weight="700">W-70 · Nhân sự</text>
+<text x="40.0" y="460.0" font-size="10.5" fill="#667085">Chia theo Chủ, Quản lý, Nhân viên từng nơi (D-079, FR-HR-01).</text>
 <rect x="547.0" y="119.0" width="482.0" height="302.0" rx="6" fill="#FFFFFF" stroke="#8C968F" stroke-width="1.2"/>
 <rect x="548.0" y="120.0" width="73.3" height="300.0" rx="0" fill="#EEF0EC"/>
 <text x="556.0" y="133.3" font-size="10" fill="#215B46" font-weight="700">Bloomie</text>

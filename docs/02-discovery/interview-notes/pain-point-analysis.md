@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-07 |
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Nháp — PO đã duyệt mã, phạm vi (D-026 → D-029, PO-1 → PO-4, 16/12/2026).** Tình trạng phỏng vấn: **chưa phỏng vấn** (0/1–2) |
-| Người soạn | BA (Claude review và hoàn thiện từ nháp GPT Day 03) · PO duyệt |
+| Trạng thái | **Nháp — PO đã duyệt mã, phạm vi (D-026 → D-029, PO-1 → PO-4, 16/12/2026).** Tình trạng phỏng vấn: **không phỏng vấn ngoài**, dùng kinh nghiệm của PO (D-075): [INT-02](INT-02_kinh-nghiem-PO.md), PO đã chốt 24/12/2026 |
+| Người soạn | BA (từ nháp GPT Day 03) |
 | Phase | 2 — Business Discovery |
 | Liên quan | DOC-04 Stakeholders, DOC-05 Personas (PPH-xx), DOC-06 Interview Plan (O-/S-xx), DOC-03 Gap Analysis (GAP-xx), DOC-08 BPMN As-is, DOC-12 Business Rules v1.2 |
 | File kèm | [INT-01_chu-shop_TEMPLATE.md](INT-01_chu-shop_TEMPLATE.md) · [validation-questions.md](../validation-questions.md) (thêm V-05 → V-15) |
@@ -290,5 +290,6 @@ Sau mỗi buổi phỏng vấn:
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
-| v1.0 | 16/12/2026 | Bản đầu: tình trạng khảo sát (chưa phỏng vấn), đối chiếu câu hỏi, V-05 → V-15, pain point theo quy trình As-is, PPH-25 → PPH-29, 5 Whys, traceability, đối chiếu BN → GAP, 2 hình minh họa | BA (Claude, từ nháp GPT) |
-| v1.1 | 16/12/2026 | Thêm OBS-01 (mục 1b); PPH-30, PPH-31 + dòng truy vết GAP-14 theo D-031 | BA (Claude) |
+| v1.0 | 16/12/2026 | Bản đầu: tình trạng khảo sát (chưa phỏng vấn), đối chiếu câu hỏi, V-05 → V-15, pain point theo quy trình As-is, PPH-25 → PPH-29, 5 Whys, traceability, đối chiếu BN → GAP, 2 hình minh họa | PO (từ nháp GPT) |
+| v1.1 | 16/12/2026 | Thêm OBS-01 (mục 1b); PPH-30, PPH-31 + dòng truy vết GAP-14 theo D-031 | PO |
+| v1.2 | 24/12/2026 | Dẫn tới INT-02: kinh nghiệm của PO thay cho phỏng vấn (D-075) | PO |

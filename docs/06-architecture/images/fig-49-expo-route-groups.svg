@@ -1,49 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Hình 49 — Một codebase Expo, ba nhóm route theo kiểu dùng"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Hình 49 — Một codebase Expo, bốn nhóm route theo kiểu dùng"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
 <rect x="0.0" y="0.0" width="1200.0" height="600.0" rx="0" fill="#F5F6F8"/>
-<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 49 — Một codebase Expo, ba nhóm route theo kiểu dùng</text>
-<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cùng token thiết kế (DOC-21), cùng lớp gọi API; khác nhau ở bố cục, cách đăng nhập và nơi chạy. Đề xuất ADR-001.</text>
-<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Màn hình lấy từ sitemap DOC-19 (W-xx web, M-xx app). Chỉ (staff) chạy trên điện thoại.</text>
-<rect x="40.0" y="110.0" width="360.0" height="250.0" rx="12" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
-<text x="220.0" y="136.0" font-size="14" fill="#DC6803" font-weight="700" text-anchor="middle">(kiosk) — web máy quầy</text>
-<rect x="60.0" y="152.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="74.0" y="170.0" font-size="12" fill="#101828">W-02 màn chờ máy quầy</text>
-<rect x="60.0" y="186.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="74.0" y="204.0" font-size="12" fill="#101828">W-03 chấm công PIN + webcam</text>
-<rect x="60.0" y="220.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="74.0" y="238.0" font-size="12" fill="#101828">W-04 việc của ca</text>
-<rect x="60.0" y="254.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="74.0" y="272.0" font-size="12" fill="#101828">W-10 bán tại quầy</text>
-<rect x="60.0" y="288.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="74.0" y="306.0" font-size="12" fill="#101828">W-11, W-12 mở / đóng ca thu ngân</text>
-<text x="220.0" y="345.0" font-size="11" fill="#667085" text-anchor="middle">Edge toàn màn hình · cảm ứng · token thiết bị + PIN</text>
-<rect x="420.0" y="110.0" width="360.0" height="250.0" rx="12" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.6"/>
-<text x="600.0" y="136.0" font-size="14" fill="#6172F3" font-weight="700" text-anchor="middle">(admin) — web quản trị</text>
-<rect x="440.0" y="152.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="454.0" y="170.0" font-size="12" fill="#101828">W-01 tổng quan, W-13/14 hóa đơn, ca</text>
-<rect x="440.0" y="186.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="454.0" y="204.0" font-size="12" fill="#101828">W-30 hàng hóa, W-40 kho, W-50 mua</text>
-<rect x="440.0" y="220.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="454.0" y="238.0" font-size="12" fill="#101828">W-70 nhân viên, W-71/72 lịch ca</text>
-<rect x="440.0" y="254.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="454.0" y="272.0" font-size="12" fill="#101828">W-73/74 công, W-90 → 93 lương</text>
-<rect x="440.0" y="288.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="454.0" y="306.0" font-size="12" fill="#101828">W-95 báo cáo, W-98/99 cài đặt</text>
-<text x="600.0" y="345.0" font-size="11" fill="#667085" text-anchor="middle">trình duyệt máy tính · mật khẩu · bảng, lọc, form</text>
-<rect x="800.0" y="110.0" width="360.0" height="250.0" rx="12" fill="#ECFDF3" stroke="#0E7C6B" stroke-width="1.6"/>
-<text x="980.0" y="136.0" font-size="14" fill="#0E7C6B" font-weight="700" text-anchor="middle">(staff) — app + web</text>
-<rect x="820.0" y="152.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="834.0" y="170.0" font-size="12" fill="#101828">M-01 hôm nay</text>
-<rect x="820.0" y="186.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="834.0" y="204.0" font-size="12" fill="#101828">M-10 → 12 lịch, ca rảnh, chỉnh công</text>
-<rect x="820.0" y="220.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="834.0" y="238.0" font-size="12" fill="#101828">M-31 phiếu lương, M-32 tạm ứng</text>
-<rect x="820.0" y="254.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="834.0" y="272.0" font-size="12" fill="#101828">M-40 duyệt nhanh, M-50 tổng quan</text>
-<rect x="820.0" y="288.0" width="320.0" height="26.0" rx="6" fill="#fff"/>
-<text x="834.0" y="306.0" font-size="12" fill="#101828">M-60 tôi, M-70 thông báo</text>
-<text x="980.0" y="345.0" font-size="11" fill="#667085" text-anchor="middle">iOS / Android / web · mật khẩu · màn gọn</text>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 49 — Một codebase Expo, bốn nhóm route theo kiểu dùng</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cùng token thiết kế (DOC-21), cùng lớp gọi API; khác nhau ở bố cục, cách đăng nhập và nơi chạy. ADR-001, D-089.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Màn hình lấy từ sitemap DOC-19 (S-xx website khách, W-xx web nội bộ, M-xx app). Chỉ app nhân viên chạy trên điện thoại.</text>
+<rect x="40" y="110" width="265" height="250" rx="12" fill="#FCE7EC" stroke="#B4506B" stroke-width="1.6"/>
+<text x="172.5" y="136" font-size="14" fill="#B4506B" font-weight="700" text-anchor="middle">Website khách · /</text>
+<rect x="52" y="152" width="241" height="26" rx="6" fill="#fff"/>
+<text x="62" y="170" font-size="12" fill="#101828">S-01 → S-06 trang chủ, danh mục</text>
+<rect x="52" y="186" width="241" height="26" rx="6" fill="#fff"/>
+<text x="62" y="204" font-size="12" fill="#101828">S-10 → S-12 sản phẩm, đánh giá</text>
+<rect x="52" y="220" width="241" height="26" rx="6" fill="#fff"/>
+<text x="62" y="238" font-size="12" fill="#101828">S-20 → S-25 giỏ, đặt, theo dõi đơn</text>
+<rect x="52" y="254" width="241" height="26" rx="6" fill="#fff"/>
+<text x="62" y="272" font-size="12" fill="#101828">S-30 → S-37 tài khoản, đổi trả</text>
+<rect x="52" y="288" width="241" height="26" rx="6" fill="#fff"/>
+<text x="62" y="306" font-size="12" fill="#101828">S-40 → S-49 dịch vụ, thông tin</text>
+<text x="172.5" y="345" font-size="11" fill="#667085" text-anchor="middle">web mọi máy · HTML tĩnh cho Google</text>
+<rect x="325" y="110" width="265" height="250" rx="12" fill="#FEF0C7" stroke="#DC6803" stroke-width="1.6"/>
+<text x="457.5" y="136" font-size="14" fill="#DC6803" font-weight="700" text-anchor="middle">Máy quầy · /pos</text>
+<rect x="337" y="152" width="241" height="26" rx="6" fill="#fff"/>
+<text x="347" y="170" font-size="12" fill="#101828">W-02 màn chờ máy quầy</text>
+<rect x="337" y="186" width="241" height="26" rx="6" fill="#fff"/>
+<text x="347" y="204" font-size="12" fill="#101828">W-03 chấm công PIN + webcam</text>
+<rect x="337" y="220" width="241" height="26" rx="6" fill="#fff"/>
+<text x="347" y="238" font-size="12" fill="#101828">W-04 việc của ca</text>
+<rect x="337" y="254" width="241" height="26" rx="6" fill="#fff"/>
+<text x="347" y="272" font-size="12" fill="#101828">W-10 bán tại quầy</text>
+<rect x="337" y="288" width="241" height="26" rx="6" fill="#fff"/>
+<text x="347" y="306" font-size="12" fill="#101828">W-11, W-12 mở / đóng ca thu ngân</text>
+<text x="457.5" y="345" font-size="11" fill="#667085" text-anchor="middle">web tại quầy · máy đã đăng ký + PIN</text>
+<rect x="610" y="110" width="265" height="250" rx="12" fill="#EEF4FF" stroke="#6172F3" stroke-width="1.6"/>
+<text x="742.5" y="136" font-size="14" fill="#6172F3" font-weight="700" text-anchor="middle">Quản trị · /admin</text>
+<rect x="622" y="152" width="241" height="26" rx="6" fill="#fff"/>
+<text x="632" y="170" font-size="12" fill="#101828">W-01 tổng quan, W-13/14 hóa đơn, ca</text>
+<rect x="622" y="186" width="241" height="26" rx="6" fill="#fff"/>
+<text x="632" y="204" font-size="12" fill="#101828">W-30 hàng hóa, W-40 kho, W-50 mua</text>
+<rect x="622" y="220" width="241" height="26" rx="6" fill="#fff"/>
+<text x="632" y="238" font-size="12" fill="#101828">W-70 nhân sự, W-71/72 lịch ca</text>
+<rect x="622" y="254" width="241" height="26" rx="6" fill="#fff"/>
+<text x="632" y="272" font-size="12" fill="#101828">W-73/74 công, W-90 → 93 lương</text>
+<rect x="622" y="288" width="241" height="26" rx="6" fill="#fff"/>
+<text x="632" y="306" font-size="12" fill="#101828">W-95 báo cáo, W-98/99 cài đặt</text>
+<text x="742.5" y="345" font-size="11" fill="#667085" text-anchor="middle">web máy tính · mật khẩu · bảng, form</text>
+<rect x="895" y="110" width="265" height="250" rx="12" fill="#ECFDF3" stroke="#0E7C6B" stroke-width="1.6"/>
+<text x="1027.5" y="136" font-size="14" fill="#0E7C6B" font-weight="700" text-anchor="middle">App nhân viên</text>
+<rect x="907" y="152" width="241" height="26" rx="6" fill="#fff"/>
+<text x="917" y="170" font-size="12" fill="#101828">M-01 hôm nay</text>
+<rect x="907" y="186" width="241" height="26" rx="6" fill="#fff"/>
+<text x="917" y="204" font-size="12" fill="#101828">M-10 → 12 lịch, ca rảnh, chỉnh công</text>
+<rect x="907" y="220" width="241" height="26" rx="6" fill="#fff"/>
+<text x="917" y="238" font-size="12" fill="#101828">M-31 phiếu lương, M-32 tạm ứng</text>
+<rect x="907" y="254" width="241" height="26" rx="6" fill="#fff"/>
+<text x="917" y="272" font-size="12" fill="#101828">M-40 duyệt nhanh, M-50 tổng quan</text>
+<rect x="907" y="288" width="241" height="26" rx="6" fill="#fff"/>
+<text x="917" y="306" font-size="12" fill="#101828">M-60 tôi, M-70 thông báo</text>
+<text x="1027.5" y="345" font-size="11" fill="#667085" text-anchor="middle">điện thoại iOS / Android · mật khẩu</text>
 <rect x="40.0" y="400.0" width="1120.0" height="150.0" rx="12" fill="#fff" stroke="#1E3A5F" stroke-width="1.4"/>
-<text x="600.0" y="426.0" font-size="14" fill="#1E3A5F" font-weight="700" text-anchor="middle">Dùng chung cho cả ba nhóm</text>
+<text x="600.0" y="426.0" font-size="14" fill="#1E3A5F" font-weight="700" text-anchor="middle">Dùng chung cho cả bốn nhóm</text>
 <rect x="60.0" y="444.0" width="260.0" height="88.0" rx="8" fill="#F5F6F8"/>
 <text x="190.0" y="470.0" font-size="13" fill="#101828" font-weight="700" text-anchor="middle">components/ui</text>
 <text x="190.0" y="492.0" font-size="11" fill="#667085" text-anchor="middle">nút, ô nhập, thẻ, bảng, bàn phím PIN —</text>
@@ -59,7 +72,8 @@
 <text x="1015.0" y="470.0" font-size="13" fill="#101828" font-weight="700" text-anchor="middle">i18n, format</text>
 <text x="1015.0" y="492.0" font-size="11" fill="#667085" text-anchor="middle">tiếng Việt, 1.250.000đ, dd/MM/yyyy</text>
 <text x="1015.0" y="506.3" font-size="11" fill="#667085" text-anchor="middle">(NFR-12)</text>
-<line x1="220.0" y1="360.0" x2="220.0" y2="398.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="600.0" y1="360.0" x2="600.0" y2="398.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
-<line x1="980.0" y1="360.0" x2="980.0" y2="398.0" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="172.5" y1="360" x2="172.5" y2="398" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="457.5" y1="360" x2="457.5" y2="398" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="742.5" y1="360" x2="742.5" y2="398" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="1027.5" y1="360" x2="1027.5" y2="398" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 </svg>

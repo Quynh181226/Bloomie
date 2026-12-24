@@ -21,7 +21,7 @@
         <bpmn:flowNodeRef>QT04_G01</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT04_L08</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="QT04_Lane_nv" name="NV bán thời gian">
+      <bpmn:lane id="QT04_Lane_nv" name="Nhân viên">
         <bpmn:flowNodeRef>QT04_L03</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT04_L09</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT04_E01</bpmn:flowNodeRef>

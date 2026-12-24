@@ -1,6 +1,6 @@
 # Review Day 03 — Bản nháp GPT → Bộ tài liệu DOC-07 / DOC-08
 
-> **Phiên bản:** 1.0 · **Ngày:** 16/12/2026 · **Người review:** Claude (Senior BA / BPMN) · **Duyệt:** PO đã duyệt toàn bộ mục 4 ngày 16/12/2026
+> **Phiên bản:** 1.0 · **Ngày:** 16/12/2026 · **Người review:** PO · **Duyệt:** PO đã duyệt toàn bộ mục 4 ngày 16/12/2026
 > **Phạm vi:** bản phân tích Day 03 của GPT (Requirement Elicitation & AS-IS BPMN) so với tài liệu Day 01–02 đã chốt.
 
 ![Chuỗi bằng chứng → yêu cầu](images/fig-18-evidence-to-requirement.svg)
@@ -44,7 +44,7 @@
 
 ## 4. Vấn đề PO cần quyết định
 
-| Mã | Câu hỏi | Đề xuất của Claude (✅ PO duyệt 16/12) | Ảnh hưởng nếu chưa chốt |
+| Mã | Câu hỏi | Đề xuất (✅ PO duyệt 16/12) | Ảnh hưởng nếu chưa chốt |
 |---|---|---|---|
 | D-026 | Chuẩn hóa mã (PPH/PP, GAP, O-S-V, ASIS-xx); bỏ AP/BN/Q | Duyệt | Day 04+ dễ phát sinh mã trùng |
 | D-027 | Tách As-is thành 6 sơ đồ (01A, 01B, 02A, 02B, 02C, 03) | Duyệt | Sơ đồ VP AI quá tải, khó đúng |
@@ -54,7 +54,7 @@
 | PO-2 | Thêm GAP-13 "Nhầm biến thể size/màu" (BN-03 hiện không có GAP)? | Thêm GAP-13 → đã thêm vào DOC-03 v1.1 | Truy vết có 1 nhu cầu mồ côi |
 | PO-3 | Lịch phỏng vấn dời 18–19/12 | Chấp nhận; Day 04 làm To-be theo giả định | Pain point chưa có bằng chứng |
 | PO-4 | QT-06 đối chiếu tiền cuối ngày không có As-is riêng (gắn D-029) | Giữ PPH-04 trong ASIS-01A, vẽ To-be QT-06 ở Day 05 | Thiếu As-is đối chiếu QT-06 |
-| — | Ai chạy Visual Paradigm AI và nghiệm thu sơ đồ | PO chạy, Claude/GPT review theo checklist DOC-08 mục 5 | Sơ đồ chưa sinh |
+| — | Ai chạy Visual Paradigm AI và nghiệm thu sơ đồ | PO chạy, GPT review theo checklist DOC-08 mục 5 | Sơ đồ chưa sinh |
 
 ## 5. Chưa kiểm chứng
 

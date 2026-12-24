@@ -19,7 +19,7 @@
 <text x="590" y="237" font-size="12" text-anchor="middle" class="sb">UC-30 Nhận thông báo đẩy</text>
 <text x="590" y="255" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-04</text>
 <ellipse cx="590" cy="319" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
-<text x="590" y="313" font-size="12" text-anchor="middle" class="sb">UC-02 Quản lý tài khoản, vai trò theo chi nhánh</text>
+<text x="590" y="313" font-size="12" text-anchor="middle" class="sb">UC-02 Quản lý tài khoản, vai trò theo từng nơi</text>
 <text x="590" y="331" font-size="10.5" text-anchor="middle" style="fill:#0E7C6B">SYS-02</text>
 <ellipse cx="590" cy="395" rx="150" ry="27" fill="#EEF4FF" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="590" y="389" font-size="12" text-anchor="middle" class="sb">UC-03 Cài đặt cửa hàng, chi nhánh, ngưỡng</text>
@@ -50,5 +50,5 @@
 <line x1="320" y1="584" x2="360" y2="584" stroke="#475467" stroke-width="1.3"/><text x="368" y="588" font-size="11">Actor chính</text>
 <line x1="460" y1="584" x2="500" y2="584" stroke="#98A2B3"/><text x="508" y="588" font-size="11">Actor tham gia</text>
 <line x1="620" y1="584" x2="660" y2="584" stroke="#6172F3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="668" y="588" font-size="11">«include» / «extend»</text>
-<text x="830" y="588" font-size="11" font-style="italic">Nhân viên = Thu ngân, Kho, Quản lý (có ca làm)</text>
+<text x="830" y="588" font-size="11" font-style="italic">Quản lý cũng là Nhân viên (có ca làm)</text>
 </svg>

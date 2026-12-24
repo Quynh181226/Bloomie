@@ -44,10 +44,10 @@ Dùng **phần chung quản trị** ở mục 2.
 |---|---|
 | W-70 | "Nhân viên". Nút "+ Thêm nhân viên". Bảng: Họ tên, SĐT, Loại hình (Toàn thời gian / Bán thời gian), Vai trò (Chủ, Quản lý, Thu ngân, Bán hàng, Kho), Chi nhánh, Trạng thái. |
 | W-71 | "Ca mẫu và định mức". Bảng: Tên ca (Sáng 06:45 → 14:45, Chiều 14:45 → 22:45), Bắt đầu, Kết thúc, Loại ca (Ca chính / Ca ngắn), Định mức người theo ngày thường / cuối tuần (chỉ ca chính). Nút "+ Thêm ca mẫu". |
-| W-72 | "Lịch tuần 28/12 → 03/01". Nút phụ "Sao chép tuần trước", nút chính "Công bố lịch". Lưới nhân viên × 7 ngày: ô ca đã xếp (nền xanh nhạt, chữ tên ca), ô giờ rảnh nhân viên bán thời gian đã đăng ký (viền đứt xanh dương, ghi giờ), ô thiếu người. Banner vàng dưới: "T7 02 từ 18:45 đến 22:45 thiếu 1 người (3/4)". Kéo thả nhân viên vào ô. |
+| W-72 | "Lịch tuần 28/12 → 03/01". Nút phụ "Sao chép tuần trước", nút chính "Công bố lịch". Lưới nhân viên × 7 ngày: ô ca đã xếp (nền xanh nhạt, chữ tên ca), ô giờ rảnh nhân viên đã đăng ký (viền đứt xanh dương, ghi giờ), ô thiếu người. Banner vàng dưới: "T7 02 từ 18:45 đến 22:45 thiếu 1 người (3/4)". Kéo thả nhân viên vào ô. |
 | W-73 | "Bảng công tháng 12/2026". Nút chính "Chốt công". Banner vàng: "Còn 2 yêu cầu chờ duyệt và 1 ca thiếu giờ ra — chưa chốt được", có liên kết "Xem". Bảng: Nhân viên, Giờ công, Phút muộn, Về sớm, Ca thiếu giờ ra, Chi tiết. |
 | W-74 | "Duyệt yêu cầu chỉnh công". Lọc trạng thái. Bảng: Nhân viên, Ca, Giờ cũ → giờ đề nghị, Lý do, Gửi lúc, hai nút "Duyệt" và "Từ chối" (từ chối bắt buộc lý do). |
-| W-90 | "Chính sách lương — Phạm Thảo Vy" (chỉ Chủ). Form: Kiểu tính (theo giờ / ngày / tháng), Mức, Phụ cấp, Hệ số làm thêm và ngày lễ, Hiệu lực từ. Bên phải: lịch sử hiệu lực. Không có mục "phạt". |
+| W-90 | "Chính sách lương — Phạm Thảo Vy" (chỉ Chủ). Form: Kiểu tính (theo giờ / ngày / tháng), Mức, Phụ cấp, Hệ số làm thêm và ngày lễ, Áp từ tháng (sớm nhất là tháng sau; người mới: từ ngày vào làm). Bên phải: lịch sử hiệu lực. Không có mục "phạt". |
 | W-92 | "Bảng lương tháng 12/2026" với huy hiệu "✎ Nháp". Nút phụ "Tính lại", nút chính "Duyệt và khóa". Bảng: Nhân viên, Lương theo công, Làm thêm, Hoa hồng, Phụ cấp, Tạm ứng, Bồi thường, Thực nhận (ghim phải, đậm). Chạm một ô mở panel nguồn tính (giờ công từng ngày, danh sách đơn tính hoa hồng). |
 | W-93 | "Phản hồi phiếu lương". Bảng: Nhân viên, Kỳ, Nội dung phản hồi, Gửi lúc, Trạng thái (Mới / Đã trả lời). Panel phải để trả lời. |
 | W-95 | "Báo cáo bán hàng". Chọn khoảng ngày, kênh. Biểu đồ đường doanh thu thuần theo ngày. Hai bảng: theo kênh (Tại quầy, Facebook, Zalo) và top sản phẩm. Ghi chú: doanh thu thuần = sau giảm giá, không gồm phí ship. |
@@ -71,6 +71,6 @@ Dùng **phần chung quản trị** ở mục 2.
 
 ## 5. Vì sao chưa sinh được (18/12/2026)
 
-`.mcp.json` của dự án lấy khóa Stitch từ biến môi trường `STITCH_API_KEY`. Trong phiên làm việc của Claude, biến này **chưa có**, nên Stitch MCP báo lỗi xác thực. Khóa nằm trong `.env` không tự được nạp vào biến môi trường của ứng dụng.
+`.mcp.json` của dự án lấy khóa Stitch từ biến môi trường `STITCH_API_KEY`. Trong phiên làm việc, biến này **chưa có**, nên Stitch MCP báo lỗi xác thực. Khóa nằm trong `.env` không tự được nạp vào biến môi trường của ứng dụng.
 
-Cách PO bật (khóa không đi qua chat, không vào repo): đặt biến môi trường người dùng `STITCH_API_KEY` trên Windows, rồi khởi động lại ứng dụng Claude. Sau đó AI chạy lần lượt T023 → T025 theo file này.
+Cách PO bật (khóa không đi qua chat, không vào repo): đặt biến môi trường người dùng `STITCH_API_KEY` trên Windows, rồi khởi động lại ứng dụng. Sau đó AI chạy lần lượt T023 → T025 theo file này.

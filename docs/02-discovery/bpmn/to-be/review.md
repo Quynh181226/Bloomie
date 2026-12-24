@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Thuộc | DOC-09 — xem [README.md](README.md) |
-| Ngày review | 18/12/2026 (QT-01 → QT-04: phần Day 04; QT-05 → QT-08: Day 05) |
-| Người review | Claude (BA reviewer) |
-| Đối chiếu với | [process-specifications.md](process-specifications.md) v1.3, DOC-12 v1.4, D-001 → D-042 |
+| Ngày review | 24/12/2026, bản trước 18/12/2026 (QT-01 → QT-04: phần Day 04; QT-05 → QT-08: Day 05) |
+| Người review | PO |
+| Đối chiếu với | [process-specifications.md](process-specifications.md) v2.0, DOC-12 v1.9, D-001 → D-075 |
 | Kết luận | **Không còn lỗi Critical, không còn lỗi Major.** 12 sơ đồ đủ điều kiện gắn DOC-09 v1. PO-9 → PO-13 đã chốt (D-038 → D-042) và đã áp vào sơ đồ; còn 3 lỗi Minor ghi nhận |
 
 ## 1. Kiểm tra tự động
@@ -15,17 +15,17 @@ Chạy trên cả 12 file `.bpmn` sau lần sinh cuối:
 | Sơ đồ | Phần tử | Sequence flow | End | Đọc bằng `bpmn-moddle` | Cấu trúc |
 |---|---:|---:|---:|---|---|
 | QT-01 | 35 | 36 | 6 | ✅ 0 cảnh báo | ✅ |
-| QT-02 | 27 | 25 | 4 | ✅ 0 cảnh báo | ✅ |
+| QT-02 | 23 | 24 | 5 | ✅ 0 cảnh báo | ✅ |
 | QT-03A | 8 | 8 | 1 | ✅ 0 cảnh báo | ✅ |
-| QT-03B | 22 | 23 | 4 | ✅ 0 cảnh báo | ✅ |
+| QT-03B | 14 | 16 | 1 | ✅ 0 cảnh báo | ✅ |
 | QT-04 | 14 | 15 | 2 | ✅ 0 cảnh báo | ✅ |
 | QT-05A | 20 | 21 | 4 | ✅ 0 cảnh báo | ✅ |
 | QT-05B | 13 | 12 | 3 | ✅ 0 cảnh báo | ✅ |
-| QT-06 | 25 | 26 | 5 | ✅ 0 cảnh báo | ✅ |
-| QT-07A | 12 | 10 | 3 | ✅ 0 cảnh báo | ✅ |
+| QT-06 | 26 | 26 | 5 | ✅ 0 cảnh báo | ✅ |
+| QT-07A | 14 | 13 | 3 | ✅ 0 cảnh báo | ✅ |
 | QT-07B | 9 | 9 | 1 | ✅ 0 cảnh báo | ✅ |
-| QT-08A | 14 | 15 | 1 | ✅ 0 cảnh báo | ✅ |
-| QT-08B | 12 | 11 | 3 | ✅ 0 cảnh báo | ✅ |
+| QT-08A | 15 | 17 | 1 | ✅ 0 cảnh báo | ✅ |
+| QT-08B | 9 | 8 | 2 | ✅ 0 cảnh báo | ✅ |
 
 *Cấu trúc* = đúng 1 Start; mọi phần tử đi tới được từ Start và tới được End; task / gateway có vào và ra; End không có ra; mọi nhánh rẽ có nhãn; Link throw có Link catch. Số phần tử khớp bảng bước trong đặc tả.
 
@@ -87,7 +87,7 @@ Một điểm cần xác nhận khi viết user story (không cần PO quyết n
 | Ca thu ngân QT-06 K04 mở → QT-01 S01 cho bán; K07 ngừng nhận giao dịch → QT-01 không bán tiếp | Khớp BR-07 |
 | Chỉ đơn trả tiền mặt cộng vào két dự kiến | QT-01 T01-8 = QT-06 T06-8 |
 | Việc giao cho từng người theo lịch đã công bố, không phụ thuộc chấm công (D-055) | QT-07A V02, V03 (T07-1, T07-4) |
-| Hoa hồng: tại quầy theo người tư vấn (QT-01 S05), online theo người chốt đơn khi Hoàn thành (QT-02 O11) | QT-08A P04 dùng đúng hai nguồn |
+| Hoa hồng: tại quầy theo người tư vấn (QT-01 S05); đơn website không có hoa hồng (QT-02 O10) | QT-08A P04 chỉ dùng đơn tại quầy |
 | Không có khoản phạt ở bất kỳ sơ đồ nào | QT-05A C05, QT-06 E04, QT-08A P06 đều ghi rõ |
-| Bảng lương đã khóa không sửa | QT-08A P09, QT-08B R06 → điều chỉnh kỳ sau |
+| Bảng lương đã khóa không sửa | QT-08A P09; sai công phải sửa ở P11, trước khi chốt (D-071) |
 | Ca làm ≠ Ca thu ngân | QT-04, QT-05 dùng ca làm; QT-06 dùng ca thu ngân; nối bằng D-040 (phải đã vào ca làm mới mở ca thu ngân, T06-11) |

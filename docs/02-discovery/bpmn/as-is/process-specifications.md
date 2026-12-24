@@ -6,7 +6,7 @@
 | Phiên bản | v1.1 |
 | Ngày cập nhật | 16/12/2026 |
 | Trạng thái | **Hypothetical AS-IS — chờ kiểm chứng.** Chưa có phỏng vấn (DOC-07 mục 1) |
-| Dùng để | (1) Nguồn nghiệp vụ duy nhất để Claude sinh 6 sơ đồ `.bpmn` (D-036, thay D-030); (2) Tiêu chí kiểm tra sơ đồ |
+| Dùng để | (1) Nguồn nghiệp vụ duy nhất để sinh 6 sơ đồ `.bpmn` (D-036, thay D-030); (2) Tiêu chí kiểm tra sơ đồ |
 
 > Mọi bước, công cụ, vai trò dưới đây là **giả định** dựa trên bối cảnh cửa hàng Bloomie (PROJECT_CONTEXT mục 3–4). Sơ đồ chỉ mô tả **cách làm khi chưa có Bloomie** — không có tự động hóa, không có business rule To-be (giữ hàng, FEFO, PIN duyệt, khóa bảng lương).
 
@@ -356,5 +356,5 @@ Lô / hạn dùng / FEFO (BR-02 → BR-04) không nằm trong 3 sơ đồ As-is 
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
-| v1.0 | 16/12/2026 | Bản đầu từ nháp GPT Day 03: tách 6 sơ đồ, mỗi bước một lane, pool thu gọn cho bên ngoài, sửa gateway thiếu nhánh, bỏ ngưỡng To-be khỏi As-is, 5 hình tham chiếu | BA (Claude) |
-| v1.1 | 16/12/2026 | Đổi mục đích theo D-036 (Claude sinh `.bpmn`); khi sinh thêm gateway gộp trước S04, S06 (01A), P04, P11, P13, P17 (03) và Link Event C, D (03) — chỉ là ký pháp, không thêm bước nghiệp vụ | BA (Claude) |
+| v1.0 | 16/12/2026 | Bản đầu từ nháp GPT Day 03: tách 6 sơ đồ, mỗi bước một lane, pool thu gọn cho bên ngoài, sửa gateway thiếu nhánh, bỏ ngưỡng To-be khỏi As-is, 5 hình tham chiếu | PO |
+| v1.1 | 16/12/2026 | Đổi mục đích theo D-036 (sinh `.bpmn`); khi sinh thêm gateway gộp trước S04, S06 (01A), P04, P11, P13, P17 (03) và Link Event C, D (03) — chỉ là ký pháp, không thêm bước nghiệp vụ | PO |

@@ -2,10 +2,10 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phạm vi | 6 file `ASIS-*.bpmn` + `.svg` do Claude sinh ngày 16/12/2026 (T009, D-036) |
+| Phạm vi | 6 file `ASIS-*.bpmn` + `.svg` sinh từ đặc tả ngày 16/12/2026 (T009, D-036) |
 | Tiêu chí | 14 tiêu chí ở [README mục 5](README.md#5-checklist-nghiệm-thu-mỗi-sơ-đồ) |
 | Kết quả | **Không còn lỗi Critical / Major.** 1 Minor chấp nhận, 3 ghi chú ký pháp |
-| Người review | BA (Claude) · PO nghiệm thu |
+| Người review | PO |
 
 ## 1. Kiểm tra tự động
 

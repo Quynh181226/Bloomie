@@ -24,8 +24,8 @@
 <rect x="58" y="428" width="28" height="112" fill="#E8EEF6" stroke="#1E3A5F" stroke-width="0.8"/>
 <text transform="translate(72 484) rotate(-90)" font-size="11.5" text-anchor="middle" dominant-baseline="middle" class="sb" style="fill:#1E3A5F">Quản lý</text>
 <line x1="58" y1="428" x2="1466" y2="428" stroke="#1E3A5F" stroke-width="0.8"/>
-<line x1="576" y1="260" x2="426" y2="175" stroke="#DC6803" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="1136" y1="260" x2="1366" y2="130" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="576" y1="260" x2="646" y2="175" stroke="#DC6803" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1136" y1="260" x2="1320" y2="140" stroke="#6172F3" stroke-width="1" stroke-dasharray="3 3"/>
 <path d="M173.0 148.0 L234.0 148.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M358.0 148.0 L436.0 148.0 L436.0 220.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M498.0 260.0 L553.0 260.0" fill="none" stroke="#475467" stroke-width="1.4" marker-end="url(#ar)"/>
@@ -108,11 +108,11 @@
 <g transform="translate(1183 341)" fill="none" stroke="#0E7C6B" stroke-width="1.2"><circle r="4"/><circle r="1.4" fill="#0E7C6B"/><line x1="5.6" y1="0.0" x2="-5.6" y2="0.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="4.0" y1="4.0" x2="-4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="0.0" y1="5.6" x2="-0.0" y2="-5.6" stroke-width="1.6" stroke-dasharray="1.8 7.4"/><line x1="-4.0" y1="4.0" x2="4.0" y2="-4.0" stroke-width="1.6" stroke-dasharray="1.8 7.4"/></g>
 <circle cx="1276" cy="372" r="17" fill="#FFF1F0" stroke="#1E3A5F" stroke-width="3.4"/>
 <text x="1276" y="400" font-size="10.5" text-anchor="middle" dominant-baseline="middle" class="b" style="fill:#101828;paint-order:stroke;stroke:#fff;stroke-width:3px">Yêu cầu bị từ chối</text>
-<rect x="276" y="121" width="300" height="54" rx="6" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/><text x="284.0" y="135.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">Quyết định PO (D-039, BR-32): kỳ công đã chốt →</text>
-<text x="284.0" y="149.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">không nhận; bảng lương chưa khóa thì Quản lý mở lại</text>
-<text x="284.0" y="163.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">chốt công, đã khóa thì điều chỉnh kỳ sau (BR-14).</text>
-<rect x="1246" y="90" width="240" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="1254.0" y="104.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">Giữ dấu vết sửa công (As-is 02B: sổ bị</text>
-<text x="1254.0" y="118.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">sửa không dấu vết).</text>
+<rect x="496" y="121" width="300" height="54" rx="6" fill="#FEF0C7" stroke="#DC6803" stroke-width="1"/><text x="504.0" y="135.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">Quyết định PO (D-039, BR-32): kỳ công đã chốt →</text>
+<text x="504.0" y="149.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">không nhận; bảng lương chưa khóa thì Quản lý mở lại</text>
+<text x="504.0" y="163.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#93370D">chốt công; bảng lương đã khóa thì không sửa (BR-14).</text>
+<rect x="1200" y="100" width="240" height="40" rx="6" fill="#EEF4FF" stroke="#6172F3" stroke-width="1"/><text x="1208.0" y="114.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">Giữ dấu vết sửa công (As-is 02B: sổ bị</text>
+<text x="1208.0" y="128.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" style="fill:#2D31A6">sửa không dấu vết).</text>
 
 <text x="30" y="584" font-size="11.5" class="sb" style="fill:#1E3A5F">Chú thích</text>
 <rect x="100" y="572" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#1E3A5F"/><text x="140" y="584" font-size="11" dominant-baseline="middle">Việc của người (User Task)</text>

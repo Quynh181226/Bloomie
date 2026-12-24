@@ -3,6 +3,32 @@
 > Cập nhật cuối mỗi ngày. Mới nhất ở trên.
 > Theo dõi giờ thực tế và trạng thái task chi tiết: `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx`.
 
+**25/12/2026 · Website cho khách, lượt 1 trên 4 (8 màn), dữ liệu giả.** Chạy được: trang chủ (S-01), danh mục và lọc (S-02), sản phẩm (S-10, S-11), giỏ (S-20), đặt hàng (S-21), chuyển khoản (S-22), đặt xong (S-23). Địa chỉ tiếng Anh theo D-089, web xuất HTML tĩnh. Đã bấm thử ở 1440 và 390 trên bản đóng gói: đặt COD, chuyển khoản, mã đã dùng, trả tiền xong mới hết hàng thì hoàn đủ. **Còn giả:** 102 sản phẩm (59 món tự đặt thêm), tồn, mã giảm giá, mã QR, đơn chỉ nằm trong trình duyệt đã đặt. **Chưa làm:** 24 màn còn lại, nối server. [Chi tiết](../frontend/README.md#website-cho-khách).
+
+**24/12/2026 · Làm trước T038, T041, T042 · Hàng hóa W-30, W-31, W-32 nối server thật.** Thêm sản phẩm và biến thể, đổi giá có ghi nhật ký, ẩn hiện, nhóm hàng, thương hiệu, hoa hồng theo ngày. Server tự chặn mã vạch, SKU, tên trùng và giá 0đ, kể cả khi hai người lưu cùng lúc. Chỉ Chủ nhận được số hoa hồng. Số khả dụng lấy theo nơi, trừ hàng đang giữ, tester và lô hết hạn. Đạt 16 kiểm tra riêng của server, 6 của app, bài chạy thử cả hệ thống, và đã bấm thử trên web bằng Chủ và Quản lý, cả khổ điện thoại 390. **Chưa có:** ảnh sản phẩm, nhập tồn (T045), chuyển nhật ký sang identity-service. **Chưa thử** trên điện thoại thật.
+
+**24/12/2026 · Làm trước T037 (lịch 27/12) · Nhân sự W-70 nối server thật.** Thêm người thì máy cấp mã nhân viên, mã PIN và mật khẩu tạm; lần đầu đăng nhập phải tự đặt mật khẩu. Sửa hồ sơ kể cả họ tên (D-086), cho nghỉ việc, cấp PIN mới, đặt lại mật khẩu. Quản lý chỉ thấy và thêm Nhân viên ở nơi mình (D-080). Quyền hoàn tiền trong server đổi theo D-085. Đạt 90 kiểm tra của app, 95 của server, bài chạy thử cả hệ thống, và đã bấm thử trên web. **Chưa thử** trên điện thoại thật. Chưa có ảnh đại diện, chưa gỡ ca sắp tới khi nghỉ việc (chờ T061).
+
+**24/12/2026 · Làm trước T035 (lịch 26/12) · App đăng nhập bằng server thật.** Đăng nhập, quên mật khẩu, tải lại trang vẫn còn phiên, đăng ký máy quầy và nhập PIN đều gọi server. Chủ chọn nơi xem theo danh sách từ server. Màn lần đầu chỉ còn đặt mật khẩu, PIN do máy cấp (D-078). Đạt 62 kiểm tra của app, 80 của server, bài chạy thử cả hệ thống, và đã bấm thử trên trình duyệt. Chưa thử trên điện thoại thật. [Cách bấm thử](../deployment/README.md).
+
+**24/12/2026 · Làm trước T033, T034 (lịch 26/12) · Đăng nhập và phân quyền phía server.** Đăng nhập bằng SĐT hoặc email, khóa 15 phút sau 5 lần sai, quên mật khẩu qua email, đổi mật khẩu, đăng ký và thu hồi máy quầy, mã PIN, Chủ gán vai trò theo nơi. Gateway kiểm token; cả 5 service mặc định đóng và dùng chung bảng quyền DOC-16. Đạt 77 kiểm thử tự động và bài chạy thử cả hệ thống trên PostgreSQL. Chưa gửi thử qua máy chủ mail thật. [Cách chạy](../deployment/README.md), [chi tiết](adr/ADR-005-auth-jwt-device-pin.md).
+
+**24/12/2026 · Code giao diện Cài đặt W-98, W-99 (lịch 26/12 và 27/12).** Bốn tab, chỉ Chủ mở được: ngưỡng nghiệp vụ và cài đặt máy quầy, đăng ký và thu hồi máy, gán vai trò theo nơi, ngày lễ (hệ số không dưới 300%), quy định đổi trả. Chạy bằng **dữ liệu giả**, chưa nối API (T034, T036). PO bỏ bảng quyền ở W-99, chỉ còn gán vai trò (D-087). Đạt 17 kiểm tra riêng, typecheck, lint, đóng gói web; đã bấm thử trên trình duyệt ở màn 1440, 1280 và điện thoại 375, Quản lý gõ thẳng địa chỉ thì bị chặn.
+
+**24/12/2026 · Code giao diện Hàng hóa W-30, W-31, W-32 (lịch 27/12 và 28/12).** Tìm và lọc sản phẩm, thêm sản phẩm và sinh biến thể theo size × màu hoặc dung tích, chặn mã vạch trùng và giá 0đ, đổi giá, ẩn hiện, nhóm hàng, thương hiệu, hoa hồng có ngày hiệu lực. Chạy bằng **dữ liệu giả**, chưa nối API. Đạt 47 kiểm tra tự động, typecheck, lint, đóng gói web; đã xem trên trình duyệt với cả ba vai trò, màn 1440, 1280 và điện thoại 375. PO chốt D-083: Chủ được ẩn sản phẩm như Quản lý; đã sửa app và bảng quyền.
+
+**24/12/2026 · Figma website đã theo D-065, D-073.** Page 7 có 120 khung, page 8 có 121 khung. Đã bỏ nhận tại cửa hàng và gói quà; địa chỉ ở Hà Nội; phí giao Hà Nội 20.000đ, tỉnh khác 35.000đ (số mẫu); chưa trả tiền thì chưa giữ hàng; đăng nhập bằng email và mật khẩu; đặt lịch chọn 1 trong 3 cửa hàng. Page 4: W-20 có khung hoàn tiền khi món vừa hết hàng, W-23 bỏ bước duyệt, W-24 chọn cửa hàng, W-34 có mã freeship, W-36 phí theo khu vực. Các khung nhận tại cửa hàng (page 4, 7, 8 và 4 khung W-10 ở page 3) chuyển sang page “Để sau”, không xóa. Đã dò liên kết ở page 3, 4, 7, 8, không có liên kết hỏng; chưa bấm thử từng đường.
+
+**24/12/2026 · DOC-40 PO duyệt · Kịch bản test cho 13 story Mức 1 còn thiếu.** 94 kịch bản, phủ đủ 45 tiêu chí nghiệm thu, có file Excel ghi kết quả; RTM đã nối mã. Chưa chạy kịch bản nào. PO chốt D-080: Quản lý tự thêm nhân viên ở nơi mình; D-081: ai có ca cũng đăng ký giờ rảnh; D-082: đổi mức lương giữa tháng thì áp từ tháng sau; D-085: hoàn tiền phải có Quản lý duyệt, luôn chuyển khoản, chậm nhất 3 ngày làm việc; Figma M-11, W-72, W-90, page 6 đã theo D-081, D-082; D-088: đổi mật khẩu phải nhập mật khẩu đang dùng; đã sửa phân quyền, quy tắc, SRS, story, sơ đồ QT-04. Không còn chỗ tài liệu nào chờ PO chốt: [test-cases.md](10-testing/test-cases.md).
+
+**24/12/2026 · D-078, D-079 · Sửa chấm công và trang Nhân sự.** Máy quầy chỉ nhập PIN, hiện thẻ của mình rồi bấm Vào ca / Ra ca; bỏ danh sách tên và khóa 15 phút. Trang Nhân sự chia theo chức vụ. Đã sửa tài liệu, hình, API, ERD, migration V2 của identity (còn 479 cột), hộp Bán hàng trong app. Figma đã sửa W-02, W-03, W-70, M-00, M-60, page 6 và tên trong menu quản trị. Figma cũng đã sửa theo D-066, D-068: bảng quyền W-99 còn 3 vai trò; bỏ tạo đơn online (3 khung W-21 chuyển sang page 9 “Để sau”); W-01, W-95 tính theo nơi bán; W-51, W-52 nhận hàng không chờ Quản lý, giao thiếu vẫn xong đơn. Màn W-03 và W-70 code theo lịch (06/01, 27/12).
+
+**24/12/2026 · Làm trước T031–T032 (lịch 25/12).** Đã dựng Gateway và 5 service Java 21, PostgreSQL 16 với 5 schema, 5 role riêng và Flyway V1 theo ERD v2.0. Kiểm tra tích hợp trên DB tạm đạt 5/5 tuyến health, 66 bảng, 480 cột, 77 khóa ngoại nội bộ và quyền schema. Maven đạt 5 kiểm thử. Expo có bảng, popup, tab, ô chọn và W-02 mô phỏng máy quầy. Đạt 17 kiểm thử, typecheck, lint và export web. Đã thêm GitHub Actions, chưa chạy trên GitHub. [Cách chạy và kiểm tra](../deployment/README.md).
+
+**24/12/2026 · D-065 → D-075 · PO trả lời hết câu hỏi mở và cho qua Gate 1.** 3 cửa hàng ở Hà Nội và 1 kho tổng cho website; còn 3 vai trò; bỏ đơn Facebook, Zalo; đơn chờ giữ hàng; quên mật khẩu qua email; chốt quy tắc website và code website trước 15/01. **Đã sửa theo:** quy tắc v1.9 (46 BR), SRS v1.3 (131 FR), story v1.5 (46 story, 182 AC), phân quyền v2.0, BRD v2.0, use case, quy trình To-be và 12 sơ đồ, ERD v2.0 (66 bảng), trạng thái, kiến trúc, sitemap v2.0, RTM v2.0 (không thiếu liên kết), backlog v2.0 (53 mục), Excel kế hoạch, hình 70 → 72. **App:** quên mật khẩu qua email, 3 vai trò, ô chọn nơi cho Chủ, Tổng quan theo từng nơi (dữ liệu giả, kiểm tra tự động đạt). **Figma:** đã sửa theo, gồm cả phần website. **Còn thiếu:** 13 story Mức 1 chưa có kịch bản test. **T006 đã xong:** PO chốt `INT-02_kinh-nghiem-PO.md`; bổ sung D-076: Quản lý tính công trước, nhân viên tự xem và kiểm công của mình. **T030:** 53 thẻ đã có trên Jira (`BLM-1` → `BLM-53`), đã xếp 3 sprint; còn GitHub.
+
+**24/12/2026 · Bắt đầu code frontend.** Khung Expo trong `frontend/` (không phải `apps/bloomie` như dự kiến cũ), bộ màu và thành phần chung theo D-060, W-00 đăng nhập đủ trạng thái, khung quản trị theo vai trò, W-01 tổng quan. Tất cả chạy bằng **dữ liệu giả**, chưa nối API. Đã đóng gói được bản web và Android; chưa chạy trên máy điện thoại thật. Lịch code từng màn: `frontend/README.md`.
+
 **23/12/2026 · D-060 → D-063 · PO chốt giao diện, cách trả tiền, tiền để lại két, đổi trả.** Figma page 1 → 8 đã theo bản chốt: [mở file](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/); bản xem nhanh là `Bloomie-ban-chot.html`. Đã cập nhật quy tắc (v1.8, 40 BR), SRS (107 FR), story (142 AC), quy trình QT-01 và QT-06, UC-09, UC-14, ERD (vẫn 48 bảng), trạng thái SM-13, design-system v0.5, và sinh lại `RTM.xlsx` v1.2, không thiếu liên kết. Tài liệu mới: `docs/03-analysis/returns-and-refunds.md`, hình 65 → 69. Tên cửa hàng trong tài liệu và sơ đồ đã đổi thành Bloomie. **Còn lại:** POS-05 đổi trả chưa có story, FR và mốc giao; đường đổi trả trên Figma mới dò liên kết, chưa bấm thử; các quy tắc tạm của website (trừ 5 → 7) và thời điểm code website chờ PO.
 
 **23/12/2026 · D-057 · Đã thiết kế website cho khách (PO duyệt giao diện cùng ngày, D-060).** Trước đây tài liệu ghi website bán hàng là ngoài phạm vi nên chưa vẽ. Đã thêm trên [Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/): 32 màn website (page 7: 111 khung máy tính, page 8: 112 khung điện thoại), 7 màn quản lý website và 4 khung giao đơn tại máy quầy; tổng là 86 màn. Thêm ngành Phụ kiện vào hàng hóa và máy quầy. Đã bấm thử đường mua hàng, đổi hàng trên bản máy tính; đường mua tới bước Đặt hàng và đăng nhập tới bước nhập mã trên bản điện thoại; đặt lịch; hai tab quản lý website. Các màn còn lại kiểm bằng cách dò liên kết. Hình sản phẩm là hình vẽ thay ảnh chụp. 12 quy tắc BA đặt tạm và thời điểm code chờ PO: `docs/04-ui-ux/storefront.md`. Chưa sửa SRS, story, RTM (vẫn 47 màn), ERD, API.
@@ -25,10 +51,10 @@
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Phase hiện tại | Phase 1–2 — Research & Business Discovery (Tuần 1: 14–20/12/2026) |
-| Gate kế tiếp | Gate 1 — 24/12/2026 · hạn chốt dự án 15/01/2027 (D-043) |
+| Phase hiện tại | Sprint 1 — bắt đầu code (từ 24/12/2026) |
+| Gate kế tiếp | Gate 1 đã qua 24/12/2026 (D-075). Kế tiếp CP2 31/12/2026, Gate 2 12/01/2027 · hạn chốt dự án 15/01/2027 (D-043) |
 | Tài liệu xong / đang làm | DOC-01 ✅ (37 Must, D-031) · DOC-12 v1.5 ✅ · **DOC-09 ✅ v1.4** · DOC-02, 03, 04, 05, 06, 07, 10 🟨 (nháp) · DOC-08 🟨 v1.2 (6 sơ đồ `.bpmn` đã sinh, chờ nghiệm thu) · DOC-24 🟨 (Module Catalog v1.0 chốt, D-043) · **Mới 16/12, nháp chờ PO duyệt:** DOC-11 BRD, DOC-13 Use Case Diagram, DOC-14 (8 UC lõi), DOC-15 (37 user story), DOC-16 Permission Matrix, DOC-19 Sitemap + User Flow, DOC-25 ERD + Data Dictionary · **Mới 18/12, nháp:** DOC-17 SRS, DOC-18 RTM, DOC-26 State machine, DOC-27 Sequence, DOC-29 HLA, DOC-30 OpenAPI v0.1, DOC-31 ADR-001 → 005, DOC-34 backlog (chưa lên GitHub), DOC-20 wireframe low-fi, DOC-21 design system v0.1 |
-| Phỏng vấn | 0 / 1–2 (chưa liên hệ) — hạn 23/12 (T006) |
+| Phỏng vấn | Không phỏng vấn ngoài. T006 dùng kinh nghiệm của PO (D-075): INT-02 v1.0, PO đã chốt 24/12/2026 |
 
 ---
 
@@ -44,7 +70,7 @@
 
 ## Thứ 6, 18/12/2026 (ngày thật, lịch D-043) · Làm trước task 21 → 24/12
 
-> Trạng thái: **Xong phần Claude cho 10 task** (T019, T020, T021, T022, T027, T028, T029; T030 và T026 một phần). **Bị chặn:** T023 → T025 (Stitch MCP thiếu `STITCH_API_KEY` trong phiên). Mọi tài liệu là **nháp chờ PO duyệt**. T006 phỏng vấn là việc của PO.
+> Trạng thái: **Xong phần soạn cho 10 task** (T019, T020, T021, T022, T027, T028, T029; T030 và T026 một phần). **Bị chặn:** T023 → T025 (Stitch MCP thiếu `STITCH_API_KEY` trong phiên). Mọi tài liệu là **nháp chờ PO duyệt**. T006 phỏng vấn là việc của PO.
 
 ### Đã làm
 
@@ -63,7 +89,7 @@
 
 ### Chưa xong / cần PO làm
 
-- [ ] Đặt biến môi trường người dùng `STITCH_API_KEY` trên Windows rồi mở lại app Claude → AI chạy T023 → T025.
+- [ ] Đặt biến môi trường người dùng `STITCH_API_KEY` trên Windows rồi mở lại app → AI chạy T023 → T025.
 - [ ] Duyệt ADR-001 → 005 (ghi D-045 khi duyệt) và trả lời PO-17 → PO-27, DQ-4 → DQ-6.
 - [ ] PO-25: chuyển 10 story Mức 2 khỏi lịch trước Gate 2? Cho phép tạo issue / Project trên GitHub không?
 - [ ] T006 phỏng vấn (hạn 23/12) — AI không làm thay.
@@ -74,7 +100,7 @@
 
 ## Thứ 4, 16/12/2026 (ngày thật, lịch D-043) · Làm trước toàn bộ task 17 → 20/12
 
-> Trạng thái: **Xong phần Claude cho 10 task** (T009, T012 → T018, T098, T099), hạn gốc 17 → 20/12. Mọi tài liệu mới là **nháp chờ PO duyệt**. Cuối ngày PO chốt **D-044** (chấm công tại máy quầy) và tài liệu đã sửa theo. **Còn:** PO duyệt, trả lời PO-14 → PO-16, ghi giờ thực tế, commit.
+> Trạng thái: **Xong phần soạn cho 10 task** (T009, T012 → T018, T098, T099), hạn gốc 17 → 20/12. Mọi tài liệu mới là **nháp chờ PO duyệt**. Cuối ngày PO chốt **D-044** (chấm công tại máy quầy) và tài liệu đã sửa theo. **Còn:** PO duyệt, trả lời PO-14 → PO-16, ghi giờ thực tế, commit.
 
 ### Đã làm
 
@@ -108,9 +134,9 @@ Task hạn 17 → 20/12 đã xong sớm. Theo Excel, kế tiếp: **21/12** T019
 
 ## Day 05 — Thứ 6, 18/12/2026 · BPMN To-be QT-05 → QT-08 + Module Catalog
 
-> Trạng thái: **Xong phần Claude.** DOC-09 đủ 8/8 quy trình (12 sơ đồ BPMN 2.0), review không còn lỗi Critical / Major; DOC-24 nháp có Module Catalog + sơ đồ liên kết phân hệ. PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4). **Còn:** Excel. (D-037 PO duyệt 16/12; phân hệ đã chốt D-043; đã commit.)
+> Trạng thái: **Xong phần soạn.** DOC-09 đủ 8/8 quy trình (12 sơ đồ BPMN 2.0), review không còn lỗi Critical / Major; DOC-24 nháp có Module Catalog + sơ đồ liên kết phân hệ. PO chốt PO-9 → PO-13 theo đề xuất (D-038 → D-042, DOC-12 v1.4). **Còn:** Excel. (D-037 PO duyệt 16/12; phân hệ đã chốt D-043; đã commit.)
 
-### Đã làm (Claude review + hoàn thiện nháp GPT Day 05)
+### Đã làm (review + hoàn thiện nháp GPT Day 05)
 
 | Nhóm | Kết quả | Đầu ra |
 |---|---|---|
@@ -137,9 +163,9 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 
 ## Day 04 — Thứ 5, 17/12/2026 · BPMN To-be QT-01 → QT-04
 
-> Trạng thái: **Xong.** Đặc tả + 5 sơ đồ BPMN 2.0 do Claude sinh (D-036 — PO không vẽ tay), review không còn lỗi Critical. PO chốt PO-5 → PO-8 (D-032 → D-035).
+> Trạng thái: **Xong.** Đặc tả + 5 sơ đồ BPMN 2.0 sinh từ đặc tả (D-036 — PO không vẽ tay), review không còn lỗi Critical. PO chốt PO-5 → PO-8 (D-032 → D-035).
 
-### Đã làm (Claude review + hoàn thiện nháp GPT)
+### Đã làm (review + hoàn thiện nháp GPT)
 
 | Nhóm | Kết quả | Đầu ra |
 |---|---|---|
@@ -151,7 +177,7 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 ### Chưa xong / cần PO làm
 
 - [x] PO trả lời PO-5 → PO-8 (17/12): lô đã hết hạn khi nhận bắt buộc từ chối (D-032, BR-29); công bố lịch thiếu người phải ghi lý do (D-033, BR-30); duyệt giảm giá mất hiệu lực khi giỏ đổi (D-034, BR-08); QT-03 tách 03A/03B (D-035). DOC-12 → v1.3; DOC-09 → v1.1; hình fig-27 → fig-30 cập nhật.
-- [x] ~~Vẽ tay 5 sơ đồ trong VP~~ → D-036 (17/12): Claude sinh 5 sơ đồ `.bpmn` + `.svg` (QT-01, 02, 03A, 03B, 04), đọc được bằng `bpmn-moddle`, 0 cảnh báo.
+- [x] ~~Vẽ tay 5 sơ đồ trong VP~~ → D-036 (17/12): sinh 5 sơ đồ `.bpmn` + `.svg` (QT-01, 02, 03A, 03B, 04), đọc được bằng `bpmn-moddle`, 0 cảnh báo.
 - [x] Review theo 15 tiêu chí (`bpmn/to-be/review.md`): không còn Critical → DOC-09 v1.
 - [ ] Ghi giờ thực tế Day 04 vào Excel (T010).
 - [ ] Việc treo từ Day 03: sơ đồ As-is (DOC-08) chưa có file `.bpmn` — sinh theo D-036; hẹn phỏng vấn.
@@ -162,7 +188,7 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 
 > Trạng thái: **Tài liệu xong, còn việc chuyển tiếp.** DOC-07, DOC-08 (đặc tả + hình), rà soát QT-03 và D-025 → D-031 đã chốt, commit 16/12. **Chưa xong và mang sang:** PO vẽ 6 sơ đồ VP + review + xuất file (D-030), phỏng vấn chủ shop (18–19/12), cập nhật Excel kế hoạch Day 01 → 03 (giờ thực tế do PO ghi). Không đánh dấu các việc này là xong khi chưa có file / biên bản thật.
 
-### Đã làm (Claude review + hoàn thiện nháp GPT)
+### Đã làm (review + hoàn thiện nháp GPT)
 
 | Nhóm | Kết quả | Đầu ra |
 |---|---|---|
@@ -182,7 +208,7 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 - [x] Rà soát QT-03 so với nghiệp vụ nhận hàng theo PO: ghi OBS-01 (DOC-07), V-16 → V-20, hình fig-25, fig-26; sửa cột công cụ Master Plan (draw.io → Visual Paradigm).
 - [x] Kiểm tra Visual Paradigm (16/12): CE và gói Online hiện tại không có AI sinh BPMN → D-030: PO vẽ tay theo hình tham chiếu fig-19 → fig-23.
 - [ ] PO vẽ tay 6 sơ đồ trong Visual Paradigm theo đặc tả và hình tham chiếu (D-030); kiểm tra theo checklist DOC-08 README mục 5.
-- [ ] Gửi ảnh sơ đồ cho GPT/Claude review; sửa trực tiếp trong Visual Paradigm (prompt R-02 chỉ là tài liệu tham khảo).
+- [ ] Gửi ảnh sơ đồ cho GPT review; sửa trực tiếp trong Visual Paradigm (prompt R-02 chỉ là tài liệu tham khảo).
 - [ ] Xuất ảnh + nguồn vào `docs/02-discovery/bpmn/as-is/` (Codex sắp xếp nếu cần).
 - [ ] Hẹn phỏng vấn chủ shop 18–19/12 (treo từ Day 01).
 - [ ] Cập nhật file Excel kế hoạch (Day 01 → Day 03).
@@ -227,7 +253,7 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 
 ### Chuẩn bị môi trường code (khi tới Tuần 5 — không làm bây giờ)
 
-- [ ] **Expo MCP:** đã có trong cấu hình nhưng **chưa đăng nhập** → khi cần, chạy `/mcp` trong Claude Code để xác thực.
+- [ ] **Expo MCP:** đã có trong cấu hình nhưng **chưa đăng nhập** → khi cần, chạy `/mcp` để xác thực.
 - [ ] **Stitch MCP:** đã kết nối, dùng được ngay ở Tuần 4 (sinh màn hình → xuất Figma).
 - [ ] Figma: cài Figma MCP (Dev Mode) nếu muốn AI đọc thiết kế khi code.
 - [ ] API key (Expo/EAS token, Stitch, LLM…): để trong `.env` hoặc cấu hình MCP của máy, **không commit**.
@@ -263,7 +289,7 @@ Lịch đổi sang ngày thật, hạn chốt 15/01/2027 (`00-initiation/replan-
 - [ ] Mở `stakeholder-matrix.drawio` bằng draw.io kiểm tra bố cục, export PNG nếu cần đưa vào slide.
 - [ ] Cập nhật file Excel: trạng thái task Day 01 + giờ thực tế + 1 dòng nhật ký.
 - [ ] Đối chiếu văn bản pháp luật gốc cho BR-17, BR-22 trước Tuần 2.
-- [ ] Ghi chú ở đầu Claude Doc DOC-01 rằng BR đã được thay bằng DOC-12 v1.1 (review M-1).
+- [ ] Ghi chú ở đầu bản online DOC-01 rằng BR đã được thay bằng DOC-12 v1.1 (review M-1).
 
 ### Rủi ro / vướng mắc
 

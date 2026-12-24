@@ -2,63 +2,63 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Thuộc | DOC-14 Use Case Specifications v1.0 — xem [README.md](README.md) |
+| Thuộc | DOC-14 Use Case Specifications v1.2 — xem [README.md](README.md) |
 | Mức | User goal · ưu tiên **Must** |
-| Actor chính | Nhân viên kho |
-| Actor tham gia | Quản lý (quyết điểm cần duyệt, xác nhận phiếu) · Nhà cung cấp (bên ngoài) |
+| Actor chính | Nhân viên đang trong ca (ở cửa hàng hoặc kho tổng) |
+| Actor tham gia | Người giao của nhà cung cấp (bên ngoài), đồng ý số lượng nhận |
 | Chức năng | PUR-02, INV-01, PRD-03 |
-| Quy trình | QT-03B (DOC-09), bước N01 → N09 |
-| Quy tắc | BR-02, BR-04, BR-23 → BR-29 · ngoại lệ E-01 → E-11 (review-qt03-receiving.md) |
+| Quy trình | QT-03B (DOC-09), bước N01 → N09, sửa theo D-068 |
+| Quy tắc | BR-02, BR-04, BR-23 → BR-29, BR-41, BR-42 · ngoại lệ E-01 → E-11 (review-qt03-receiving.md) |
 
 ## 1. Mục tiêu
 
-Nhập kho **đúng số thực nhận và đúng lô / hạn dùng**, không sửa số lượng đã đặt, để tồn và giá vốn khớp thực tế và mỹ phẩm hết hạn không bao giờ vào kho.
+Nhập kho **đúng số nhận được và đúng lô / hạn dùng**, xong đơn ngay lúc giao, để tồn và giá vốn khớp thực tế và mỹ phẩm hết hạn không bao giờ vào kho.
 
 ## 2. Điều kiện
 
 | Loại | Nội dung |
 |---|---|
 | Kích hoạt | Hàng NCC giao tới kèm phiếu giao |
-| Tiền điều kiện | Có đơn đặt ở trạng thái *Đã gửi* hoặc *Nhận một phần* (UC-06) — hoặc phiếu không có đơn (A1). SKU đã tồn tại (E-11) |
-| Hậu điều kiện thành công | Phiếu nhận **Đã xác nhận, khóa** (BR-27); tồn tăng theo **SL nhập kho = SL thực nhận − SL từ chối** đúng SKU / lô (BR-25); giá vốn bình quân cập nhật; đơn đặt cộng SL thực nhận và đổi trạng thái (BR-23) |
+| Tiền điều kiện | Người nhận đã vào ca. Có đơn đặt ở trạng thái *Đã gửi* tới nơi này (UC-06) — hoặc phiếu không có đơn (A1). SKU đã tồn tại (E-11) |
+| Hậu điều kiện thành công | Phiếu nhận **Đã xác nhận, khóa**, ghi tên người nhận (BR-24, BR-27); tồn của nơi nhận tăng theo **SL nhập kho = SL thực giao − SL từ chối** đúng SKU / lô (BR-25); tạo đợt giá vốn mới (BR-41); đơn đặt thành *Đã nhận* (BR-23) |
 | Hậu điều kiện thất bại | Phiếu ở **Nháp**; tồn, giá vốn, đơn đặt không đổi |
 
 ## 3. Luồng chính
 
 | # | Actor | Hệ thống |
 |---|---|---|
-| 1 | Kho: tìm đơn đặt theo mã đơn / NCC | Hiện hàng dự kiến: SKU, SL đặt còn lại |
-| 2 | Kho: kiểm đếm từng dòng — **SL thực nhận**, **SL từ chối** + lý do (hỏng, sai mẫu / size / màu, sai hàng); mỹ phẩm nhập **số lô + HSD** (một SKU về nhiều lô thì tách dòng); giá thực tế trên phiếu giao | Lưu phiếu **Nháp**; SL đặt trên đơn không bị sửa (BR-23) |
-| 3 | Kho: gửi phiếu | Kiểm tra: dòng mỹ phẩm thiếu lô / HSD; **lô đã hết hạn → tự chuyển vào SL từ chối, lý do "hết hạn"** (BR-29); lô còn hạn nhưng HSD **dưới ngưỡng nhận** (mặc định 60 ngày, BR-26); nhận thừa / hàng ngoài đơn (BR-24); giá khác giá đặt → **đánh dấu lệch giá**, không chặn (BR-27) |
-| 4 | | Không có điểm cần quyết → chuyển Quản lý xác nhận |
-| 5 | Quản lý: xem phiếu, **xác nhận** | Khóa phiếu; tăng tồn theo SL nhập kho; cập nhật giá vốn bình quân theo giá thực tế; cảnh báo lô dưới 60 ngày (BR-04); cộng SL thực nhận vào đơn đặt |
-| 6 | | Đơn đặt nhận đủ → **Đã nhận đủ**. Kết thúc |
+| 1 | Nhân viên: mở đơn sắp về của nơi mình | Hiện SKU và SL đặt |
+| 2 | Nhân viên: đếm cùng người giao; dòng nào thiếu, hỏng, sai mẫu thì **sửa số lượng theo số nhận được**, chọn lý do; mỹ phẩm nhập **số lô + HSD** (một SKU nhiều lô thì tách dòng); giá thực tế trên phiếu giao | Lưu phiếu **Nháp**; vẫn lưu SL đặt để đối chiếu (BR-23) |
+| 3 | | Kiểm tra: dòng mỹ phẩm thiếu lô / HSD; **lô đã hết hạn → tự chuyển vào SL từ chối** (BR-29); lô còn hạn nhưng dưới ngưỡng nhận (60 ngày, BR-26); nhận thừa, hàng ngoài đơn (BR-24); giá khác giá đặt → **đánh dấu lệch giá**, không chặn (BR-27) |
+| 4 | Nhân viên: người giao đồng ý số lượng, bấm **Xác nhận** | Khóa phiếu, ghi tên người nhận và giờ; tăng tồn; tạo đợt giá vốn theo giá thực tế; cảnh báo lô dưới 60 ngày (BR-04) |
+| 5 | | Đơn đặt → **Đã nhận**. Kết thúc, không chờ Quản lý |
 
 ## 4. Luồng thay thế
 
 | Mã | Tại bước | Điều kiện | Xử lý |
 |---|---|---|---|
-| A1 | 1 | Không có đơn đặt (mua gấp, ký gửi) | Lập phiếu **không có đơn**, ghi lý do; bắt buộc qua A3 trước khi xác nhận (BR-28, E-09) |
-| A2 | 3 | Dòng mỹ phẩm thiếu lô / HSD | Kho bổ sung, hoặc chuyển dòng sang từ chối; phiếu vẫn Nháp (BR-02, E-07) |
-| A3 | 4 | Có điểm cần quyết: thừa / ngoài đơn, HSD dưới ngưỡng nhận, phiếu không có đơn | Quản lý quyết **từng điểm**: nhận hoặc từ chối / trả lại; ghi lý do → bước 5 (BR-24, BR-26, BR-28) |
-| A4 | 6 | Đơn còn thiếu | Đơn **Nhận một phần**. Quản lý chọn: chờ đợt sau (đợt sau chạy lại UC-07) hoặc **đóng đơn** có lý do → *Đã đóng* (BR-23, E-01) |
+| A1 | 1 | Không có đơn đặt (mua gấp, ký gửi) | Lập phiếu **không có đơn**, bắt buộc ghi lý do, rồi đi tiếp như thường (BR-28) |
+| A2 | 3 | Dòng mỹ phẩm thiếu lô / HSD | Bổ sung, hoặc chuyển dòng sang từ chối; phiếu vẫn Nháp (BR-02) |
+| A3 | 3 | Nhận thừa, hàng ngoài đơn, HSD dưới ngưỡng nhận | Người nhận chọn **nhận** hoặc **trả lại ngay**, ghi lý do → bước 4 (BR-24, BR-26) |
+| A4 | 5 | Vẫn cần số còn thiếu | Quản lý bấm **Đặt lại phần thiếu**: máy tạo đơn mới có sẵn số thiếu (BR-23) |
 
 ## 5. Ngoại lệ
 
 | Mã | Tình huống | Hệ thống phản hồi |
 |---|---|---|
-| E1 | Quản lý chọn "nhận" cho lô đã hết hạn | Không có lựa chọn này; dòng luôn ở SL từ chối (BR-29) |
-| E2 | Sửa phiếu đã xác nhận | Không cho sửa; dùng điều chỉnh tồn có lý do (INV-04) hoặc trả NCC (INV-08) — đều là Should (BR-27, E-10) |
-| E3 | SKU trên phiếu giao chưa có | Tạo SKU trước (UC-05) rồi mới kiểm đếm (E-11) |
-| E4 | SL từ chối > SL thực nhận | Không cho lưu dòng |
+| E1 | Chọn "nhận" cho lô đã hết hạn | Không có lựa chọn này; dòng luôn ở SL từ chối (BR-29) |
+| E2 | Sửa phiếu đã xác nhận | Không cho sửa; dùng điều chỉnh tồn có lý do (INV-04) hoặc trả NCC (INV-08) — đều là Should (BR-27) |
+| E3 | SKU trên phiếu giao chưa có | Quản lý tạo SKU trước (UC-05) rồi mới kiểm đếm |
+| E4 | SL từ chối > SL thực giao | Không cho lưu dòng |
+| E5 | Người nhận chưa vào ca | Không cho lập phiếu |
 
 ## 6. Ví dụ (số giả lập, khớp T03-1, T03-5, T03-8)
 
-Đặt 200 serum C. Đợt 1 giao 195, 3 chai móp → SL nhập kho **192**, đơn *Nhận một phần* (thiếu 5). Đợt khác: 10 chai, 4 chai thuộc lô đã hết hạn → tự từ chối 4, nhập kho 6. Giá vốn: đang có 10 sp × 80.000đ, nhập 5 sp × 110.000đ → (800.000 + 550.000) ÷ 15 = **90.000đ**.
+Đặt 20 áo cho Cửa hàng 1. Giao 18, rách 1 → Vy sửa thành **17**, người giao đồng ý, bấm Xác nhận: tồn +17, đơn *Đã nhận*. Lần khác: 10 chai serum, 4 chai thuộc lô đã hết hạn → tự từ chối 4, nhập kho 6. Giá vốn: 10 áo nhập 100.000đ rồi 10 áo nhập 120.000đ, bán 200.000đ → 10 áo đầu lãi 100.000đ, 10 áo sau lãi 80.000đ mỗi áo.
 
 ## 7. Quyền
 
-Kho lập và kiểm đếm; **Quản lý xác nhận** (DOC-16, đề xuất PO-15: Kho không tự xác nhận).
+Nhân viên và Quản lý đều nhận và xác nhận được ở nơi mình đang có ca (DOC-16 dòng 15 → 17). Quản lý xem lại mọi phiếu, thấy ai nhận, dòng nào thiếu, hỏng, lệch giá.
 
 ## 8. Kiểm thử
 

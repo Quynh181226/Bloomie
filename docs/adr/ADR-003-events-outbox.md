@@ -21,6 +21,10 @@ Sau ADR-002, nhiều việc chỉ cần **báo cho service khác biết**: tồn
 6. Thử lại 5 lần, sau đó vào hàng đợi lỗi (dead-letter). Mức 1: log + cảnh báo; Mức 2: màn xem và gửi lại.
 7. Đổi hợp đồng: thêm trường tự do; đổi / xóa trường phải tăng `version` và chạy song song hai phiên bản tới khi bên nhận đổi xong.
 
+## Chi tiết khi code (24/12/2026, T041)
+
+- commerce-service đã có bảng `outbox` và ghi `AuditRecorded` khi đổi giá, đổi hoa hồng, trong cùng giao dịch. **Chưa làm** tiến trình gửi, RabbitMQ và bên nhận ở identity-service, nên các dòng này đang nằm chờ với `sent_at` trống.
+
 ## Phương án đã cân nhắc
 
 | Phương án | Vì sao không chọn |

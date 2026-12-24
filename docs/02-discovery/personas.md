@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-05 |
-| Phiên bản | v1.2 |
-| Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Nháp — Pending Validation** (chưa phỏng vấn người dùng thật) |
-| Nguồn | GPT soạn nháp → Claude chuẩn hóa, đối chiếu DOC-12 v1.2 · PO duyệt |
-| Liên quan | DOC-01 Vision & Scope (mục 3), DOC-04 Stakeholder (SH-01 → SH-04), DOC-06 Interview Plan, DOC-12 Business Rules v1.2, [validation-questions.md](validation-questions.md) |
+| Phiên bản | v2.0 |
+| Ngày cập nhật | 24/12/2026 |
+| Trạng thái | PO duyệt 24/12/2026 (D-075). Persona vẫn là giả lập |
+| Nguồn | GPT soạn nháp → PO chuẩn hóa, đối chiếu DOC-12 v1.2 · PO duyệt |
+| Liên quan | DOC-01 Vision & Scope (mục 3), DOC-04 Stakeholder (SH-01 → SH-04), DOC-06 Interview Plan, DOC-12 Business Rules v1.9, [validation-questions.md](validation-questions.md) |
 
 > ⚠️ **Toàn bộ persona là giả lập.** Tên, tuổi, câu nói, hành vi, mức thành thạo công nghệ và pain point là **giả thuyết nghiên cứu**, không phải lời trích dẫn từ người được phỏng vấn. Mỗi persona có trường *Validation Status*; chỉ đổi sang "Đã xác thực" khi có biên bản DOC-07.
 
@@ -17,7 +17,7 @@
 
 | Khái niệm | Ý nghĩa ngắn | Dùng trong tài liệu này |
 |---|---|---|
-| Target User | Người sẽ trực tiếp dùng sản phẩm | 4 vai trò đăng nhập |
+| Target User | Người sẽ trực tiếp dùng sản phẩm | 3 vai trò đăng nhập (D-068) |
 | User Segmentation | Chia người dùng thành nhóm có nhu cầu/hành vi khác nhau | Mục 2 |
 | User Persona | Chân dung đại diện một nhóm, dùng để ra quyết định thiết kế | Mục 3 |
 | Pain Point | Khó khăn cụ thể trong cách làm hiện tại | Mã **PPH-xx** (Pain Point *Hypothesis*) — phân biệt với PP-xx trong biên bản phỏng vấn DOC-07 |
@@ -32,10 +32,10 @@
 |---|---|---|---|---|
 | Chủ cửa hàng | 1 | Owner | SH-01 | Web + app (dashboard rút gọn RPT-04, Must theo D-020) |
 | Quản lý | 1 | Manager | SH-02 | Web |
-| Bán hàng / Thu ngân | 8 | Staff | SH-03 | Web POS, app nhân viên |
-| Nhân viên kho | 2 | Warehouse | SH-04 | Web, app nhân viên |
+| Nhân viên cửa hàng | 8 | Staff | SH-03 | Web POS, app nhân viên |
+| Nhân viên kho tổng | 2 | Staff | SH-04 | Web, app nhân viên |
 
-Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là bên liên quan gián tiếp, **không có tài khoản** trong MVP, nên không có persona.
+Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) không dùng app nội bộ nên không có persona ở đây. Khách mua trên website có thể tạo tài khoản riêng (D-073). Số người ở bảng trên là giả lập ban đầu, sẽ nhập theo thật khi cài đặt từng nơi.
 
 ---
 
@@ -50,11 +50,11 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Trường | Nội dung |
 |---|---|
 | Persona ID | PS-01 · Stakeholder SH-01 |
-| Demographics | 34 tuổi, chủ cửa hàng thời trang + mỹ phẩm tại TP.HCM |
-| Background | Điều hành cửa hàng, không đứng quầy thường xuyên; chịu trách nhiệm tài chính, nhân sự, chiến lược; dự định mở thêm 2 chi nhánh trong 2 năm |
+| Demographics | 34 tuổi, chủ 3 cửa hàng thời trang, mỹ phẩm và 1 kho tổng ở Hà Nội (D-065) |
+| Background | Điều hành cửa hàng, không đứng quầy thường xuyên; chịu trách nhiệm tài chính, nhân sự, chiến lược |
 | Responsibilities | Đặt giá, chính sách bán hàng; chính sách lương + hoa hồng; duyệt và khóa bảng lương; theo dõi lãi/lỗ |
 | Goals | Nắm tình hình cửa hàng khi không có mặt; chi lương đúng và nhanh; giảm thất thoát hàng và tiền |
-| Motivations | Tăng lợi nhuận, mở rộng chi nhánh, giữ chân nhân viên giỏi |
+| Motivations | Tăng lợi nhuận, bán thêm qua website, giữ chân nhân viên giỏi |
 | Pain Points | PPH-01 → PPH-06 (mục 3.5) |
 | User Needs | Dashboard tập trung, số liệu truy xuống được giao dịch nguồn, cảnh báo bất thường (lệch két, lô cận hạn) |
 | Behavior | Xem số cuối ngày qua tin nhắn quản lý; cuối tháng tự kiểm Excel lương |
@@ -81,8 +81,8 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 |---|---|
 | Persona ID | PS-02 · Stakeholder SH-02 |
 | Demographics | 28 tuổi, quản lý vận hành |
-| Background | Điều phối nhân viên, xử lý tình huống phát sinh, giám sát kho, báo cáo cho chủ; vẫn đứng quầy thu ngân khi đông khách (một người nhiều vai trò) |
-| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo đơn đặt hàng NCC và duyệt chênh lệch khi nhận (D-031), kiểm kho, chốt công, kiểm tra và chốt mọi ca lệch két (BR-15, BR-20, D-056) |
+| Background | Điều phối nhân viên, xử lý tình huống phát sinh, giám sát kho, báo cáo cho chủ; vẫn đứng quầy khi đông khách |
+| Responsibilities | Xếp ca, duyệt đơn từ/chỉnh công, giao việc, tạo đơn đặt hàng NCC (D-031), kiểm kho, chốt công, kiểm tra và chốt mọi ca lệch két (BR-15, BR-20, D-056) |
 | Goals | Cửa hàng không gián đoạn; đủ người mỗi ca; chốt công nhanh cuối tháng |
 | Motivations | Giảm thao tác thủ công, giảm sai sót, được chủ tin tưởng |
 | Pain Points | PPH-07 → PPH-12 |
@@ -103,7 +103,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 **Hàm ý thiết kế:** lưới nhân viên × ngày có cảnh báo; một danh sách "chờ tôi xử lý" (chỉnh công, đổi ca, lệch két, giảm giá vượt ngưỡng); không bắt mở nhiều phân hệ cho việc đơn giản.
 
-### PS-03 — Staff · Bạn Vy, bán hàng / thu ngân bán thời gian
+### PS-03 — Staff · Bạn Vy, nhân viên cửa hàng bán thời gian
 
 > *"Tôi muốn biết tuần này làm ca nào, bán được bao nhiêu và cuối tháng nhận bao nhiêu."* (câu nói giả định)
 
@@ -111,17 +111,17 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 |---|---|
 | Persona ID | PS-03 · Stakeholder SH-03 |
 | Demographics | 21 tuổi, sinh viên làm bán thời gian, lương theo giờ (A-02) |
-| Background | Tư vấn khách, bán hàng, thu ngân, nhập đơn Facebook/Zalo, làm việc được giao trong ca |
-| Responsibilities | Chấm công; mở/đóng ca thu ngân; bán tại quầy; tạo đơn online; làm việc theo ca |
+| Background | Việc trong ca đổi theo ngày: tư vấn, đứng quầy, xếp đồ, nhận hàng, làm việc được giao |
+| Responsibilities | Chấm công; mở/đóng ca thu ngân; bán tại quầy; nhận hàng; làm việc theo ca |
 | Goals | Bán nhanh, không nhầm; lịch làm phù hợp lịch học; nhận đủ lương + hoa hồng |
 | Motivations | Thu nhập minh bạch, lịch linh hoạt |
 | Pain Points | PPH-13 → PPH-18 |
-| User Needs | Lịch ca + thông báo; nút vào/ra ca dễ; POS tìm/quét nhanh; xem doanh số và hoa hồng tạm tính; phiếu lương có thể phản hồi |
+| User Needs | Lịch ca + thông báo; nút vào/ra ca dễ; POS tìm/quét nhanh; xem doanh số và hoa hồng tạm tính; xác nhận công của mình trước khi tính lương |
 | Behavior | Dùng điện thoại liên tục; xem lịch qua nhóm Zalo; tự ghi doanh số vào ghi chú điện thoại |
 | Technology Proficiency | Khá — quen app di động, mạng xã hội |
 | Devices | Máy POS tại quầy, smartphone cá nhân |
 | Usage Context | Trong ca, đứng quầy, khách đang chờ; đầu và cuối ca chấm công |
-| Key Features | POS-01 → POS-04, ORD-01, CSH-01, ATT-01, ATT-03, SHF-03, TSK-01, PAY-04 |
+| Key Features | POS-01 → POS-04, INV-01, CSH-01, ATT-01, ATT-03, ATT-05, SHF-03, TSK-01, PAY-04 |
 | Decision Authority | Giới hạn trong quyền Staff; chỉ xem lương của mình (NFR-03) |
 | Adoption Barrier | POS chậm, app phức tạp, chấm công phiền (xếp hàng ở máy quầy, quên PIN); lo bị "trừ tiền" vô lý — cần giải thích rõ: **không phạt tiền đi muộn, không tự trừ lương khi lệch két** (BR-18, BR-20) |
 | Evidence | DOC-01 mục 3 (giả định) |
@@ -133,15 +133,15 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 **Hàm ý thiết kế:** POS ưu tiên tốc độ (mục tiêu < 60 giây/đơn), phím tắt, báo lỗi rõ; app tối giản, nút vào/ra ca to; chỉ hiện dữ liệu cá nhân.
 
-### PS-04 — Warehouse · Anh Tân, nhân viên kho
+### PS-04 — Staff · Anh Tân, nhân viên kho tổng
 
 > *"Tôi cần biết hàng nào còn, hàng nào đã giữ cho khách và lô nào phải xuất trước."* (câu nói giả định)
 
 | Trường | Nội dung |
 |---|---|
 | Persona ID | PS-04 · Stakeholder SH-04 |
-| Demographics | 30 tuổi, nhân viên kho toàn thời gian |
-| Background | Nhận hàng, kiểm số lượng/lô/HSD, đóng gói đơn online, kiểm kê, quản lý tester (BR-21) |
+| Demographics | 30 tuổi, nhân viên kho tổng toàn thời gian |
+| Background | Nhận hàng, kiểm số lượng/lô/HSD, đóng gói đơn website, kiểm kê, quản lý tester (BR-21) |
 | Responsibilities | Nhập kho theo lô; đóng gói + nhập mã vận đơn; kiểm kê; báo hàng cận hạn |
 | Goals | Đúng số lượng, đúng biến thể, đúng lô; không xuất hàng hết hạn |
 | Motivations | Giảm chênh lệch kho, giảm hàng hết hạn, không bị đổ lỗi khi thiếu hàng |
@@ -152,7 +152,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | Devices | Máy tính ở kho, điện thoại |
 | Usage Context | Đứng tại kho, tay bận cầm hàng → cần thao tác bằng máy quét |
 | Key Features | INV-01, INV-02, INV-03, PRD-02, PRD-03, ORD-02, ATT-01, TSK-01 |
-| Decision Authority | Nghiệp vụ kho trong phạm vi được cấp |
+| Decision Authority | Nhận hàng, xử lý đơn website ở kho tổng |
 | Adoption Barrier | Nhập liệu nhiều, khó tìm thông tin, dữ liệu không đồng bộ với quầy |
 | Evidence | DOC-01 mục 3, 5 (giả định) |
 | Validation Status | **Giả định** — kiểm chứng PA-06, PA-07 |
@@ -186,7 +186,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PPH-15 | PS-03 | Tìm sản phẩm/biến thể mất thời gian | Tìm nhanh, quét mã vạch | — (hiệu năng) | POS-01, NFR-01 |
 | PPH-16 | PS-03 | Không biết còn hàng bán được không | Tồn khả dụng ngay khi bán | GAP-02 | POS-01, INV-02 |
 | PPH-17 | PS-03 | Không biết hoa hồng được ghi nhận thế nào | Doanh số + hoa hồng tạm tính | GAP-09 | POS-04, PAY-04 |
-| PPH-18 | PS-03 | Khó phản hồi sai sót lương | Phiếu lương có phản hồi | GAP-10 | PAY-04 |
+| PPH-18 | PS-03 | Khó phản hồi sai sót lương | Hỏi lại ngay trên phiếu lương; xác nhận công trước | GAP-10 | PAY-04 |
 | PPH-19 | PS-04 | Nhầm size/màu khi nhập | Biến thể có SKU riêng | GAP-13 | PRD-02 |
 | PPH-20 | PS-04 | Không biết lô nào sắp hết hạn | Cảnh báo theo lô | GAP-03 | INV-03 |
 | PPH-21 | PS-04 | Xuất nhầm lô hạn xa hơn | Gợi ý FEFO | GAP-03 | POS-01 (BR-03) |
@@ -197,9 +197,9 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 | PPH-26 | PS-02 | Hoa hồng cộng tay từ nhiều sổ, dễ sai | Hoa hồng tính từ đơn đã gắn người | GAP-09 | PAY-03 (BR-11, BR-16) |
 | PPH-27 | PS-01, PS-02 | Nhiều phiên bản file lương, khó biết bản cuối | Một bảng lương duy nhất, duyệt rồi khóa | GAP-10 | PAY-03 (BR-14) |
 | PPH-28 | PS-03, PS-04 | Nhầm size/màu khi bán hoặc đóng gói | Chọn đúng biến thể có SKU riêng | GAP-13 | PRD-02, POS-01 (BR-01) |
-| PPH-29 | PS-03 | Tin nhắn đặt hàng bị trôi, sót trên Facebook/Zalo | Mọi đơn online nằm trong một danh sách có trạng thái | GAP-01 | ORD-01, ORD-02 |
+| PPH-29 | PS-03 | Tin nhắn đặt hàng bị trôi, sót trên Facebook/Zalo | Khách tự đặt trên website, đơn vào thẳng danh sách có trạng thái | GAP-01 | WEB-06, ORD-02 |
 | PPH-30 | PS-04, PS-02 | Hàng NCC giao thiếu/hỏng không có chứng từ, khó đòi bù | Phiếu nhận ghi riêng SL thực nhận, hỏng, lý do | GAP-14 | INV-01 (BR-23, BR-25) |
-| PPH-31 | PS-02 | Không biết hàng đã đặt còn bao nhiêu chưa về | Đơn đặt có trạng thái nhận một phần | GAP-14 | PUR-02 (BR-23) |
+| PPH-31 | PS-02 | Không biết hàng đã đặt còn bao nhiêu chưa về | Đơn đặt có trạng thái; giao thiếu thì ghi số nhận được | GAP-14 | PUR-02 (BR-23) |
 
 > PPH-25 → PPH-29 thêm 16/12/2026 từ mô hình hóa As-is ([DOC-07](interview-notes/pain-point-analysis.md), D-026). Vẫn là **giả thuyết**, chờ phỏng vấn. PPH-30, PPH-31 thêm 16/12/2026 theo D-031 ([review-qt03-receiving.md](review-qt03-receiving.md)), kiểm chứng qua V-16 → V-19.
 
@@ -207,25 +207,25 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 ![Ma trận persona × phân hệ](images/fig-02-persona-module.svg)
 
-| Phân hệ | Owner | Manager | Staff | Warehouse |
+| Phân hệ | Chủ | Quản lý | Nhân viên cửa hàng | Nhân viên kho tổng |
 |---|---|---|---|---|
 | Dashboard | Chính | Chính | — | — |
-| Hàng hóa | Giám sát | Quản lý | Tra cứu | Thực hiện |
-| Kho | Giám sát | Quản lý | Tra cứu | Chính |
+| Hàng hóa | Giám sát | Quản lý | Tra cứu | Tra cứu |
+| Kho | Giám sát | Quản lý | Nhận hàng, tra cứu | Chính |
 | POS | Giám sát | Hỗ trợ + duyệt PIN | Chính | — |
-| Đơn online | Giám sát | Quản lý | Tạo đơn | Đóng gói |
+| Đơn website | Giám sát | Quản lý (kho tổng) | — | Chính |
 | Khách hàng | Giám sát | Quản lý | Sử dụng | — |
 | Nhân viên | Quản lý | Sử dụng | Cá nhân | Cá nhân |
 | Xếp ca | Giám sát | Chính | Cá nhân (đăng ký ca) | Cá nhân |
 | Chấm công | Giám sát | Duyệt | Cá nhân | Cá nhân |
-| Ca thu ngân | Giám sát | Xác nhận lệch | Thực hiện | — |
+| Ca thu ngân | Giám sát | Chốt ca lệch | Thực hiện | — |
 | Công việc | Giám sát | Giao việc | Thực hiện | Thực hiện |
 | Tiền lương | Duyệt + khóa | Chốt công | Cá nhân | Cá nhân |
 | Báo cáo | Chính | Chính | Giới hạn (của mình) | Giới hạn |
 
-Đây là **mức độ sử dụng**, chưa phải Permission Matrix (DOC-16, Day 06).
+Đây là **mức độ sử dụng**; quyền chi tiết ở [permission-matrix.md](../03-analysis/permission-matrix.md).
 
-**Lưu ý nghiệp vụ:** *Ca làm* (Shift) và *Ca thu ngân* (Cashier Shift) là hai thực thể khác nhau (Glossary C-01, T-01). Nhân viên kho có ca làm nhưng không mở ca thu ngân.
+**Lưu ý nghiệp vụ:** *Ca làm* (Shift) và *Ca thu ngân* (Cashier Shift) là hai thực thể khác nhau (Glossary C-01, T-01). Nhân viên kho tổng có ca làm nhưng không mở ca thu ngân, vì kho tổng không có quầy.
 
 ## 5. Giả định persona cần xác thực
 
@@ -250,6 +250,7 @@ Khách hàng, nhà cung cấp, đơn vị vận chuyển (SH-05 → SH-07) là b
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
-| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude chuẩn hóa mã PPH, đối chiếu DOC-12 v1.1 và DOC-06 |
+| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; PO chuẩn hóa mã PPH, đối chiếu DOC-12 v1.1 và DOC-06 |
 | v1.1 | 16/12/2026 | Thêm PPH-25 → PPH-29 từ phân tích As-is Day 03 (D-026 PO duyệt); PPH-19 đổi GAP-03 → GAP-13 |
 | v1.2 | 16/12/2026 | D-031: thêm PPH-30, PPH-31; PS-02, PS-04 thêm việc đặt hàng / nhận hàng theo đơn |
+| v2.0 | 24/12/2026 | D-065, D-068: 3 vai trò, 3 cửa hàng và kho tổng ở Hà Nội; bỏ nhập đơn Facebook, Zalo |

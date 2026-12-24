@@ -2,7 +2,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Thuộc | DOC-14 Use Case Specifications v1.0 — xem [README.md](README.md) |
+| Thuộc | DOC-14 Use Case Specifications v1.2 — xem [README.md](README.md) |
 | Mức | User goal · ưu tiên **Must** |
 | Actor chính | Quản lý |
 | Actor tham gia | Nhân viên (đăng ký ca rảnh, nhận lịch — UC-18) |
@@ -28,7 +28,7 @@ Lập lịch tuần sau trên một lưới **nhân viên × ngày**, thấy nga
 | # | Actor | Hệ thống |
 |---|---|---|
 | 1 | Kiểm tra ca mẫu (Sáng 6:45–14:45, Chiều 14:45–22:45), các ca ngắn 4–8 tiếng và định mức | |
-| 2 | Mở đăng ký ca rảnh cho tuần sau | Gửi thông báo cho nhân viên bán thời gian |
+| 2 | Mở đăng ký ca rảnh cho tuần sau | Gửi thông báo cho mọi người có ca (D-081) |
 | 3 | | Nhận đăng ký từ thứ Hai đến hết thứ Bảy (BR-34); giờ rảnh hiện dần trên lưới, hết hạn thì khóa sửa |
 | 4 | Xếp người toàn thời gian vào ca chính, rồi xếp người bán thời gian vào khung giờ còn thiếu; có thể **sao chép tuần trước** rồi sửa | Lưu lịch Nháp |
 | 5 | | So số người với định mức theo từng khung giờ (BR-35); không có khung giờ thiếu |
@@ -39,7 +39,7 @@ Lập lịch tuần sau trên một lưới **nhân viên × ngày**, thấy nga
 | Mã | Tại bước | Điều kiện | Xử lý |
 |---|---|---|---|
 | A1 | 5 | Có ca dưới định mức | Hiện cảnh báo trên ô ca, ghi rõ thiếu mấy người và từ giờ nào. Quản lý chọn: bổ sung người → bước 4; giữ Nháp → kết thúc; công bố dù thiếu → **bắt buộc nhập lý do**, cảnh báo vẫn hiện trên lịch đã công bố (BR-30) |
-| A2 | 4 | Xếp người ngoài giờ rảnh đã đăng ký | Cảnh báo, Quản lý xác nhận thì lưu (BR-34) |
+| A2 | 4 | Xếp người ngoài giờ rảnh đã đăng ký, hoặc người chưa đăng ký | Cảnh báo, Quản lý xác nhận thì lưu (BR-34) |
 | A3 | 4 | Nhân viên toàn thời gian | Không cần đăng ký rảnh; Quản lý xếp trực tiếp |
 
 ## 5. Ngoại lệ
@@ -49,7 +49,7 @@ Lập lịch tuần sau trên một lưới **nhân viên × ngày**, thấy nga
 | E1 | Một người bị xếp hai ca chồng giờ | Chặn lưu ô thứ hai (SHF-02 tiêu chí nghiệm thu) |
 | E1b | Xếp nhân viên bán thời gian dưới 4 hoặc trên 8 tiếng một ngày | Không lưu (BR-34) |
 | E2 | Công bố dù thiếu nhưng bỏ trống lý do | Không công bố |
-| E3 | Sửa lịch đã công bố | **Đặc tả sau (SRS):** gửi lại thông báo cho người bị ảnh hưởng; ca đã có lượt chấm không xóa được |
+| E3 | Sửa lịch đã công bố | Sửa được ca chưa có lượt chấm, ghi nhật ký, gửi thông báo cho người bị đổi (D-070); ca đã có lượt chấm không sửa, không xóa |
 
 ## 6. Ví dụ (khớp T04-1, T04-6)
 

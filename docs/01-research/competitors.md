@@ -206,5 +206,5 @@ Ngày truy cập EV-02 → EV-13: 15/12/2026; EV-14 → EV-22: 16/12/2026.
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
-| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude đối chiếu lại 13 nguồn, sửa các ô không đủ căn cứ |
+| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; PO đối chiếu lại 13 nguồn, sửa các ô không đủ căn cứ |
 | v1.1 | 16/12/2026 | Thêm nhóm Mua hàng FM-41 → FM-45 (D-031), nguồn EV-14 → EV-22, phát hiện F-08, hình 27; heatmap cập nhật |

@@ -1,45 +1,54 @@
-﻿Mã,Epic,Tiêu đề,Mức,Story point (đề xuất),Sprint đề xuất,Số AC,Số FR,Màn hình,Task Excel,Giờ Excel,Nhãn
-US-SYS-01,E01 Nền tảng,"Đăng nhập, đổi / quên mật khẩu",1,8,S1,3,5,"W-00, W-02, M-60","T033, T035",9,muc-1;e01
-US-SYS-02,E01 Nền tảng,Vai trò và phân quyền theo chi nhánh,1,5,S1,3,3,"W-70, W-99",T034,6,muc-1;e01
-US-SYS-03,E01 Nền tảng,"Cửa hàng, chi nhánh, cài đặt chung",1,8,S1,3,4,"W-02, W-98",T036,4,muc-1;e01
-US-SYS-04,E01 Nền tảng,Thông báo đẩy,1,5,S3,3,1,M-70,"T063, T075",6,muc-1;e01
-US-HR-01,E02 Nhân sự,Hồ sơ nhân viên,1,8,S1,3,4,W-70,T037,7,muc-1;e02
-US-PRD-01,E03 Hàng hóa,"Nhóm hàng, thương hiệu",1,5,S1,3,2,W-32,T038,3,muc-1;e03
-US-PRD-02,E03 Hàng hóa,Sản phẩm có biến thể size / màu,1,8,S1,3,2,"W-30, W-31","T041, T042",13,muc-1;e03
-US-PRD-03,E03 Hàng hóa,Mỹ phẩm theo lô + hạn sử dụng,1,5,S1,3,3,W-31,T043,4,muc-1;e03
-US-PUR-01,E04 Mua hàng,Đặt hàng nhà cung cấp,2,5,Sau 15/01,3,3,"W-50, W-51",T100,5,muc-2;e04
-US-PUR-02,E04 Mua hàng,Nhận hàng theo đơn đặt,2,5,Sau 15/01,4,2,W-52,T101,7,muc-2;e04
-US-INV-01,E05 Kho,"Phiếu nhập hàng (xác nhận, giá vốn)",2,5,Sau 15/01,3,1,W-52,T045,8,muc-2;e05
-US-INV-02,E05 Kho,"Tồn theo biến thể / lô, tồn thực và khả dụng",1,5,S1,3,3,W-40,T046,6,muc-1;e05
-US-INV-03,E05 Kho,"Cảnh báo sắp hết hàng, lô cận hạn",2,3,Sau 15/01,3,1,W-41,T047,3,muc-2;e05
-US-CUS-01,E06 Khách hàng,"Khách hàng, lịch sử mua",2,5,Sau 15/01,3,3,W-60,T048,3,muc-2;e06
-US-POS-01,E07 Bán tại quầy,Màn bán tại quầy,1,13,S2,4,5,W-10,"T049, T050, T052",18,muc-1;e07
-US-POS-02,E07 Bán tại quầy,"Giảm giá, duyệt khi vượt ngưỡng",1,5,S2,3,3,W-10,T053,4,muc-1;e07
-US-POS-03,E07 Bán tại quầy,Thanh toán và in hóa đơn,1,8,S2,4,5,"W-10, W-13",T054,8,muc-1;e07
-US-POS-04,E07 Bán tại quầy,Gắn nhân viên tư vấn,1,3,S2,3,1,W-10,T051,2,muc-1;e07
-US-ORD-01,E08 Đơn online,"Tạo đơn online, giữ tồn",2,5,Sau 15/01,3,1,W-21,T056,8,muc-2;e08
-US-ORD-02,E08 Đơn online,Trạng thái đơn online,2,5,Sau 15/01,4,2,W-20,T057,6,muc-2;e08
-US-CSH-01,E09 Ca thu ngân,"Mở / đóng ca thu ngân, kiểm tra lệch két",1,13,S2,13,10,"W-11, W-12, W-14",T055,8,muc-1;e09
-US-SHF-01,E10 Lịch ca,Danh mục ca mẫu,1,3,S2,4,1,W-71,T060,3,muc-1;e10
-US-SHF-02,E10 Lịch ca,Xếp ca tuần,1,8,S2,7,5,W-72,T061,9,muc-1;e10
-US-SHF-03,E10 Lịch ca,"Đăng ký ca rảnh, xem lịch (app)",1,5,S2,4,1,"M-01, M-10, M-11",T062,6,muc-1;e10
-US-ATT-01,E11 Chấm công,Vào / ra ca tại máy quầy,1,13,S2,5,7,W-03,T064,10,muc-1;e11
-US-ATT-02,E11 Chấm công,"Tính đi muộn, về sớm, giờ công",1,8,S2,4,3,"W-03, M-01",T065,6,muc-1;e11
-US-ATT-03,E11 Chấm công,Yêu cầu chỉnh công,1,5,S2,4,3,"W-74, M-12, M-40",T066,4,muc-1;e11
-US-ATT-05,E11 Chấm công,"Bảng công tháng, chốt công",1,8,S3,3,3,W-73,T067,8,muc-1;e11
-US-TSK-01,E12 Việc theo ca,Giao việc theo tuần cho từng người,2,5,Sau 15/01,6,4,"W-04, W-80, M-20",T068,6,muc-2;e12
-US-TSK-02,E12 Việc theo ca,"Giao thêm, sửa và xử lý việc dở",2,5,Sau 15/01,5,2,"W-04, W-80, M-20",T069,6,muc-2;e12
-US-PAY-01,E13 Lương,Chính sách lương,1,5,S3,4,2,W-90,T070,5,muc-1;e13
-US-PAY-02,E13 Lương,Tạm ứng,2,3,Sau 15/01,3,1,"W-91, M-32",T071,4,muc-2;e13
-US-PAY-03,E13 Lương,"Tính, duyệt và khóa bảng lương",1,13,S3,4,6,W-92,"T072, T073, T076",21,muc-1;e13
-US-PAY-04,E13 Lương,Phiếu lương trên app,1,5,S3,3,1,"W-93, M-31",T074,6,muc-1;e13
-US-RPT-01,E14 Báo cáo,Dashboard bán hàng,1,8,S3,3,3,"W-01, W-95",T077,8,muc-1;e14
-US-RPT-02,E14 Báo cáo,"Doanh số theo nhân viên, chi phí lương",2,5,Sau 15/01,3,1,"W-96, M-30",T078,6,muc-2;e14
-US-RPT-04,E14 Báo cáo,Dashboard rút gọn trên app chủ,2,2,Sau 15/01,3,1,M-50,,0,muc-2;e14
-EN-01,E00 Nền kỹ thuật,"Repo, CI GitHub Actions, khung gateway + 5 service + app Expo",1,5,S1,,,,T031,,muc-1;enabler
-EN-02,E00 Nền kỹ thuật,PostgreSQL 5 schema + Flyway migration theo ERD (ADR-004),1,5,S1,,,,T032,,muc-1;enabler
-EN-03,E00 Nền kỹ thuật,"Thư viện chung: outbox, processed_event, correlation id (ADR-003)",1,5,S1,,,,—,,muc-1;enabler
-EN-04,E00 Nền kỹ thuật,Xác thực JWT + token máy quầy + PIN ở gateway (ADR-005),1,8,S1,,,,"T033, T034",,muc-1;enabler
-EN-05,E00 Nền kỹ thuật,App: điều hướng 3 nhóm route + trang chủ khung (ADR-001),1,3,S1,,,,T039,,muc-1;enabler
-EN-06,E00 Nền kỹ thuật,Seed dữ liệu giả lập 1 tháng,1,5,S3,,,,T087,,muc-1;enabler
-EN-07,E00 Nền kỹ thuật,Deploy demo + build app,1,5,S3,,,,T092,,muc-1;enabler
+﻿Mã,Epic,Tiêu đề,Mức,Story point (đề xuất),Sprint đề xuất,Số AC,Số FR,Màn hình,Task Excel,Giờ Excel,Nhãn,Jira
+US-SYS-01,E01 Nền tảng,"Đăng nhập, đổi / quên mật khẩu",1,8,S1,5,5,"W-00, W-02, M-60","T033, T035",9,muc-1;e01,BLM-7
+US-SYS-02,E01 Nền tảng,Vai trò và phân quyền theo chi nhánh,1,5,S1,3,3,"W-70, W-99",T034,6,muc-1;e01,BLM-8
+US-SYS-03,E01 Nền tảng,"Cửa hàng, chi nhánh, cài đặt chung",1,8,S1,4,5,"W-02, W-98",T036,4,muc-1;e01,BLM-9
+US-SYS-04,E01 Nền tảng,Thông báo đẩy,1,5,S3,3,1,M-70,"T063, T075",6,muc-1;e01,BLM-37
+US-HR-01,E02 Nhân sự,Hồ sơ nhân viên,1,8,S1,3,4,W-70,T037,7,muc-1;e02,BLM-10
+US-PRD-01,E03 Hàng hóa,"Nhóm hàng, thương hiệu",1,5,S1,3,2,W-32,T038,3,muc-1;e03,BLM-11
+US-PRD-02,E03 Hàng hóa,Sản phẩm có biến thể size / màu,1,8,S1,3,2,"W-30, W-31","T041, T042",13,muc-1;e03,BLM-12
+US-PRD-03,E03 Hàng hóa,Mỹ phẩm theo lô + hạn sử dụng,1,5,S1,3,3,W-31,T043,4,muc-1;e03,BLM-13
+US-PUR-01,E04 Mua hàng,Đặt hàng nhà cung cấp,2,5,S1,3,3,"W-50, W-51",T100,5,muc-2;e04,BLM-14
+US-PUR-02,E04 Mua hàng,Nhận hàng theo đơn đặt,2,5,S1,4,2,W-52,T101,7,muc-2;e04,BLM-15
+US-INV-01,E05 Kho,"Phiếu nhập hàng (xác nhận, giá vốn)",2,5,S1,4,2,W-52,T045,8,muc-2;e05,BLM-16
+US-INV-02,E05 Kho,"Tồn theo biến thể / lô, tồn thực và khả dụng",1,5,S1,3,3,W-40,T046,6,muc-1;e05,BLM-17
+US-INV-03,E05 Kho,"Cảnh báo sắp hết hàng, lô cận hạn",2,3,S1,3,1,W-41,T047,3,muc-2;e05,BLM-18
+US-CUS-01,E06 Khách hàng,"Khách hàng, lịch sử mua",2,5,S1,3,3,W-60,T048,3,muc-2;e06,BLM-19
+US-POS-01,E07 Bán tại quầy,Màn bán tại quầy,1,13,S2,5,5,W-10,"T049, T050, T052",18,muc-1;e07,BLM-20
+US-POS-02,E07 Bán tại quầy,"Giảm giá, duyệt khi vượt ngưỡng",1,5,S2,3,3,W-10,T053,4,muc-1;e07,BLM-21
+US-POS-03,E07 Bán tại quầy,Thanh toán và in hóa đơn,1,8,S2,4,5,"W-10, W-13",T054,8,muc-1;e07,BLM-22
+US-POS-04,E07 Bán tại quầy,Gắn nhân viên tư vấn,1,3,S2,3,1,W-10,T051,2,muc-1;e07,BLM-23
+US-POS-05,E07 Bán tại quầy,Đổi trả tại quầy,Website,8,S2,5,6,"W-13, W-22, M-40",T080,6,website;e07,BLM-24
+US-ORD-02,E08 Đơn website,Xử lý đơn website ở kho tổng,2,5,S2,4,3,W-20,T057,6,muc-2;e08,BLM-25
+US-CSH-01,E09 Ca thu ngân,"Mở / đóng ca thu ngân, kiểm tra lệch két",1,13,S2,14,10,"W-11, W-12, W-14",T055,8,muc-1;e09,BLM-26
+US-SHF-01,E10 Lịch ca,Danh mục ca mẫu,1,3,S2,4,1,W-71,T060,3,muc-1;e10,BLM-27
+US-SHF-02,E10 Lịch ca,Xếp ca tuần,1,8,S2,7,5,W-72,T061,9,muc-1;e10,BLM-28
+US-SHF-03,E10 Lịch ca,"Đăng ký ca rảnh, xem lịch (app)",1,5,S2,4,1,"M-01, M-10, M-11",T062,6,muc-1;e10,BLM-29
+US-ATT-01,E11 Chấm công,Vào / ra ca tại máy quầy,1,13,S2,5,7,W-03,T064,10,muc-1;e11,BLM-30
+US-ATT-02,E11 Chấm công,"Tính đi muộn, về sớm, giờ công",1,8,S2,4,3,"W-03, M-01",T065,6,muc-1;e11,BLM-31
+US-ATT-03,E11 Chấm công,Yêu cầu chỉnh công,1,5,S2,4,3,"W-74, M-12, M-40",T066,4,muc-1;e11,BLM-32
+US-ATT-05,E11 Chấm công,"Bảng công tháng, chốt công",1,8,S3,6,5,"W-73, M-12",T067,8,muc-1;e11,BLM-1
+US-TSK-01,E12 Công việc,Giao việc theo tuần cho từng người,2,5,S3,6,4,"W-04, W-80, M-20",T068,6,muc-2;e12,BLM-38
+US-TSK-02,E12 Công việc,"Giao thêm, sửa và xử lý việc dở",2,5,S3,5,2,"W-04, W-80, M-20",T069,6,muc-2;e12,BLM-39
+US-PAY-01,E13 Lương,Chính sách lương,1,5,S3,4,2,W-90,T070,5,muc-1;e13,BLM-40
+US-PAY-02,E13 Lương,Tạm ứng,2,3,S3,3,1,"W-91, M-32",T071,4,muc-2;e13,BLM-41
+US-PAY-03,E13 Lương,"Tính, duyệt và khóa bảng lương",1,13,S3,5,6,W-92,"T072, T073, T076",21,muc-1;e13,BLM-42
+US-PAY-04,E13 Lương,Phiếu lương trên app,1,5,S3,3,1,"W-93, M-31",T074,6,muc-1;e13,BLM-43
+US-RPT-01,E14 Báo cáo,Dashboard bán hàng,1,8,S2,3,3,"W-01, W-95",T077,8,muc-1;e14,BLM-33
+US-RPT-02,E14 Báo cáo,"Doanh số theo nhân viên, chi phí lương",2,5,Sau 15/01,3,1,"W-96, M-30",T078,6,muc-2;e14,BLM-52
+US-RPT-04,E14 Báo cáo,Dashboard rút gọn trên app chủ,2,2,Sau 15/01,3,1,M-50,,0,muc-2;e14,BLM-53
+US-WEB-01,E16 Website,Xem và tìm hàng,Website,13,S2,3,4,"S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12","T103, T104",14,website;e16,BLM-34
+US-WEB-02,E16 Website,Giỏ hàng và đặt hàng,Website,8,S3,5,2,"S-20, S-21, S-23",T105,5,website;e16,BLM-44
+US-WEB-03,E16 Website,Trả bằng chuyển khoản,Website,5,S3,3,1,S-22,T105,4,website;e16,BLM-45
+US-WEB-04,E16 Website,Theo dõi và hủy đơn,Website,3,S3,3,1,"S-24, S-25",T105,3,website;e16,BLM-46
+US-WEB-05,E16 Website,Tài khoản khách,Website,5,S3,3,1,"S-30, S-31, S-32, S-33, S-34, S-35, S-36, S-37",T106,5,website;e16,BLM-47
+US-WEB-06,E16 Website,Yêu cầu đổi trả,Website,5,S3,3,1,"S-35, W-22",T107,3,website;e16,BLM-48
+US-WEB-07,E16 Website,Đánh giá sản phẩm,Website,3,S3,3,1,"S-12, S-36, W-23",T107,2,website;e16,BLM-49
+US-WEB-08,E16 Website,Đặt lịch tư vấn,Website,5,S3,3,1,"S-40, S-41, W-24",T108,3,website;e16,BLM-50
+US-WEB-09,E16 Website,Vận hành website,Website,8,S3,3,3,"W-33, W-34, W-35, W-36, W-22","T107, T108",6,website;e16,BLM-51
+EN-01,E00 Nền kỹ thuật,"Repo, CI GitHub Actions, khung gateway + 5 service + app Expo",1,5,S1,,,,T031,,muc-1;enabler,BLM-2
+EN-02,E00 Nền kỹ thuật,PostgreSQL 5 schema + Flyway migration theo ERD (ADR-004),1,5,S1,,,,T032,,muc-1;enabler,BLM-3
+EN-03,E00 Nền kỹ thuật,"Thư viện chung: outbox, processed_event, correlation id (ADR-003)",1,5,S1,,,,—,,muc-1;enabler,BLM-4
+EN-04,E00 Nền kỹ thuật,Xác thực JWT + token máy quầy + PIN ở gateway (ADR-005),1,8,S1,,,,"T033, T034",,muc-1;enabler,BLM-5
+EN-05,E00 Nền kỹ thuật,App: điều hướng 3 nhóm route + trang chủ khung (ADR-001),1,3,S1,,,,T039,,muc-1;enabler,BLM-6
+EN-06,E00 Nền kỹ thuật,Seed dữ liệu giả lập 1 tháng,1,5,S3,,,,T087,,muc-1;enabler,BLM-35
+EN-07,E00 Nền kỹ thuật,Deploy demo + build app,1,5,S3,,,,T092,,muc-1;enabler,BLM-36

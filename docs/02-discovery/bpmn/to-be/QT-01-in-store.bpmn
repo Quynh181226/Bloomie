@@ -16,7 +16,7 @@
         <bpmn:flowNodeRef>QT01_G05</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT01_LA1</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="QT01_Lane_tn" name="Thu ngân">
+      <bpmn:lane id="QT01_Lane_tn" name="Nhân viên đứng quầy">
         <bpmn:flowNodeRef>QT01_SE</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT01_S02</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT01_S04</bpmn:flowNodeRef>
@@ -248,7 +248,7 @@
     <bpmn:sequenceFlow id="QT01_Flow_36" sourceRef="QT01_S13" targetRef="QT01_EE" />
     <bpmn:textAnnotation id="QT01_Note_1"><bpmn:text>D-034 (BR-08): phê duyệt gắn với giỏ lúc duyệt. Giỏ hoặc mức giảm đổi → quay lại G04; vẫn vượt ngưỡng thì duyệt lại.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT01_Assoc_1" sourceRef="QT01_S05" targetRef="QT01_Note_1" />
-    <bpmn:textAnnotation id="QT01_Note_2"><bpmn:text>QR đã hiện nhưng tiền chưa xác nhận → đơn chưa hoàn tất, chưa trừ tồn.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="QT01_Note_2"><bpmn:text>Chưa bấm Đã nhận tiền → đơn chưa hoàn tất, chưa trừ tồn.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT01_Assoc_2" sourceRef="QT01_G09" targetRef="QT01_Note_2" />
     <bpmn:textAnnotation id="QT01_Note_3"><bpmn:text>Đặc tả sau: giữ tồn trong lúc thanh toán; ghi đơn lỗi sau khi đã nhận tiền; in hóa đơn lỗi.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT01_Assoc_3" sourceRef="QT01_S12" targetRef="QT01_Note_3" />

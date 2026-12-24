@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Ngày | 14/12/2026 |
-| Reviewer | Claude (vai Senior BA + QA Lead, theo prompt Master Plan 12.3) |
+| Reviewer | PO (vai Senior BA + QA Lead, theo prompt Master Plan 12.3) |
 | Phạm vi | Business Rules v1.1, Glossary v1.0, Stakeholder Register v1.0, Interview Plan v1.0 |
 | Kết luận | **0 Critical · 3 Major · 4 Minor** — các lỗi đã sửa ngay được đánh dấu ✅; còn lại chờ PO quyết |
 
@@ -11,7 +11,7 @@
 
 | # | Vị trí | Vấn đề | Đề xuất | TT |
 |---|---|---|---|---|
-| M-1 | DOC-01 (docx) mục 5 QT-08, mục 6 PAY-01 | DOC-01 vẫn ghi "− phạt đi muộn" và "mức phạt muộn", mâu thuẫn với DOC-12 v1.1 (không phạt tiền). | Coi DOC-12 v1.1 là nguồn đúng; khi viết BRD (Tuần 2) và BPMN To-be QT-08 dùng công thức BR-12 mới. Ghi chú ở đầu DOC-01 bản Claude Doc: "BR đã thay bằng DOC-12 v1.1". | ⬜ PO cập nhật Claude Doc |
+| M-1 | DOC-01 (docx) mục 5 QT-08, mục 6 PAY-01 | DOC-01 vẫn ghi "− phạt đi muộn" và "mức phạt muộn", mâu thuẫn với DOC-12 v1.1 (không phạt tiền). | Coi DOC-12 v1.1 là nguồn đúng; khi viết BRD (Tuần 2) và BPMN To-be QT-08 dùng công thức BR-12 mới. Ghi chú ở đầu DOC-01 bản online: "BR đã thay bằng DOC-12 v1.1". | ⬜ PO cập nhật bản online |
 | M-2 | DOC-12 BR-20 | Mọi khoản **thiếu** tiền đều tạo hồ sơ "Chờ xử lý" → quản lý phải xử lý cả khoản lệch 2.000đ, gây quá tải. | Thêm ngưỡng "lệch nhỏ tự đóng" (ví dụ ≤ 20.000đ: chỉ cần ghi lý do, không mở hồ sơ). PO quyết mức. | ✅ PO quyết **không có ngưỡng** — mọi khoản thiếu đều mở hồ sơ (D-012) |
 | M-3 | DOC-12 BR-21, Master Plan mục 7 / DOC-01 mục 6 | Chức năng mới INV-07 (tester) chưa có trong danh sách chức năng và Excel → RTM sẽ thiếu. | Thêm INV-07 (Should, Giai đoạn 1, W) vào danh sách chức năng khi viết BRD; cập nhật Excel sheet tính năng. | ⬜ Tuần 2 |
 

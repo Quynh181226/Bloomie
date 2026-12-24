@@ -3,15 +3,15 @@
 ' SD-01 — Hình 42a — Sequence SD-01: bán tại quầy và thanh toán (UC-09, UC-10, QT-01)
 @startuml SD-01
 autonumber
-actor "Thu ngân\nbạn Vy" as tn
+actor "Nhân viên\nbạn Vy" as tn
 boundary "Máy quầy\nW-10 (Expo web)" as pos
 participant "M01 Nền tảng\nidentity-service" as idn
 participant "M07 Bán tại quầy\ncommerce-service" as sale
 participant "M05 Kho\ncommerce-service" as inv
 participant "M09 Ca thu ngân\ncommerce-service" as cash
-tn -> pos : Bấm Bán hàng ở màn chờ W-02, nhập PIN thu ngân
+tn -> pos : Bấm Bán hàng ở màn chờ W-02, nhập PIN
 pos -> idn : Xác thực PIN trên máy đã đăng ký, cấp phiên bán hàng ngắn hạn
-idn --> pos : Phiên + vai trò Thu ngân
+idn --> pos : Phiên + vai trò Nhân viên
 pos -> cash : Lấy ca thu ngân đang mở của máy
 alt chưa có ca OPEN
 cash --> pos : 404 chưa mở ca → chuyển W-11 Mở ca (BR-07, T01-1)
@@ -30,12 +30,12 @@ idn --> sale : Hợp lệ
 sale --> pos : Mã phê duyệt gắn với dấu vân tay giỏ + mức giảm (D-034)
 end
 tn -> pos : Thanh toán 800.000đ tiền mặt, khách đưa 1.000.000đ
-note over tn, pos : Bản đầu chưa nối ngân hàng: thu ngân bấm 'Đã nhận chuyển khoản' khi thấy báo có (giả định, PO-21). Chưa xác nhận thì nút Hoàn tất khóa (T01-6).
+note over tn, pos : Bản đầu chưa nối ngân hàng: thu ngân bấm 'Đã nhận chuyển khoản' khi thấy báo có (D-069). Chưa xác nhận thì nút Hoàn tất khóa (T01-6).
 pos -> sale : Tạo đơn quầy: dòng hàng, người tư vấn, mã phê duyệt, các khoản thu, khóa chống gửi trùng
 sale -> sale : Kiểm phê duyệt còn khớp giỏ (D-034); tính doanh thu thuần
 note over sale, cash : Từ đây tới bước ghi đơn là MỘT giao dịch PostgreSQL: M05, M07, M09 cùng commerce-service (ADR-002). Lỗi ở đâu cũng không ghi gì.
 sale -> inv : Khóa dòng tồn, soát lại khả dụng, trừ tồn theo lô FEFO (BR-03)
-alt thiếu tồn (đơn online vừa giữ hàng)
+alt thiếu tồn (máy khác vừa bán mất)
 sale --> pos : 409: số còn bán được → sửa giỏ, kiểm lại ngưỡng giảm (T01-7)
 else đủ tồn
 sale -> cash : Gắn khoản thu vào ca: 800.000đ tiền mặt cộng vào két dự kiến
@@ -54,16 +54,18 @@ participant "M01 Nền tảng\nidentity-service" as idn
 participant "M11 Chấm công\nworkforce-service" as att
 participant "M10 Ca làm\nworkforce-service" as shf
 participant "M15 Thông báo\nnotification-service" as noti
-nv -> kiosk : Bấm Chấm công, chọn tên (người có ca sắp bắt đầu đứng đầu)
-nv -> kiosk : Nhập PIN trên bàn phím số lớn
-kiosk -> kiosk : Webcam tự chụp ảnh; webcam lỗi thì gửi không ảnh
-kiosk -> att : Gửi lượt chấm: token máy, nhân viên, PIN, ảnh
-att -> idn : Kiểm máy đã đăng ký của chi nhánh + PIN (đếm sai, khóa 15 phút)
-alt máy chưa đăng ký / PIN sai / PIN đang khóa
-att --> kiosk : 401 + lý do, số lần thử còn lại (T05-5)
+nv -> kiosk : Bấm Chấm công, nhập PIN 6 số
+kiosk -> att : Tra mã: token máy, PIN
+att -> idn : Kiểm máy đã đăng ký, tìm người theo PIN
+alt máy chưa đăng ký / PIN sai
+att --> kiosk : 401 "Mã chưa đúng", nhập lại ngay, không khóa (T05-5)
 else hợp lệ
 att -> shf : Ca đã công bố hôm nay của nhân viên (F02)
 shf --> att : Ca Sáng 06:45–14:45 (hoặc không có ca)
+att --> kiosk : 200: tên, mã nhân viên, ca, giờ vào, giờ ra
+nv -> kiosk : Xem đúng tên mình, bấm Vào ca
+kiosk -> kiosk : Webcam chụp ảnh; webcam lỗi thì gửi không ảnh
+kiosk -> att : Gửi lượt chấm: token máy, PIN, Vào ca, ảnh
 alt không có ca (BR-31) hoặc sớm hơn 30 phút (BR-09)
 att --> kiosk : 422 từ chối, hướng dẫn liên hệ Quản lý (T05-10, T05-1)
 else có ca, đúng khung giờ
@@ -71,7 +73,7 @@ att -> att : Ghi giờ vào 06:51 theo giờ máy chủ; quá 5 phút ân hạn 
 opt lần muộn thứ 3 trong tháng, hoặc thiếu ảnh
 att ->> noti : Cảnh báo Quản lý (BR-18) — không tạo khoản trừ
 end
-att --> kiosk : 200: Vào ca 06:51, muộn 6 phút
+att --> kiosk : 201: Vào ca 06:51, muộn 6 phút
 end
 end
 kiosk -> kiosk : Hiện kết quả 5 giây rồi tự về màn chờ W-02
@@ -80,7 +82,7 @@ kiosk -> kiosk : Hiện kết quả 5 giây rồi tự về màn chờ W-02
 ' SD-03 — Hình 42c — Sequence SD-03: mở và đóng ca thu ngân (UC-13, UC-14, UC-15, QT-06)
 @startuml SD-03
 autonumber
-actor "Thu ngân\nbạn Vy" as tn
+actor "Nhân viên\nbạn Vy" as tn
 boundary "Máy quầy\nW-11 / W-12" as pos
 participant "M09 Ca thu ngân\ncommerce-service" as cash
 participant "M11 Chấm công\nworkforce-service" as att
@@ -98,7 +100,7 @@ cash --> pos : 201: ca OPEN → vào W-10
 end
 note over tn, ql : … trong ca: mỗi đơn PAID gắn khoản thu vào ca (SD-01) …
 tn -> pos : Bấm Đóng ca
-pos -> cash : Bắt đầu đóng: OPEN → CLOSING, ngừng nhận giao dịch (đề xuất DQ-4)
+pos -> cash : Bắt đầu đóng: OPEN → CLOSING, ngừng nhận giao dịch (đề xuất D-069)
 tn -> pos : Đếm theo mệnh giá, nhập tổng 1.590.000đ
 pos -> cash : Gửi số đếm
 cash -> cash : Dự kiến = 1.000.000 + 900.000 − 100.000 = 1.800.000đ; lệch −210.000đ

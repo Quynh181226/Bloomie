@@ -1,6 +1,6 @@
 # Lịch dự án đến hạn chốt 15/01/2027
 
-> Phiên bản 1.0 · Lập 16/12/2026 · Người soạn: BA (Claude) · Trạng thái: **Đã chốt (D-043, PO 16/12/2026)**
+> Phiên bản 1.0 · Lập 16/12/2026 · Người soạn: PO · Trạng thái: **Đã chốt (D-043, PO 16/12/2026)**
 > Thay lịch 16 tuần của Master Plan mục 8 (D-003). Task chi tiết theo ngày: `docs/00-day-logs/Bloomie - Kế hoạch dự án.xlsx`, sheet *Task theo tuần*.
 
 ## 1. Quyết định
@@ -46,7 +46,7 @@ Nếu một ngày làm xong sớm, làm tiếp task của ngày sau. Nếu chậ
 
 | Mốc | Ngày | Kiểm tra | Nếu không đạt |
 |---|---|---|---|
-| **Gate 1** | 24/12 | Bộ BA + SA + prototype xong, Claude review không còn lỗi Critical | Chuyển lỗi Major còn lại thành task, vẫn bắt đầu code 25/12 |
+| **Gate 1** | 24/12 | Bộ BA + SA + prototype xong, PO review không còn lỗi Critical | Chuyển lỗi Major còn lại thành task, vẫn bắt đầu code 25/12 |
 | **CP2** | 31/12 | Đã xong nền tảng + hàng hóa + kho, đang làm bán tại quầy. Đây là lần đầu đo được tốc độ code thật | Thu về **lát cắt demo**: bán tại quầy → đóng ca → doanh số, hoa hồng (giữ PostgreSQL + Spring Boot nếu kịp, không thì dữ liệu giả lập). Phần ca – công – lương trình bày bằng tài liệu + prototype |
 
 Rủi ro chính ghi trong Excel, sheet *Rủi ro*, mã R07: tốc độ code chưa có số đo. Tốc độ 3–4 ngày kế hoạch mỗi ngày mới đo trên việc tài liệu (Day 01 → 05 xong trong 14 → 16/12).
@@ -73,5 +73,5 @@ Cột *Giờ thực tế* trong Excel vẫn do PO tự ghi. *Giờ ước tính*
 
 | Phiên bản | Ngày | Nội dung | Người soạn |
 |---|---|---|---|
-| v0.1 | 16/12/2026 | Đề xuất 3 phương án A, B, C | BA (Claude) |
-| v1.0 | 16/12/2026 | PO chốt: giữ đủ thứ tự Master Plan, lịch theo ngày thật, nhiều task mỗi ngày, mục tiêu Mức 1 trước 15/01 (D-043) | BA (Claude) |
+| v0.1 | 16/12/2026 | Đề xuất 3 phương án A, B, C | PO |
+| v1.0 | 16/12/2026 | PO chốt: giữ đủ thứ tự Master Plan, lịch theo ngày thật, nhiều task mỗi ngày, mục tiêu Mức 1 trước 15/01 (D-043) | PO |

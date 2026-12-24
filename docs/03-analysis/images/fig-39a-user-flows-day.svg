@@ -8,16 +8,16 @@
 <path d="M162 147 L194 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
 <rect x="196" y="118" width="122" height="58" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="1.3"/>
 <text x="257" y="132" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6172F3">W-03</text>
-<text x="257" y="147" font-size="10.5" text-anchor="middle" fill="#101828">Chọn tên,</text>
-<text x="257" y="160" font-size="10.5" text-anchor="middle" fill="#101828">nhập PIN</text>
+<text x="257" y="147" font-size="10.5" text-anchor="middle" fill="#101828">Nhập PIN,</text>
+<text x="257" y="160" font-size="10.5" text-anchor="middle" fill="#101828">không chọn tên</text>
 <path d="M318 147 L350 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
 <path d="M413 114 L474 147 L413 180 L352 147Z" fill="#FFFAEB" stroke="#DC6803"/>
 <text x="413" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Máy đã đăng ký,</text>
 <text x="413" y="157" font-size="10.5" text-anchor="middle" fill="#101828">PIN đúng?</text>
 <path d="M474 147 L506 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/><text x="491" y="141" font-size="9.5" text-anchor="middle" fill="#027A48">đúng</text>
 <rect x="508" y="118" width="122" height="58" rx="4" fill="#F2F4F7" stroke="#98A2B3" stroke-dasharray="4 3"/>
-<text x="569" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Webcam tự</text>
-<text x="569" y="157" font-size="10.5" text-anchor="middle" fill="#101828">chụp ảnh</text>
+<text x="569" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Hiện thẻ của mình,</text>
+<text x="569" y="157" font-size="10.5" text-anchor="middle" fill="#101828">bấm Vào ca, chụp ảnh</text>
 <path d="M630 147 L662 147" stroke="#475467" stroke-width="1.3" marker-end="url(#a)"/>
 <path d="M725 114 L786 147 L725 180 L664 147Z" fill="#FFFAEB" stroke="#DC6803"/>
 <text x="725" y="144" font-size="10.5" text-anchor="middle" fill="#101828">Có ca, không</text>
@@ -30,7 +30,7 @@
 <rect x="990" y="124" width="94" height="46" rx="23" fill="#ECFDF3" stroke="#027A48" stroke-width="1.6"/>
 <text x="1037" y="151" font-size="10.5" text-anchor="middle" fill="#101828">Đã vào ca</text>
 <path d="M413 180 L413 204" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="418" y="196" font-size="9.5" fill="#B42318">sai</text>
-<rect x="352" y="206" width="230" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="220" font-size="10" fill="#101828">Báo "PIN không đúng"; sai 5 lần → khóa</text><text x="360" y="233" font-size="10" fill="#101828">PIN 15 phút, báo Quản lý</text>
+<rect x="352" y="206" width="230" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="360" y="220" font-size="10" fill="#101828">Báo "Mã chưa đúng, bạn nhập lại nhé";</text><text x="360" y="233" font-size="10" fill="#101828">nhập lại ngay, không khóa (D-078)</text>
 <path d="M352 223 L257 223 L257 178" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>
 <path d="M725 180 L725 204" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="730" y="196" font-size="9.5" fill="#B42318">không</text>
 <rect x="664" y="206" width="230" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="672" y="220" font-size="10" fill="#101828">"Bạn không có ca hôm nay" / "Chưa tới</text><text x="672" y="233" font-size="10" fill="#101828">giờ vào ca" — Quản lý thêm ca nếu cần</text>

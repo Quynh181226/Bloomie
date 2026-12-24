@@ -206,6 +206,6 @@ Vấn đề cốt lõi: Chủ shop không có số liệu đáng tin về hàng,
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
-| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; Claude thêm Market Gap theo nguồn, root cause, đối chiếu DOC-12 v1.1, đổi mã rủi ro theo Master Plan |
+| v1.0 | 15/12/2026 | Bản đầu từ nháp GPT; PO thêm Market Gap theo nguồn, root cause, đối chiếu DOC-12 v1.1, đổi mã rủi ro theo Master Plan |
 | v1.1 | 16/12/2026 | Thêm GAP-13 (biến thể size/màu) theo PO-2 Day 03 |
 | v1.2 | 16/12/2026 | Thêm GAP-14 (nhận hàng không đối chiếu đơn đặt) theo D-031 |

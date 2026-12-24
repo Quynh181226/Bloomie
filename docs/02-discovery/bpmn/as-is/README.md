@@ -5,8 +5,8 @@
 | Mã tài liệu | DOC-08 |
 | Phiên bản | v1.2 |
 | Ngày cập nhật | 16/12/2026 |
-| Trạng thái | **Hypothetical AS-IS, chờ kiểm chứng.** 6 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) do Claude sinh từ đặc tả (D-036), review không còn lỗi Critical / Major ([review.md](review.md)). Chưa phỏng vấn |
-| Công cụ | Claude sinh file BPMN 2.0 có tọa độ + ảnh `.svg` (D-036, thay D-030). Mở / sửa được bằng Visual Paradigm (Import BPMN), Camunda Modeler, bpmn.io; prompt VP AI chỉ để tham khảo |
+| Trạng thái | **Hypothetical AS-IS, chờ kiểm chứng.** 6 sơ đồ BPMN 2.0 (`.bpmn` + `.svg`) sinh từ đặc tả (D-036), review không còn lỗi Critical / Major ([review.md](review.md)). Chưa phỏng vấn |
+| Công cụ | Sinh file BPMN 2.0 có tọa độ + ảnh `.svg` (D-036, thay D-030). Mở / sửa được bằng Visual Paradigm (Import BPMN), Camunda Modeler, bpmn.io; prompt VP AI chỉ để tham khảo |
 | Liên quan | DOC-07 Pain Points, DOC-05 Personas, DOC-12 Business Rules v1.2, DOC-09 BPMN To-be (Day 04–05) |
 
 ## 1. Bộ file
@@ -105,10 +105,10 @@ Kiểm tra tự động mỗi lần sinh: đọc được bằng `bpmn-moddle` v
 
 | # | Ai | Việc | Đầu ra |
 |---|---|---|---|
-| 1 | Claude | Review nháp GPT, viết đặc tả + prompt + hình tham chiếu | ✅ Bộ file này |
+| 1 | PO | Review nháp GPT, viết đặc tả + prompt + hình tham chiếu | ✅ Bộ file này |
 | 2 | PO | Duyệt đặc tả và D-025 → D-029 | ✅ 16/12/2026 |
-| 3 | ~~PO vẽ tay trong VP (D-030)~~ → Claude sinh 6 file `.bpmn` + `.svg` từ đặc tả (D-036) | ✅ 16/12/2026 (T009) |
-| 4 | Claude | Kiểm tra tự động + review 14 tiêu chí ([review.md](review.md)) | ✅ |
+| 3 | ~~PO vẽ tay trong VP (D-030)~~ → sinh 6 file `.bpmn` + `.svg` từ đặc tả (D-036) | ✅ 16/12/2026 (T009) |
+| 4 | PO | Kiểm tra tự động + review 14 tiêu chí ([review.md](review.md)) | ✅ |
 | 5 | PO | Mở thử 1–2 file `.bpmn` trong VP / bpmn.io, nghiệm thu | ⬜ |
 | 6 | — | (bỏ — file đã nằm trong thư mục này) | — |
 | 7 | PO | Kiểm tra `git diff`, commit, push | ⬜ |
@@ -122,6 +122,6 @@ Kiểm tra tự động mỗi lần sinh: đọc được bằng `bpmn-moddle` v
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
-| v1.0 | 16/12/2026 | Bản đầu: đặc tả 6 sơ đồ, 6 prompt VP AI, checklist, 6 hình tham chiếu (fig-19 → fig-24) | BA (Claude, từ nháp GPT Day 03) |
-| v1.1 | 16/12/2026 | D-030: PO vẽ tay trong VP theo hình tham chiếu; ghi kết quả kiểm tra công cụ VP | BA (Claude) |
-| v1.2 | 16/12/2026 | D-036: Claude sinh 6 sơ đồ BPMN 2.0 `.bpmn` + `.svg` (T009); điền checklist; thêm review.md | BA (Claude) |
+| v1.0 | 16/12/2026 | Bản đầu: đặc tả 6 sơ đồ, 6 prompt VP AI, checklist, 6 hình tham chiếu (fig-19 → fig-24) | PO (từ nháp GPT Day 03) |
+| v1.1 | 16/12/2026 | D-030: PO vẽ tay trong VP theo hình tham chiếu; ghi kết quả kiểm tra công cụ VP | PO |
+| v1.2 | 16/12/2026 | D-036: sinh 6 sơ đồ BPMN 2.0 `.bpmn` + `.svg` (T009); điền checklist; thêm review.md | PO |

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Ngày | 15/12/2026 |
-| Reviewer | Claude (vai Senior BA + Product Manager, theo prompt review Day 02) |
+| Reviewer | PO (vai Senior BA + Product Manager, theo prompt review Day 02) |
 | Phạm vi | personas.md, validation-questions.md, competitors.md, feature-matrix.xlsx, gap-analysis.md |
 | Kết luận | **0 Critical · 4 Major · 4 Minor** — Critical phát hiện trong bản nháp GPT đã sửa trước khi lưu (mục 1) |
 

@@ -97,9 +97,9 @@ Máy quầy: không chữ nào nhỏ hơn 16 px (NFR-10).
 
 | Kiểu | Khung | Lưới | Mật độ |
 |---|---|---|---|
-| `(kiosk)` | 1440 × 900, giữ thao tác chính trong 1280 × 800; tối thiểu 1366 × 768 | Không sidebar; thanh trên 80 px có "Về máy quầy" | Thoáng, `body-kiosk` |
-| `(admin)` | ≥ 1280 rộng | Menu trái 220 px theo vai trò, nội dung 12 cột | Vừa, bảng 48 px / dòng |
-| `(staff)` | 390 × 844 | 4 tab dưới: Hôm nay, Lịch, Thu nhập, Tôi (Quản lý: thêm Duyệt) | Gọn, một cột |
+| Máy quầy `/pos` | 1440 × 900, giữ thao tác chính trong 1280 × 800; tối thiểu 1366 × 768 | Không sidebar; thanh trên 80 px có "Về máy quầy" | Thoáng, `body-kiosk` |
+| Quản trị `/admin` | ≥ 1280 rộng | Menu trái 220 px theo vai trò, nội dung 12 cột | Vừa, bảng 48 px / dòng |
+| App nhân viên | 390 × 844 | 4 tab dưới: Hôm nay, Lịch, Thu nhập, Tôi (Quản lý: thêm Duyệt) | Gọn, một cột |
 
 ## 3. Thành phần
 
@@ -133,7 +133,7 @@ Bản vẽ đầu tiên còn lưu ở [hình 52](images/fig-52-components.svg).
 |---|---|---|---|
 | Nút | primary, secondary, ghost | mặc định, nhấn, focus, vô hiệu, đang xử lý (spinner + giữ chữ) | Nút thanh toán ghi luôn số tiền, hai dòng: "Thanh toán", "638.000đ" |
 | Ô nhập | chữ, số tiền, tìm kiếm, chọn | mặc định, focus, lỗi (viền + chữ lỗi dưới ô), vô hiệu | Ô tiền tự thêm dấu chấm; bàn phím số trên cảm ứng |
-| Bàn phím PIN | 3 × 4 | nhấn, khóa (sau 5 lần sai) | Chấm che PIN, không hiện số (FR-SYS-05, FR-SYS-06) |
+| Bàn phím PIN | 3 × 4 | nhấn, đang kiểm tra, mã sai | Chấm che PIN, không hiện số (FR-SYS-05, FR-SYS-06) |
 | Thẻ hàng | thời trang, mỹ phẩm (có HSD) | hết hàng (mờ + chữ "Hết hàng") | Hiện tồn khả dụng, không hiện tồn thực |
 | Dòng giỏ hàng | — | vượt tồn (viền `danger` + "còn N") | Nút −, +, xóa ≥ 44 px |
 | Huy hiệu trạng thái | theo mục 4 | — | Nền trắng, viền và chữ theo màu trạng thái, có icon |
@@ -150,7 +150,7 @@ Khớp các state machine trong DOC-26. Một trạng thái luôn dùng cùng m�
 |---|---|
 | `success` (thành công / đang hoạt động) | Ca thu ngân OPEN, đơn PAID / COMPLETED, đã vào ca, yêu cầu APPROVED, lịch đã công bố |
 | `warning` (chờ người xử lý) | PENDING, thiếu ảnh chấm công, thiếu người, đơn chờ (HELD), chênh lệch nhỏ |
-| `danger` (sai / bị từ chối) | Thiếu tiền, REJECTED, CANCELLED, PIN bị khóa, vượt tồn |
+| `danger` (sai / bị từ chối) | Thiếu tiền, REJECTED, CANCELLED, mã PIN sai, vượt tồn |
 | `info` (đã khóa / chỉ đọc) | Kỳ công CLOSED, bảng lương LOCKED, PAID (lương) |
 | `ink-muted` (chưa bắt đầu) | DRAFT, nháp |
 

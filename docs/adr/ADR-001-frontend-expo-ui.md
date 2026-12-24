@@ -17,9 +17,18 @@ Giao diện đi từ Stitch → Figma (D-024), nên thư viện phải nhận **
 
 ## Quyết định (đề xuất)
 
-![Hình 49 — Một codebase Expo, ba nhóm route](../06-architecture/images/fig-49-expo-route-groups.svg)
+![Hình 49 — Một codebase Expo, bốn nhóm route](../06-architecture/images/fig-49-expo-route-groups.svg)
 
-1. Giữ **một app Expo** với Expo Router; tách ba nhóm route theo kiểu dùng: `(kiosk)`, `(admin)`, `(staff)`. Nhóm `(kiosk)` và `(admin)` chỉ mở trên web; `(staff)` chạy cả app và web.
+1. Giữ **một app Expo** với Expo Router; tách nhóm route theo kiểu dùng (sửa 25/12/2026 theo D-089, khi thêm website cho khách):
+
+   | Ai dùng | Địa chỉ | Thư mục trong `src/app` |
+   |---|---|---|
+   | Khách mua hàng | `bloomie.vn/`, `/fashion/tops`, `/products/ao-so-mi-linen`, `/cart`, `/checkout` | `(shop)` |
+   | Máy ở quầy | `bloomie.vn/pos` | `(internal)/pos` |
+   | Chủ, Quản lý | `bloomie.vn/admin/login`, `/admin/products`, `/admin/orders` | `(internal)/admin` |
+   | Nhân viên | App điện thoại, không gõ địa chỉ | `(internal)/app` |
+
+   Web xuất **HTML tĩnh** để Google đọc được trang sản phẩm. Vì vậy trang có phần thay đổi trong địa chỉ phải khai báo sẵn danh sách (`generateStaticParams`).
 2. Thư viện UI: **NativeWind (Tailwind cho React Native) + component kiểu gluestack-ui chép vào repo** (`components/ui/`), token lấy từ DOC-21.
 3. Bảng dữ liệu web quản trị: component bảng tự làm trên token chung (Mức 1 chỉ cần sắp xếp, lọc, phân trang phía server).
 4. State phía server: TanStack Query; form: React Hook Form + Zod (cùng schema kiểm dữ liệu với OpenAPI sinh ra).

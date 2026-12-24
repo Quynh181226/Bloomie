@@ -4,7 +4,7 @@
 <text x="24.0" y="62.0" font-size="12.5" fill="#667085">Ca thu ngân gắn máy + két, khác ca làm (gắn lịch nhân viên). Có lệch thì chỉ cần ghi lý do là đóng được ca; Quản lý kiểm tra sau (D-056).</text>
 <rect x="20.0" y="96.0" width="1160.0" height="430.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
 <text x="36.0" y="122.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-03 Ca thu ngân (cash_shift) — QT-06, BR-07, BR-15, BR-20, D-040</text>
-<text x="36.0" y="140.0" font-size="11" fill="#667085">Một máy một ca OPEN. Viền nét đứt = trạng thái đề xuất thêm vào ERD (DQ-4): CLOSING chặn bán trong lúc đếm và ghi lý do.</text>
+<text x="36.0" y="140.0" font-size="11" fill="#667085">Một máy một ca OPEN. CLOSING: đang đếm két thì máy đó không bán (D-069). Còn đơn chờ thì chuyển cho ca sau, vẫn giữ hàng.</text>
 <path d="M62.0,236.0 L200.0,236.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M420.0,236.0 L520.0,236.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M740.0,217.6 L815.0,205.0 L890.0,219.6" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>

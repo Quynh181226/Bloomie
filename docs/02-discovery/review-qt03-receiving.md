@@ -1,6 +1,6 @@
 # Rà soát QT-03 Nhập hàng — đối chiếu nghiệp vụ nhận hàng theo đơn đặt (PO Receiving)
 
-> **Phiên bản:** 1.0 · **Ngày:** 16/12/2026 · **Người rà soát:** Claude (Senior BA) · **Trạng thái:** ✅ PO duyệt **D-031 — mô hình B** ngày 16/12/2026; đã áp dụng vào tài liệu (mục 6.3)
+> **Phiên bản:** 1.0 · **Ngày:** 16/12/2026 · **Người rà soát:** PO · **Trạng thái:** ghi chép lúc rà soát, **không còn dùng để làm phần mềm**: cách nhận hàng hiện hành theo D-067, D-068 ở [QT-03](bpmn/to-be/process-specifications.md). ✅ PO duyệt **D-031 — mô hình B** ngày 16/12/2026; đã áp dụng vào tài liệu (mục 6.3)
 > **Đầu vào:** mô tả nghiệp vụ nhận hàng theo PO do PO cung cấp ngày 16/12/2026 (qua bản phân tích của GPT), đối chiếu với tài liệu Day 01–03 đã chốt.
 > **Nguyên tắc:** không tự đổi Business Rules hay phạm vi MVP. Mọi thay đổi ở mục 5–6 chỉ thực hiện sau khi D-031 được duyệt.
 
@@ -147,5 +147,5 @@ Trạng thái đơn đặt đề xuất: *Nháp → Đã đặt → Nhận một
 
 | Phiên bản | Ngày | Nội dung | Người |
 |---|---|---|---|
-| v1.1 | 16/12/2026 | PO duyệt D-031 mô hình B; đã cập nhật các file ở mục 6.3 | BA (Claude) |
-| v1.0 | 16/12/2026 | Bản đầu: đối chiếu QT-03 với nghiệp vụ nhận hàng theo PO, 2 hình, ngoại lệ, ảnh hưởng theo ngày | BA (Claude) |
+| v1.1 | 16/12/2026 | PO duyệt D-031 mô hình B; đã cập nhật các file ở mục 6.3 | PO |
+| v1.0 | 16/12/2026 | Bản đầu: đối chiếu QT-03 với nghiệp vụ nhận hàng theo PO, 2 hình, ngoại lệ, ảnh hưởng theo ngày | PO |

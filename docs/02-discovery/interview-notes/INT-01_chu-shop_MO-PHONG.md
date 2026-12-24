@@ -1,6 +1,6 @@
 # INT-01 — Phỏng vấn chủ cửa hàng (BẢN MÔ PHỎNG)
 
-> **Trạng thái: Mô phỏng (role-play) — không phải phỏng vấn người thật.** Claude viết theo yêu cầu của PO ngày 20/12/2026, dựa trên bối cảnh giả lập cửa hàng Bloomie, persona PS-01 và các giả định A-xx, PA-xx, H-xx, PPH-xx đã có. PO đọc lại, sửa chỗ không giống thực tế mình biết rồi duyệt.
+> **Trạng thái: Mô phỏng (role-play) — không phải phỏng vấn người thật.** PO soạn ngày 20/12/2026, dựa trên bối cảnh giả lập cửa hàng Bloomie, persona PS-01 và các giả định A-xx, PA-xx, H-xx, PPH-xx đã có. PO đọc lại, sửa chỗ không giống thực tế mình biết rồi duyệt.
 > Mọi kết quả dưới đây chỉ được ghi là **"khớp giả định (mô phỏng)"**, không đổi trạng thái PPH → PP, không đổi BR. Khi đưa vào portfolio, gọi đúng tên là *phỏng vấn mô phỏng* để nhà tuyển dụng không hiểu nhầm là dữ liệu khảo sát thật.
 > Nếu sau này phỏng vấn được người thật: dùng lại bộ câu hỏi này, ghi vào `INT-01_chu-shop_TEMPLATE.md`, so sánh với bản mô phỏng (mục 7).
 

@@ -3,9 +3,9 @@
 | Mục | Nội dung |
 |---|---|
 | Mã tài liệu | DOC-29 |
-| Phiên bản | v1.0 · 18/12/2026 (làm trước lịch 22/12, task T029) |
-| Trạng thái | **Nháp chờ PO duyệt** — mọi lựa chọn ở đây là *đề xuất*, chốt khi PO duyệt ADR-001 → ADR-005 |
-| Quyết định đã có | D-022 microservices Java 21 + Spring Boot 3 · D-023 Expo một codebase · D-043 15 phân hệ · D-044 chấm công ở máy quầy |
+| Phiên bản | v1.1 · 24/12/2026 (D-065 → D-075) |
+| Trạng thái | **PO duyệt 24/12/2026 (D-075).** ADR-001 → ADR-005 đã duyệt |
+| Quyết định đã có | D-022 microservices Java 21 + Spring Boot 3 · D-023 Expo một codebase · D-043 phân hệ · D-044 chấm công ở máy quầy |
 | Nguồn | [SRS](../03-analysis/SRS.md) (NFR-01 → NFR-16, C-06 → C-08), [Module Catalog](../05-system/module-catalog.md), [ERD](../05-system/erd.dbml), [State machine](../05-system/state-machines.md), [Sequence](../05-system/sequence-diagrams.md), [Permission Matrix](../03-analysis/permission-matrix.md) |
 | Đi kèm | [ADR](../adr/README.md) (DOC-31) · [openapi.yaml](openapi.yaml) (DOC-30, bản phác) · DOC-32 Security, DOC-33 Deployment làm sau |
 
@@ -39,8 +39,8 @@ Mục tiêu 1 và 2 thắng mục tiêu 3: vì vậy chọn 5 service theo nhóm
 |---|---|---|---|
 | Client | Expo SDK + React Native + TypeScript, Expo Router; thư viện UI xem ADR-001 | Ba bộ màn hình theo vai trò và thiết bị (sitemap DOC-19) | ADR-001 |
 | API Gateway | Spring Cloud Gateway | Một địa chỉ cho client; kiểm JWT / token thiết bị; giới hạn tần suất; gắn correlation id; định tuyến `/api/{service}/…` | ADR-002, ADR-005 |
-| identity-service | Spring Boot 3, Java 21 | M01 Nền tảng (đăng nhập, vai trò, chi nhánh, máy quầy, cài đặt, nhật ký), M02 Nhân sự | ADR-002 |
-| commerce-service | Spring Boot 3, Java 21 | M03 Hàng hóa, M04 Mua hàng, M05 Kho, M06 Khách hàng, M07 Bán tại quầy, M08 Đơn online, M09 Ca thu ngân, M14 dashboard Mức 1 | ADR-002 |
+| identity-service | Spring Boot 3, Java 21 | M01 Nền tảng (đăng nhập, vai trò, cửa hàng và kho tổng, máy quầy, mã qua email, cài đặt, nhật ký), M02 Nhân sự | ADR-002 |
+| commerce-service | Spring Boot 3, Java 21 | M03 Hàng hóa, M04 Mua hàng, M05 Kho, M06 Khách hàng, M07 Bán tại quầy, M08 Đơn website, M09 Ca thu ngân, M16 Website cho khách, M14 dashboard Mức 1 | ADR-002 |
 | workforce-service | Spring Boot 3, Java 21 | M10 Lịch ca, M11 Chấm công, M12 Việc theo ca, yêu cầu và duyệt | ADR-002 |
 | payroll-service | Spring Boot 3, Java 21 | M13 Lương: chính sách, bảng lương, phiếu lương, tạm ứng, phản hồi | ADR-002 |
 | notification-service | Spring Boot 3, Java 21 | M15: hộp thư trong app, gửi Expo Push; chỉ nghe sự kiện | ADR-002, ADR-003 |
@@ -49,25 +49,25 @@ Mục tiêu 1 và 2 thắng mục tiêu 3: vì vậy chọn 5 service theo nhóm
 | Lưu ảnh | MinIO (demo) / S3-compatible | Ảnh webcam chấm công, URL ký hạn | NFR-08 |
 | Push | Expo Push Service | Gửi thông báo tới app | SRS mục 6 |
 
-Phía client, một app Expo chia ba nhóm route theo kiểu dùng (ADR-001):
+Phía client, một app Expo chia bốn nhóm route theo kiểu dùng (ADR-001, D-089):
 
-![Hình 49 — Một codebase Expo, ba nhóm route](images/fig-49-expo-route-groups.svg)
+![Hình 49 — Một codebase Expo, bốn nhóm route](images/fig-49-expo-route-groups.svg)
 
 ## 4. Chia phân hệ vào service
 
-![Hình 46 — Chia 15 phân hệ vào 5 service](images/fig-46-module-to-service.svg)
+![Hình 46 — Chia 16 phân hệ vào 5 service](images/fig-46-module-to-service.svg)
 
 Quy tắc chia: **dữ liệu phải đổi cùng lúc thì ở cùng service.** Hai service chỉ cần đọc của nhau, hoặc chấp nhận trễ vài giây, thì tách được.
 
 | Service | Bảng ERD sở hữu (DOC-25) | Lý do ghép |
 |---|---|---|
-| identity | store, branch, store_terminal, app_user, role, role_permission, user_role, setting, audit_log, employee | Ai được làm gì ở đâu. Hồ sơ nhân viên đi cùng tài khoản (một người, một danh tính) |
-| commerce | category, category_commission, brand, product, product_variant, stock_lot, stock_balance, stock_movement, supplier, purchase_order(_line), goods_receipt(_line), customer, cash_shift, cash_discrepancy_case, cash_discrepancy_check, sales_order(_line), payment, sales_return(_line) | Bán = trừ tồn theo lô FEFO + ghi tiền két + tích điểm khách. Nhận hàng = tăng tồn + giá vốn. Tách ra là phải bù trừ (saga) cho từng đơn |
-| workforce | shift_template, weekly_schedule, shift_availability, shift_assignment, attendance_record, attendance_adjustment, timesheet_period, task_template, task | Lịch, lượt chấm, chỉnh công và kỳ công cùng xoay quanh ca làm; chốt kỳ khóa cả ba |
-| payroll | salary_policy, advance_request, payroll_run, payslip, payslip_item, payslip_feedback | Dữ liệu nhạy cảm nhất, quyền riêng (chỉ Chủ và chủ phiếu — DOC-16) |
+| identity | store, branch, store_terminal, app_user, role, role_permission, user_role, setting, audit_log, email_code, employee | Ai được làm gì ở đâu. Hồ sơ nhân viên đi cùng tài khoản (một người, một danh tính) |
+| commerce | category, category_commission, brand, product, product_media, product_variant, stock_lot, stock_balance, stock_movement, cost_layer, supplier, purchase_order(_line), goods_receipt(_line), customer, cash_shift, cash_discrepancy_case, cash_discrepancy_check, sales_order(_line), sales_line_cost, payment, sales_return(_line); website: web_account, web_code, customer_address, cart, cart_item, wishlist_item, restock_request, shipping_area, promo_code, promo_use, product_review, booking | Bán = trừ tồn theo lô FEFO + ghi tiền két + tích điểm khách. Nhận hàng = tăng tồn + tạo đợt giá vốn. Đơn website giữ và trừ tồn kho tổng. Tách ra là phải bù trừ (saga) cho từng đơn |
+| workforce | shift_template, weekly_schedule, shift_availability, shift_assignment, attendance_record, attendance_adjustment, timesheet_period, timesheet_confirmation, task_template, task | Lịch, lượt chấm, chỉnh công và kỳ công cùng xoay quanh ca làm; chốt kỳ khóa cả ba |
+| payroll | salary_policy, advance_request, payroll_run, payslip, payslip_item, payslip_feedback, compensation | Dữ liệu nhạy cảm nhất, quyền riêng (chỉ Chủ và chủ phiếu — DOC-16) |
 | notification | notification | Không có nghiệp vụ; lỗi gửi không làm hỏng giao dịch nào |
 
-**Thay đổi ERD cần làm khi PO duyệt (DQ-6):** bảng `notification` chuyển từ nhóm *platform* sang schema `notification`; khóa ngoại giữa hai schema khác nhau (ví dụ `sales_order.sales_employee_id → employee`, `sales_order.branch_id → branch`, `payroll_run.timesheet_period_id → timesheet_period`) thành **tham chiếu theo ID, không có FOREIGN KEY** — mỗi service tự kiểm khi nhận dữ liệu. Danh sách đủ sẽ ghi vào DOC-25 khi duyệt.
+**Ranh giới schema (DQ-6, đã áp vào ERD v2.0):** bảng `notification` chuyển từ nhóm *platform* sang schema `notification`; khóa ngoại giữa hai schema khác nhau (ví dụ `sales_order.sales_employee_id → employee`, `sales_order.branch_id → branch`, `cash_shift.attendance_id → attendance_record`) thành **tham chiếu theo ID, không có FOREIGN KEY** — mỗi service tự kiểm khi nhận dữ liệu. DOC-25 ghi rõ từng cột.
 
 **Báo cáo (M14):** Mức 1 chỉ có dashboard đọc trong commerce-service (doanh thu, tồn, cảnh báo). Báo cáo chi phí lương Mức 2 cần dữ liệu của payroll → khi đó tách `report-service` nghe sự kiện và giữ bảng tổng hợp riêng.
 
@@ -92,7 +92,7 @@ Mọi lời gọi giữa service có timeout 3 giây, thử lại tối đa 2 l�
 | Sự kiện | Phát từ | Ai nghe (Mức 1) | Dùng để |
 |---|---|---|---|
 | `SalesOrderPaid` | commerce | notification (nếu tồn xuống dưới ngưỡng → `LowStockDetected`) | Cảnh báo, dashboard |
-| `LowStockDetected`, `NearExpiryDetected` | commerce | notification | Báo Quản lý, Kho |
+| `LowStockDetected`, `NearExpiryDetected` | commerce | notification | Báo Quản lý nơi đó |
 | `CashShiftClosed` (có chênh lệch) | commerce | notification | Báo Quản lý kiểm tra lệch két (BR-20) |
 | `SchedulePublished`, `ScheduleChanged` | workforce | notification | Báo nhân viên lịch tuần (BR-30) |
 | `AttendanceRecorded` (thiếu ảnh / đi muộn) | workforce | notification | Báo Quản lý (D-044) |
@@ -129,7 +129,7 @@ Quy tắc chi tiết: ADR-003.
 | Demo / Gate 2 | Docker Compose trên một máy chủ ảo (VPS) + HTTPS | Nơi thuê và chi phí: PO chọn ở DOC-33 |
 | App | Expo Go khi demo; EAS Build khi cần file cài | Không đưa lên store ở Mức 1 |
 
-Cấu trúc repo dự kiến (khi PO cho phép tạo code): `apps/bloomie` (Expo), `services/{gateway,identity,commerce,workforce,payroll,notification}`, `libs/common-events` (định nghĩa sự kiện dùng chung), `deploy/compose`.
+Cấu trúc repo dự kiến (khi PO cho phép tạo code): `frontend` (Expo, đã có từ 24/12/2026), `services/{gateway,identity,commerce,workforce,payroll,notification}`, `libs/common-events` (định nghĩa sự kiện dùng chung), `deploy/compose`.
 
 ## 9. NFR được đáp ứng ở đâu
 
@@ -152,10 +152,10 @@ Cấu trúc repo dự kiến (khi PO cho phép tạo code): `apps/bloomie` (Expo
 | AR-3 | Sự kiện bị xử lý hai lần → gửi thông báo trùng | Bảng `processed_event` ở bên nhận (ADR-003) |
 | AR-4 | Không kịp CP2 31/12 | Thứ tự code: identity → commerce (bán quầy) → workforce (chấm công) → payroll → notification; CP2 đo tốc độ, nếu chậm thì gộp notification vào workforce (phương án lùi, giữ ranh giới package để tách lại sau) |
 
-## 11. Cần PO quyết
+## 11. Đã chốt
 
-| Mã | Câu hỏi | Đề xuất |
+| Mã | Câu hỏi | Chốt |
 |---|---|---|
-| ADR-001 → 005 | Duyệt 5 ADR (xem [docs/adr](../adr/README.md)) | Duyệt cả bộ; khi duyệt ghi D-045 vào DECISION_LOG |
-| DQ-6 | Sửa ERD theo ranh giới schema (mục 4) | Sửa ở DOC-25 v1.1 sau khi ADR-002, ADR-004 được duyệt |
+| ADR-001 → 005 | Duyệt 5 ADR (xem [docs/adr](../adr/README.md)) | Đã duyệt cả bộ |
+| DQ-6 | Sửa ERD theo ranh giới schema (mục 4) | Đã sửa ở DOC-25 v2.0 ngày 24/12/2026 |
 | AR-2 | Khi workforce lỗi, Quản lý được mở ca thu ngân bằng PIN? | Có, ghi nhật ký và đánh dấu "mở không kiểm giờ vào ca" |

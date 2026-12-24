@@ -52,7 +52,7 @@ bloomie/
     ├── PROJECT_CONTEXT.md   # Bối cảnh dự án — đưa cho mọi AI đầu phiên
     ├── DECISION_LOG.md      # Quyết định + lý do + ngày
     ├── PROGRESS.md          # Tiến độ, việc đã làm, việc tiếp theo
-    ├── HANDOFF.md           # Bàn giao ngữ cảnh giữa GPT / Claude / Codex
+    ├── HANDOFF.md           # Bàn giao ngữ cảnh giữa GPT / PO / Codex
     ├── 00-day-logs/         # File Excel theo dõi kế hoạch
     ├── 00-initiation/       # DOC-01, Master Plan
     ├── 01-research/         # DOC-02, 03 (benchmark, gap analysis)

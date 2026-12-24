@@ -5,7 +5,7 @@
 | Thuộc | DOC-14 Use Case Specifications v1.1 — xem [README.md](README.md) |
 | Mức | User goal · ưu tiên **Must** |
 | Actor chính | Quản lý |
-| Actor tham gia | Nhân viên (người gửi yêu cầu — UC-20) · Chủ (duyệt dự phòng, đề xuất PO-16) |
+| Actor tham gia | Nhân viên (người gửi yêu cầu — UC-20) · Chủ (duyệt yêu cầu của Quản lý, D-070) |
 | Chức năng | ATT-03 |
 | Quy trình | QT-05B (DOC-09), bước K01 → K07 |
 | Quy tắc | BR-10, BR-32; quy tắc quyền Q4, Q5 (DOC-16) |
@@ -36,15 +36,15 @@ Sửa lượt chấm quên hoặc sai **có duyệt và có dấu vết** (giờ
 | Mã | Tại bước | Điều kiện | Xử lý |
 |---|---|---|---|
 | A1 | 3 | Không đồng ý | Bấm **Từ chối**, bắt buộc nhập lý do; công giữ nguyên; báo nhân viên |
-| A2 | 1 | Người gửi chính là Quản lý duy nhất | Yêu cầu chuyển cho Chủ duyệt (đề xuất PO-16) |
+| A2 | 1 | Người gửi chính là Quản lý | Yêu cầu chuyển cho Chủ duyệt (D-070) |
 
 ## 5. Ngoại lệ
 
 | Mã | Tình huống | Hệ thống phản hồi |
 |---|---|---|
-| E1 | Gửi yêu cầu cho ca thuộc kỳ đã chốt | Không nhận yêu cầu (BR-32). Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; đã khóa → điều chỉnh kỳ sau (BR-14) |
+| E1 | Gửi yêu cầu cho ca thuộc kỳ đã chốt | Không nhận yêu cầu (BR-32). Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; đã khóa → không sửa nữa (BR-14); vì vậy mỗi người phải xác nhận công trước khi chốt (BR-44) |
 | E2 | Giờ đề nghị nằm ngoài khung ca quá xa (vd ra ca 22:45 cho ca Sáng kết thúc 14:45) | Hệ thống cảnh báo; phần ngoài ca chỉ tính khi có làm thêm đã duyệt (BR-10) |
-| E3 | Hai yêu cầu cho cùng một lượt | Chỉ giữ yêu cầu Chờ duyệt mới nhất; yêu cầu cũ chuyển "Đã thay thế" — *đề xuất, chốt ở SRS* |
+| E3 | Hai yêu cầu cho cùng một lượt | Chỉ giữ yêu cầu Chờ duyệt mới nhất; yêu cầu cũ chuyển "Đã thay thế" |
 
 ## 6. Ví dụ (khớp T05-11, T05-12)
 

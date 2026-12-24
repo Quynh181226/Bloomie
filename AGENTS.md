@@ -18,7 +18,7 @@ move, rename, or delete anything in that directory.
 - Client: Expo + React Native + TypeScript for web, iOS, and Android.
 - Backend: Java 21 + Spring Boot 3 microservices.
 - Data: PostgreSQL.
-- UI workflow: Google Stitch designs inform the implemented Expo UI.
+- UI workflow: The approved Bloomie Figma file is the source of truth for the Expo UI.
 - The repository is currently documentation-first. Do not invent application
   code or infrastructure before the relevant architecture decision is approved.
 
@@ -37,18 +37,24 @@ Use the Expo MCP server for current Expo documentation and authenticated Expo
 Services data. Never place Expo access tokens, OpenAI keys, or other secrets in
 the repository.
 
-## Stitch guidance
+## Figma guidance
 
-Use the Stitch MCP server when a request concerns screens, flows, components,
-visual variants, or design systems. Translate approved Stitch output into
-maintainable Expo components that follow the project's requirements and
-decisions. Do not treat generated UI code as automatically production-ready.
+Use the [Bloomie Figma file](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/Bloomie?node-id=2-5)
+for screens, flows, components, variants, and design tokens. Locate the
+matching frame and state before implementing maintainable Expo components.
+Compare the running UI at the frame's viewport size with the approved design.
+Report differences and flag conflicts with newer PO decisions.
 
-The Stitch API key must come from the local `STITCH_API_KEY` environment
-variable. Never write the key into project files, logs, prompts, or commits.
+If the file is inaccessible, identify any local references used and state
+which frames remain unverified. Never store Figma passwords or access tokens
+in project files, logs, prompts, or commits.
 
 ## Working rules
 
+- Never commit, push, or create a branch or git worktree on your own. The user
+  does this themselves; only suggest a commit message. This overrides any skill
+  or plugin (for example Superpowers) whose steps say to commit or branch: skip
+  those steps and leave the changes uncommitted.
 - Preserve the user's uncommitted changes and avoid unrelated edits.
 - Keep business assumptions explicitly marked as assumptions or simulated data.
 - Update `docs/PROGRESS.md`, `docs/DECISION_LOG.md`, or `docs/HANDOFF.md` only

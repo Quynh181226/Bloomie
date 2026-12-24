@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Hình 46 — Chia 15 phân hệ vào 5 service: vì sao ghép như vậy"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Hình 46 — Chia 16 phân hệ vào 5 service: vì sao ghép như vậy"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
 <rect x="0.0" y="0.0" width="1200.0" height="700.0" rx="0" fill="#F5F6F8"/>
-<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 46 — Chia 15 phân hệ vào 5 service: vì sao ghép như vậy</text>
+<text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 46 — Chia 16 phân hệ vào 5 service: vì sao ghép như vậy</text>
 <text x="24.0" y="62.0" font-size="12.5" fill="#667085">Nguyên tắc: dữ liệu phải đổi cùng một lúc thì ở cùng service (một giao dịch DB); chỉ tách khi hai bên chỉ cần đọc của nhau hoặc chấp nhận trễ vài giây.</text>
-<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Ô viền đậm = ranh giới giao dịch quan trọng nhất. Đề xuất ADR-002.</text>
+<text x="24.0" y="80.0" font-size="12.5" fill="#667085">Ô viền đậm = ranh giới giao dịch quan trọng nhất. ADR-002, đã duyệt.</text>
 <rect x="40.0" y="110.0" width="200.0" height="178.0" rx="12" fill="#fff" stroke="#6172F3" stroke-width="1.4"/>
 <rect x="40.0" y="110.0" width="200.0" height="36.0" rx="12" fill="#6172F3"/>
 <rect x="40.0" y="130.0" width="200.0" height="16.0" rx="0" fill="#6172F3"/>
@@ -11,7 +11,7 @@
 <text x="140.0" y="176.0" font-size="12" fill="#101828" text-anchor="middle">M01 Nền tảng</text>
 <rect x="54.0" y="192.0" width="172.0" height="26.0" rx="6" fill="#EEF4FF"/>
 <text x="140.0" y="210.0" font-size="12" fill="#101828" text-anchor="middle">M02 Nhân sự</text>
-<text x="52.0" y="238.0" font-size="10.8" fill="#667085">Ai được làm gì, ở chi nhánh nào.</text>
+<text x="52.0" y="238.0" font-size="10.8" fill="#667085">Ai được làm gì, ở cửa hàng nào.</text>
 <text x="52.0" y="252.0" font-size="10.8" fill="#667085">Mọi service khác chỉ đọc qua</text>
 <text x="52.0" y="266.1" font-size="10.8" fill="#667085">JWT (không gọi mỗi request).</text>
 <rect x="270.0" y="110.0" width="200.0" height="382.0" rx="12" fill="#fff" stroke="#6172F3" stroke-width="2.4"/>
@@ -29,7 +29,7 @@
 <rect x="284.0" y="294.0" width="172.0" height="26.0" rx="6" fill="#EEF4FF"/>
 <text x="370.0" y="312.0" font-size="12" fill="#101828" text-anchor="middle">M07 Bán tại quầy</text>
 <rect x="284.0" y="328.0" width="172.0" height="26.0" rx="6" fill="#EEF4FF"/>
-<text x="370.0" y="346.0" font-size="12" fill="#101828" text-anchor="middle">M08 Đơn online</text>
+<text x="370.0" y="346.0" font-size="12" fill="#101828" text-anchor="middle">M08 Đơn website, M16 Website</text>
 <rect x="284.0" y="362.0" width="172.0" height="26.0" rx="6" fill="#EEF4FF"/>
 <text x="370.0" y="380.0" font-size="12" fill="#101828" text-anchor="middle">M09 Ca thu ngân</text>
 <rect x="284.0" y="396.0" width="172.0" height="26.0" rx="6" fill="#EEF4FF"/>

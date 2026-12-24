@@ -15,7 +15,7 @@
         <bpmn:flowNodeRef>QT06_E05</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT06_E04</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="QT06_Lane_tn" name="Thu ngân">
+      <bpmn:lane id="QT06_Lane_tn" name="Nhân viên đứng quầy">
         <bpmn:flowNodeRef>QT06_SE</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT06_K01</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>QT06_K03</bpmn:flowNodeRef>
@@ -47,7 +47,7 @@
       <bpmn:incoming>QT06_Flow_1</bpmn:incoming>
       <bpmn:outgoing>QT06_Flow_2</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:serviceTask id="QT06_K02" name="K02 Kiểm tra thu ngân đã vào ca làm, máy chưa có ca mở">
+    <bpmn:serviceTask id="QT06_K02" name="K02 Kiểm tra nhân viên đã vào ca làm, máy chưa có ca mở">
       <bpmn:documentation>BR-07</bpmn:documentation>
       <bpmn:incoming>QT06_Flow_2</bpmn:incoming>
       <bpmn:outgoing>QT06_Flow_3</bpmn:outgoing>
@@ -186,7 +186,7 @@
     <bpmn:sequenceFlow id="QT06_Flow_25" name="Cần bồi thường" sourceRef="QT06_G07" targetRef="QT06_E04" />
     <bpmn:sequenceFlow id="QT06_Flow_26" name="Thừa, không rõ" sourceRef="QT06_G07" targetRef="QT06_K12" />
     <bpmn:sequenceFlow id="QT06_Flow_27" sourceRef="QT06_K12" targetRef="QT06_E03" />
-    <bpmn:textAnnotation id="QT06_Note_1"><bpmn:text>Dự kiến = tiền đầu ca + tiền mặt bán hàng + thu khác − hoàn tiền mặt − chi khác. Chuyển khoản, thẻ, ví không vào két. Ví dụ: 1.000.000 + 900.000 − 100.000 = 1.800.000đ.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="QT06_Note_1"><bpmn:text>Dự kiến = tiền đầu ca + tiền mặt bán hàng + thu khác − chi khác. Chuyển khoản, thẻ, ví không vào két. Ví dụ: 1.000.000 + 900.000 − 100.000 = 1.800.000đ.</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT06_Assoc_1" sourceRef="QT06_K07" targetRef="QT06_Note_1" />
     <bpmn:textAnnotation id="QT06_Note_2"><bpmn:text>Quyết định PO (D-040, BR-07): chỉ mở ca thu ngân khi thu ngân đã chấm vào ca làm hôm đó (QT-05A).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="QT06_Assoc_2" sourceRef="QT06_K02" targetRef="QT06_Note_2" />

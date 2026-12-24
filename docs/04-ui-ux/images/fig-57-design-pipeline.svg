@@ -5,7 +5,7 @@
   <g font-size="14">
     <!-- lanes legend -->
     <rect x="40" y="96" width="14" height="14" rx="3" fill="#F8DAE9" stroke="#A52D59"/><text x="62" y="108" fill="#19243B">Bạn (PO)</text>
-    <rect x="150" y="96" width="14" height="14" rx="3" fill="#E9EAEC" stroke="#5E6684"/><text x="172" y="108" fill="#19243B">Claude</text>
+    <rect x="150" y="96" width="14" height="14" rx="3" fill="#E9EAEC" stroke="#5E6684"/><text x="172" y="108" fill="#19243B">PO</text>
     <rect x="250" y="96" width="14" height="14" rx="3" fill="#E1F2FA" stroke="#2854A3"/><text x="272" y="108" fill="#19243B">Stitch</text>
     <rect x="345" y="96" width="14" height="14" rx="3" fill="#FBF8E7" stroke="#8A4B08"/><text x="367" y="108" fill="#19243B">Figma</text>
   </g>
@@ -17,9 +17,9 @@
     <rect x="240" y="140" width="170" height="110" rx="14" fill="#E9EAEC" stroke="#5E6684" stroke-width="2"/>
     <text x="256" y="166" font-weight="700">B1 · Token</text><text x="256" y="190">design-system v0.2</text><text x="256" y="210">DESIGN.md mới</text><text x="256" y="230">prompt theo lô</text>
     <rect x="440" y="140" width="170" height="110" rx="14" fill="#FBF8E7" stroke="#8A4B08" stroke-width="2"/>
-    <text x="456" y="166" font-weight="700">B2 · Wireframe</text><text x="456" y="190">Claude xuất SVG</text><text x="456" y="210">từng màn → bạn</text><text x="456" y="230">kéo vào Figma</text>
+    <text x="456" y="166" font-weight="700">B2 · Wireframe</text><text x="456" y="190">Xuất SVG</text><text x="456" y="210">từng màn → bạn</text><text x="456" y="230">kéo vào Figma</text>
     <rect x="640" y="140" width="170" height="110" rx="14" fill="#E1F2FA" stroke="#2854A3" stroke-width="2"/>
-    <text x="656" y="166" font-weight="700">B3–B4 · Stitch</text><text x="656" y="190">6 lô × ~5 màn</text><text x="656" y="210">Claude gọi MCP</text><text x="656" y="230">(hoặc bạn dán)</text>
+    <text x="656" y="166" font-weight="700">B3–B4 · Stitch</text><text x="656" y="190">6 lô × ~5 màn</text><text x="656" y="210">Gọi MCP</text><text x="656" y="230">(hoặc bạn dán)</text>
     <rect x="840" y="140" width="150" height="110" rx="14" fill="#E9EAEC" stroke="#5E6684" stroke-width="2"/>
     <text x="856" y="166" font-weight="700">B5 · Review</text><text x="856" y="190">so wireframe,</text><text x="856" y="210">BR, tương phản</text><text x="856" y="230">→ edit_screens</text>
     <rect x="1020" y="140" width="150" height="110" rx="14" fill="#FBF8E7" stroke="#8A4B08" stroke-width="2"/>

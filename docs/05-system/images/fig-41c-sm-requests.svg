@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Hình 41c — State machine yêu cầu của nhân viên: chỉnh công và tạm ứng"><style>text{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E3A5F"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#667085" stroke-width="1.6"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker></defs>
 <rect x="0.0" y="0.0" width="1200.0" height="750.0" rx="0" fill="#F5F6F8"/>
 <text x="24.0" y="38.0" font-size="20" fill="#1E3A5F" font-weight="700">Hình 41c — State machine yêu cầu của nhân viên: chỉnh công và tạm ứng</text>
-<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cả hai đều là 'đơn từ' gửi từ app nhân viên, người duyệt khác người gửi (Q4). Chủ là người duyệt dự phòng khi người gửi là Quản lý (đề xuất PO-16).</text>
+<text x="24.0" y="62.0" font-size="12.5" fill="#667085">Cả hai đều là 'đơn từ' gửi từ app nhân viên, người duyệt khác người gửi (Q4). Người gửi là Quản lý thì Chủ duyệt (D-070).</text>
 <rect x="20.0" y="96.0" width="1160.0" height="300.0" rx="12" fill="#fff" stroke="#D0D5DD" stroke-width="1"/>
 <text x="36.0" y="122.0" font-size="14.5" fill="#0E7C6B" font-weight="700">SM-05 Yêu cầu chỉnh công (attendance_adjustment) — QT-05B, BR-32, D-039, Q4</text>
-<text x="36.0" y="140.0" font-size="11" fill="#667085">Yêu cầu không hợp lệ (ca không phải của mình, ca chưa diễn ra, kỳ công đã chốt) bị từ chối ngay khi gửi — không tạo bản ghi.</text>
+<text x="36.0" y="140.0" font-size="11" fill="#667085">Yêu cầu không hợp lệ (ca không phải của mình, ca chưa diễn ra, kỳ công đã chốt) bị chặn ngay khi gửi.</text>
 <path d="M62.0,232.0 L190.0,232.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M410.0,209.5 L515.0,188.0 L620.0,188.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
 <path d="M410.0,271.9 L515.0,310.0 L620.0,310.0" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#ar)"/>
