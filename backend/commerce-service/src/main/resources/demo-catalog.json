@@ -1,0 +1,66 @@
+{
+  "categories": [
+    {"name":"Áo","industry":"FASHION"},
+    {"name":"Váy","industry":"FASHION"},
+    {"name":"Quần","industry":"FASHION"},
+    {"name":"Túi và ví","industry":"ACCESSORY"},
+    {"name":"Giày dép","industry":"ACCESSORY"},
+    {"name":"Trang sức","industry":"ACCESSORY"},
+    {"name":"Mũ, kính, khăn","industry":"ACCESSORY"},
+    {"name":"Son môi","industry":"COSMETIC"},
+    {"name":"Chăm sóc da","industry":"COSMETIC"},
+    {"name":"Chống nắng","industry":"COSMETIC"}
+  ],
+  "brands": ["Bloomie Studio","Mộc Skin","Hạ Cosmetics","Linen Nhà","Nhà Mây","Bước Nhẹ","Ánh Bạc","Nắng Vàng","Cỏ Thơm","Dạ Hương"],
+  "products": [
+    {"name": "Áo sơ mi Linen", "category": "Áo", "brand": "Bloomie Studio", "variants": [
+      {"sku":"ASM-TR-S","barcode":"8930001000018","size":"S","color":"Trắng","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":5,"Kho tổng":14}},
+      {"sku":"ASM-TR-M","barcode":"8930001000025","size":"M","color":"Trắng","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":5,"Kho tổng":14}},
+      {"sku":"ASM-TR-L","barcode":"8930001000032","size":"L","color":"Trắng","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":4,"Kho tổng":13}},
+      {"sku":"ASM-BE-S","barcode":"8930001000049","size":"S","color":"Be","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":4,"Kho tổng":13}},
+      {"sku":"ASM-BE-M","barcode":"8930001000056","size":"M","color":"Be","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":4,"Kho tổng":13}},
+      {"sku":"ASM-BE-L","barcode":"8930001000063","size":"L","color":"Be","price":349000,"stock":{"Cửa hàng 1":7,"Cửa hàng 2":5,"Cửa hàng 3":4,"Kho tổng":13}}
+    ]},
+    {"name": "Váy hoa midi", "category": "Váy", "brand": "Bloomie Studio", "variants": [
+      {"sku":"VHM-S","barcode":"8930001000070","size":"S","price":459000,"stock":{"Cửa hàng 1":6,"Cửa hàng 2":4,"Cửa hàng 3":3,"Kho tổng":12}},
+      {"sku":"VHM-M","barcode":"8930001000087","size":"M","price":459000,"stock":{"Cửa hàng 1":6,"Cửa hàng 2":4,"Cửa hàng 3":3,"Kho tổng":11}},
+      {"sku":"VHM-L","barcode":"8930001000094","size":"L","price":459000,"stock":{"Cửa hàng 1":5,"Cửa hàng 2":4,"Cửa hàng 3":3,"Kho tổng":11}}
+    ]},
+    {"name": "Túi đeo chéo bán nguyệt", "category": "Túi và ví", "brand": "Nhà Mây", "variants": [
+      {"sku":"TDC-DE","barcode":"8930001000100","color":"Đen","price":459000,"stock":{"Cửa hàng 1":5,"Cửa hàng 2":3,"Cửa hàng 3":2,"Kho tổng":7}},
+      {"sku":"TDC-KE","barcode":"8930001000117","color":"Kem","price":459000,"stock":{"Cửa hàng 1":5,"Cửa hàng 2":3,"Cửa hàng 3":2,"Kho tổng":7}},
+      {"sku":"TDC-NA","barcode":"8930001000124","color":"Nâu","price":459000,"stock":{"Cửa hàng 1":4,"Cửa hàng 2":2,"Cửa hàng 3":2,"Kho tổng":6}}
+    ]},
+    {"name": "Giày cao gót 5 cm", "category": "Giày dép", "brand": "Bước Nhẹ", "variants": [
+      {"sku":"GCG-DE-36","barcode":"8930001000131","size":"36","color":"Đen","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":2,"Kho tổng":4}},
+      {"sku":"GCG-DE-37","barcode":"8930001000148","size":"37","color":"Đen","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":2,"Kho tổng":4}},
+      {"sku":"GCG-DE-38","barcode":"8930001000155","size":"38","color":"Đen","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":2,"Kho tổng":4}},
+      {"sku":"GCG-DE-39","barcode":"8930001000162","size":"39","color":"Đen","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":1,"Kho tổng":4}},
+      {"sku":"GCG-KE-36","barcode":"8930001000179","size":"36","color":"Kem","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":1,"Kho tổng":4}},
+      {"sku":"GCG-KE-37","barcode":"8930001000186","size":"37","color":"Kem","price":590000,"stock":{"Cửa hàng 1":3,"Cửa hàng 2":2,"Cửa hàng 3":1,"Kho tổng":4}},
+      {"sku":"GCG-KE-38","barcode":"8930001000193","size":"38","color":"Kem","price":590000,"stock":{"Cửa hàng 1":2,"Cửa hàng 2":2,"Cửa hàng 3":1,"Kho tổng":3}},
+      {"sku":"GCG-KE-39","barcode":"8930001000209","size":"39","color":"Kem","price":590000,"stock":{"Cửa hàng 1":2,"Cửa hàng 2":1,"Cửa hàng 3":1,"Kho tổng":3}}
+    ]},
+    {"name": "Bông tai giọt nước", "category": "Trang sức", "brand": "Ánh Bạc", "variants": [
+      {"sku":"BTG-BA","barcode":"8930001000216","color":"Bạc","price":159000,"stock":{"Cửa hàng 1":16,"Cửa hàng 2":12,"Cửa hàng 3":9,"Kho tổng":20}},
+      {"sku":"BTG-VA","barcode":"8930001000223","color":"Vàng","price":159000,"stock":{"Cửa hàng 1":15,"Cửa hàng 2":12,"Cửa hàng 3":9,"Kho tổng":20}}
+    ]},
+    {"name": "Quần ống suông", "category": "Quần", "brand": "Linen Nhà", "variants": [
+      {"sku":"QOS-S","barcode":"8930001000230","size":"S","price":399000,"stock":{"Cửa hàng 1":0,"Cửa hàng 2":2,"Cửa hàng 3":0,"Kho tổng":4}},
+      {"sku":"QOS-M","barcode":"8930001000247","size":"M","price":399000,"stock":{"Cửa hàng 1":0,"Cửa hàng 2":2,"Cửa hàng 3":0,"Kho tổng":4}},
+      {"sku":"QOS-L","barcode":"8930001000254","size":"L","price":399000,"stock":{"Cửa hàng 1":0,"Cửa hàng 2":1,"Cửa hàng 3":0,"Kho tổng":4}}
+    ]},
+    {"name": "Son lì", "category": "Son môi", "brand": "Hạ Cosmetics", "variants": [
+      {"sku":"SL-1.2G","barcode":"8930001000261","volume":"1.2 g","price":199000,"stock":{"Cửa hàng 1":16,"Cửa hàng 2":11,"Cửa hàng 3":10,"Kho tổng":23}},
+      {"sku":"SL-2.4G","barcode":"8930001000278","volume":"2.4 g","price":199000,"stock":{"Cửa hàng 1":16,"Cửa hàng 2":10,"Cửa hàng 3":10,"Kho tổng":23}},
+      {"sku":"SL-3.2G","barcode":"8930001000285","volume":"3.2 g","price":199000,"stock":{"Cửa hàng 1":16,"Cửa hàng 2":10,"Cửa hàng 3":9,"Kho tổng":22}},
+      {"sku":"SL-4.5G","barcode":"8930001000292","volume":"4.5 g","price":199000,"stock":{"Cửa hàng 1":15,"Cửa hàng 2":10,"Cửa hàng 3":9,"Kho tổng":22}}
+    ]},
+    {"name": "Kem chống nắng", "category": "Chống nắng", "brand": "Nắng Vàng", "variants": [
+      {"sku":"KCN-50ML","barcode":"8930001000308","volume":"50 ml","price":289000,"stock":{"Cửa hàng 1":28,"Cửa hàng 2":19,"Cửa hàng 3":16,"Kho tổng":45}}
+    ]},
+    {"name": "Nước hoa hồng", "category": "Chăm sóc da", "brand": "Mộc Skin", "variants": [
+      {"sku":"NHH-150ML","barcode":"8930001000315","volume":"150 ml","price":259000,"stock":{"Cửa hàng 1":31,"Cửa hàng 2":22,"Cửa hàng 3":17,"Kho tổng":38}}
+    ]}
+  ]
+}
