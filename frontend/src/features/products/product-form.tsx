@@ -1,8 +1,9 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Banner } from '@/components/ui/banner';
+import { CellInput } from '@/components/ui/cell-input';
 import { SelectField } from '@/components/ui/choices';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { InputField, MoneyField, useMoneyInput } from '@/components/ui/input-field';
@@ -10,7 +11,6 @@ import { Page, Panel } from '@/components/ui/page';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { reasonOf } from '@/lib/api';
-import { colors, fonts } from '@/theme';
 
 import { useCatalog } from './catalog';
 import {
@@ -288,55 +288,6 @@ function LotSwitch({ on }: { on: boolean }) {
         <View className="h-[20px] w-[20px] rounded-full bg-surface" />
       </View>
     </View>
-  );
-}
-
-type CellProps = {
-  label: string;
-  value: string;
-  onChangeText: (text: string) => void;
-  bad?: boolean;
-  right?: boolean;
-  onFocus?: () => void;
-  onBlur?: () => void;
-  inputMode?: 'numeric';
-};
-
-/** Ô sửa ngay trong bảng: nhìn như chữ thường, bấm vào mới hiện viền. */
-function CellInput({ label, bad, right, onFocus, onBlur, ...input }: CellProps) {
-  const [focus, setFocus] = useState(false);
-  return (
-    <TextInput
-      aria-label={label}
-      aria-invalid={bad}
-      autoCorrect={false}
-      onFocus={() => {
-        setFocus(true);
-        onFocus?.();
-      }}
-      onBlur={() => {
-        setFocus(false);
-        onBlur?.();
-      }}
-      {...input}
-      style={{
-        height: 40,
-        minWidth: 0,
-        marginHorizontal: -6,
-        paddingHorizontal: 5,
-        paddingVertical: 0,
-        borderWidth: 1,
-        borderRadius: 8,
-        borderColor: focus ? (bad ? colors.danger : colors.main) : 'transparent',
-        backgroundColor: focus ? colors.surface : 'transparent',
-        fontFamily: bad ? fonts.semibold : fonts.regular,
-        fontSize: 16,
-        color: bad ? colors.danger : colors.ink,
-        textAlign: right ? 'right' : 'left',
-        outlineStyle: 'solid',
-        outlineWidth: 0,
-      }}
-    />
   );
 }
 
