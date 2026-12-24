@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chỉ có tác dụng trên web. */
+html,
+body,
+#root {
+  height: 100%;
+}
+input:-webkit-autofill {
+  -webkit-text-fill-color: #373f44;
+  box-shadow: inset 0 0 0 100px #fff;
+}
+/* Edge tự thêm nút hiện mật khẩu, trùng với nút của mình. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

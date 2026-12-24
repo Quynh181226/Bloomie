@@ -1,0 +1,28 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bloomie}
+    username: notification
+    password: ${NOTIFICATION_DB_PASSWORD}
+    hikari:
+      schema: notification
+      maximum-pool-size: 5
+      minimum-idle: 1
+  flyway:
+    default-schema: notification
+    schemas: notification
+    create-schemas: false
+    fail-on-missing-locations: true
+
+bloomie:
+  security:
+    jwks-uri: ${IDENTITY_URL:http://localhost:8081}/internal/v1/jwks
+
+logging:
+  structured:
+    format:
+      console: ecs
