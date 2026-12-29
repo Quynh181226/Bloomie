@@ -29,7 +29,7 @@ import vn.bloomie.security.TokenUse;
 /** Mã PIN 6 số: máy cấp, không ai trùng ai, chỉ cần PIN là biết người nào (D-078). */
 @Service
 class Pins {
-    enum Purpose { SELL, TASKS, MANAGER_APPROVAL }
+    enum Purpose { SELL, TASKS, ATTENDANCE, MANAGER_APPROVAL }
 
     private static final Duration IDLE = Duration.ofMinutes(15);
     private static final Duration APPROVAL = Duration.ofMinutes(2);
@@ -40,9 +40,10 @@ class Pins {
 
     private record Target(UUID employeeId, UUID userId, UUID branchId) {}
 
+    /** @param role chức vụ hiện trên thẻ chấm công W-03, không phải quyền của phiên */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     record KioskSession(String kioskSessionToken, String approvalToken, UUID employeeId, String employeeCode,
-                        String name, Instant expiresAt) {}
+                        String name, Role role, Instant expiresAt) {}
 
     private final JdbcClient db;
     private final Accounts accounts;
@@ -130,6 +131,9 @@ class Pins {
         if (purpose == Purpose.SELL && !"STORE".equals(terminal.branchKind())) {
             throw new ApiException(HttpStatus.FORBIDDEN, "NO_SALES_COUNTER", "Kho tổng không có quầy bán hàng.");
         }
+        if (purpose == Purpose.ATTENDANCE && !terminal.canClockIn()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "NO_CLOCK_IN", "Máy này không dùng để chấm công.");
+        }
         // Người được xếp ca ở nơi khác vẫn làm được ở đó (Q2), nên ở đây chỉ hỏi có vai trò làm việc này không.
         // Có ca hôm nay hay chưa thì commerce và workforce kiểm.
         var grants = accounts.grants(person.userId());
@@ -144,7 +148,8 @@ class Pins {
                 .claim(BloomieJwt.TERMINAL, terminal.id().toString())
                 .claim(BloomieJwt.BRANCH, terminal.branchId().toString())
                 .claim(BloomieJwt.PURPOSE, purpose.name()));
-        return new KioskSession(token, null, person.employeeId(), person.code(), person.name(), clock.instant().plus(IDLE));
+        var role = grants.stream().anyMatch(g -> g.role() == Role.MANAGER) ? Role.MANAGER : Role.STAFF;
+        return new KioskSession(token, null, person.employeeId(), person.code(), person.name(), role, clock.instant().plus(IDLE));
     }
 
     /** Mã duyệt có `jti` riêng; service nhận mã phải ghi lại `jti` để mỗi mã chỉ dùng một lần. */
@@ -157,7 +162,7 @@ class Pins {
                 .claim(BloomieJwt.EMPLOYEE, person.employeeId().toString())
                 .claim(BloomieJwt.TERMINAL, terminal.id().toString())
                 .claim(BloomieJwt.BRANCH, terminal.branchId().toString()));
-        return new KioskSession(null, token, person.employeeId(), person.code(), person.name(), clock.instant().plus(APPROVAL));
+        return new KioskSession(null, token, person.employeeId(), person.code(), person.name(), null, clock.instant().plus(APPROVAL));
     }
 
     private void slowDownGuessing(UUID terminalId) {

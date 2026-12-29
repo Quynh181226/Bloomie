@@ -261,7 +261,7 @@ function ShootDialog({ onClose, onDone }: { onClose: () => void; onDone: (photo:
       actions={
         <>
           <FlatButton label="Hủy" onPress={onClose} />
-          <FlatButton kind="primary" label="Chụp" disabled={!ready || busy} onPress={shoot} />
+          <FlatButton kind="primary" label={busy ? 'Đang chụp…' : 'Chụp'} disabled={!ready || busy} onPress={shoot} />
         </>
       }>
       <View className="gap-[12px] p-[3px]">

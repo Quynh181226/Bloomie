@@ -6,14 +6,17 @@ import { Logo } from '@/components/brand/logo';
 import { Icon } from '@/components/ui/icon';
 import type { IconName } from '@/components/ui/icons';
 import { Txt } from '@/components/ui/txt';
+import { money } from '@/lib/format';
 import { colors } from '@/theme';
 
 import { kindHref, productHref } from '../hrefs';
+import { SHIPPING } from '../rules';
 import { SECTIONS, type Section } from '../sections';
 import { findProducts, PRODUCTS, useCartCount } from '../store';
 import type { Department } from '../types';
 import { Art } from './art';
 import { Go, GoText, Pill, Wrap } from './parts';
+import { SearchDialog } from './search-dialog';
 
 const countIn = (department: Department, group?: string) =>
   PRODUCTS.filter((p) => p.department === department && (!group || p.group === group)).length;
@@ -32,7 +35,7 @@ export function TopBar() {
   return (
     <View className="bg-main">
       <Wrap className="h-[36px] flex-row items-center justify-center md:justify-between">
-        <Txt className="text-[14px] leading-[20px] text-white">Miễn phí giao cho đơn từ 500.000đ</Txt>
+        <Txt className="text-[14px] leading-[20px] text-white">Miễn phí giao cho đơn từ {money(SHIPPING.freeFrom)}</Txt>
         <View className="hidden flex-row gap-[24px] md:flex">
           <GoText href="/orders" className="text-[14px] leading-[20px] text-white">Tra cứu đơn</GoText>
           <GoText href="/stores" className="text-[14px] leading-[20px] text-white">Cửa hàng và liên hệ</GoText>
@@ -63,6 +66,7 @@ export function Header() {
   const count = useCartCount();
   const [open, setOpen] = useState<Department | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [searching, setSearching] = useState(false);
   const [seenPath, setSeenPath] = useState(path);
   // Sang trang khác thì menu tự đóng.
   if (seenPath !== path) {
@@ -106,12 +110,24 @@ export function Header() {
             );
           })}
         </View>
-        <Go href="/search" className="hidden h-[44px] w-[206px] flex-row items-center gap-[10px] rounded-[12px] border border-steel bg-surface px-[12px] hover:border-main xl:flex">
+        <Pressable
+          role="button"
+          aria-label="Tìm kiếm"
+          onPress={() => setSearching(true)}
+          style={{ outlineColor: colors.main }}
+          className="hidden h-[44px] w-[206px] flex-row items-center gap-[10px] rounded-[12px] border border-steel bg-surface px-[12px] hover:border-main xl:flex">
           <Icon name="search" size={20} color={colors.muted} />
           <Txt className="text-[14px] leading-[20px] text-muted">Tìm tên, nhãn hàng</Txt>
-        </Go>
+        </Pressable>
         <View className="flex-1 flex-row justify-end xl:flex-none">
-          <IconLink name="search" label="Tìm kiếm" href="/search" className="xl:hidden" />
+          <Pressable
+            role="button"
+            aria-label="Tìm kiếm"
+            onPress={() => setSearching(true)}
+            style={{ outlineColor: colors.main }}
+            className="h-[44px] w-[44px] items-center justify-center rounded-[12px] hover:bg-main-soft xl:hidden">
+            <Icon name="search" size={22} strokeWidth={1.8} />
+          </Pressable>
           <IconLink name="user" label="Tài khoản" href="/account" className="hidden xl:flex" />
           <IconLink name="heart" label="Yêu thích" href="/account/favorites" className="hidden xl:flex" />
           <IconLink name="cart" label="Giỏ hàng" href="/cart" badge={count} />
@@ -119,6 +135,7 @@ export function Header() {
       </Wrap>
       {section ? <MegaMenu section={section} onClose={() => setOpen(null)} /> : null}
       <MobileMenu visible={mobile} onClose={() => setMobile(false)} />
+      {searching ? <SearchDialog onClose={() => setSearching(false)} /> : null}
     </View>
   );
 }
@@ -216,6 +233,7 @@ function MobileMenu({ visible, onClose }: { visible: boolean; onClose: () => voi
             <MenuRow label="Dịch vụ" href="/services" onPress={onClose} />
             <MenuRow label="Tra cứu đơn" href="/orders" onPress={onClose} />
             <MenuRow label="Tài khoản" href="/account" onPress={onClose} />
+            <MenuRow label="Yêu thích" href="/account/favorites" onPress={onClose} />
           </View>
         </ScrollView>
       </View>

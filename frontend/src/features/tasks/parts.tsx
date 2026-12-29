@@ -9,6 +9,7 @@ import type { IconName } from '@/components/ui/icons';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { useSession } from '@/features/auth/session';
+import type { Place } from '@/features/auth/types';
 import { colors } from '@/theme';
 
 import { useTasks } from './provider';
@@ -22,24 +23,29 @@ const OPTIONS = [
   { value: '/admin/tasks/templates', label: 'Việc mẫu' },
 ] as const satisfies { value: Href; label: string }[];
 
-/** Bốn tab, và ô chọn nơi khi Chủ đang xem Tất cả nơi. */
+/** Ô chọn nơi khi Chủ đang xem Tất cả nơi. */
+export function PlacePicker({ label, place, choose }: { label: string; place: Place; choose: ((place: Place) => void) | null }) {
+  const places = useSession().user?.places ?? [];
+  if (!choose) return null;
+  return (
+    <View className="max-w-[320px]">
+      <SelectField
+        label={label}
+        options={places.map((p) => ({ value: p.id, label: p.name }))}
+        value={place.id}
+        onChange={(id) => choose(places.find((p) => p.id === id)!)}
+      />
+    </View>
+  );
+}
+
+/** Bốn tab, và ô chọn nơi. */
 export function TasksHeader({ active, side }: { active: (typeof OPTIONS)[number]['value']; side?: ReactNode }) {
   const router = useRouter();
-  const { user } = useSession();
   const { place, choose } = useTasks();
-  const places = user?.places ?? [];
   return (
     <View className="gap-[16px]">
-      {choose ? (
-        <View className="max-w-[320px]">
-          <SelectField
-            label="Xem việc ở"
-            options={places.map((p) => ({ value: p.id, label: p.name }))}
-            value={place.id}
-            onChange={(id) => choose(places.find((p) => p.id === id)!)}
-          />
-        </View>
-      ) : null}
+      <PlacePicker label="Xem việc ở" place={place} choose={choose} />
       <View className="flex-row flex-wrap items-center justify-between gap-[8px]">
         <Tabs label="Công việc" options={OPTIONS} value={active} onChange={(tab) => router.replace(tab)} />
         {side}

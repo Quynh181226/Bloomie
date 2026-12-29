@@ -27,10 +27,10 @@ Nhập kho **đúng số nhận được và đúng lô / hạn dùng**, xong đ
 
 | # | Actor | Hệ thống |
 |---|---|---|
-| 1 | Nhân viên: mở đơn sắp về của nơi mình | Hiện SKU và SL đặt |
-| 2 | Nhân viên: đếm cùng người giao; dòng nào thiếu, hỏng, sai mẫu thì **sửa số lượng theo số nhận được**, chọn lý do; mỹ phẩm nhập **số lô + HSD** (một SKU nhiều lô thì tách dòng); giá thực tế trên phiếu giao | Lưu phiếu **Nháp**; vẫn lưu SL đặt để đối chiếu (BR-23) |
-| 3 | | Kiểm tra: dòng mỹ phẩm thiếu lô / HSD; **lô đã hết hạn → tự chuyển vào SL từ chối** (BR-29); lô còn hạn nhưng dưới ngưỡng nhận (60 ngày, BR-26); nhận thừa, hàng ngoài đơn (BR-24); giá khác giá đặt → **đánh dấu lệch giá**, không chặn (BR-27) |
-| 4 | Nhân viên: người giao đồng ý số lượng, bấm **Xác nhận** | Khóa phiếu, ghi tên người nhận và giờ; tăng tồn; tạo đợt giá vốn theo giá thực tế; cảnh báo lô dưới 60 ngày (BR-04) |
+| 1 | Nhân viên: tìm đơn sắp về của nơi mình bằng mã đơn, gõ 3 số cuối cũng ra (D-090) | Hiện SKU và SL đặt |
+| 2 | Nhân viên: đếm cùng người giao; dòng nào thiếu, hỏng, sai mẫu thì **sửa số lượng theo số nhận được**, chọn lý do; mỹ phẩm nhập **số lô + HSD** (một SKU nhiều lô thì tách dòng). Không thấy giá nhập (D-091) | Lưu phiếu **Nháp**; vẫn lưu SL đặt để đối chiếu (BR-23) |
+| 3 | | Kiểm tra: dòng mỹ phẩm thiếu lô / HSD; **lô đã hết hạn → tự chuyển vào SL từ chối** (BR-29); lô còn hạn nhưng dưới ngưỡng nhận (60 ngày, BR-26); nhận thừa, hàng ngoài đơn (BR-24) |
+| 4 | Nhân viên: người giao đồng ý số lượng, bấm **Xác nhận** | Khóa phiếu, ghi tên người nhận và giờ; tăng tồn; tạo đợt giá vốn theo giá trên đơn đặt; cảnh báo lô dưới 60 ngày (BR-04) |
 | 5 | | Đơn đặt → **Đã nhận**. Kết thúc, không chờ Quản lý |
 
 ## 4. Luồng thay thế
@@ -41,13 +41,14 @@ Nhập kho **đúng số nhận được và đúng lô / hạn dùng**, xong đ
 | A2 | 3 | Dòng mỹ phẩm thiếu lô / HSD | Bổ sung, hoặc chuyển dòng sang từ chối; phiếu vẫn Nháp (BR-02) |
 | A3 | 3 | Nhận thừa, hàng ngoài đơn, HSD dưới ngưỡng nhận | Người nhận chọn **nhận** hoặc **trả lại ngay**, ghi lý do → bước 4 (BR-24, BR-26) |
 | A4 | 5 | Vẫn cần số còn thiếu | Quản lý bấm **Đặt lại phần thiếu**: máy tạo đơn mới có sẵn số thiếu (BR-23) |
+| A5 | Sau 5 | Giá trên phiếu giao khác giá đặt | Quản lý bấm **Sửa giá nhập** trên phiếu. Tồn giữ nguyên, phiếu có dấu lệch giá, có nhật ký (BR-27, D-091) |
 
 ## 5. Ngoại lệ
 
 | Mã | Tình huống | Hệ thống phản hồi |
 |---|---|---|
 | E1 | Chọn "nhận" cho lô đã hết hạn | Không có lựa chọn này; dòng luôn ở SL từ chối (BR-29) |
-| E2 | Sửa phiếu đã xác nhận | Không cho sửa; dùng điều chỉnh tồn có lý do (INV-04) hoặc trả NCC (INV-08) — đều là Should (BR-27) |
+| E2 | Sửa phiếu đã xác nhận | Không cho sửa số lượng; dùng điều chỉnh tồn có lý do (INV-04) hoặc trả NCC (INV-08) — đều là Should (BR-27) |
 | E3 | SKU trên phiếu giao chưa có | Quản lý tạo SKU trước (UC-05) rồi mới kiểm đếm |
 | E4 | SL từ chối > SL thực giao | Không cho lưu dòng |
 | E5 | Người nhận chưa vào ca | Không cho lập phiếu |

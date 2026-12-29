@@ -6,6 +6,7 @@ import { watchIdle } from '@/features/kiosk/idle';
 import { useTerminal } from '@/features/kiosk/terminal';
 import { AdminShell } from '@/features/admin/shell';
 import { useSession } from '@/features/auth/session';
+import { NotificationsProvider } from '@/features/notifications/provider';
 
 export default function AdminLayout() {
   const { user, signOut } = useSession();
@@ -15,8 +16,10 @@ export default function AdminLayout() {
   }, [terminal, user, signOut]);
   if (!user) return <Redirect href={terminal ? '/pos' : '/admin/login'} />;
   return (
-    <AdminShell user={user}>
-      <Slot />
-    </AdminShell>
+    <NotificationsProvider>
+      <AdminShell user={user}>
+        <Slot />
+      </AdminShell>
+    </NotificationsProvider>
   );
 }

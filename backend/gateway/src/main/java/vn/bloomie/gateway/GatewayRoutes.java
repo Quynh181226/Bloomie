@@ -30,7 +30,7 @@ class GatewayRoutes {
         var cors = new CorsConfiguration();
         cors.setAllowedOrigins(targets.webOrigins());
         cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE"));
-        cors.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Device-Token"));
+        cors.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Device-Token", "X-Customer-Token"));
         cors.setMaxAge(Duration.ofHours(1));
         return new CorsWebFilter(exchange -> cors);
     }

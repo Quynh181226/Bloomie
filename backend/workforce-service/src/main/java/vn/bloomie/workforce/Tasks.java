@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
@@ -27,7 +28,7 @@ import vn.bloomie.workforce.Shifts.Shift;
 /**
  * Việc giao cho từng người (US-TSK-01, US-TSK-02, BR-33).
  * "Quá hạn" và "chưa hoàn thành khi hết ca" tính từ giờ lúc đọc, nên không cần việc chạy nền và cột status chỉ có
- * TODO, DONE, CANCELLED. Báo cho người làm qua app chưa có: chờ notification-service.
+ * TODO, DONE, CANCELLED. Giao, đổi, bỏ, trả lại đều báo người làm qua Outbox (FR-TSK-04).
  */
 @Service
 class Tasks {
@@ -63,12 +64,14 @@ class Tasks {
     private final JdbcClient db;
     private final Shifts shifts;
     private final People people;
+    private final Outbox outbox;
     private final Clock clock;
 
-    Tasks(JdbcClient db, Shifts shifts, People people, Clock clock) {
+    Tasks(JdbcClient db, Shifts shifts, People people, Outbox outbox, Clock clock) {
         this.db = db;
         this.shifts = shifts;
         this.people = people;
+        this.outbox = outbox;
         this.clock = clock;
     }
 
@@ -99,7 +102,7 @@ class Tasks {
         var person = worker(wanted.branchId(), wanted.assigneeId());
         var days = wanted.days().stream().distinct().sorted().toList();
         var group = days.size() > 1 ? UUID.randomUUID() : null;
-        return days.stream().map(day -> {
+        var added = days.stream().map(day -> {
             var slot = slot(wanted.branchId(), person, day, wanted.dueTime());
             var id = UUID.randomUUID();
             db.sql("""
@@ -110,6 +113,8 @@ class Tasks {
                             Timestamp.from(slot.dueAt()), wanted.photoRequired(), group, caller.userId()).update();
             return find(id);
         }).toList();
+        tell(caller, person, "TaskAssigned", added.getFirst(), days);
+        return added;
     }
 
     /** Sửa nội dung, đổi người, dời ngày. Giao lại việc dở cũng đi qua đây. */
@@ -117,7 +122,9 @@ class Tasks {
     void change(Caller caller, UUID id, Change wanted) {
         var task = lockOpen(caller, id, Action.UPDATE);
         var due = at(wanted.date(), wanted.dueTime());
-        var moved = task.shiftEndsAt() == null || !wanted.assigneeId().equals(task.assigneeId())
+        var held = task.shiftEndsAt() != null;
+        var other = !wanted.assigneeId().equals(task.assigneeId());
+        var moved = !held || other
                 || !wanted.date().equals(task.date()) || !due.equals(task.dueAt());
         if (moved) {
             var person = worker(task.branchId(), wanted.assigneeId());
@@ -130,12 +137,18 @@ class Tasks {
         }
         db.sql("UPDATE task SET title = ?, note = ?, photo_required = ? WHERE id = ?")
                 .params(wanted.title(), wanted.note(), wanted.photoRequired(), id).update();
+        if (!moved) return;
+        // Người cũ đã mất ca đó thì không còn việc này trong app nên không báo.
+        if (other && held) tell(caller, assignee(task), "TaskReassigned", task, List.of(task.date()));
+        var now = find(id);
+        tell(caller, assignee(now), other ? "TaskAssigned" : "TaskMoved", now, List.of(now.date()));
     }
 
     @Transactional
     void cancel(Caller caller, UUID id) {
-        lockOpen(caller, id, Action.REMOVE);
+        var task = lockOpen(caller, id, Action.REMOVE);
         db.sql("UPDATE task SET status = 'CANCELLED' WHERE id = ?").param(id).update();
+        if (task.shiftEndsAt() != null) tell(caller, assignee(task), "TaskCancelled", task, List.of(task.date()));
     }
 
     /** Kết quả chưa đạt: việc về lại người làm kèm lý do và hạn mới, ảnh cũ bỏ đi (QT-07B W06). */
@@ -144,12 +157,14 @@ class Tasks {
         var task = lock(id);
         caller.require(Permission.TASK_CHANGE, Action.UPDATE, task.branchId());
         if (task.doneAt() == null) throw refused("NOT_DONE", "Việc này chưa xong nên chưa trả lại được.");
-        var slot = slot(task.branchId(), worker(task.branchId(), task.assigneeId()), date, dueTime);
+        var person = worker(task.branchId(), task.assigneeId());
+        var slot = slot(task.branchId(), person, date, dueTime);
         db.sql("DELETE FROM task_photo WHERE task_id = ?").param(id).update();
         db.sql("""
                 UPDATE task SET status = 'TODO', done_at = NULL, photo_url = NULL, return_note = ?, work_date = ?,
                                 shift_assignment_id = ?, due_at = ? WHERE id = ?""")
                 .params(reason, date, slot.shiftId(), Timestamp.from(slot.dueAt()), id).update();
+        tell(caller, person, "TaskReturned", find(id), List.of(date));
     }
 
     /** Chỉ người được giao tích được, bằng app hoặc bằng PIN của mình ở máy quầy (FR-TSK-02). */
@@ -175,6 +190,17 @@ class Tasks {
         var task = find(id);
         if (!caller.can(Permission.TASK_ASSIGNMENT, Action.VIEW, task.branchId()) && !isAssignee(caller, task)) throw Caller.forbidden();
         return db.sql("SELECT data FROM task_photo WHERE task_id = ?").param(id).query(String.class).optional().orElseThrow(Tasks::notFound);
+    }
+
+    private Person assignee(Task task) {
+        return people.at(task.branchId()).stream().filter(p -> p.id().equals(task.assigneeId())).findFirst().orElse(null);
+    }
+
+    /** Tự giao cho mình thì không báo. */
+    private void tell(Caller caller, Person person, String event, Task task, List<LocalDate> dates) {
+        if (person == null || person.userId().equals(caller.userId())) return;
+        outbox.add(event, task.branchId(), Map.of("userId", person.userId(), "taskId", task.id(), "title", task.title(),
+                "dueAt", task.dueAt(), "dates", dates));
     }
 
     private boolean isAssignee(Caller caller, Task task) {

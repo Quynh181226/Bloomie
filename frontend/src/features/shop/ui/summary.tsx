@@ -40,11 +40,11 @@ export function TotalRows({ totals, codes, delivery }: Props) {
   );
 }
 
-/** Các món của đơn, chỉ để xem. */
-export function ItemList({ items }: { items: OrderItem[] }) {
+/** Các món của đơn, chỉ để xem. `paid` là tiền thật trả cho từng món khi đơn có giảm giá. */
+export function ItemList({ items, paid }: { items: OrderItem[]; paid?: number[] }) {
   return (
     <View className="gap-[16px]">
-      {items.map((item) => {
+      {items.map((item, i) => {
         const product = findProduct(item.slug);
         return (
           <View key={`${item.slug}|${item.variant}`} className="flex-row gap-[12px]">
@@ -54,7 +54,14 @@ export function ItemList({ items }: { items: OrderItem[] }) {
               {item.variant ? <Txt className="text-[14px] leading-[20px] text-muted">{item.variant}</Txt> : null}
               <Txt className="text-[14px] leading-[20px]">Số lượng {item.qty}</Txt>
             </View>
-            <Txt className="text-[16px] leading-[24px] font-semibold">{money(item.price * item.qty)}</Txt>
+            <View className="items-end">
+              <Txt className="text-[16px] leading-[24px] font-semibold">{money(paid?.[i] ?? item.price * item.qty)}</Txt>
+              {paid ? (
+                <Txt aria-label={`Giá trước khi giảm ${money(item.price * item.qty)}`} className="text-[14px] leading-[20px] text-muted line-through">
+                  {money(item.price * item.qty)}
+                </Txt>
+              ) : null}
+            </View>
           </View>
         );
       })}

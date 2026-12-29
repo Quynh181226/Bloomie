@@ -275,7 +275,7 @@ function PhotoStep({ step: { task, person, session }, onClose, onFinished }: Ste
       actions={
         <>
           <FlatButton label="Hủy" onPress={onClose} />
-          <FlatButton kind="primary" label="Chụp và hoàn thành" disabled={!ready || busy} onPress={() => void shoot()} />
+          <FlatButton kind="primary" label={busy ? 'Đang gửi ảnh…' : 'Chụp và hoàn thành'} disabled={!ready || busy} onPress={() => void shoot()} />
         </>
       }>
       <View className="gap-[16px] p-[3px]">

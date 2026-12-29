@@ -1,3 +1,4 @@
+import { Image } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import art from '@/mocks/shop-art.json';
@@ -15,9 +16,11 @@ const BASE: Record<string, string> = {
   sandals: '#B98B66', tote: '#E3BF97', lipstick: '#B5525C', blush: '#E79AAE', nailPolish: '#E08E6D', aSkirt: '#B98B66',
 };
 
-/** Hình minh họa sản phẩm, thay bằng ảnh thật khi có. Phủ kín khung chứa, khung cần tỉ lệ 236 x 283. */
-export function Art({ product, color = product.startColor }: { product: Product; color?: number }) {
-  const picture = art[product.art as keyof typeof art];
+/** Ảnh đại diện của món, chưa có ảnh thì dùng hình minh họa. Phủ kín khung chứa, khung cần tỉ lệ 236 x 283. */
+export function Art({ product, color = product?.startColor ?? 0 }: { product?: Pick<Product, 'art' | 'colors' | 'photos' | 'startColor'>; color?: number }) {
+  if (product?.photos?.length) return <Image aria-hidden source={{ uri: product.photos[0] }} resizeMode="contain" style={{ width: '100%', height: '100%' }} />;
+  const picture = art[product?.art as keyof typeof art];
+  if (!product || !picture) return null;
   const base = BASE[product.art];
   const chosen = product.colors[color];
   const body = base && chosen ? recolor(picture, base, chosen) : picture;

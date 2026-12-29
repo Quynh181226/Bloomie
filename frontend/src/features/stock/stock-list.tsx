@@ -24,7 +24,7 @@ export function StockList() {
   const router = useRouter();
   // Tab Cận hạn mở trang này kèm số lô cần xem.
   const { q = '' } = useLocalSearchParams<{ q?: string }>();
-  const { data, rows, loading, error, canOpen } = useStock();
+  const { data, rows, loading, error, canOpen, placeName } = useStock();
   const placeColumn = usePlaceColumn<StockRow>();
   const [text, setText] = useState(q);
   const [industry, setIndustry] = useState<Industry | null>(null);
@@ -62,13 +62,12 @@ export function StockList() {
             grow: true,
             render: (row) => (
               <View className="pb-[6px]">
-                <ItemCell item={row.item} note={row.item.sku} />
+                <ItemCell item={row.item} note={row.item.sku} placeId={row.placeId} />
                 {row.lotNo ? lot(row) : null}
               </View>
             ),
           },
           { key: 'available', title: 'Khả dụng', width: 84, align: 'right', render: available },
-          ...placeColumn,
           { key: 'onHand', title: 'Tồn thực', width: 84, align: 'right', render: (r) => r.onHand },
           { key: 'reserved', title: 'Giữ đơn', width: 84, align: 'right', render: (r) => r.reserved },
           { key: 'tester', title: 'Tester', width: 76, align: 'right', render: (r) => r.tester },
@@ -77,12 +76,12 @@ export function StockList() {
           {
             key: 'item',
             title: 'SKU',
-            width: 220,
+            width: 200,
             grow: true,
             render: (row) => <ItemCell item={row.item} note={row.item.sku} />,
           },
-          ...placeColumn,
-          { key: 'lot', title: 'Lô và hạn dùng', width: 340, render: lot },
+          ...placeColumn(compact),
+          { key: 'lot', title: 'Lô và hạn dùng', width: placeName ? 296 : 340, render: lot },
           { key: 'onHand', title: 'Tồn thực', width: 90, align: 'right', render: (r) => r.onHand },
           { key: 'reserved', title: 'Giữ đơn', width: 90, align: 'right', render: (r) => r.reserved },
           { key: 'tester', title: 'Tester', width: 80, align: 'right', render: (r) => r.tester },

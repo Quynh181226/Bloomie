@@ -1,9 +1,11 @@
-import type { CartLine, Color, Product, Promo, ShopState } from './types.ts';
+import type { CartLine, Color, Department, Product, Promo, ShopState } from './types.ts';
 
-/** Phí giao theo khu vực (BR-45). Số tiền là MẪU, chờ chốt với đơn vị giao hàng. */
+/** Phí giao theo khu vực (BR-45). Số tiền là MẪU, chờ chốt với đơn vị giao hàng. Nối server thì lấy theo W-36. */
 export const SHIPPING = { capital: 'Hà Nội', capitalFee: 20_000, otherFee: 35_000, freeFrom: 500_000 };
 
 export const variantOf = (color?: string, option?: string) => [color, option].filter(Boolean).join(' / ');
+
+export const priceOf = (product: Pick<Product, 'price' | 'prices'>, variant: string) => product.prices?.[variant] ?? product.price;
 
 export const stockKey = (slug: string, variant: string) => `${slug}|${variant}`;
 
@@ -47,6 +49,9 @@ export function checkLines(lines: CartLine[], products: Product[], taken: ShopSt
 /** Mỗi đơn một mã giảm tiền và một mã freeship (BR-46). Dùng mã cùng loại thì mã mới thay mã cũ. */
 export const withPromo = (current: Promo[], next: Promo) => [...current.filter((p) => p.kind !== next.kind), next];
 
+/** Mã giảm tiền có thể đòi đơn tối thiểu. */
+export const promoFits = (promo: Promo, subtotal: number) => subtotal >= (promo.min ?? 0);
+
 export type Totals = { subtotal: number; discount: number; shipping: number | null; total: number };
 
 /**
@@ -54,29 +59,47 @@ export type Totals = { subtotal: number; discount: number; shipping: number | nu
  * Giả định: mức miễn phí giao tính trên tạm tính, trước khi trừ mã giảm tiền.
  */
 export function totalsOf(
-  lines: { price: number; qty: number }[],
+  lines: { price: number; qty: number; department?: Department }[],
   promos: Promo[],
   province?: string,
 ): Totals {
   const subtotal = lines.reduce((sum, line) => sum + line.price * line.qty, 0);
-  const discount = Math.min(
-    subtotal,
-    promos.reduce((sum, promo) => sum + (promo.kind === 'money' ? promo.off : 0), 0),
-  );
-  const free = subtotal >= SHIPPING.freeFrom || promos.some((promo) => promo.kind === 'ship');
+  const discount = promos.reduce((sum, promo) => {
+    if (promo.kind !== 'money' || !promoFits(promo, subtotal)) return sum;
+    const { departments, percent, off } = promo;
+    const base = lines.reduce((all, line) => all + (!departments || (line.department && departments.includes(line.department)) ? line.price * line.qty : 0), 0);
+    // Giảm theo % thì làm tròn tới 100đ, giống server.
+    return sum + Math.min(base, percent ? Math.round((base * percent) / 10_000) * 100 : off);
+  }, 0);
+  const free = subtotal >= SHIPPING.freeFrom || promos.some((promo) => promo.kind === 'ship' && promoFits(promo, subtotal));
   const fee = province === SHIPPING.capital ? SHIPPING.capitalFee : SHIPPING.otherFee;
   const shipping = free || subtotal === 0 ? 0 : province ? fee : null;
   return { subtotal, discount, shipping, total: subtotal - discount + (shipping ?? 0) };
 }
 
 export const payable = (lines: CheckedLine[]) =>
-  lines.filter((line) => line.problem !== 'soldOut').map(({ product, qty }) => ({ price: product.price, qty }));
+  lines.filter((line) => line.problem !== 'soldOut').map(({ product, variant, qty }) => ({ price: priceOf(product, variant), qty, department: product.department }));
 
 /** Số ngày giao dự kiến theo khu vực, là số MẪU. */
 export const deliveryDays = (province: string): [number, number] => (province === SHIPPING.capital ? [1, 2] : [3, 5]);
 
+/**
+ * Chia tiền giảm của cả đơn cho từng dòng theo giá, làm tròn tới 100đ (BR-37). Dòng cuối nhận phần còn lại.
+ * Trả về số tiền khách thật trả cho mỗi dòng.
+ */
+export function paidPerLine(lines: { price: number; qty: number }[], discount: number) {
+  const subtotal = lines.reduce((sum, line) => sum + line.price * line.qty, 0);
+  let rest = discount;
+  return lines.map((line, i) => {
+    const full = line.price * line.qty;
+    const off = i === lines.length - 1 ? rest : Math.round((discount * full) / subtotal / 100) * 100;
+    rest -= off;
+    return full - off;
+  });
+}
+
 const two = (n: number) => String(n).padStart(2, '0');
-const dayMonth = (date: Date) => `${two(date.getDate())}/${two(date.getMonth() + 1)}`;
+export const dayMonth = (date: Date) => `${two(date.getDate())}/${two(date.getMonth() + 1)}`;
 
 /** Đặt ngày 22/12 giao Hà Nội → "23/12 – 24/12" */
 export function deliveryRange(createdAt: string, province: string) {
@@ -89,10 +112,12 @@ export function deliveryRange(createdAt: string, province: string) {
     .join(' – ');
 }
 
+export const clock = (date: Date) => `${two(date.getHours())}:${two(date.getMinutes())}`;
+
 /** "22/12/2026, 10:15" */
 export function orderTime(createdAt: string) {
   const date = new Date(createdAt);
-  return `${dayMonth(date)}/${date.getFullYear()}, ${two(date.getHours())}:${two(date.getMinutes())}`;
+  return `${dayMonth(date)}/${date.getFullYear()}, ${clock(date)}`;
 }
 
 /** Bỏ dấu cách và dấu chấm, đổi +84 thành 0. */
@@ -101,11 +126,21 @@ export const isPhone = (text: string) => /^0\d{9}$/.test(cleanPhone(text));
 /** 0934123512 → "0934 123 512" */
 export const showPhone = (text: string) => cleanPhone(text).replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
 
+/** Cân nặng từ bao nhiêu kg thì sang size S, M, L, XL, theo bảng ở Figma S-42. */
+const WEIGHT_FROM = [42, 48, 54, 60];
+const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+/** Cân nặng hợp với một size: "48 – 53 kg" */
+export function weightOf(size: string) {
+  const i = SIZES.indexOf(size);
+  if (i === 0) return `Dưới ${WEIGHT_FROM[0]} kg`;
+  return i < 4 ? `${WEIGHT_FROM[i - 1]} – ${WEIGHT_FROM[i] - 1} kg` : `Từ ${WEIGHT_FROM[3]} kg`;
+}
+
 /** Gợi ý size theo chiều cao và cân nặng. Mốc là GIẢ ĐỊNH, chờ bảng size của từng nhãn. */
 export function suggestSize(height: number, weight: number, sizes: string[]) {
   if (!(height >= 130 && height <= 200 && weight >= 30 && weight <= 120)) return null;
-  const order = ['XS', 'S', 'M', 'L', 'XL'];
-  const byWeight = [42, 47, 54, 62].filter((max) => weight > max).length;
+  const order = SIZES;
+  const byWeight = WEIGHT_FROM.filter((from) => weight >= from).length;
   const wanted = Math.min(order.length - 1, byWeight + (height >= 170 ? 1 : 0));
   const have = sizes.map((size) => order.indexOf(size)).filter((i) => i >= 0);
   if (have.length === 0) return null;

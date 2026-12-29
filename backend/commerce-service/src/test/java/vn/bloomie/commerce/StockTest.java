@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ThreadLocalRandom;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -163,14 +162,6 @@ class StockTest extends ApiTest {
         row.put("lotNo", lot);
         row.put("expiry", expiry == null ? null : expiry.toString());
         return row;
-    }
-
-    private UUID product(String category, String industry, String option, String value) {
-        var number = ThreadLocalRandom.current().nextLong(1_000_000_000L, 10_000_000_000L);
-        var group = post("/v1/categories", manager, Map.of("name", category, "industry", industry)).text("id");
-        assertThat(post("/v1/products", manager, Map.of("name", "Hàng " + category, "categoryId", group, "variants",
-                List.of(Map.of("sku", "S" + number, "barcode", "893" + number, option, value, "price", 349_000)))).status()).isEqualTo(201);
-        return db.sql("SELECT id FROM product_variant WHERE sku = ?").param("S" + number).query(UUID.class).single();
     }
 
     private List<Map<String, Object>> balances(String token) {

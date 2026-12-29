@@ -4,9 +4,12 @@ import { View } from 'react-native';
 import { Txt } from '@/components/ui/txt';
 import { MENU } from '@/features/admin/menu';
 
-export const generateStaticParams = () => MENU.map(({ slug }) => ({ section: slug }));
+/** Mục chưa code. Code xong thì bỏ khỏi đây, nếu không bản đóng gói sẽ thiếu các trang con của mục đó. */
+const WAITING = ['customers', 'attendance', 'payroll', 'reports'];
 
-/** Trang tạm cho các mục chưa code. Code xong mục nào thì thêm file riêng, file này tự nhường chỗ. */
+export const generateStaticParams = () => WAITING.map((section) => ({ section }));
+
+/** Trang tạm cho các mục chưa code. */
 export default function NotBuiltYet() {
   const { section } = useLocalSearchParams<{ section: string }>();
   const item = MENU.find((m) => m.slug === section);

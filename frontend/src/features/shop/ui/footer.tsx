@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Logo } from '@/components/brand/logo';
 import { Txt } from '@/components/ui/txt';
 
+import { HOTLINE, OPEN_HOURS, STORES } from '../info';
 import { GoText, Wrap } from './parts';
 
 const COLUMNS: [title: string, links: [label: string, href: Href][]][] = [
@@ -19,9 +20,9 @@ export function Footer() {
       <Wrap className="gap-[32px] py-[32px] lg:flex-row lg:justify-between lg:py-[48px]">
         <View className="gap-[12px]">
           <Logo width={135} light />
-          <Txt className="text-[14px] leading-[20px] text-white">3 cửa hàng ở Hà Nội</Txt>
-          <Txt className="text-[14px] leading-[20px] text-white">Mở cửa 07:00 – 22:30, cả tuần</Txt>
-          <Txt className="text-[14px] leading-[20px] text-white">024 0000 0000 · Zalo Bloomie</Txt>
+          <Txt className="text-[14px] leading-[20px] text-white">{STORES.length} cửa hàng ở Hà Nội</Txt>
+          <Txt className="text-[14px] leading-[20px] text-white">Mở cửa {OPEN_HOURS}, cả tuần</Txt>
+          <Txt className="text-[14px] leading-[20px] text-white">{HOTLINE} · Zalo Bloomie</Txt>
         </View>
         <View className="flex-row flex-wrap gap-y-[24px] lg:gap-x-[72px]">
           {COLUMNS.map(([title, links]) => (

@@ -176,7 +176,7 @@ test('không được phụ trách nơi đó thì không đăng ký được', a
 test('nhập PIN: đúng thì biết là ai, sai thì nhập lại, mất mạng thì máy vẫn là máy quầy', async (t) => {
   let answer: [number, object] = [
     200,
-    { employeeId: 'e3', employeeCode: 'NV003', name: 'Phạm Thảo Vy', kioskSessionToken: 'phien' },
+    { employeeId: 'e3', employeeCode: 'NV003', name: 'Phạm Thảo Vy', role: 'STAFF', kioskSessionToken: 'phien' },
   ];
   const gateway = await fakeGateway(t, () => answer);
   const vault = memoryVault(JSON.stringify({ token: 'may-1', terminal: { name: 'Quầy 01', place } }));
@@ -184,7 +184,7 @@ test('nhập PIN: đúng thì biết là ai, sai thì nhập lại, mất mạng
 
   assert.deepEqual(await kiosk.enterPin('246813', 'SELL'), {
     ok: true,
-    person: { id: 'e3', code: 'NV003', name: 'Phạm Thảo Vy' },
+    person: { id: 'e3', code: 'NV003', name: 'Phạm Thảo Vy', role: 'staff' },
     session: 'phien',
   });
   assert.equal(gateway.seen[0].headers['x-device-token'], 'may-1');

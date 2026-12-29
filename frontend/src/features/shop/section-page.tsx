@@ -1,7 +1,7 @@
 import type { Metadata } from 'expo-router/server';
 
+import { MissingScreen } from './screens/errors';
 import { ListScreen } from './screens/list';
-import { MissingScreen } from './screens/missing';
 import { sectionOf } from './sections';
 import { PRODUCTS } from './store';
 import type { Department } from './types';

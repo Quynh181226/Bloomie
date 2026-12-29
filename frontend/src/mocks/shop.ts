@@ -1,44 +1,14 @@
+import { colorOf } from '../features/shop/colors.ts';
 import { variantOf } from '../features/shop/rules.ts';
 import { SECTIONS } from '../features/shop/sections.ts';
-import type { Color, Product, Review } from '../features/shop/types.ts';
+import type { Product, Review } from '../features/shop/types.ts';
 import { slugOf } from '../lib/slug.ts';
+import { fillReviews } from './shop-reviews.ts';
 
 /**
  * DỮ LIỆU GIẢ cho website: 102 sản phẩm của 10 thương hiệu, tồn ở kho tổng.
  * Tên, giá, màu của 43 món đầu theo Figma. Có API hàng hóa cho website thì bỏ file này.
  */
-const COLORS: Record<string, [hex: string, family?: string]> = {
-  Trắng: ['#FFFFFF', 'trang'],
-  'Trắng ngà': ['#E4E6EE', 'trang'],
-  Be: ['#E9D8C2', 'be'],
-  Kem: ['#F2D9BC', 'be'],
-  'Vàng cói': ['#E9C9A0', 'be'],
-  'Nâu nhạt': ['#E3BF97', 'be'],
-  'Be đậm': ['#C8B8A6', 'be'],
-  Hồng: ['#F9DEDE', 'hong'],
-  'Hồng đậm': ['#F0AFC6', 'hong'],
-  'Hồng đất': ['#C98F7A', 'hong'],
-  'Xanh dương': ['#8FBFE3', 'xanh'],
-  'Xanh jeans': ['#7F9CC0', 'xanh'],
-  'Xanh than': ['#5E6684', 'xanh'],
-  'Đỏ gạch': ['#B5525C', 'do'],
-  Đen: ['#373F44', 'den'],
-  Xám: ['#8C97A8'],
-  'Xanh rêu': ['#9DB8A5'],
-  Tím: ['#C9B6DD'],
-  Nude: ['#D9A58A'],
-  Nâu: ['#B98B66'],
-  // Mỹ phẩm
-  '01 Hồng đất': ['#C97B7B', 'hong'],
-  '02 Đỏ gạch': ['#B5525C', 'do'],
-  '03 Cam cháy': ['#E08E6D'],
-  '04 Nâu': ['#8A5545'],
-  '05 Hồng đào': ['#E79AAE', 'hong'],
-  '06 Tím nhạt': ['#C9B6DD'],
-  '21 Sáng': ['#F6E0CF'],
-  '23 Tự nhiên': ['#EFCFB4'],
-};
-
 const TINTS = { g: '#ECEEF3', p: '#F5DCE0', c: '#F5F0E6', m: '#EAF1ED', r: '#F4E4EB' };
 
 // tên | nhãn | loại | giá (nghìn) hoặc giá/giá cũ | hình | nền | màu | size hoặc dung tích | chất liệu hoặc "da; công dụng" | cờ
@@ -146,8 +116,12 @@ Nước hoa Hoa Đêm|Dạ Hương|Nước hoa nữ|720|perfume|r
 Nước hoa Vườn Chanh|Dạ Hương|Nước hoa dùng chung|650|perfume|m
 Nước hoa Gỗ Mộc|Dạ Hương|Nước hoa dùng chung|750|perfume|c`;
 
-type Detail = Pick<Product, 'description' | 'specs'> &
-  Partial<Pick<Product, 'rating' | 'reviewCount' | 'reviews' | 'pairsWith' | 'startColor' | 'expiry'>>;
+type Detail = Pick<Product, 'description' | 'specs' | 'reviews'> &
+  Partial<Pick<Product, 'pairsWith' | 'startColor' | 'expiry'>> & {
+    /** Số đánh giá 5 sao, 4 sao, 3 sao. Phần chưa viết ở `reviews` thì tự thêm cho đủ. */
+    stars: number[];
+    photos: number;
+  };
 
 const review = (name: string, date: string, stars: number, variant: string, text: string): Review => ({ name, date, stars, variant, text });
 
@@ -163,12 +137,14 @@ const DETAILS: Partial<Record<string, Detail>> = {
       ['Mẫu mặc', 'Size M, cao 1m62, 50 kg'],
       ['Mã hàng', 'ASM-TR'],
     ],
-    rating: 4.7,
-    reviewCount: 18,
+    stars: [13, 4, 1],
+    photos: 6,
     reviews: [
       review('Hồng Nhung', '20/12/2026', 5, 'Trắng / M', 'Vải mát, không bị lộ. Mình 1m60, 51 kg mặc M vừa.'),
       review('Ngọc Ánh', '18/12/2026', 4, 'Be / S', 'Màu be đúng hình. Tay hơi dài một chút.'),
       review('Thu Trang', '15/12/2026', 5, 'Trắng / L', 'Giao nhanh, đóng gói gọn.'),
+      review('Mai Lan', '12/12/2026', 5, 'Trắng / M', 'Mặc đi làm rất ổn, giặt máy vẫn giữ dáng.'),
+      review('Bảo Châu', '09/12/2026', 4, 'Be / M', 'Đường may chắc. Nên có thêm size XL.'),
     ],
     pairsWith: ['chan-vay-xep-ly', 'quan-jeans-ong-dung', 'tui-deo-cheo-ban-nguyet', 'bong-tai-giot-nuoc'],
   },
@@ -182,8 +158,8 @@ const DETAILS: Partial<Record<string, Detail>> = {
       ['Ngăn', '1 ngăn chính, 1 ngăn khóa'],
       ['Bảo quản', 'Lau khăn ẩm, tránh nắng gắt'],
     ],
-    rating: 4.9,
-    reviewCount: 11,
+    stars: [10, 1],
+    photos: 2,
     reviews: [
       review('Kim Oanh', '19/12/2026', 5, '', 'Đúng mô tả, dùng hằng ngày ổn.'),
       review('Bảo Châu', '12/12/2026', 5, '', 'Hài lòng, sẽ mua thêm.'),
@@ -198,8 +174,8 @@ const DETAILS: Partial<Record<string, Detail>> = {
       ['Form', 'Đúng size; chân bè nên tăng 1 size'],
       ['Bảo quản', 'Để nơi khô, lót giấy giữ dáng'],
     ],
-    rating: 4.5,
-    reviewCount: 9,
+    stars: [5, 4],
+    photos: 2,
     reviews: [
       review('Kim Oanh', '19/12/2026', 5, '', 'Đúng mô tả, dùng hằng ngày ổn.'),
       review('Bảo Châu', '12/12/2026', 4, '', 'Hài lòng, sẽ mua thêm.'),
@@ -213,8 +189,8 @@ const DETAILS: Partial<Record<string, Detail>> = {
       ['Dáng', 'Lưng cao, ống suông'],
       ['Giặt', 'Giặt máy 30°C, phơi treo'],
     ],
-    rating: 4.8,
-    reviewCount: 22,
+    stars: [18, 4],
+    photos: 3,
     reviews: [
       review('Kim Oanh', '19/12/2026', 5, '', 'Đúng mô tả, dùng hằng ngày ổn.'),
       review('Bảo Châu', '12/12/2026', 5, '', 'Hài lòng, sẽ mua thêm.'),
@@ -232,8 +208,8 @@ const DETAILS: Partial<Record<string, Detail>> = {
     ],
     expiry: '08/2028',
     startColor: 1,
-    rating: 4.6,
-    reviewCount: 27,
+    stars: [19, 5, 3],
+    photos: 4,
     reviews: [
       review('Kim Oanh', '19/12/2026', 5, '', 'Đúng mô tả, dùng hằng ngày ổn.'),
       review('Bảo Châu', '12/12/2026', 4, '', 'Hài lòng, sẽ mua thêm.'),
@@ -251,8 +227,8 @@ const DETAILS: Partial<Record<string, Detail>> = {
       ['Thành phần', 'Aqua, Ascorbic Acid 10%, Glycerin, Panthenol'],
     ],
     expiry: '03/2027',
-    rating: 4.4,
-    reviewCount: 14,
+    stars: [8, 4, 2],
+    photos: 2,
     reviews: [
       review('Kim Oanh', '19/12/2026', 5, '', 'Đúng mô tả, dùng hằng ngày ổn.'),
       review('Bảo Châu', '12/12/2026', 4, '', 'Hài lòng, sẽ mua thêm.'),
@@ -323,7 +299,7 @@ function readRow(row: string): Omit<Product, 'pairsWith'> & { pairsWith?: string
   const flags = [extra, flag];
   const [skin, needs] = extra?.includes(';') ? extra.split(';').map(split) : [undefined, undefined];
   const material = department === 'fashion' ? extra : undefined;
-  const colors: Color[] = split(colorNames).map((c) => ({ name: c, hex: COLORS[c][0], family: COLORS[c][1] }));
+  const colors = split(colorNames).map(colorOf);
   const values = split(optionNames);
   const optionLabel = group === 'shoes' ? 'Size giày' : department === 'beauty' ? 'Dung tích' : 'Size';
   const stock: Product['stock'] = {};
@@ -347,6 +323,8 @@ function readRow(row: string): Omit<Product, 'pairsWith'> & { pairsWith?: string
         ...(material ? [] : ([['Bảo quản', 'Lau khăn mềm, để nơi khô']] as [string, string][])),
         ['Mã hàng', code],
       ];
+  const { stars = [], photos = 0, reviews: written = [], ...detail } = DETAILS[slug] ?? {};
+  const reviews = fillReviews(written, stars, photos, Object.keys(stock));
   return {
     slug, name, brand, department, group, kind, price, was, art, colors, stock, material, skin, needs, expiry, specs,
     isNew: flags.includes('mới'),
@@ -354,10 +332,11 @@ function readRow(row: string): Omit<Product, 'pairsWith'> & { pairsWith?: string
     colorLabel: kind === 'Son môi' ? 'Màu son' : 'Màu',
     startColor: 0,
     options: values.length ? { label: optionLabel, values } : undefined,
-    reviewCount: 0,
-    reviews: [],
+    rating: reviews.length ? Math.round((reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length) * 10) / 10 : undefined,
+    reviewCount: reviews.length,
+    reviews,
     description: `${name}, ${ABOUT[kind]}.`,
-    ...DETAILS[slug],
+    ...detail,
   };
 }
 
@@ -368,47 +347,3 @@ const suggestFor = (product: (typeof rows)[number]) =>
   rows.filter((p) => p.department === product.department && p.kind !== product.kind && p.group !== product.group).slice(0, 4).map((p) => p.slug);
 
 export const PRODUCTS: Product[] = rows.map((p) => ({ ...p, pairsWith: p.pairsWith ?? suggestFor(p) }));
-
-const NEW_ORDER = ['dam-hai-day-satin', 'tui-xach-nap-gap', 'sneaker-de-bang', 'serum-vitamin-c', 'ao-thun-cotton', 'nuoc-hoa-suong-som', 'ao-kieu-tay-phong'];
-
-/** Các nhóm món cửa hàng chọn để trưng ở trang chủ và giỏ hàng. */
-export const FEATURED = {
-  window: ['vay-hoa-midi', 'tui-xach-nap-gap', 'nuoc-hoa-suong-som', 'giay-cao-got-5-cm'],
-  arrivals: NEW_ORDER,
-  sale: ['ao-khoac-dang-dai', 'quan-short-linen', 'giay-bup-be', 'mat-na-giay-hop-5-mieng'],
-  outfit: ['ao-so-mi-linen', 'chan-vay-xep-ly', 'tui-deo-cheo-ban-nguyet', 'giay-cao-got-5-cm', 'son-li'],
-  skincare: ['sua-rua-mat-diu-nhe', 'nuoc-hoa-hong', 'kem-duong-am', 'kem-chong-nang'],
-  cart: ['bong-tai-giot-nuoc', 'khan-lua-hoa-tiet', 'ma-hong-dang-nen', 'tui-tote-canvas'],
-};
-
-export const BRANDS: [name: string, sells: string][] = [
-  ['Bloomie Studio', 'Quần áo, khăn, thắt lưng'],
-  ['Linen Nhà', 'Đồ linen'],
-  ['Nhà Mây', 'Túi và ví'],
-  ['Bước Nhẹ', 'Giày dép'],
-  ['Ánh Bạc', 'Trang sức'],
-  ['Nắng Vàng', 'Mũ, kính, đồng hồ, kẹp tóc'],
-  ['Mộc Skin', 'Chăm sóc da'],
-  ['Hạ Cosmetics', 'Trang điểm'],
-  ['Cỏ Thơm', 'Tóc và cơ thể'],
-  ['Dạ Hương', 'Nước hoa'],
-];
-
-/** Bảng size mẫu theo nhóm hàng. */
-export const SIZE_CHARTS: Record<string, { title: string; columns: { name: string; desktopOnly?: boolean }[]; rows: Record<string, number[]> }> = {
-  tops: {
-    title: 'Bảng size áo',
-    columns: [{ name: 'Ngực' }, { name: 'Eo' }, { name: 'Vai', desktopOnly: true }, { name: 'Dài áo' }],
-    rows: { XS: [80, 64, 35, 64], S: [84, 68, 36, 66], M: [88, 72, 37, 68], L: [92, 76, 38, 70], XL: [96, 80, 39, 72] },
-  },
-  bottoms: {
-    title: 'Bảng size quần',
-    columns: [{ name: 'Eo' }, { name: 'Mông' }, { name: 'Dài quần' }],
-    rows: { XS: [62, 86, 96], S: [66, 90, 98], M: [70, 94, 100], L: [74, 98, 102], XL: [78, 102, 104] },
-  },
-  dresses: {
-    title: 'Bảng size váy và đầm',
-    columns: [{ name: 'Ngực' }, { name: 'Eo' }, { name: 'Mông' }],
-    rows: { XS: [80, 62, 86], S: [84, 66, 90], M: [88, 70, 94], L: [92, 74, 98], XL: [96, 78, 102] },
-  },
-};

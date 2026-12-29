@@ -143,6 +143,7 @@ Quản lý tự thêm người mới ở nơi mình phụ trách, với vai trò
 | AC2 | 10 chai trong đó 4 chai lô đã hết hạn | Kiểm hàng | 4 chai tự vào SL từ chối lý do "hết hạn", không chọn "nhận" được; nhập kho 6 (BR-29) |
 | AC3 | Lô còn 59 ngày, ngưỡng nhận 60 | Bấm Xác nhận | Hiện cảnh báo; người nhận phải chọn nhận hoặc từ chối dòng này (BR-26) |
 | AC4 | Phiếu đã xác nhận | Ai đó sửa số lượng | Không cho sửa (BR-27) |
+| AC5 | Đơn ghi Áo len 210.000đ, phiếu giao ghi 215.000đ | Vy nhận hàng, sau đó Quản lý sửa giá trên phiếu | Vy không thấy giá nào; giá đợt đó thành 215.000đ, phiếu có dấu lệch giá, tồn giữ nguyên (D-091) |
 
 ### M05 Kho
 

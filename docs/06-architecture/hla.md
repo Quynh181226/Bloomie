@@ -95,7 +95,7 @@ Mọi lời gọi giữa service có timeout 3 giây, thử lại tối đa 2 l�
 | `LowStockDetected`, `NearExpiryDetected` | commerce | notification | Báo Quản lý nơi đó |
 | `CashShiftClosed` (có chênh lệch) | commerce | notification | Báo Quản lý kiểm tra lệch két (BR-20) |
 | `SchedulePublished`, `ScheduleChanged` | workforce | notification | Báo nhân viên lịch tuần (BR-30) |
-| `AttendanceRecorded` (thiếu ảnh / đi muộn) | workforce | notification | Báo Quản lý (D-044) |
+| `AttendancePhotoMissing`, `LateRepeated` | workforce | notification | Báo Quản lý thiếu ảnh (D-044), đi muộn đủ số lần trong tháng (BR-18) |
 | `RequestSubmitted`, `RequestDecided` | workforce, payroll | notification | Duyệt chỉnh công, đổi ca, tạm ứng |
 | `TimesheetPeriodClosed` | workforce | notification | Báo Chủ có thể tính lương |
 | `PayrollApproved`, `PayslipPublished` | payroll | notification | Nhân viên xem phiếu lương |

@@ -127,9 +127,9 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | FR-INV-01 | Lưu tồn theo nơi × biến thể × lô × vị trí (Bán / Tester); tính **tồn khả dụng = tồn thực − tồn giữ**, không cộng tester | US-INV-02, BR-06, BR-21 | 1 |
 | FR-INV-02 | Tự chọn lô theo FEFO khi bán / xuất mỹ phẩm; không bao giờ chọn lô hết hạn | US-PRD-03 AC2, BR-03 | 1 |
 | FR-INV-03 | Ghi mọi biến động tồn thành một dòng `stock_movement` (loại, chứng từ gốc, người, thời điểm, số lượng ±); không có màn sửa tay số tồn | Q5 | 1 |
-| FR-INV-04 | Phiếu nhận: ai trong ca cũng lập được; ghi SL thực giao, SL hỏng / từ chối kèm lý do, lô, HSD từng dòng, người giao đồng ý; lô đã hết hạn tự vào từ chối; vòng đời SM-11 | US-PUR-02, BR-24, BR-25, BR-29 (D-068) | 2 |
+| FR-INV-04 | Phiếu nhận: ai trong ca cũng lập được; tìm đơn đặt bằng mã, gõ 3 số cuối cũng ra (D-090); ghi SL thực giao, SL hỏng / từ chối kèm lý do, lô, HSD từng dòng, người giao đồng ý; lô đã hết hạn tự vào từ chối; vòng đời SM-11 | US-PUR-02, BR-24, BR-25, BR-29 (D-068) | 2 |
 | FR-INV-05 | Cảnh báo và bắt người nhận chọn nhận hay từ chối, kèm lý do, khi có: nhận thừa, hàng ngoài đơn, HSD dưới ngưỡng nhận; phiếu không có đơn thì bắt buộc lý do. Không chờ Quản lý | BR-24, BR-26, BR-28 (D-068) | 2 |
-| FR-INV-06 | Khi xác nhận phiếu: tăng tồn bằng SL nhập kho, tạo **đợt giá vốn** với giá nhập thực tế, đánh dấu dòng lệch giá so với giá đặt, ghi người nhận, khóa phiếu | US-INV-01, BR-25, BR-27, BR-41 | 2 |
+| FR-INV-06 | Khi xác nhận phiếu: tăng tồn bằng SL nhập kho, tạo **đợt giá vốn** với giá trên đơn đặt, ghi người nhận, khóa phiếu. Quản lý sửa được giá sau, dòng khác giá đặt có dấu lệch giá. Nhân viên không thấy giá (D-091) | US-INV-01, BR-25, BR-27, BR-41 | 2 |
 | FR-INV-08 | Khi bán hoặc xuất: tự trừ đợt giá vốn cũ trước (mỹ phẩm theo lô FEFO), ghi giá vốn của từng dòng đơn để tính lãi; hàng trả còn bán được về đúng đợt đã xuất | US-INV-01 AC1, BR-41 (D-067) | 1 |
 | FR-INV-07 | Hiện danh sách "Sắp hết" (khả dụng ≤ mức tối thiểu của SKU) và "Cận hạn" (lô còn ≤ ngưỡng ngày) | US-INV-03, BR-04 | 2 |
 
@@ -202,7 +202,7 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | FR-SHF-03 | Chặn xếp hai ca trùng giờ cho một nhân viên cùng ngày, kể cả ở hai nơi khác nhau; chặn xếp nhân viên bán thời gian dưới 4 hoặc trên 8 tiếng mỗi ngày; xếp ngoài giờ rảnh hoặc xếp người chưa đăng ký thì cảnh báo, vẫn cho lưu | US-SHF-02 AC3, AC5, AC6, BR-34 | 1 |
 | FR-SHF-04 | Sao chép lịch tuần trước sang tuần mới; sửa tuần mới không đổi tuần cũ | US-SHF-02 AC4 | 1 |
 | FR-SHF-05 | Công bố lịch: còn khung giờ thiếu người thì bắt buộc lý do; gửi thông báo từng nhân viên có ca; cảnh báo thiếu vẫn hiện sau công bố | US-SHF-02 AC2, BR-30 | 1 |
-| FR-SHF-06 | Cho sửa ca chưa có lượt chấm trên lịch đã công bố, ghi nhật ký và thông báo lại người bị ảnh hưởng (D-070) | SM-12 | 1 |
+| FR-SHF-06 | Cho sửa ca chưa có lượt chấm trên lịch đã công bố, ghi nhật ký và thông báo lại người bị ảnh hưởng (D-070); người đó báo được là không làm được trước khi ca bắt đầu, lịch không tự đổi (D-092) | SM-12 | 1 |
 | FR-SHF-07 | Trên app: nhân viên xem lịch của mình (chỉ đọc); mọi người có ca, cả toàn thời gian và Quản lý (D-081), đăng ký giờ rảnh tuần sau từ thứ Hai đến hết thứ Bảy, mỗi ngày chọn ca có sẵn hoặc nhập giờ riêng từ 4 tiếng; quá hạn không sửa được | US-SHF-03, BR-34 | 1 |
 
 ### 3.10 M11 Chấm công

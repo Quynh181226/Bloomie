@@ -10,12 +10,12 @@ import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
-/** Ca trong lịch đã công bố. Phần xếp và công bố lịch (T060, T061) làm sau. */
+/** Ca trong lịch đã công bố, cho phần giao việc. Xếp và công bố lịch ở Schedules. */
 @Component
 class Shifts {
     static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
-    /** @param name tên ca mẫu như "Sáng", null khi giờ đặt riêng cho người đó */
+    /** @param name tên ca mẫu như "Sáng", null khi giờ đặt riêng hoặc mẫu đã đổi giờ */
     record Shift(UUID id, UUID employeeId, LocalDate date, String name,
                  @JsonFormat(pattern = "HH:mm") LocalTime start, @JsonFormat(pattern = "HH:mm") LocalTime end) {}
 
@@ -29,7 +29,9 @@ class Shifts {
 
     List<Shift> published(UUID branchId, LocalDate from, LocalDate to) {
         return db.sql("""
-                SELECT a.id, a.employee_id, a.work_date AS date, t.name, a.start_time AS start, a.end_time AS end
+                SELECT a.id, a.employee_id, a.work_date AS date,
+                       CASE WHEN t.start_time = a.start_time AND t.end_time = a.end_time THEN t.name END AS name,
+                       a.start_time AS start, a.end_time AS end
                 FROM shift_assignment a JOIN weekly_schedule w ON w.id = a.schedule_id
                 LEFT JOIN shift_template t ON t.id = a.template_id
                 WHERE w.branch_id = ? AND w.status = 'PUBLISHED' AND a.work_date BETWEEN ? AND ?

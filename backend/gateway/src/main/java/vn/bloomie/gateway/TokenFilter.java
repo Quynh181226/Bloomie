@@ -37,6 +37,8 @@ class TokenFilter implements GlobalFilter, Ordered {
     private static final Set<String> PUBLIC = Set.of(
             "/api/identity/v1/auth/login", "/api/identity/v1/auth/refresh", "/api/identity/v1/auth/logout",
             "/api/identity/v1/auth/password/forgot", "/api/identity/v1/auth/password/reset");
+    /** Website cho khách. commerce-service tự kiểm phiên của khách. */
+    private static final String SHOP = "/api/commerce/v1/shop/";
     private static final Pattern HEALTH = Pattern.compile("/api/[a-z]+/health");
     /** Đường dẫn mẹo để gateway và service hiểu khác nhau, ví dụ kiosk/../me. */
     private static final Pattern TRICKY = Pattern.compile("\\.\\.|//|;|\\\\|%2e|%2f|%5c|%3b|%25", Pattern.CASE_INSENSITIVE);
@@ -96,7 +98,7 @@ class TokenFilter implements GlobalFilter, Ordered {
         if (TRICKY.matcher(path).find()) {
             return Mono.error(new Refused(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "Đường dẫn không hợp lệ."));
         }
-        if (PUBLIC.contains(path) || HEALTH.matcher(path).matches()) return Mono.just("");
+        if (PUBLIC.contains(path) || path.startsWith(SHOP) || HEALTH.matcher(path).matches()) return Mono.just("");
 
         var header = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
         var deviceToken = request.getHeaders().getFirst(DEVICE_HEADER);

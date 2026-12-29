@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -36,6 +37,9 @@ class Stock {
     record View(List<Item> variants, List<Balance> balances) {}
 
     record Line(UUID variantId, String lotNo, LocalDate expiry, int quantity, long unitCost) {}
+
+    /** @param receiptLine dòng phiếu nhận tạo ra đợt giá vốn này */
+    record Incoming(UUID receiptLine, Line line) {}
 
     private record Lot(UUID id, LocalDate expiryDate) {}
 
@@ -65,7 +69,7 @@ class Stock {
         return new View(items(store), balances);
     }
 
-    private List<Item> items(UUID store) {
+    List<Item> items(UUID store) {
         return db.sql("""
                 SELECT v.id, v.sku, v.barcode, p.name AS product, v.size, v.color, v.volume, c.industry,
                        coalesce(v.min_stock, 0) AS min_stock, p.status = 'hidden' AS hidden
@@ -99,9 +103,28 @@ class Stock {
 
         var id = UUID.randomUUID();
         var received = Timestamp.from(startDate.atStartOfDay(CommerceConfig.SHOP_TIME).toInstant());
-        for (var line : lines) add(id, branch, line, line.lotNo() == null ? null : lot(items.get(line.variantId()), line), received);
+        for (var line : lines) {
+            add("OPENING", id, null, branch, line, line.lotNo() == null ? null : lot(items.get(line.variantId()), line), received);
+        }
         outbox.audit(caller.userId(), "stock", id, "OPENING_STOCK", null, summary(branch, startDate, lines, items));
         return id;
+    }
+
+    /** Nhập kho theo phiếu nhận đã xác nhận (FR-INV-06). Phải gọi trong giao dịch của phiếu. */
+    void receive(UUID receipt, UUID branch, List<Incoming> incoming, Map<UUID, Item> items) {
+        if (incoming.isEmpty()) return;
+        lock(incoming.stream().map(i -> i.line().variantId()).collect(Collectors.toSet()));
+        var now = Timestamp.from(clock.instant());
+        for (var i : incoming) {
+            var line = i.line();
+            add("RECEIPT", receipt, i.receiptLine(), branch, line, line.lotNo() == null ? null : lot(items.get(line.variantId()), line), now);
+        }
+    }
+
+    /** Khóa biến thể theo một thứ tự cố định, để hai người cùng nhập một món thì người sau chờ. */
+    private void lock(Set<UUID> variants) {
+        db.sql("SELECT id FROM product_variant WHERE id IN (:ids) ORDER BY id FOR UPDATE").param("ids", variants)
+                .query(UUID.class).list();
     }
 
     private void check(Item item, Line line, LocalDate today) {
@@ -119,11 +142,9 @@ class Stock {
         }
     }
 
-    /** Khóa biến thể theo một thứ tự cố định, để hai người cùng lưu một món thì người sau bị từ chối. */
     private void lockUnopened(UUID branch, List<Line> lines, Map<UUID, Item> items) {
         var variants = lines.stream().map(Line::variantId).collect(Collectors.toSet());
-        db.sql("SELECT id FROM product_variant WHERE id IN (:ids) ORDER BY id FOR UPDATE").param("ids", variants)
-                .query(UUID.class).list();
+        lock(variants);
         db.sql("SELECT variant_id FROM stock_balance WHERE branch_id = :branch AND variant_id IN (:ids) LIMIT 1")
                 .param("branch", branch).param("ids", variants).query(UUID.class).optional().ifPresent(variant -> {
                     var item = items.get(variant);
@@ -151,16 +172,18 @@ class Stock {
     }
 
     /** Số dư, một dòng biến động và một đợt giá vốn luôn đi cùng nhau (I-1, I-13). */
-    private void add(UUID document, UUID branch, Line line, UUID lot, Timestamp received) {
-        var balance = UUID.randomUUID();
-        db.sql("INSERT INTO stock_balance (id, branch_id, variant_id, lot_id, location, on_hand) VALUES (?, ?, ?, ?, 'SALE', ?)")
-                .params(balance, branch, line.variantId(), lot, line.quantity()).update();
-        db.sql("INSERT INTO stock_movement (balance_id, type, qty, ref_type, ref_id, at) VALUES (?, 'RECEIVE', ?, 'OPENING', ?, ?)")
-                .params(balance, line.quantity(), document, Timestamp.from(clock.instant())).update();
+    private void add(String type, UUID document, UUID receiptLine, UUID branch, Line line, UUID lot, Timestamp received) {
+        var balance = db.sql("""
+                INSERT INTO stock_balance (id, branch_id, variant_id, lot_id, location, on_hand) VALUES (?, ?, ?, ?, 'SALE', ?)
+                ON CONFLICT (branch_id, variant_id, lot_id, location)
+                DO UPDATE SET on_hand = stock_balance.on_hand + excluded.on_hand, version = stock_balance.version + 1
+                RETURNING id""").params(UUID.randomUUID(), branch, line.variantId(), lot, line.quantity()).query(UUID.class).single();
+        db.sql("INSERT INTO stock_movement (balance_id, type, qty, ref_type, ref_id, at) VALUES (?, 'RECEIVE', ?, ?, ?, ?)")
+                .params(balance, line.quantity(), type, document, Timestamp.from(clock.instant())).update();
         db.sql("""
-                INSERT INTO cost_layer (id, branch_id, variant_id, lot_id, unit_cost, qty_in, qty_left, received_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""")
-                .params(UUID.randomUUID(), branch, line.variantId(), lot, line.unitCost(), line.quantity(), line.quantity(), received)
+                INSERT INTO cost_layer (id, branch_id, variant_id, lot_id, receipt_line_id, unit_cost, qty_in, qty_left, received_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""")
+                .params(UUID.randomUUID(), branch, line.variantId(), lot, receiptLine, line.unitCost(), line.quantity(), line.quantity(), received)
                 .update();
     }
 
@@ -180,18 +203,18 @@ class Stock {
     }
 
     /** Số lô in chữ hoa trên hộp, gõ "l0726" vẫn là L0726. */
-    private static String lotNo(String typed) {
+    static String lotNo(String typed) {
         var lot = Texts.tidyOrNull(typed);
         return lot == null ? null : lot.toUpperCase(Locale.ROOT);
     }
 
-    private static String name(Item item) {
+    static String name(Item item) {
         var option = Stream.of(item.color(), item.size(), item.volume())
                 .filter(Objects::nonNull).collect(Collectors.joining(" / "));
         return option.isEmpty() ? item.product() : item.product() + " " + option;
     }
 
-    private static ApiException refused(String code, String message, Item item) {
+    static ApiException refused(String code, String message, Item item) {
         return unprocessable(code, message).with("variantId", item.id());
     }
 

@@ -9,16 +9,18 @@ import { Header, TopBar } from './header';
 export const pageTitle = (title: string) => `${title} | Bloomie`;
 export const HOME_TITLE = 'Bloomie | Thời trang, phụ kiện và mỹ phẩm';
 
-/**
- * Khung của mọi trang cho khách: thanh trên, đầu trang dính, nội dung, chân trang.
- * `generateMetadata` chỉ ghi tên vào HTML tĩnh, nên chuyển trang trong web thì đặt lại tên ở đây.
- */
-export function ShopPage({ title, children }: { title?: string; children: ReactNode }) {
+/** `generateMetadata` chỉ ghi tên vào HTML tĩnh, nên chuyển trang trong web thì đặt lại tên ở đây. */
+export function useTitle(title?: string) {
   useFocusEffect(
     useCallback(() => {
       document.title = title ? pageTitle(title) : HOME_TITLE;
     }, [title]),
   );
+}
+
+/** Khung của mọi trang cho khách: thanh trên, đầu trang dính, nội dung, chân trang. */
+export function ShopPage({ title, children }: { title?: string; children: ReactNode }) {
+  useTitle(title);
   return (
     <ScrollView stickyHeaderIndices={[1]} className="flex-1 bg-login" contentContainerClassName="min-h-full">
       <TopBar />

@@ -17,8 +17,25 @@ spring:
     schemas: workforce
     create-schemas: false
     fail-on-missing-locations: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:bloomie}
+    password: ${RABBITMQ_PASSWORD}
+    connection-timeout: 5s
+    # Chỉ đánh dấu đã gửi khi RabbitMQ báo đã giữ.
+    publisher-confirm-type: correlated
+    publisher-returns: true
+
+# RabbitMQ hỏng thì sự kiện nằm chờ, xếp lịch và giao việc vẫn chạy.
+management:
+  health:
+    rabbit:
+      enabled: false
 
 bloomie:
+  events:
+    source: workforce
   security:
     jwks-uri: ${IDENTITY_URL:http://localhost:8081}/internal/v1/jwks
 

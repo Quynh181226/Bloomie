@@ -46,7 +46,7 @@ const toChange = ({ name, phone, email, employment, role, placeId }: EmployeeCha
   branchId: placeId,
 });
 
-/** Nhân sự với identity-service (T037). */
+/** Nhân sự với identity-service (T037). Riêng ca làm của người nghỉ việc nằm ở workforce-service. */
 export function createStaffService(api: Api): StaffService {
   const path = 'identity/v1/employees';
   return {
@@ -62,8 +62,11 @@ export function createStaffService(api: Api): StaffService {
     async change(id, change) {
       await api.call('PUT', `${path}/${id}`, { body: toChange(change) });
     },
-    async leave(id, lastDay) {
+    async leave({ id, place }, lastDay) {
       await api.call('POST', `${path}/${id}/leave`, { body: { lastDay } });
+      return api
+        .call('POST', 'workforce/v1/shifts/clear', { body: { branchId: place.id, employeeId: id, lastDay } })
+        .then(() => true, () => false);
     },
     async newPin(id) {
       return (await api.call<{ pin: string }>('POST', `${path}/${id}/pin`)).pin;

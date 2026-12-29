@@ -63,6 +63,9 @@ class Settings {
     /** Chỉ gồm mục muốn đổi, phần không có thì để null. */
     record Change(Map<String, Object> values, String shopName, Map<UUID, String> addresses) {}
 
+    /** Phần của chấm công. Máy quầy đọc được, không cần quyền xem Cài đặt. */
+    record AttendanceRules(int lateGraceMin, int earlyMin, int lateCount, int photoDays, boolean takePhoto) {}
+
     private record Address(UUID id, String address) {}
 
     private final JdbcClient db;
@@ -178,7 +181,11 @@ class Settings {
         return db.sql("SELECT id FROM store WHERE id = ? FOR UPDATE").param(accounts.storeOf(caller)).query(UUID.class).single();
     }
 
-    private Map<String, Object> values(UUID store) {
+    AttendanceRules attendance(UUID store) {
+        return json.convertValue(values(store), AttendanceRules.class);
+    }
+
+    Map<String, Object> values(UUID store) {
         var values = new TreeMap<String, Object>();
         RULES.forEach((key, rule) -> values.put(key, rule.initial()));
         db.sql("SELECT key, value::text FROM setting WHERE store_id = ? AND key <> ?").params(store, HOLIDAYS)

@@ -35,7 +35,42 @@ class KioskTest extends ApiTest {
         var info = call(HttpMethod.GET, "/v1/kiosk/terminal", exchange(device), null);
         assertThat(info.status()).isEqualTo(200);
         assertThat(info.body()).containsEntry("name", "Máy quầy 01").containsEntry("branchId", store1.toString())
-                .containsEntry("branchName", "Cửa hàng 1").containsEntry("branchKind", "STORE").containsEntry("canClockIn", true);
+                .containsEntry("branchName", "Cửa hàng 1").containsEntry("branchKind", "STORE").containsEntry("canClockIn", true).containsEntry("takePhoto", true);
+    }
+
+    @Test
+    void clockingInShowsTheRoleAndNeedsAMachineThatAllowsIt() {
+        var device = exchange(terminalAt(store1));
+        var vy = pin(device, newPin(person("STAFF", store1)), "ATTENDANCE");
+        assertThat(vy.body()).containsEntry("role", "STAFF");
+        assertThat(claims(vy.text("kioskSessionToken"))).contains("\"purpose\":\"ATTENDANCE\"");
+        assertThat(pin(device, newPin(person("MANAGER", store1)), "ATTENDANCE").body()).containsEntry("role", "MANAGER");
+        assertThat(pin(device, newPin(person("MANAGER", store2)), "ATTENDANCE").body()).as("quản lý nơi khác sang làm thay")
+                .containsEntry("role", "MANAGER");
+
+        var noClock = post("/v1/terminals", tokenOf(person("OWNER", store1)), Map.of("branchId", store1, "name", "Máy 02", "canClockIn", false));
+        var refused = pin(exchange(noClock.text("deviceToken")), newPin(person("STAFF", store1)), "ATTENDANCE");
+        assertThat(refused.status()).isEqualTo(403);
+        assertThat(refused.body()).containsEntry("code", "NO_CLOCK_IN");
+    }
+
+    @Test
+    void theCounterReadsOnlyTheAttendanceRules() {
+        var owner = tokenOf(person("OWNER", store1));
+        var device = exchange(terminalAt(store1));
+        var kiosk = pin(device, newPin(person("STAFF", store1)), "ATTENDANCE").text("kioskSessionToken");
+        try {
+            assertThat(call(HttpMethod.PATCH, "/v1/settings", owner, Map.of("values", Map.of("lateGraceMin", 7, "takePhoto", false))).status())
+                    .isEqualTo(204);
+            var rules = call(HttpMethod.GET, "/v1/attendance-rules", kiosk, null);
+            assertThat(rules.status()).isEqualTo(200);
+            assertThat(rules.body()).containsExactlyInAnyOrderEntriesOf(Map.of("lateGraceMin", 7, "earlyMin", 30, "lateCount", 3,
+                    "photoDays", 60, "takePhoto", false));
+            assertThat(call(HttpMethod.GET, "/v1/kiosk/terminal", device, null).body()).containsEntry("takePhoto", false);
+        } finally {
+            call(HttpMethod.PATCH, "/v1/settings", owner, Map.of("values", Map.of("lateGraceMin", 5, "takePhoto", true)));
+        }
+        assertThat(call(HttpMethod.GET, "/v1/settings", kiosk, null).status()).isEqualTo(403);
     }
 
     @Test

@@ -1,9 +1,9 @@
 import type { Api } from '../../lib/api.ts';
 import type { Board, OwnTask, Task, TasksService, Template, Worker } from './types.ts';
 
-type ServerPerson = Omit<Worker, 'employment'> & { employmentType: 'FULL_TIME' | 'PART_TIME' };
+export type ServerPerson = Omit<Worker, 'employment'> & { employmentType: 'FULL_TIME' | 'PART_TIME' };
 
-const toWorker = ({ id, userId, name, employmentType, working }: ServerPerson): Worker => ({
+export const toWorker = ({ id, userId, name, employmentType, working }: ServerPerson): Worker => ({
   id,
   userId,
   name,

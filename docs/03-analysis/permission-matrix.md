@@ -48,7 +48,7 @@
 | 8 | M03 Hàng hóa | Nhóm hàng, thương hiệu | PRD-01 | X T S Ẩ | X T S Ẩ | X |  |
 | 9 | M03 Hàng hóa | Sản phẩm, biến thể, SKU, mã vạch, lô | PRD-02, PRD-03 | X T S Ẩ | X T S Ẩ | X | Ẩn thay cho xóa khi đã có giao dịch |
 | 10 | M03 Hàng hóa | Giá bán | PRD-02 | X S | X S | X | Đổi giá ghi nhật ký |
-| 11 | M03 Hàng hóa | Giá vốn từng đợt nhập | INV-01 | X | X | — | Lấy từ phiếu nhận, không ai sửa tay (BR-41) |
+| 11 | M03 Hàng hóa | Giá vốn từng đợt nhập | INV-01 | X | X S | — | Lấy từ giá trên đơn đặt. Nhà cung cấp đổi giá thì Quản lý sửa ở phiếu nhận, có nhật ký (D-091) |
 | 12 | M04 Mua hàng | Nhà cung cấp | PUR-01 | X | X T S Ẩ | X |  |
 | 13 | M04 Mua hàng | Đơn đặt hàng NCC (lập, gửi, chọn nơi nhận) | PUR-01 | X | X T S | X | Nhân viên xem để biết hàng sắp về |
 | 14 | M04 Mua hàng | Hủy đơn đặt chưa giao (ghi lý do) | PUR-02 | X | D | — | Đơn giao thiếu tự xong khi nhận (BR-23) |

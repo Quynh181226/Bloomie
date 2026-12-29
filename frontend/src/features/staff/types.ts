@@ -54,7 +54,8 @@ export type StaffService = {
   load(): Promise<Employee[]>;
   add(employee: NewEmployee): Promise<Added>;
   change(id: string, change: EmployeeChange): Promise<void>;
-  leave(id: string, lastDay: string): Promise<void>;
+  /** Trả false khi đã cho nghỉ nhưng chưa gỡ được các ca sau ngày nghỉ. */
+  leave(person: Employee, lastDay: string): Promise<boolean>;
   /** Trả mã PIN mới. */
   newPin(id: string): Promise<string>;
   /** Trả mật khẩu tạm. */

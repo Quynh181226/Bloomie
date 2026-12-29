@@ -1,12 +1,13 @@
 import { type Api, ApiError, type Vault } from '../../lib/api.ts';
 import { toPlace } from '../auth/api-service.ts';
 import { terminalStore } from './terminal-store.ts';
+import type { Card, RunningShift } from '../attendance/types.ts';
 import type { CounterBoard } from '../tasks/types.ts';
 import type { KioskService, Terminal } from './types.ts';
 
 type Saved = { token: string; terminal: Terminal };
-type TerminalInfo = { name: string; branchId: string; branchName: string; branchKind: 'STORE' | 'WAREHOUSE' };
-type PinSession = { employeeId: string; employeeCode: string; name: string; kioskSessionToken: string };
+type TerminalInfo = { name: string; branchId: string; branchName: string; branchKind: 'STORE' | 'WAREHOUSE'; takePhoto: boolean };
+type PinSession = { employeeId: string; employeeCode: string; name: string; role: 'STAFF' | 'MANAGER'; kioskSessionToken: string };
 
 /** Máy quầy với identity-service. Token thiết bị cất ở máy, kèm tên để mất mạng vẫn biết đây là máy nào. */
 export function createKioskService(api: Api, vault: Vault): KioskService {
@@ -47,7 +48,7 @@ export function createKioskService(api: Api, vault: Vault): KioskService {
       try {
         const info = await asTerminal<TerminalInfo>('GET', 'identity/v1/kiosk/terminal');
         const place = toPlace({ id: info.branchId, name: info.branchName, kind: info.branchKind });
-        if (saved?.token === token) save({ token, terminal: { name: info.name, place } });
+        if (saved?.token === token) save({ token, terminal: { name: info.name, place, takePhoto: info.takePhoto } });
       } catch {
         // Máy bị thu hồi đã xử lý ở asTerminal. Lỗi khác thì lần sau hỏi lại.
       }
@@ -67,12 +68,12 @@ export function createKioskService(api: Api, vault: Vault): KioskService {
 
     async enterPin(pin, purpose) {
       try {
-        const { employeeId, employeeCode, name, kioskSessionToken } = await asTerminal<PinSession>(
+        const { employeeId, employeeCode, name, role, kioskSessionToken } = await asTerminal<PinSession>(
           'POST',
           'identity/v1/kiosk/pin-sessions',
           { pin, purpose },
         );
-        return { ok: true, person: { id: employeeId, code: employeeCode, name }, session: kioskSessionToken };
+        return { ok: true, person: { id: employeeId, code: employeeCode, name, role: role === 'MANAGER' ? 'manager' : 'staff' }, session: kioskSessionToken };
       } catch (e) {
         return refusal(e);
       }
@@ -81,6 +82,9 @@ export function createKioskService(api: Api, vault: Vault): KioskService {
     tasks: () => asTerminal<CounterBoard>('GET', 'workforce/v1/kiosk/tasks'),
     finishTask: (id, session, photo) =>
       asTerminal<void>('POST', `workforce/v1/tasks/${id}/done`, { photo }, session),
+    attendance: (session) => asTerminal<Card>('GET', 'workforce/v1/kiosk/attendance', undefined, session),
+    clock: (session, press) => asTerminal<Card>('POST', 'workforce/v1/kiosk/attendance', press, session),
+    shifts: async () => (await asTerminal<{ shifts: RunningShift[] }>('GET', 'workforce/v1/kiosk/shifts')).shifts,
   };
 }
 

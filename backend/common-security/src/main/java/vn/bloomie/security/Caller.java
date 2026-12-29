@@ -67,6 +67,11 @@ public record Caller(UUID userId, TokenUse use, Map<Role, Set<UUID>> roles,
                 || userId != null && userId.equals(ownerUserId) && holds(permission, action, branch, Permission.Scope.OWN);
     }
 
+    /** Mọi nơi mình giữ vai trò. */
+    public Set<UUID> branches() {
+        return roles.values().stream().flatMap(Set::stream).collect(Collectors.toUnmodifiableSet());
+    }
+
     /** Có quyền ở ít nhất một nơi. Dùng cho dữ liệu chung cả Bloomie như danh mục hàng, Quản lý nơi nào cũng sửa được. */
     public boolean canAnywhere(Permission permission, Action action) {
         return roles.keySet().stream().anyMatch(role -> permission.scope(role, action) == Permission.Scope.ALL);

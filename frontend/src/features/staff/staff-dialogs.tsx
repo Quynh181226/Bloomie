@@ -233,7 +233,7 @@ export function StaffDialog({ people, person, onClose, onAdded, onSaved, onOpen 
 
 type AskProps = { person: Employee; onBack: () => void };
 
-export function LeaveDialog({ person, onBack, onDone }: AskProps & { onDone: () => void }) {
+export function LeaveDialog({ person, onBack, onDone }: AskProps & { onDone: (shiftsCleared: boolean) => void }) {
   const { busy, refusal, send } = useSend();
   const today = isoDate(new Date());
   const [text, setText] = useState(showDate(today > person.startDate ? today : person.startDate));
@@ -247,7 +247,7 @@ export function LeaveDialog({ person, onBack, onDone }: AskProps & { onDone: () 
 
   function submit() {
     setTried(true);
-    if (lastDay && !problem) void send(staffService.leave(person.id, lastDay), onDone);
+    if (lastDay && !problem) void send(staffService.leave(person, lastDay), onDone);
   }
 
   return (
@@ -264,8 +264,7 @@ export function LeaveDialog({ person, onBack, onDone }: AskProps & { onDone: () 
       }>
       <View className="gap-[16px] p-[3px]">
         {refusal ? <Banner error>{refusal.message}</Banner> : null}
-        {/* Figma có thêm "ca sắp tới bị gỡ". Chưa có lịch ca (T061) nên chưa hứa. */}
-        <Line muted>Tài khoản và mã PIN bị khóa ngay. Lịch sử công, hóa đơn và lương vẫn được giữ.</Line>
+        <Line muted>Tài khoản và mã PIN bị khóa ngay, ca sau ngày nghỉ bị gỡ. Lịch sử công, hóa đơn và lương vẫn được giữ.</Line>
         <InputField
           label="Ngày nghỉ"
           placeholder="Ngày/tháng/năm"

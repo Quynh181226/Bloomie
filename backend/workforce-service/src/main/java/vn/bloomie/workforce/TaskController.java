@@ -134,13 +134,11 @@ class TaskController {
         return Map.of("photo", tasks.photo(Caller.current(), id));
     }
 
-    /** Người đăng nhập bằng mật khẩu. Token không có mã nhân viên nên dò theo tài khoản ở những nơi họ làm. */
     @GetMapping("/v1/me/tasks")
     OwnTasks mine() {
         var caller = Caller.current();
         caller.requireUse(TokenUse.USER);
-        var known = caller.roles().values().stream().flatMap(java.util.Set::stream).distinct()
-                .flatMap(branch -> people.at(branch).stream()).toList();
+        var known = people.near(caller);
         var me = known.stream().filter(p -> p.userId().equals(caller.userId())).findFirst();
         return new OwnTasks(me.map(p -> tasks.of(p.id())).orElse(List.of()).stream().map(t -> new OwnTask(t.id(), t.date(),
                 t.title(), t.note(), t.dueAt(), t.photoRequired(), t.hasPhoto(), t.doneAt(), t.returnNote(),

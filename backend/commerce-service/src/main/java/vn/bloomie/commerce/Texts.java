@@ -26,6 +26,22 @@ final class Texts {
         return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     }
 
+    /** 1250000 → "1.250.000đ" */
+    static String money(long amount) {
+        return String.format(Locale.ROOT, "%,d", amount).replace(',', '.') + "đ";
+    }
+
+    /** "Áo sơ mi Linen" → "ao-so-mi-linen", giống `slugOf` của app. */
+    static String slug(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[đĐ]", "d")
+                .toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+    }
+
+    /** Bỏ dấu cách và dấu chấm, đổi +84 thành 0. */
+    static String phone(String typed) {
+        return typed.replaceAll("[\\s.\\-\\u00a0]", "").replaceAll("^\\+?84(?=\\d{9}$)", "0");
+    }
+
     static boolean same(String a, String b) {
         return a.toLowerCase(Locale.ROOT).equals(b.toLowerCase(Locale.ROOT));
     }

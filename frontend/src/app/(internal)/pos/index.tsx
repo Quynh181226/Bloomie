@@ -9,14 +9,14 @@ import { Txt } from '@/components/ui/txt';
 import { isLead } from '@/features/admin/menu';
 import { useSession } from '@/features/auth/session';
 import { useNow } from '@/features/auth/use-now';
+import { counterNote } from '@/features/attendance/rules';
+import type { RunningShift } from '@/features/attendance/types';
 import { NetworkBadge } from '@/features/kiosk/network-badge';
 import { PinLogin } from '@/features/kiosk/pin-login';
 import { RegisterDialog } from '@/features/kiosk/register-dialog';
-import { shiftNote } from '@/features/kiosk/shift';
 import { kioskService } from '@/features/kiosk/service';
 import { useTerminal } from '@/features/kiosk/terminal';
 import type { Terminal } from '@/features/kiosk/types';
-import { SHIFTS } from '@/mocks/kiosk';
 import { colors } from '@/theme';
 
 type Action = {
@@ -26,6 +26,8 @@ type Action = {
   onPress: () => void;
   primary?: boolean;
 };
+
+const REFRESH = 60_000;
 
 /** W-02 · Màn chờ máy quầy. */
 export default function TerminalScreen() {
@@ -43,12 +45,16 @@ function Idle({ terminal }: { terminal: Terminal }) {
   useEffect(() => {
     if (focused && (user || pending || reset)) signOut();
   }, [focused, user, signOut, pending, reset]);
+  const [shifts, setShifts] = useState<RunningShift[] | null>(null);
   useEffect(() => {
-    if (focused) kioskService.check();
+    if (!focused) return;
+    kioskService.check();
+    // Mất mạng thì giữ danh sách cũ, lần sau hỏi lại.
+    const load = () => kioskService.shifts().then(setShifts, () => {});
+    void load();
+    const tick = setInterval(load, REFRESH);
+    return () => clearInterval(tick);
   }, [focused]);
-
-  const notYet = (title: string, screen: string) => () =>
-    setNotice({ title, text: `Màn ${title.toLowerCase()} (${screen}) chưa làm.` });
 
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 32, gap: 24 }}>
@@ -58,7 +64,7 @@ function Idle({ terminal }: { terminal: Terminal }) {
           icon="clock"
           title="Chấm công"
           hint="Vào ca hoặc ra ca bằng mã PIN"
-          onPress={notYet('Chấm công', 'W-03')}
+          onPress={() => router.push('/pos/attendance')}
         />
         {terminal.place.kind === 'store' ? (
           <Tile icon="cart" title="Bán hàng" hint="Nhập mã PIN để bắt đầu" onPress={() => setPinOpen(true)} />
@@ -80,7 +86,7 @@ function Idle({ terminal }: { terminal: Terminal }) {
       </View>
       <View className="flex-row items-center gap-[12px]">
         <Icon name="info" size={24} color={colors.muted} />
-        <Txt className="flex-1 text-[18px] leading-[25px] text-muted">{shiftNote(SHIFTS, new Date(now))}</Txt>
+        <Txt className="flex-1 text-[18px] leading-[25px] text-muted">{shifts ? counterNote(shifts, now) : ''}</Txt>
         <NetworkBadge />
       </View>
 

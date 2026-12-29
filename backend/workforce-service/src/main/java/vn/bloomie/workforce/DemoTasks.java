@@ -36,14 +36,21 @@ class DemoTasks implements ApplicationRunner {
         var store = fixedId("Cửa hàng 1");
         var manager = fixedId("NV002");
         var vy = fixedId("NV003");
-        var morning = shiftName(store, "Sáng", "06:45", "14:45");
-        var evening = shiftName(store, "Chiều", "14:45", "22:45");
+        var morning = mainShift(store, "Sáng", "06:45", "14:45");
+        var evening = mainShift(store, "Chiều", "14:45", "22:45");
+        shortShift(store, "Đầu sáng", "06:45", "10:45");
+        shortShift(store, "Trưa", "10:45", "14:45");
+        shortShift(store, "Đầu chiều", "14:45", "18:45");
+        shortShift(store, "Tối", "18:45", "22:45");
+        shortShift(store, "Chiều tối", "16:45", "22:45");
 
         var monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         for (var week = monday.minusWeeks(1); !week.isAfter(monday.plusWeeks(1)); week = week.plusWeeks(1)) {
             var schedule = UUID.randomUUID();
-            db.sql("INSERT INTO weekly_schedule (id, branch_id, week_start, status, published_at) VALUES (?, ?, ?, 'PUBLISHED', ?)")
-                    .params(schedule, store, week, at(week.minusDays(1), "18:20")).update();
+            db.sql("""
+                    INSERT INTO weekly_schedule (id, branch_id, week_start, status, published_at, understaff_reason)
+                    VALUES (?, ?, ?, 'PUBLISHED', ?, 'Chủ nhật chưa có người')""")
+                    .params(schedule, store, week, at(today.isBefore(week) ? today.minusDays(1) : week.minusDays(1), "18:20")).update();
             for (var day = week; day.isBefore(week.plusDays(6)); day = day.plusDays(1)) {
                 assign(schedule, vy, day, morning, "06:45", "14:45");
                 assign(schedule, manager, day, evening, "14:45", "22:45");
@@ -62,10 +69,21 @@ class DemoTasks implements ApplicationRunner {
         task(store, manager, today, "22:00", "Lau kệ, tắt đèn trưng bày", false);
     }
 
-    private UUID shiftName(UUID branch, String name, String start, String end) {
+    /** Cửa hàng mẫu chỉ có hai người đi làm nên mỗi ca cần một người. */
+    private UUID mainShift(UUID branch, String name, String start, String end) {
+        return shiftTemplate(branch, name, "MAIN", start, end, 1);
+    }
+
+    private void shortShift(UUID branch, String name, String start, String end) {
+        shiftTemplate(branch, name, "SHORT", start, end, null);
+    }
+
+    private UUID shiftTemplate(UUID branch, String name, String kind, String start, String end, Integer headcount) {
         var id = UUID.randomUUID();
-        db.sql("INSERT INTO shift_template (id, branch_id, name, kind, start_time, end_time) VALUES (?, ?, ?, 'MAIN', ?, ?)")
-                .params(id, branch, name, LocalTime.parse(start), LocalTime.parse(end)).update();
+        db.sql("""
+                INSERT INTO shift_template (id, branch_id, name, kind, start_time, end_time, headcount_weekday, headcount_weekend)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""")
+                .params(id, branch, name, kind, LocalTime.parse(start), LocalTime.parse(end), headcount, headcount).update();
         return id;
     }
 

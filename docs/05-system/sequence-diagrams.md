@@ -68,7 +68,7 @@ Hai phân hệ cùng một service thì gọi nhau **trong cùng tiến trình**
 | 1 → 4 | Chỉ nhập PIN, không chọn tên. PIN không ai trùng ai nên tìm được đúng người. Máy chưa đăng ký hoặc PIN sai thì từ chối, nhập lại ngay được, không khóa | BR-09, D-078, T05-5 |
 | 5 → 8 | Hiện thẻ của người đó trước khi ghi: tên, mã nhân viên, ca, giờ vào, giờ ra. Đã ra ca thì chỉ xem lại | D-078, FR-ATT-01, FR-ATT-02 |
 | 9 | Ảnh chụp lúc bấm Vào ca; webcam lỗi vẫn gửi, server gắn cờ "thiếu ảnh" | BR-09, T05-6 |
-| 10 → 11 | Server kiểm lại PIN và ca khi ghi. Không có ca được phân → từ chối; sớm hơn 30 phút → từ chối | BR-31, BR-09, T05-1, T05-10 |
+| 10 → 11 | Server kiểm lại phiên PIN và ca khi ghi. Không có ca được phân → từ chối; sớm hơn 30 phút → từ chối | BR-31, BR-09, T05-1, T05-10 |
 | 12 | Giờ vào theo giờ máy chủ; muộn tính sau 5 phút ân hạn; giờ công tính từ max(giờ ca, giờ vào) | API-3, BR-10, T05-2, T05-3 |
 | 13 | Muộn lần 3 → cảnh báo Quản lý, **không** sinh khoản tiền | BR-18, C-01, T05-9 |
 

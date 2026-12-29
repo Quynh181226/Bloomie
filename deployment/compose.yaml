@@ -20,5 +20,22 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    # Tên máy cố định thì khởi động lại vẫn thấy dữ liệu cũ.
+    hostname: bloomie-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: bloomie
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+    ports:
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
 volumes:
   pgdata:
+  rabbitdata:

@@ -1,35 +1,32 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type Href, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { type Control, Controller, useForm, useWatch } from 'react-hook-form';
-import { Pressable, View } from 'react-native';
+import { useForm, useWatch } from 'react-hook-form';
+import { View } from 'react-native';
 import { z } from 'zod';
 
 import { SelectField } from '@/components/ui/choices';
 import { ErrorLine } from '@/components/ui/error-line';
 import { FlatButton } from '@/components/ui/flat-button';
 import { Icon } from '@/components/ui/icon';
-import { InputField } from '@/components/ui/input-field';
 import { Popup } from '@/components/ui/popup';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
-import { colors } from '@/theme';
 
+import { fullAddress, receiverShape } from '../account';
 import { productHref } from '../hrefs';
 import { PROVINCES } from '../provinces';
-import { type CheckedLine, deliveryDays, isPhone, removeLine, setQty, totalsOf } from '../rules';
-import { changeCart, clearCart, shopService, useCart, usePromos, useReady } from '../store';
-import type { CartLine, Order, Receiver } from '../types';
+import { type CheckedLine, deliveryDays, priceOf, removeLine, setQty, SHIPPING, showPhone, totalsOf } from '../rules';
+import { changeCart, clearCart, reloadShelf, rememberOrder, shopService, SITE, useCart, useCustomer, useFreshStock, usePromos, useReady } from '../store';
+import type { CartLine, Customer, Order, Receiver } from '../types';
+import { Field, Select } from '../ui/form';
 import { ShopPage } from '../ui/page';
 import { Card, Crumbs, GoText, Line, Title, Wrap } from '../ui/parts';
+import { RadioCard } from '../ui/radio-card';
 import { ItemList, TotalRows } from '../ui/summary';
 
 const schema = z.object({
-  name: z.string().trim().min(1, 'Nhập họ tên người nhận.'),
-  phone: z.string().refine(isPhone, 'Số điện thoại cần đủ 10 số.'),
-  province: z.string(),
-  ward: z.string().trim().min(1, 'Nhập phường, xã.'),
-  street: z.string().trim().min(1, 'Nhập số nhà, tên đường.'),
+  ...receiverShape,
   note: z.string().trim(),
 });
 
@@ -38,36 +35,66 @@ const PAYMENTS = [
   { value: 'transfer', icon: 'bank', title: 'Chuyển khoản ngay', note: 'Quét mã QR, nhận được tiền mới giữ hàng' },
 ] as const;
 
-/** S-21 Đặt hàng. Không cần tài khoản. */
+/** S-21 Đặt hàng. Không cần tài khoản, đăng nhập rồi thì điền sẵn địa chỉ mặc định. */
 export function CheckoutScreen() {
+  const customer = useCustomer();
+  // Đổi tài khoản thì làm lại biểu mẫu, nhờ vậy địa chỉ của người trước không còn trên màn.
+  return <Checkout key={`${useReady()}${customer?.email}`} customer={customer} />;
+}
+
+const receiverOf = ({ name, phone, province, ward, street }: Omit<Receiver, 'note'>) => ({ name, phone: showPhone(phone), province, ward, street });
+
+function Checkout({ customer }: { customer: Customer | null }) {
   const router = useRouter();
   const ready = useReady();
+  const addresses = customer?.addresses ?? [];
+  const start = addresses.find((a) => a.isDefault);
   const lines = useCart();
   const promos = usePromos();
-  const [payment, setPayment] = useState<Order['payment']>('cod');
+  useFreshStock();
+  const [payment, setPayment] = useState<Order['payment']>(SITE.cod ? 'cod' : 'transfer');
   const [soldOut, setSoldOut] = useState<CheckedLine | null>(null);
   const [problem, setProblem] = useState('');
   const [placing, setPlacing] = useState(false);
   const form = useForm<Receiver>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', phone: '', province: 'Hà Nội', ward: '', street: '', note: '' },
+    defaultValues: {
+      ...(start ? receiverOf(start) : { name: customer?.name ?? '', phone: showPhone(customer?.phone ?? ''), province: 'Hà Nội', ward: '', street: '' }),
+      note: '',
+    },
   });
-  const province = useWatch({ control: form.control, name: 'province' });
+  const [province, ward, street, name] = useWatch({ control: form.control, name: ['province', 'ward', 'street', 'name'] });
+  const saved = addresses.find((a) => a.province === province && a.ward === ward && a.street === street && a.name === name);
   const missing = Object.keys(form.formState.errors).length;
   const codes = promos.map((p) => p.code);
-  const items = lines.map(({ slug, variant, qty, product }) => ({ slug, variant, qty, name: product.name, price: product.price }));
+  const items = lines.map(({ slug, variant, qty, product }) => ({ slug, variant, qty, name: product.name, price: priceOf(product, variant), department: product.department }));
   const totals = totalsOf(items, promos, province);
+  const tooFar = !SITE.nationwide && province !== SHIPPING.capital;
 
   /** `change` là chỗ khách vừa sửa ở hộp báo hết hàng, vì giỏ chưa kịp cập nhật trên màn. */
   const place = (change?: (all: CartLine[]) => CartLine[]) =>
     form.handleSubmit(async (receiver) => {
+      if (tooFar) return setProblem(`Bloomie đang chỉ giao trong ${SHIPPING.capital}.`);
       setProblem('');
       setPlacing(true);
       const all = items.map(({ slug, variant, qty }) => ({ slug, variant, qty }));
-      const result = await shopService.placeOrder({ lines: change ? change(all) : all, codes, payment, receiver });
+      const wanted = change ? change(all) : all;
+      const priced = wanted.map((line) => ({ ...items.find((i) => i.slug === line.slug && i.variant === line.variant)!, qty: line.qty }));
+      const { total } = totalsOf(priced, promos, receiver.province);
+      const result = await shopService.placeOrder({ lines: wanted, codes, payment, receiver, total, owner: customer?.email });
       setPlacing(false);
-      if ('promoError' in result) return setProblem(result.promoError);
-      if ('soldOut' in result) return setSoldOut(lines.find((l) => l.slug === result.soldOut.slug && l.variant === result.soldOut.variant)!);
+      if ('error' in result) {
+        setProblem(result.error);
+        // Lấy giá mới về để khách thấy đúng số tiền rồi tự bấm đặt lại.
+        if (result.changed) reloadShelf().catch(() => {});
+        return;
+      }
+      if ('soldOut' in result) {
+        const gone = lines.find((l) => l.slug === result.soldOut.slug && l.variant === result.soldOut.variant);
+        if (gone) setSoldOut({ ...gone, left: result.soldOut.qty });
+        return;
+      }
+      rememberOrder(result.order);
       // Chuyển trang trước rồi mới dọn giỏ, nếu không màn này kịp hiện "giỏ trống".
       router.replace(`${payment === 'cod' ? '/checkout/success' : '/checkout/payment'}?code=${result.order.code}` as Href);
       setTimeout(clearCart);
@@ -108,27 +135,29 @@ export function CheckoutScreen() {
         {missing ? <ErrorLine>{`Còn ${missing} ô cần điền trước khi đặt.`}</ErrorLine> : null}
         <View className="gap-[16px] lg:flex-row lg:items-start lg:gap-[32px]">
           <View className="gap-[16px] lg:flex-1">
-            <View className="flex-row flex-wrap items-center gap-x-[8px]">
-              <Txt className="text-[16px] leading-[24px]">Đã có tài khoản?</Txt>
-              <GoText href="/login">Đăng nhập</GoText>
-              <Txt className="text-[14px] leading-[20px] text-muted">Không bắt buộc, chỉ cần số điện thoại.</Txt>
-            </View>
+            {customer ? null : (
+              <View className="flex-row flex-wrap items-center gap-x-[8px]">
+                <Txt className="text-[16px] leading-[24px]">Đã có tài khoản?</Txt>
+                <GoText href="/login?next=/checkout">Đăng nhập</GoText>
+                <Txt className="text-[14px] leading-[20px] text-muted">Không bắt buộc, chỉ cần số điện thoại.</Txt>
+              </View>
+            )}
             <Card className="gap-[16px]">
               <Title level={3}>1. Người nhận</Title>
+              {addresses.length > 1 ? (
+                <SelectField
+                  label="Địa chỉ đã lưu"
+                  options={addresses.map((a) => ({ value: a.id, label: `${a.name}, ${fullAddress(a)}` }))}
+                  value={saved?.id ?? null}
+                  onChange={(id) => form.reset({ ...receiverOf(addresses.find((a) => a.id === id)!), note: form.getValues('note') })}
+                />
+              ) : null}
               <View className="gap-[16px] md:flex-row">
                 <Field control={form.control} name="name" label="Họ tên" placeholder="Nguyễn Thị A" autoComplete="name" />
                 <Field control={form.control} name="phone" label="Số điện thoại" placeholder="09xx xxx xxx" inputMode="tel" autoComplete="tel" />
               </View>
               <View className="gap-[16px] md:flex-row">
-                <View className="md:flex-1">
-                  <Controller
-                    control={form.control}
-                    name="province"
-                    render={({ field }) => (
-                      <SelectField label="Tỉnh, thành phố" options={PROVINCES.map((name) => ({ value: name, label: name }))} value={field.value} onChange={field.onChange} />
-                    )}
-                  />
-                </View>
+                <Select control={form.control} name="province" label="Tỉnh, thành phố" options={PROVINCES} />
                 <Field control={form.control} name="ward" label="Phường, xã" placeholder="Thanh Xuân" autoComplete="address-line2" />
               </View>
               <Field control={form.control} name="street" label="Số nhà, đường" placeholder="Số nhà, tên đường" autoComplete="street-address" />
@@ -137,27 +166,15 @@ export function CheckoutScreen() {
             <Card className="gap-[16px]">
               <Title level={3}>2. Thanh toán</Title>
               <View role="radiogroup" aria-label="Cách thanh toán" className="gap-[12px]">
-                {PAYMENTS.map(({ value, icon, title, note }) => {
-                  const on = value === payment;
-                  return (
-                    <Pressable
-                      key={value}
-                      role="radio"
-                      aria-checked={on}
-                      onPress={() => setPayment(value)}
-                      style={{ outlineColor: colors.main, borderWidth: on ? 2 : 1, margin: on ? 0 : 1 }}
-                      className={`min-h-[74px] flex-row items-center gap-[12px] rounded-[14px] px-[16px] py-[12px] ${on ? 'border-main bg-frame' : 'border-steel bg-surface hover:border-main'}`}>
-                      <View className={`h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border ${on ? 'border-main bg-main' : 'border-steel bg-surface'}`}>
-                        {on ? <View className="h-[8px] w-[8px] rounded-full bg-surface" /> : null}
-                      </View>
-                      <Icon name={icon} size={22} strokeWidth={1.8} />
-                      <View className="shrink">
-                        <Txt className="text-[16px] leading-[24px] font-semibold">{title}</Txt>
-                        <Txt className="text-[14px] leading-[20px] text-muted">{note}</Txt>
-                      </View>
-                    </Pressable>
-                  );
-                })}
+                {PAYMENTS.filter((p) => SITE[p.value]).map(({ value, icon, title, note }) => (
+                  <RadioCard key={value} on={value === payment} onPress={() => setPayment(value)} className="min-h-[74px]">
+                    <Icon name={icon} size={22} strokeWidth={1.8} />
+                    <View className="shrink">
+                      <Txt className="text-[16px] leading-[24px] font-semibold">{title}</Txt>
+                      <Txt className="text-[14px] leading-[20px] text-muted">{note}</Txt>
+                    </View>
+                  </RadioCard>
+                ))}
               </View>
             </Card>
           </View>
@@ -167,6 +184,7 @@ export function CheckoutScreen() {
               <Title level={3}>Đơn hàng ({count} món)</Title>
               <View><GoText href="/cart">Sửa</GoText></View>
             </View>
+            {tooFar ? <ErrorLine>{`Bloomie đang chỉ giao trong ${SHIPPING.capital}.`}</ErrorLine> : null}
             <ItemList items={items} />
             <Line />
             <TotalRows totals={totals} codes={codes} delivery={{ province, days: `${deliveryDays(province).join(' – ')} ngày` }} />
@@ -179,22 +197,6 @@ export function CheckoutScreen() {
       </Wrap>
       {soldOut ? <SoldOutDialog line={soldOut} last={lines.length === 1} onClose={() => setSoldOut(null)} onFix={fixAndPlace} /> : null}
     </ShopPage>
-  );
-}
-
-type FieldProps = Omit<React.ComponentProps<typeof InputField>, 'value' | 'onChangeText' | 'error'> & { control: Control<Receiver>; name: keyof Receiver };
-
-function Field({ control, name, ...input }: FieldProps) {
-  return (
-    <View className="md:flex-1">
-      <Controller
-        control={control}
-        name={name}
-        render={({ field, fieldState }) => (
-          <InputField {...input} ref={field.ref} value={field.value} onChangeText={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
-        )}
-      />
-    </View>
   );
 }
 

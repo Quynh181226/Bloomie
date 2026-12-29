@@ -19,6 +19,8 @@ export const timeOf = (at: number | string) => local(at).slice(11, 16);
 const instant = (day: string, time: string) => Date.parse(`${day}T${time}:00+07:00`);
 
 export const addDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).toISOString().slice(0, 10);
+/** Ngày lấy từ đường dẫn, gõ sai thì bỏ qua. */
+export const isDay = (day?: string): day is string => !!day && /^\d{4}-\d\d-\d\d$/.test(day) && !Number.isNaN(Date.parse(day));
 const weekday = (day: string) => new Date(day).getUTCDay();
 export const mondayOf = (day: string) => addDays(day, -((weekday(day) + 6) % 7));
 export const weekOf = (monday: string) => Array.from({ length: 7 }, (_, i) => addDays(monday, i));
@@ -140,13 +142,12 @@ export const repeatDays = (shifts: WorkShift[], personId: string, from: string) 
     .filter((day) => day >= from && mondayOf(day) === mondayOf(from))
     .sort();
 
-const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+export const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 
-/** Tổng giờ xếp cho một người trong các ca đưa vào, làm tròn nửa giờ. */
-export const weekHours = (shifts: WorkShift[], personId: string) =>
-  Math.round(
-    shifts.filter((s) => s.employeeId === personId).reduce((sum, s) => sum + minutes(s.end) - minutes(s.start), 0) / 30,
-  ) / 2;
+/** Tổng giờ của các ca, làm tròn nửa giờ. */
+export const totalHours = (shifts: { start: string; end: string }[]) =>
+  Math.round(shifts.reduce((sum, s) => sum + minutes(s.end) - minutes(s.start), 0) / 30) / 2;
+export const weekHours = (shifts: WorkShift[], personId: string) => totalHours(shifts.filter((s) => s.employeeId === personId));
 
 /** Hạn điền sẵn: việc đầu ca sau giờ vào một tiếng, trong ca là giữa ca, còn lại là lúc hết ca. */
 export function suggestTime(shifts: WorkShift[], personId: string, day: string, now: number, part: Part = 'END') {

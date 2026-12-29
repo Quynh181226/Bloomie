@@ -1,10 +1,12 @@
 openapi: 3.0.3
 info:
   title: Bloomie API (bản phác Mức 1)
-  version: 0.4.0
+  version: 0.5.0
   description: |
-    DOC-30 · bản phác v0.4 · 24/12/2026 (D-061 → D-072, D-076, D-078). PO duyệt v0.3 ngày 24/12/2026 (D-075).
+    DOC-30 · bản phác v0.5 · 25/12/2026 (D-061 → D-072, D-076, D-078). PO duyệt v0.3 ngày 24/12/2026 (D-075).
     v0.4: phần xác thực và phân quyền của identity khớp với code T033, T034.
+    v0.5: thêm API website cho khách và quản trị website, khớp với code T103 → T108. Phần gửi lên lấy thẳng từ code,
+    phần trả về ghi tóm tắt.
 
     Mọi đường dẫn đi qua API Gateway: `/api/{service}/v1/...` (ADR-002).
     Chỉ có các API cần cho Mức 1 và các luồng SD-01 → SD-04 (DOC-27). Schema dữ liệu rút gọn;
@@ -28,6 +30,8 @@ tags:
     description: M01 Nền tảng, M02 Nhân sự
   - name: commerce
     description: M03 → M09, M14 dashboard
+  - name: website
+    description: M16 Website cho khách, do commerce phục vụ, không cần tài khoản nhân viên
   - name: workforce
     description: M10 Lịch ca, M11 Chấm công, M12 Việc theo ca
   - name: payroll
@@ -278,6 +282,108 @@ paths:
         "403": { $ref: "#/components/responses/Problem" }
         "404": { $ref: "#/components/responses/Problem" }
         "422": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/settings:
+    get:
+      tags: [identity]
+      summary: Mọi mức cài đặt, tên cửa hàng, địa chỉ từng nơi, ngày lễ
+      description: Chỉ Chủ. Mức nào chưa đổi thì trả mức ban đầu.
+      x-level: 1
+      x-fr: [FR-SYS-12]
+      x-screen: [W-98, W-99]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+        "403": { $ref: "#/components/responses/Problem" }
+    patch:
+      tags: [identity]
+      summary: Chủ đổi một hoặc nhiều mức
+      description: Chỉ gửi phần thay đổi. Mỗi lần đổi ghi vào `audit_log`.
+      x-level: 1
+      x-fr: [FR-SYS-12]
+      x-screen: [W-98, W-99]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SettingsChange" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/settings/holidays:
+    post:
+      tags: [identity]
+      summary: Chủ thêm ngày lễ
+      x-level: 1
+      x-fr: [FR-PAY-02]
+      x-screen: [W-99]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HolidayInput" }
+      responses:
+        "201":
+          description: Đã thêm
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/settings/holidays/{holidayId}:
+    put:
+      tags: [identity]
+      summary: Chủ sửa ngày lễ
+      x-level: 1
+      x-fr: [FR-PAY-02]
+      x-screen: [W-99]
+      parameters:
+        - { name: holidayId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HolidayInput" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/role-assignments:
+    get:
+      tags: [identity]
+      summary: Mỗi người đang giữ vai trò gì, ở nơi nào
+      description: Chỉ Chủ.
+      x-level: 1
+      x-fr: [FR-SYS-07]
+      x-screen: [W-99]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { type: object, properties: { userId: { type: string, format: uuid }, name: { type: string }, roles: { type: array, items: { type: object, properties: { role: { type: string, enum: [OWNER, MANAGER, STAFF] }, branchId: { type: string, format: uuid } } } } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/branches/{branchId}/people:
+    get:
+      tags: [identity]
+      summary: Tên những người làm ở một nơi, workforce gọi bằng token của người đang dùng
+      description: Không trả số điện thoại, lương. Có cả người đã nghỉ để việc cũ còn hiện tên.
+      x-level: 2
+      x-fr: [FR-TSK-01]
+      x-screen: [W-80, W-04]
+      parameters:
+        - { name: branchId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Colleague" } }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/identity/v1/kiosk/terminal:
     get:
       tags: [identity]
@@ -298,10 +404,28 @@ paths:
                   id: { type: string, format: uuid }
                   name: { type: string }
                   canClockIn: { type: boolean }
+                  takePhoto: { type: boolean, description: "Cài đặt của nơi này có bật chụp ảnh chấm công không" }
                   branchId: { type: string, format: uuid }
                   branchName: { type: string }
                   branchKind: { type: string, enum: [STORE, WAREHOUSE] }
         "401": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/attendance-rules:
+    get:
+      tags: [identity]
+      summary: Các mức chấm công của nơi đặt máy, workforce-service hỏi bằng chính token của máy quầy
+      x-level: 1
+      x-fr: [FR-ATT-03]
+      security:
+        - deviceToken: []
+        - kioskSession: []
+          deviceToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { lateGraceMin: { type: integer, example: 5 }, earlyMin: { type: integer, example: 30 }, lateCount: { type: integer, example: 3 }, photoDays: { type: integer, example: 60 }, takePhoto: { type: boolean } } }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/identity/v1/kiosk/pin-sessions/renew:
     post:
       tags: [identity]
@@ -323,7 +447,7 @@ paths:
       description: Chỉ gọi được từ máy quầy đã đăng ký. PIN không ai trùng ai nên không cần gửi kèm tên; sai thì nhập lại, không khóa (D-078, FR-SYS-06). 429 chỉ khi gọi dồn dập.
       x-level: 1
       x-fr: [FR-SYS-05, FR-SYS-06, FR-POS-06]
-      x-screen: [W-02, W-10, W-11]
+      x-screen: [W-02, W-03, W-10, W-11]
       security:
         - deviceToken: []
       requestBody:
@@ -335,7 +459,7 @@ paths:
               required: [pin, purpose]
               properties:
                 pin: { type: string, pattern: "^[0-9]{6}$" }
-                purpose: { type: string, enum: [SELL, TASKS, MANAGER_APPROVAL] }
+                purpose: { type: string, enum: [SELL, TASKS, ATTENDANCE, MANAGER_APPROVAL] }
       responses:
         "200":
           description: Phiên quầy (MANAGER_APPROVAL trả mã duyệt dùng một lần, không mở phiên)
@@ -349,10 +473,24 @@ paths:
                   employeeId: { type: string, format: uuid }
                   employeeCode: { type: string, example: "NV003" }
                   name: { type: string, example: "Phạm Thảo Vy" }
+                  role: { type: string, enum: [STAFF, MANAGER], nullable: true, description: "Chức vụ để hiện trên thẻ. Phiên quầy luôn chỉ có quyền Nhân viên" }
                   expiresAt: { type: string, format: date-time }
         "401": { $ref: "#/components/responses/Problem" }
         "429": { $ref: "#/components/responses/Problem" }
   /api/identity/v1/terminals:
+    get:
+      tags: [identity]
+      summary: Danh sách máy quầy đang dùng
+      x-level: 1
+      x-fr: [FR-SYS-10]
+      x-screen: [W-98]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { type: object, properties: { id: { type: string, format: uuid }, name: { type: string }, branchId: { type: string, format: uuid }, canClockIn: { type: boolean }, registeredAt: { type: string, format: date-time } } } }
+        "403": { $ref: "#/components/responses/Problem" }
     post:
       tags: [identity]
       summary: Chủ hoặc Quản lý nơi đó đăng ký máy quầy → cấp token thiết bị
@@ -551,6 +689,317 @@ paths:
               schema: { $ref: "#/components/schemas/Catalog" }
         "401": { $ref: "#/components/responses/Problem" }
         "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/stock:
+    get:
+      tags: [commerce]
+      summary: Tồn theo nơi, biến thể và lô
+      description: Chỉ trả tồn ở những nơi người gọi được xem. Không trả giá vốn. Biến thể chưa có tồn vẫn nằm trong `variants`.
+      x-level: 1
+      x-fr: [FR-INV-01]
+      x-screen: [W-40, W-41]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StockView" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/stock/opening:
+    post:
+      tags: [commerce]
+      summary: Nhập tồn đầu kỳ
+      description: >-
+        Chủ và Quản lý của nơi đó. Dành cho hàng có sẵn khi shop bắt đầu dùng Bloomie. Mỗi biến thể chỉ nhập một lần ở mỗi nơi. Lưu tất cả hoặc không lưu gì.
+        409: `ALREADY_STOCKED`, `LOT_DATE_DIFFERS`. 422: `START_DATE_INVALID`, `LOT_REQUIRED` (mỹ phẩm thiếu lô hoặc hạn dùng),
+        `LOT_NOT_USED` (hàng không theo lô), `LOT_EXPIRED`, `LINE_REPEATED`.
+      x-level: 1
+      x-fr: [FR-PRD-07]
+      x-screen: [W-40]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OpeningStockInput" }
+      responses:
+        "201":
+          description: Đã nhập
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/purchasing:
+    get:
+      tags: [commerce]
+      summary: Nhà cung cấp, đơn đặt và phiếu nhận
+      description: >-
+        Chỉ trả đơn và phiếu ở những nơi người gọi được xem. Nhân viên không thấy đơn nháp, và mọi ô giá trả về null (D-091).
+      x-level: 2
+      x-fr: [FR-PUR-01, FR-PUR-03, FR-INV-04]
+      x-screen: [W-50, W-51, W-52]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PurchasingView" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/suppliers:
+    post:
+      tags: [commerce]
+      summary: Thêm nhà cung cấp
+      description: >-
+        Quản lý. 409: `NAME_TAKEN`.
+      x-level: 2
+      x-fr: [FR-PUR-01]
+      x-screen: [W-50]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SupplierInput" }
+      responses:
+        "201":
+          description: Đã tạo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/suppliers/{id}:
+    put:
+      tags: [commerce]
+      summary: Sửa nhà cung cấp
+      description: >-
+        Quản lý. 409: `NAME_TAKEN`.
+      x-level: 2
+      x-fr: [FR-PUR-01]
+      x-screen: [W-50]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SupplierInput" }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/suppliers/{id}/active:
+    put:
+      tags: [commerce]
+      summary: Ngừng dùng hoặc dùng lại nhà cung cấp
+      x-level: 2
+      x-fr: [FR-PUR-01]
+      x-screen: [W-50]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [active]
+              properties:
+                active: { type: boolean }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/purchase-orders:
+    post:
+      tags: [commerce]
+      summary: Tạo đơn đặt hàng
+      description: >-
+        Quản lý của nơi nhận. `sent` = false là lưu nháp, true là đã gửi. Không tăng tồn. 422: `SUPPLIER_INACTIVE`, `EXPECTED_DATE_INVALID`, `LINE_REPEATED`.
+      x-level: 2
+      x-fr: [FR-PUR-02]
+      x-screen: [W-51]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PurchaseOrderInput" }
+      responses:
+        "201":
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CodeCreated" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/purchase-orders/{id}:
+    put:
+      tags: [commerce]
+      summary: Sửa hoặc gửi đơn còn nháp
+      description: >-
+        409: `ORDER_LOCKED` khi đơn đã gửi. 422 như khi tạo đơn.
+      x-level: 2
+      x-fr: [FR-PUR-02]
+      x-screen: [W-51]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PurchaseOrderInput" }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/purchase-orders/{id}/cancel:
+    post:
+      tags: [commerce]
+      summary: Hủy đơn chưa nhận
+      description: >-
+        Quản lý, bắt buộc lý do. Phiếu nhận đang nháp của đơn này bị xóa theo. 409: `ORDER_LOCKED`.
+      x-level: 2
+      x-fr: [FR-PUR-02]
+      x-screen: [W-51]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, maxLength: 300 }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/purchase-orders/{id}/reorder:
+    post:
+      tags: [commerce]
+      summary: Đặt lại phần thiếu
+      description: >-
+        Tạo đơn nháp mới có sẵn số còn thiếu. 409: `ALREADY_REORDERED`, `NOTHING_MISSING`.
+      x-level: 2
+      x-fr: [FR-PUR-03]
+      x-screen: [W-51]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "201":
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CodeCreated" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/goods-receipts:
+    post:
+      tags: [commerce]
+      summary: Lập phiếu nhận hàng, xác nhận luôn nếu `confirm` = true
+      description: >-
+        Quản lý và Nhân viên của nơi nhận. Xác nhận thì tăng tồn, tạo đợt giá vốn, đơn đặt thành đã nhận, trong một giao dịch. Nhân viên gửi `unitCost` thì trả 403 (D-091). Bỏ trống `unitCost` thì lấy giá trên đơn đặt, không có đơn thì lấy giá nhập gần nhất, chưa từng nhập thì 0. 409: `RECEIPT_EXISTS` kèm `receiptId`, `ORDER_LOCKED`. 422: `SUPPLIER_REQUIRED`, `SUPPLIER_INACTIVE`, `NO_ORDER_REASON_REQUIRED`, `DELIVERER_REQUIRED`, `NOTHING_DELIVERED`, `REJECTED_TOO_MANY`, `REASON_REQUIRED`, `LOT_REQUIRED`, `LOT_NOT_USED`, `LINE_REPEATED`, `DECISION_REQUIRED` kèm `issue` (EXTRA, OVER, NEAR_EXPIRY).
+      x-level: 2
+      x-fr: [FR-INV-04, FR-INV-05, FR-INV-06]
+      x-screen: [W-52]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GoodsReceiptInput" }
+      responses:
+        "201":
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CodeCreated" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/goods-receipts/{id}:
+    put:
+      tags: [commerce]
+      summary: Đếm tiếp phiếu nháp, hoặc xác nhận
+      description: >-
+        Lỗi như khi lập phiếu. 409: `RECEIPT_LOCKED` khi phiếu đã xác nhận.
+      x-level: 2
+      x-fr: [FR-INV-04, FR-INV-05, FR-INV-06]
+      x-screen: [W-52]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GoodsReceiptInput" }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/goods-receipts/{id}/prices:
+    put:
+      tags: [commerce]
+      summary: Sửa giá nhập của phiếu đã xác nhận
+      description: >-
+        Chỉ Quản lý (D-091). Số lượng và tồn giữ nguyên, giá của đợt đổi theo, ghi nhật ký. 409: `RECEIPT_DRAFT`.
+      x-level: 2
+      x-fr: [FR-INV-06]
+      x-screen: [W-52]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lines]
+              properties:
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items:
+                    type: object
+                    required: [lineId, unitCost]
+                    properties:
+                      lineId: { type: string, format: uuid }
+                      unitCost: { type: integer, format: int64, minimum: 0, maximum: 1000000000 }
+      responses:
+        "204": { description: Đã lưu }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
   /api/commerce/v1/products:
     post:
       tags: [commerce]
@@ -883,81 +1332,1143 @@ paths:
                   lowStockCount: { type: integer }
                   nearExpiryCount: { type: integer }
 
-  # ---------------- workforce ----------------
-  /api/workforce/v1/kiosk/attendance/lookup:
-    post:
-      tags: [workforce]
-      summary: Nhập PIN → thẻ của mình, ca hôm nay, giờ vào, giờ ra (D-078)
-      description: Không ghi lượt chấm. PIN gửi trong body, không đưa lên URL. Sai thì 401, nhập lại được ngay, không khóa.
+  # ---------------- website cho khách ----------------
+  /api/commerce/v1/shop/site:
+    get:
+      tags: [website]
+      summary: Tên, cửa hàng, phí giao, trang chủ, mã đang chạy, hàng mua nhiều
       x-level: 1
-      x-fr: [FR-ATT-01, FR-ATT-02, FR-SYS-06]
+      x-fr: [FR-WEB-01, FR-WEB-15]
+      x-screen: [S-01]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "200": { description: "Thông tin chung của website" }
+  /api/commerce/v1/shop/products:
+    get:
+      tags: [website]
+      summary: Mọi hàng đang bán trên website kèm biến thể, số còn lại, đánh giá
+      x-level: 1
+      x-fr: [FR-WEB-01, FR-WEB-03]
+      x-screen: [S-02, S-03, S-10, S-11]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "200": { description: "Danh sách hàng" }
+  /api/commerce/v1/shop/stock:
+    get:
+      tags: [website]
+      summary: Số còn lại của từng biến thể, để web tự làm mới
+      x-level: 1
+      x-fr: [FR-WEB-03]
+      x-screen: [S-10]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "200": { description: "`{ mã biến thể: số còn }`" }
+  /api/commerce/v1/shop/photos/{id}:
+    get:
+      tags: [website]
+      summary: Ảnh hàng, ảnh đánh giá, ảnh phiếu trả
+      x-level: 1
+      x-fr: [FR-WEB-03]
+      x-screen: [S-10]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Tệp ảnh" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/promos/check:
+    post:
+      tags: [website]
+      summary: Kiểm mã giảm giá trước khi đặt
+      x-level: 1
+      x-fr: [FR-WEB-05]
+      x-screen: [S-20]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopPromo" }
+      responses:
+        "200": { description: "Mức giảm và điều kiện" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/orders:
+    post:
+      tags: [website]
+      summary: Đặt hàng, không cần tài khoản
+      description: 'Gửi lại cùng `requestId` trả đúng đơn cũ. COD giữ hàng ngay, chuyển khoản thì nhận tiền mới giữ (BR-45). `total` khác số server tính thì báo giá vừa đổi.'
+      x-level: 1
+      x-fr: [FR-WEB-05, FR-WEB-06]
+      x-screen: [S-21, S-22, S-23]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopOrder" }
+      responses:
+        "201": { description: "Đơn vừa đặt" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/orders/lookup:
+    post:
+      tags: [website]
+      summary: Tra cứu đơn bằng mã và số điện thoại
+      description: 'Đang đăng nhập mà tra đúng thì đơn gắn vào tài khoản. Dò quá 10 lần một giờ thì 429.'
+      x-level: 1
+      x-fr: [FR-WEB-07]
+      x-screen: [S-24, S-25]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopLookup" }
+      responses:
+        "200": { description: "Đơn và phiếu đổi trả của đơn" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/orders/{code}/cancel:
+    post:
+      tags: [website]
+      summary: Khách hủy đơn trước khi giao
+      description: Đơn đã giao đi thì không hủy, trả về đơn với trạng thái hiện tại để web hiện lại cho đúng.
+      x-level: 1
+      x-fr: [FR-WEB-07]
+      x-screen: [S-22, S-25]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopPhone" }
+      responses:
+        "200": { description: "Đơn đã hủy" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/orders/{code}/reviews:
+    post:
+      tags: [website]
+      summary: Viết đánh giá cho món đã nhận
+      x-level: 1
+      x-fr: [FR-WEB-10]
+      x-screen: [S-36]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopReviews" }
+      responses:
+        "200": { description: "`{ sent }`" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/returns:
+    post:
+      tags: [website]
+      summary: Gửi yêu cầu đổi hoặc trả
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [S-35]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopReturn" }
+      responses:
+        "201": { description: "Phiếu vừa gửi" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/returns/{code}/cancel:
+    post:
+      tags: [website]
+      summary: Khách rút phiếu
+      description: Hàng đã tới cửa hàng thì không rút được, trả về phiếu với trạng thái hiện tại.
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [S-35]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopPhone" }
+      responses:
+        "200": { description: "Phiếu" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/returns/{code}/photos:
+    post:
+      tags: [website]
+      summary: Gửi thêm ảnh khi cửa hàng hỏi
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [S-35]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopPhotos" }
+      responses:
+        "200": { description: "Phiếu" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/returns/{code}/bank:
+    put:
+      tags: [website]
+      summary: Nhập lại tài khoản nhận tiền hoàn
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [S-35]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopBankChange" }
+      responses:
+        "200": { description: "Phiếu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/stores/{id}/slots:
+    get:
+      tags: [website]
+      summary: Các giờ đã hết chỗ của một cửa hàng
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [S-41]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "`{ ngày: [giờ] }`" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/bookings:
+    post:
+      tags: [website]
+      summary: Đặt lịch tư vấn da hoặc phối đồ
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [S-41]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopBooking" }
+      responses:
+        "201": { description: "Lịch hẹn" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/bookings/{id}/move:
+    post:
+      tags: [website]
+      summary: Đổi giờ hẹn, trước giờ hẹn 2 tiếng
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [S-41]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopMove" }
+      responses:
+        "200": { description: "Lịch hẹn" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/bookings/{id}/cancel:
+    post:
+      tags: [website]
+      summary: Hủy lịch hẹn, trước giờ hẹn 2 tiếng
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [S-41]
+      security: [{}, { customerToken: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Lịch hẹn" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/restock:
+    post:
+      tags: [website]
+      summary: Nhờ báo qua email khi có hàng lại
+      x-level: 1
+      x-fr: [FR-WEB-03]
+      x-screen: [S-10]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopRestock" }
+      responses:
+        "204": { description: "Đã ghi" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/messages:
+    post:
+      tags: [website]
+      summary: Nhắn cho cửa hàng, gửi tới hộp thư cửa hàng
+      x-level: 1
+      x-fr: [FR-WEB-12]
+      x-screen: [S-46]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopMessage" }
+      responses:
+        "204": { description: "Đã gửi" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/sign-in:
+    post:
+      tags: [website]
+      summary: Khách đăng nhập
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopLogin" }
+      responses:
+        "200": { description: "Mã phiên và hồ sơ" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/sign-out:
+    post:
+      tags: [website]
+      summary: Khách đăng xuất
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "204": { description: "Đã thoát" }
+  /api/commerce/v1/shop/auth/sign-up:
+    post:
+      tags: [website]
+      summary: Đăng ký, gửi mã 6 số qua email
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopSignUp" }
+      responses:
+        "200": { description: "Lúc mã hết hạn" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/sign-up/confirm:
+    post:
+      tags: [website]
+      summary: Nhập mã để mở tài khoản
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopCode" }
+      responses:
+        "200": { description: "Mã phiên và hồ sơ" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/code:
+    post:
+      tags: [website]
+      summary: Quên mật khẩu, gửi mã qua email
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopEmail" }
+      responses:
+        "200": { description: "Lúc mã hết hạn. Email không có tài khoản cũng trả giống vậy" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/code/check:
+    post:
+      tags: [website]
+      summary: Kiểm mã đặt lại mật khẩu
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopCode" }
+      responses:
+        "204": { description: "Mã đúng" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/auth/reset:
+    post:
+      tags: [website]
+      summary: Đặt mật khẩu mới, các phiên cũ dừng hết
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-30]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopReset" }
+      responses:
+        "200": { description: "Mã phiên và hồ sơ" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/shop/me:
+    get:
+      tags: [website]
+      summary: Hồ sơ, đơn, phiếu đổi trả và lịch hẹn của khách
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-31]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "200": { description: "Dữ liệu tài khoản" }
+        "401": { $ref: "#/components/responses/Problem" }
+    put:
+      tags: [website]
+      summary: Sửa hồ sơ, sổ địa chỉ, hàng yêu thích
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-31]
+      security: [{}, { customerToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShopProfile" }
+      responses:
+        "200": { description: "Hồ sơ" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [website]
+      summary: Khách xóa tài khoản, đơn hàng vẫn giữ
+      x-level: 1
+      x-fr: [FR-WEB-08]
+      x-screen: [S-31]
+      security: [{}, { customerToken: [] }]
+      responses:
+        "204": { description: "Đã xóa" }
+        "401": { $ref: "#/components/responses/Problem" }
+  # ---------------- quản trị website ----------------
+  /api/commerce/v1/web-orders:
+    get:
+      tags: [commerce]
+      summary: Đơn website, người ở Kho tổng và Chủ xem
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      responses:
+        "200": { description: "Đơn và số còn lại của từng biến thể" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/paid:
+    post:
+      tags: [commerce]
+      summary: Đã nhận tiền chuyển khoản, giữ hàng và sang đóng gói
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminPaid" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/pack:
+    post:
+      tags: [commerce]
+      summary: Bắt đầu đóng gói
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/ship:
+    post:
+      tags: [commerce]
+      summary: Bàn giao đơn vị vận chuyển, xuất kho
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminShip" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/complete:
+    post:
+      tags: [commerce]
+      summary: Khách đã nhận, ghi doanh thu
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/fail:
+    post:
+      tags: [commerce]
+      summary: Giao không được, hàng đang về
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/restock:
+    post:
+      tags: [commerce]
+      summary: Đếm hàng hoàn, phần còn bán được về kho
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminRestock" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/cancel:
+    post:
+      tags: [commerce]
+      summary: Cửa hàng hủy đơn trước khi giao
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminCancel" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-orders/{id}/refund:
+    post:
+      tags: [commerce]
+      summary: Ghi đã chuyển trả tiền của đơn đã hủy
+      x-level: 1
+      x-fr: [FR-WEB-06]
+      x-screen: [W-20]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminReference" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns:
+    get:
+      tags: [commerce]
+      summary: Phiếu đổi trả của đơn website
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      responses:
+        "200": { description: "Danh sách phiếu" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/ask:
+    post:
+      tags: [commerce]
+      summary: Hỏi thêm khách, báo qua email
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminText" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/reject:
+    post:
+      tags: [commerce]
+      summary: Từ chối, bắt buộc ghi lý do
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminText" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/approve:
+    post:
+      tags: [commerce]
+      summary: Quản lý hoặc Chủ duyệt
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/receive:
+    post:
+      tags: [commerce]
+      summary: Đã nhận hàng về ở một nơi
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminReceive" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/inspect:
+    post:
+      tags: [commerce]
+      summary: Kiểm hàng, chọn chỗ cất từng món
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminInspect" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/refund:
+    post:
+      tags: [commerce]
+      summary: Quản lý hoặc Chủ ghi đã chuyển tiền hoàn
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminReference" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-returns/{id}/bank-wrong:
+    post:
+      tags: [commerce]
+      summary: Tài khoản sai, nhờ khách nhập lại
+      x-level: 1
+      x-fr: [FR-WEB-09]
+      x-screen: [W-22]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-products:
+    get:
+      tags: [commerce]
+      summary: Hàng và phần chữ, ảnh trên website
+      x-level: 1
+      x-fr: [FR-WEB-13]
+      x-screen: [W-33]
+      responses:
+        "200": { description: "Danh sách hàng" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-products/{id}:
+    put:
+      tags: [commerce]
+      summary: Sửa chữ, ảnh, nhãn và đăng lên website
+      x-level: 1
+      x-fr: [FR-WEB-13]
+      x-screen: [W-33]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminProduct" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-products/{id}/hide:
+    post:
+      tags: [commerce]
+      summary: Ẩn khỏi website
+      x-level: 1
+      x-fr: [FR-WEB-13]
+      x-screen: [W-33]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-reviews:
+    get:
+      tags: [commerce]
+      summary: Đánh giá của khách
+      x-level: 1
+      x-fr: [FR-WEB-10]
+      x-screen: [W-23]
+      responses:
+        "200": { description: "Danh sách đánh giá" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-reviews/{id}/reply:
+    put:
+      tags: [commerce]
+      summary: Trả lời công khai, để trống là gỡ
+      x-level: 1
+      x-fr: [FR-WEB-10]
+      x-screen: [W-23]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminReply" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-reviews/{id}/hide:
+    post:
+      tags: [commerce]
+      summary: Ẩn đánh giá, bắt buộc ghi lý do
+      x-level: 1
+      x-fr: [FR-WEB-10]
+      x-screen: [W-23]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminText" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-reviews/{id}/show:
+    post:
+      tags: [commerce]
+      summary: Hiện lại đánh giá
+      x-level: 1
+      x-fr: [FR-WEB-10]
+      x-screen: [W-23]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/bookings:
+    get:
+      tags: [commerce]
+      summary: Lịch hẹn, số khách mỗi giờ và giờ khóa của một cửa hàng
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      parameters:
+        - { name: store, in: query, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Bảng lịch hẹn" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/bookings/{id}/assignee:
+    put:
+      tags: [commerce]
+      summary: Chọn người đón khách, bỏ trống là chưa có ai
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminAssign" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/bookings/{id}/no-show:
+    post:
+      tags: [commerce]
+      summary: Khách không tới
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/booking-seats/{store}:
+    put:
+      tags: [commerce]
+      summary: Số khách đón được ở mỗi giờ
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      parameters:
+        - { name: store, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminSeats" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/booking-blocks:
+    post:
+      tags: [commerce]
+      summary: Khóa khung giờ, lịch đã đặt vẫn giữ
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminBlock" }
+      responses:
+        "201": { description: "`{ id }`" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/booking-blocks/{id}:
+    delete:
+      tags: [commerce]
+      summary: Mở lại khung giờ
+      x-level: 1
+      x-fr: [FR-WEB-11]
+      x-screen: [W-24]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/promos:
+    get:
+      tags: [commerce]
+      summary: Mã giảm giá và số lượt đã dùng
+      x-level: 1
+      x-fr: [FR-WEB-14]
+      x-screen: [W-34]
+      responses:
+        "200": { description: "Danh sách mã" }
+        "403": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [commerce]
+      summary: Chủ thêm mã
+      x-level: 1
+      x-fr: [FR-WEB-14]
+      x-screen: [W-34]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminPromo" }
+      responses:
+        "201": { description: "`{ id }`" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/promos/{id}:
+    put:
+      tags: [commerce]
+      summary: Chủ sửa mã
+      x-level: 1
+      x-fr: [FR-WEB-14]
+      x-screen: [W-34]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminPromo" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/promos/{id}/active:
+    put:
+      tags: [commerce]
+      summary: Dừng hoặc chạy lại mã
+      x-level: 1
+      x-fr: [FR-WEB-14]
+      x-screen: [W-34]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebAdminActive" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-settings:
+    get:
+      tags: [commerce]
+      summary: Phí giao, cách trả tiền, tạm đóng website
+      x-level: 1
+      x-fr: [FR-WEB-15]
+      x-screen: [W-36]
+      responses:
+        "200": { description: "Cài đặt và số ngày đổi trả" }
+        "403": { $ref: "#/components/responses/Problem" }
+    put:
+      tags: [commerce]
+      summary: Chủ sửa cài đặt website
+      description: '`reopenAt` là lúc mở lại. Có giá trị ở phía trước nghĩa là website đang tạm đóng.'
+      x-level: 1
+      x-fr: [FR-WEB-15]
+      x-screen: [W-36]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebRules" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/web-home:
+    get:
+      tags: [commerce]
+      summary: Thứ tự các khối ở trang chủ
+      x-level: 1
+      x-fr: [FR-WEB-15]
+      x-screen: [W-35]
+      responses:
+        "200": { description: "`{ home }`, trống khi chưa ai sửa" }
+        "403": { $ref: "#/components/responses/Problem" }
+    put:
+      tags: [commerce]
+      summary: Sửa trang chủ
+      x-level: 1
+      x-fr: [FR-WEB-15]
+      x-screen: [W-35]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebHome" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  # ---------------- workforce ----------------
+  /api/workforce/v1/kiosk/attendance:
+    get:
+      tags: [workforce]
+      summary: Thẻ của mình hôm nay ở máy quầy (D-078)
+      description: Gọi bằng phiên PIN xin với `purpose` là ATTENDANCE. Không ghi lượt chấm. Có ca đang làm dở thì trả ca đó, không thì ca gần nhất chưa hết giờ, hết ca thì trả ca đã làm.
+      x-level: 1
+      x-fr: [FR-ATT-01, FR-ATT-02]
       x-screen: [W-03]
       security:
-        - deviceToken: []
+        - kioskSession: []
+          deviceToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttendanceCard" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [workforce]
+      summary: Bấm Vào ca hoặc Ra ca tại máy quầy (SD-02)
+      description: |
+        Giờ chấm là giờ máy chủ. Không có ảnh hoặc ảnh hỏng vẫn ghi lượt, gắn cờ thiếu ảnh và báo Quản lý (D-044). Gửi lại cùng một lượt thì giữ giờ lần đầu, nên mất mạng cứ gửi lại.
+        422: NO_SHIFT không có ca này, TOO_EARLY sớm hơn mức cho phép, SHIFT_OVER ca đã hết giờ, NOT_CLOCKED_IN ra ca khi chưa vào (BR-09, BR-31).
+      x-level: 1
+      x-fr: [FR-ATT-01, FR-ATT-02, FR-ATT-03, FR-ATT-04, FR-ATT-05]
+      x-screen: [W-03]
+      security:
+        - kioskSession: []
+          deviceToken: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [pin]
+              required: [shiftId, action]
               properties:
-                pin: { type: string, pattern: "^[0-9]{6}$" }
-      responses:
-        "200":
-          description: Không trả số điện thoại, lương
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [employeeCode, name, role, branchName, state]
-                properties:
-                  employeeCode: { type: string, example: "NV003" }
-                  name: { type: string, example: "Phạm Thảo Vy" }
-                  role: { type: string, enum: [OWNER, MANAGER, STAFF] }
-                  branchName: { type: string, example: "Cửa hàng 1" }
-                  shiftStart: { type: string, nullable: true, example: "06:45" }
-                  shiftEnd: { type: string, nullable: true, example: "14:45" }
-                  checkInAt: { type: string, format: date-time, nullable: true }
-                  checkOutAt: { type: string, format: date-time, nullable: true }
-                  workedMinutes: { type: integer, nullable: true }
-                  state: { type: string, enum: [NO_SHIFT, TOO_EARLY, NOT_IN, WORKING, DONE] }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
-  /api/workforce/v1/kiosk/attendance:
-    post:
-      tags: [workforce]
-      summary: Chấm công vào / ra tại máy quầy bằng PIN + ảnh webcam (SD-02)
-      description: |
-        Gọi sau khi nhân viên xem thẻ của mình và bấm Vào ca hoặc Ra ca. Giờ chấm = giờ máy chủ. Webcam lỗi vẫn ghi lượt, gắn cờ thiếu ảnh (D-044).
-        Từ chối: máy chưa đăng ký, PIN sai, không có ca, sớm hơn 30 phút (BR-09, BR-31).
-      x-level: 1
-      x-fr: [FR-ATT-01, FR-ATT-02, FR-ATT-03, FR-ATT-04, FR-ATT-05]
-      x-screen: [W-03]
-      security:
-        - deviceToken: []
-      parameters:
-        - { $ref: "#/components/parameters/IdempotencyKey" }
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              required: [pin, action]
-              properties:
-                pin: { type: string, pattern: "^[0-9]{6}$" }
-                action: { type: string, enum: [IN, OUT], description: "Nút nhân viên bấm; không khớp trạng thái hiện tại thì trả 422" }
-                photo: { type: string, format: binary }
+                shiftId: { type: string, format: uuid }
+                action: { type: string, enum: [IN, OUT] }
+                photo: { type: string, nullable: true, description: "Ảnh JPEG dạng data URL. null khi webcam lỗi hoặc Cài đặt đã tắt chụp ảnh" }
       responses:
         "201":
-          description: Đã ghi lượt chấm
+          description: Đã ghi, trả thẻ mới
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/AttendanceRecord" }
+              schema: { $ref: "#/components/schemas/AttendanceCard" }
         "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
         "422": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/kiosk/shifts:
+    get:
+      tags: [workforce]
+      summary: Các ca hôm nay ở nơi đặt máy và ai đang trong ca
+      description: Chưa nhập PIN cũng xem được, dùng cho dòng dưới màn chờ.
+      x-level: 1
+      x-fr: [FR-ATT-01]
+      x-screen: [W-02]
+      security:
+        - deviceToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { shifts: { type: array, items: { type: object, properties: { name: { type: string, nullable: true, example: "Sáng" }, start: { type: string, example: "06:45" }, end: { type: string, example: "14:45" }, here: { type: array, items: { type: string } } } } } } }
+        "401": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/attendance/on-duty:
     get:
       tags: [workforce]
@@ -981,37 +2492,219 @@ paths:
   /api/workforce/v1/schedules/{weekStart}:
     get:
       tags: [workforce]
-      summary: Lưới lịch tuần của chi nhánh (W-72) hoặc lịch của tôi (M-10, lọc theo token)
+      summary: Lịch một tuần ở một nơi
+      description: "Tuần chưa xếp thì trả bản nháp trống. `availability` là giờ rảnh nhân viên đã gửi. App nhân viên dùng `me/schedules`."
       x-level: 1
-      x-fr: [FR-SHF-02, FR-SHF-07]
-      x-screen: [W-72, M-10]
+      x-fr: [FR-SHF-02, FR-SHF-04, FR-SHF-07]
+      x-screen: [W-72]
       parameters:
-        - { name: weekStart, in: path, required: true, schema: { type: string, format: date } }
+        - { name: weekStart, in: path, required: true, description: Phải là thứ Hai, schema: { type: string, format: date } }
         - { $ref: "#/components/parameters/BranchIdQuery" }
       responses:
-        "200": { description: "Lịch tuần, ca, người được phân, cảnh báo thiếu người" }
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ScheduleWeek" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/schedules/{weekStart}/copy:
+    post:
+      tags: [workforce]
+      summary: Chép ca tuần trước vào ô còn trống
+      description: "Bỏ qua người đã nghỉ và ca trùng giờ. Lỗi `ALREADY_PUBLISHED`, `NOTHING_TO_COPY`."
+      x-level: 1
+      x-fr: [FR-SHF-02]
+      x-screen: [W-72]
+      parameters:
+        - { name: weekStart, in: path, required: true, description: Phải là thứ Hai, schema: { type: string, format: date } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [branchId], properties: { branchId: { type: string, format: uuid }, reason: { type: string, maxLength: 300, nullable: true } } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { copied: { type: integer }, skipped: { type: integer } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/schedules/{weekStart}/publish:
     post:
       tags: [workforce]
-      summary: Công bố lịch tuần — còn thiếu người phải có lý do (BR-30)
+      summary: Công bố lịch tuần, còn thiếu người phải có lý do (BR-30)
+      description: "Ghi sự kiện `SchedulePublished` vào outbox. Gọi lại khi đã công bố thì không đổi gì. Lỗi `EMPTY_WEEK`, `REASON_REQUIRED`."
       x-level: 1
       x-fr: [FR-SHF-05]
       x-screen: [W-72]
       parameters:
-        - { name: weekStart, in: path, required: true, schema: { type: string, format: date } }
+        - { name: weekStart, in: path, required: true, description: Phải là thứ Hai, schema: { type: string, format: date } }
       requestBody:
+        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [version]
-              properties:
-                understaffedReason: { type: string }
-                version: { type: integer }
+            schema: { type: object, required: [branchId], properties: { branchId: { type: string, format: uuid }, reason: { type: string, maxLength: 300, nullable: true } } }
       responses:
-        "200": { description: "Đã công bố; phát sự kiện SchedulePublished" }
-        "409": { $ref: "#/components/responses/Problem" }
+        "204": { description: Đã công bố }
+        "403": { $ref: "#/components/responses/Problem" }
         "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shifts:
+    post:
+      tags: [workforce]
+      summary: Xếp ca cho một người, một hoặc nhiều ngày
+      description: "Chọn `templateId`, hoặc nhập `start` và `end`. Một ngày bị từ chối thì không lưu ngày nào. Lỗi `SHIFT_OVERLAP`, `PART_TIME_HOURS`, `PERSON_NOT_HERE`, `TIME_REQUIRED`, `TIME_ORDER`."
+      x-level: 1
+      x-fr: [FR-SHF-02, FR-SHF-03, FR-SHF-06]
+      x-screen: [W-72]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [branchId, employeeId, days], properties: { branchId: { type: string, format: uuid }, employeeId: { type: string, format: uuid }, days: { type: array, minItems: 1, maxItems: 7, items: { type: string, format: date } }, templateId: { type: string, format: uuid, nullable: true }, start: { type: string, nullable: true, example: "14:45" }, end: { type: string, nullable: true, example: "22:45" }, reason: { type: string, maxLength: 300, nullable: true } } }
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { ids: { type: array, items: { type: string, format: uuid } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shifts/{id}:
+    put:
+      tags: [workforce]
+      summary: Đổi giờ một ca
+      description: "Lịch đã công bố vẫn đổi được, có ghi nhật ký. Ca đã chấm công thì không (`SHIFT_CLOCKED`). Việc có hạn ngoài giờ mới thành chưa có người làm (BR-33)."
+      x-level: 1
+      x-fr: [FR-SHF-06]
+      x-screen: [W-72]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { templateId: { type: string, format: uuid, nullable: true }, start: { type: string, nullable: true, example: "14:45" }, end: { type: string, nullable: true, example: "22:45" }, reason: { type: string, maxLength: 300, nullable: true } } }
+      responses:
+        "204": { description: Đã đổi }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shifts/{id}/remove:
+    post:
+      tags: [workforce]
+      summary: Bỏ một ca
+      description: "Việc trong ca thành chưa có người làm."
+      x-level: 1
+      x-fr: [FR-SHF-06]
+      x-screen: [W-72]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { reason: { type: string, maxLength: 300, nullable: true } } }
+      responses:
+        "204": { description: Đã bỏ }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shifts/clear:
+    post:
+      tags: [workforce]
+      summary: Gỡ ca sau ngày làm cuối của người đã nghỉ việc
+      description: "Gỡ ở mọi nơi, giữ ca đã qua và ca đã chấm công. Người còn làm thì từ chối (`STILL_WORKING`). App gọi ngay sau khi cho nghỉ, đến khi có phần gửi sự kiện `EmployeeDeactivated`."
+      x-level: 1
+      x-fr: [FR-HR-02]
+      x-screen: [W-70]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [branchId, employeeId, lastDay], properties: { branchId: { type: string, format: uuid, description: Nơi làm chính }, employeeId: { type: string, format: uuid }, lastDay: { type: string, format: date } } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { removed: { type: integer } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shift-templates:
+    get:
+      tags: [workforce]
+      summary: Ca mẫu ở một nơi
+      x-level: 1
+      x-fr: [FR-SHF-01]
+      x-screen: [W-71]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { templates: { type: array, items: { $ref: "#/components/schemas/ShiftTemplate" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [workforce]
+      summary: Thêm ca mẫu
+      description: "Lỗi `TIME_ORDER`, `HEADCOUNT`, `SHORT_HOURS`, `NAME_TAKEN`."
+      x-level: 1
+      x-fr: [FR-SHF-01]
+      x-screen: [W-71]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShiftTemplateRequest" }
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/shift-templates/{id}:
+    put:
+      tags: [workforce]
+      summary: Sửa ca mẫu, ca đã xếp giữ nguyên giờ
+      x-level: 1
+      x-fr: [FR-SHF-01]
+      x-screen: [W-71]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShiftTemplateRequest" }
+      responses:
+        "204": { description: Đã sửa }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [workforce]
+      summary: Ẩn ca mẫu, ca đã xếp vẫn giữ
+      x-level: 1
+      x-fr: [FR-SHF-01]
+      x-screen: [W-71]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: Đã ẩn }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/attendance-adjustments:
     post:
       tags: [workforce]
@@ -1131,6 +2824,344 @@ paths:
         "200": { description: "Giờ công, số lần muộn / về sớm, ngày công theo nhân viên" }
         "409": { $ref: "#/components/responses/Problem" }
 
+  /api/workforce/v1/task-board:
+    get:
+      tags: [workforce]
+      summary: Lịch đã công bố và việc của một tuần ở một nơi
+      description: "`leftover` là việc dở của ca đã hết và việc chưa có người làm vì lịch đổi, không phụ thuộc tuần đang xem."
+      x-level: 2
+      x-fr: [FR-TSK-01, FR-TSK-06]
+      x-screen: [W-80]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: weekStart, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { published: { type: boolean }, publishedAt: { type: string, format: date-time, nullable: true }, people: { type: array, items: { $ref: "#/components/schemas/Colleague" } }, shifts: { type: array, items: { $ref: "#/components/schemas/WorkShift" } }, tasks: { type: array, items: { $ref: "#/components/schemas/Task" } }, leftover: { type: array, items: { $ref: "#/components/schemas/Task" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks:
+    get:
+      tags: [workforce]
+      summary: Tất cả việc ở một nơi, mới nhất trước
+      description: Tối đa 500 việc trong 60 ngày gần nhất (giả định).
+      x-level: 2
+      x-fr: [FR-TSK-01, FR-TSK-04]
+      x-screen: [W-80]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { people: { type: array, items: { $ref: "#/components/schemas/Colleague" } }, tasks: { type: array, items: { $ref: "#/components/schemas/Task" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [workforce]
+      summary: Quản lý giao việc cho một người, một hoặc nhiều ngày
+      description: Mỗi ngày thành một việc. Người đó phải có ca đã công bố và hạn nằm trong giờ ca. Lỗi 422 `NO_SHIFT`, `DUE_OUTSIDE_SHIFT`, `DUE_PASSED`. Một ngày sai thì không giao ngày nào.
+      x-level: 2
+      x-fr: [FR-TSK-01, FR-TSK-04]
+      x-screen: [W-80]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewTask" }
+      responses:
+        "201":
+          description: Đã giao
+          content:
+            application/json:
+              schema: { type: object, properties: { tasks: { type: array, items: { $ref: "#/components/schemas/Task" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks/{taskId}:
+    put:
+      tags: [workforce]
+      summary: Sửa việc, đổi người, dời ngày
+      description: Việc đã xong thì 422 `TASK_DONE`.
+      x-level: 2
+      x-fr: [FR-TSK-01, FR-TSK-04]
+      x-screen: [W-80]
+      parameters:
+        - { name: taskId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskChange" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks/{taskId}/cancel:
+    post:
+      tags: [workforce]
+      summary: Bỏ việc
+      x-level: 2
+      x-fr: [FR-TSK-01, FR-TSK-04]
+      x-screen: [W-80]
+      parameters:
+        - { name: taskId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã bỏ" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks/{taskId}/return:
+    post:
+      tags: [workforce]
+      summary: Trả lại việc đã xong, kèm lý do và hạn mới
+      description: Ảnh cũ bị xóa, người làm phải chụp lại.
+      x-level: 2
+      x-fr: [FR-TSK-04]
+      x-screen: [W-80, M-20]
+      parameters:
+        - { name: taskId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [reason, date, dueTime], properties: { reason: { type: string, maxLength: 300 }, date: { type: string, format: date }, dueTime: { type: string, example: "14:00" } } }
+      responses:
+        "204": { description: "Đã trả lại" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks/{taskId}/done:
+    post:
+      tags: [workforce]
+      summary: Người làm tích xong
+      description: Ở máy quầy gọi bằng phiên quầy, trên app gọi bằng token của mình. Chỉ người được giao mới tích được (403 `NOT_YOUR_TASK`). Việc cần ảnh mà không gửi thì 422 `PHOTO_REQUIRED`. Ảnh là data URL jpeg, png hoặc webp, tối đa 3.000.000 ký tự.
+      x-level: 2
+      x-fr: [FR-TSK-02]
+      x-screen: [W-04, M-20]
+      parameters:
+        - { name: taskId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { photo: { type: string, nullable: true } } }
+      responses:
+        "204": { description: "Đã xong" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/tasks/{taskId}/photo:
+    get:
+      tags: [workforce]
+      summary: Ảnh xác nhận của một việc
+      x-level: 2
+      x-fr: [FR-TSK-02]
+      x-screen: [W-80]
+      parameters:
+        - { name: taskId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { photo: { type: string } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/me/schedules/{weekStart}:
+    get:
+      tags: [workforce]
+      summary: Lịch của tôi trong một tuần
+      description: "Chỉ trả ca trong lịch đã công bố, ở mọi nơi mình làm. `published` là những nơi mình làm đã công bố tuần này."
+      x-level: 1
+      x-fr: [FR-SHF-07]
+      x-screen: [M-10]
+      parameters:
+        - { name: weekStart, in: path, required: true, description: Phải là thứ Hai, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  published: { type: array, items: { type: string, format: uuid } }
+                  shifts: { type: array, items: { $ref: "#/components/schemas/OwnShift" } }
+                  changes: { type: array, description: "Những ngày từ hôm nay trở đi bị sửa sau khi công bố", items: { $ref: "#/components/schemas/ShiftChange" } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/me/shift-changes/seen:
+    post:
+      tags: [workforce]
+      summary: Tôi đã xem ca bị đổi
+      x-level: 1
+      x-fr: [FR-SHF-06]
+      x-screen: [M-10]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShiftChangeRef" }
+      responses:
+        "204": { description: "Đã ghi" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/me/shift-changes/decline:
+    post:
+      tags: [workforce]
+      summary: Báo không làm được ca bị đổi (D-092)
+      description: "Chỉ báo cho người đã đổi ca, lịch giữ nguyên. Lỗi `TOO_LATE` khi ca đã bắt đầu, `NO_SHIFT` khi ngày đó thành ngày nghỉ."
+      x-level: 1
+      x-fr: [FR-SHF-06]
+      x-screen: [M-10]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShiftChangeRef" }
+      responses:
+        "204": { description: "Đã báo, bấm lại không báo thêm" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/me/availability:
+    get:
+      tags: [workforce]
+      summary: Giờ rảnh tôi đã gửi cho tuần sau
+      description: "Tuần và hạn tính theo giờ của server. `templates` là ca mẫu từ 4 tiếng trở lên ở những nơi mình làm. Chủ không có ca nên bị từ chối (D-081)."
+      x-level: 1
+      x-fr: [FR-SHF-07]
+      x-screen: [M-11]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Registration" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    put:
+      tags: [workforce]
+      summary: Gửi giờ rảnh tuần sau (BR-34)
+      description: "Thay hết bản đã gửi của tuần đó, danh sách rỗng là rút đăng ký. Mỗi ngày một khung từ 4 tiếng. Một ngày sai thì không lưu ngày nào. Lỗi `REGISTRATION_CLOSED`, `FREE_HOURS`, `TIME_ORDER`."
+      x-level: 1
+      x-fr: [FR-SHF-07]
+      x-screen: [M-11]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [weekStart, days]
+              properties:
+                weekStart: { type: string, format: date }
+                days: { type: array, maxItems: 7, items: { $ref: "#/components/schemas/FreeDay" } }
+      responses:
+        "204": { description: Đã gửi }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/me/tasks:
+    get:
+      tags: [workforce]
+      summary: Việc của tôi
+      x-level: 2
+      x-fr: [FR-TSK-02]
+      x-screen: [M-20]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { tasks: { type: array, items: { $ref: "#/components/schemas/OwnTask" } } } }
+  /api/workforce/v1/kiosk/tasks:
+    get:
+      tags: [workforce]
+      summary: Ca và việc hôm nay ở nơi đặt máy
+      description: Chưa nhập PIN cũng xem được. Không trả ảnh và lý do trả lại.
+      x-level: 2
+      x-fr: [FR-TSK-02]
+      x-screen: [W-04]
+      security:
+        - deviceToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { people: { type: array, items: { type: object, properties: { id: { type: string, format: uuid }, name: { type: string } } } }, shifts: { type: array, items: { $ref: "#/components/schemas/WorkShift" } }, tasks: { type: array, items: { $ref: "#/components/schemas/CounterTask" } } } }
+        "401": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/task-templates:
+    get:
+      tags: [workforce]
+      summary: Việc mẫu của một nơi
+      x-level: 2
+      x-fr: [FR-TSK-05]
+      x-screen: [W-80]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { templates: { type: array, items: { $ref: "#/components/schemas/TaskTemplate" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [workforce]
+      summary: Quản lý thêm việc mẫu
+      x-level: 2
+      x-fr: [FR-TSK-05]
+      x-screen: [W-80]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskTemplateInput" }
+      responses:
+        "201":
+          description: Đã thêm
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskTemplate" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/task-templates/{templateId}:
+    put:
+      tags: [workforce]
+      summary: Sửa việc mẫu, việc đã giao giữ nguyên
+      x-level: 2
+      x-fr: [FR-TSK-05]
+      x-screen: [W-80]
+      parameters:
+        - { name: templateId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskTemplateInput" }
+      responses:
+        "204": { description: "Đã lưu" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [workforce]
+      summary: Xóa việc mẫu
+      x-level: 2
+      x-fr: [FR-TSK-05]
+      x-screen: [W-80]
+      parameters:
+        - { name: templateId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã xóa" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+
   # ---------------- payroll ----------------
   /api/payroll/v1/payroll-runs:
     post:
@@ -1211,18 +3242,38 @@ paths:
   /api/notification/v1/notifications:
     get:
       tags: [notification]
-      summary: Hộp thư thông báo của tôi (M-70)
+      summary: Hộp thư thông báo của tôi (M-70, chuông ở trang quản trị)
+      description: "50 thông báo mới nhất. Cùng một chuyện báo lại khi chưa đọc thì gộp thành một dòng."
+      x-level: 1
+      x-fr: [FR-SYS-14]
+      x-screen: [M-70]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  unread: { type: integer, example: 2 }
+                  notifications: { type: array, items: { $ref: "#/components/schemas/Notification" } }
+  /api/notification/v1/notifications/{notificationId}/read:
+    post:
+      tags: [notification]
+      summary: Đánh dấu đã đọc
       x-level: 1
       x-fr: [FR-SYS-14]
       x-screen: [M-70]
       parameters:
-        - { name: unreadOnly, in: query, schema: { type: boolean } }
+        - { name: notificationId, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
-        "200": { description: "Danh sách thông báo, có deep link tới màn liên quan" }
+        "204": { description: "Đã ghi, bấm lại vẫn được" }
+        "404": { $ref: "#/components/responses/Problem" }
   /api/notification/v1/push-tokens:
     put:
       tags: [notification]
       summary: App đăng ký Expo push token của máy
+      description: "**Chưa làm.** Cần tài khoản Expo và bản app cài trên điện thoại."
       x-level: 1
       requestBody:
         required: true
@@ -1254,6 +3305,11 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: Phiên quầy ngắn sau PIN; luôn đi kèm X-Device-Token
+    customerToken:
+      type: apiKey
+      in: header
+      name: X-Customer-Token
+      description: Mã phiên của khách trên website, tách khỏi tài khoản nhân viên (ADR-005)
     serviceToken:
       type: http
       scheme: bearer
@@ -1306,6 +3362,338 @@ components:
               expiresIn: { type: integer, example: 900 }
               home: { type: string, enum: [W-01, W-02, W-40, M-01], description: Màn mở đầu tiên theo vai trò (sitemap N1) }
   schemas:
+    ShopPromo:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, maxLength: 30 }
+    ShopOrder:
+      type: object
+      required: [requestId, lines, codes, payment, receiver]
+      properties:
+        requestId: { type: string, format: uuid }
+        lines: { type: array, maxItems: 50, items: { $ref: "#/components/schemas/ShopLine" } }
+        codes: { type: array, maxItems: 2, items: { type: string, maxLength: 30 } }
+        payment: { type: string, enum: [COD, TRANSFER] }
+        receiver: { $ref: "#/components/schemas/ShopReceiver" }
+        total: { type: integer, format: int64 }
+    ShopLine:
+      type: object
+      required: [slug, variant, qty]
+      properties:
+        slug: { type: string, maxLength: 180 }
+        variant: { type: string, maxLength: 80 }
+        qty: { type: integer, minimum: 1, maximum: 99 }
+    ShopReceiver:
+      type: object
+      required: [name, phone, province, ward, street]
+      properties:
+        name: { type: string, maxLength: 120 }
+        phone: { type: string }
+        province: { type: string, maxLength: 40 }
+        ward: { type: string, maxLength: 80 }
+        street: { type: string, maxLength: 200 }
+        note: { type: string, maxLength: 300 }
+    ShopLookup:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, maxLength: 30 }
+        phone: { type: string, maxLength: 30 }
+    ShopPhone:
+      type: object
+      properties:
+        phone: { type: string, maxLength: 30 }
+        reason: { type: string, maxLength: 200 }
+    ShopReviews:
+      type: object
+      required: [name, reviews]
+      properties:
+        phone: { type: string, maxLength: 30 }
+        name: { type: string, maxLength: 120 }
+        reviews: { type: array, maxItems: 50, items: { $ref: "#/components/schemas/ShopReview" } }
+    ShopReview:
+      type: object
+      required: [line, stars]
+      properties:
+        line: { type: integer, minimum: 0, maximum: 49 }
+        stars: { type: integer, minimum: 1, maximum: 5 }
+        text: { type: string, maxLength: 2000 }
+        photos: { type: array, maxItems: 3, items: { type: string } }
+    ShopReturn:
+      type: object
+      required: [order, kind, reason, items, way]
+      properties:
+        phone: { type: string, maxLength: 30 }
+        order: { type: string, maxLength: 20 }
+        kind: { type: string, enum: [REFUND, EXCHANGE] }
+        reason: { type: string, enum: [NOT_FIT, CHANGE_MIND, DEFECT, WRONG_ITEM] }
+        items: { type: array, maxItems: 50, items: { $ref: "#/components/schemas/ShopReturnLine" } }
+        photos: { type: array, maxItems: 3, items: { type: string } }
+        way: { type: string, enum: [STORE, CARRIER] }
+        bank: { $ref: "#/components/schemas/ShopBank" }
+    ShopReturnLine:
+      type: object
+      required: [line, qty]
+      properties:
+        line: { type: integer, minimum: 0, maximum: 49 }
+        qty: { type: integer, minimum: 1, maximum: 99 }
+        to: { $ref: "#/components/schemas/ShopTo" }
+    ShopTo:
+      type: object
+      required: [slug, variant]
+      properties:
+        slug: { type: string, maxLength: 180 }
+        variant: { type: string, maxLength: 80 }
+    ShopBank:
+      type: object
+      required: [name, account, owner]
+      properties:
+        name: { type: string, maxLength: 80 }
+        account: { type: string, maxLength: 30 }
+        owner: { type: string, maxLength: 120 }
+    ShopPhotos:
+      type: object
+      required: [photos]
+      properties:
+        phone: { type: string, maxLength: 30 }
+        photos: { type: array, maxItems: 3, items: { type: string } }
+    ShopBankChange:
+      type: object
+      required: [bank]
+      properties:
+        phone: { type: string, maxLength: 30 }
+        bank: { $ref: "#/components/schemas/ShopBank" }
+    ShopBooking:
+      type: object
+      required: [store, kind, date, time, name, phone]
+      properties:
+        store: { type: string, format: uuid }
+        kind: { type: string, enum: [SKIN, STYLING] }
+        date: { type: string, format: date }
+        time: { type: string, example: "10:00" }
+        name: { type: string, maxLength: 120 }
+        phone: { type: string }
+        note: { type: string, maxLength: 500 }
+    ShopMove:
+      type: object
+      required: [date, time]
+      properties:
+        date: { type: string, format: date }
+        time: { type: string, example: "10:00" }
+    ShopRestock:
+      type: object
+      required: [slug, variant, email]
+      properties:
+        slug: { type: string, maxLength: 180 }
+        variant: { type: string, maxLength: 80 }
+        email: { type: string, maxLength: 120, format: email }
+    ShopMessage:
+      type: object
+      required: [name, phone, text]
+      properties:
+        name: { type: string, maxLength: 120 }
+        phone: { type: string }
+        text: { type: string, maxLength: 2000 }
+    ShopLogin:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, maxLength: 120, format: email }
+        password: { type: string, maxLength: 200, format: password }
+    ShopSignUp:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: { type: string, maxLength: 120 }
+        email: { type: string, maxLength: 120, format: email }
+        password: { type: string, maxLength: 64, format: password }
+    ShopCode:
+      type: object
+      required: [email, code]
+      properties:
+        email: { type: string, maxLength: 120, format: email }
+        code: { type: string }
+    ShopEmail:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, maxLength: 120, format: email }
+    ShopReset:
+      type: object
+      required: [email, code, password]
+      properties:
+        email: { type: string, maxLength: 120, format: email }
+        code: { type: string }
+        password: { type: string, maxLength: 64, format: password }
+    ShopProfile:
+      type: object
+      properties:
+        name: { type: string, maxLength: 120 }
+        phone: { type: string }
+        size: { type: string, maxLength: 10 }
+        shoe: { type: string, maxLength: 10 }
+        skin: { type: string, maxLength: 40 }
+        news: { type: boolean }
+        addresses: { type: array, maxItems: 20, items: { $ref: "#/components/schemas/ShopAddress" } }
+        favorites: { type: array, maxItems: 200, items: { type: string, maxLength: 180 } }
+    ShopAddress:
+      type: object
+      required: [name, phone, province, ward, street, isDefault]
+      properties:
+        name: { type: string, maxLength: 120 }
+        phone: { type: string }
+        province: { type: string, maxLength: 40 }
+        ward: { type: string, maxLength: 80 }
+        street: { type: string, maxLength: 200 }
+        isDefault: { type: boolean }
+    WebAdminPaid:
+      type: object
+      properties:
+        reference: { type: string, maxLength: 40 }
+    WebAdminShip:
+      type: object
+      required: [carrier, trackingNo]
+      properties:
+        carrier: { type: string, maxLength: 60 }
+        trackingNo: { type: string, maxLength: 40 }
+    WebAdminRestock:
+      type: object
+      required: [lines]
+      properties:
+        lines: { type: array, items: { $ref: "#/components/schemas/WebAdminCount" } }
+        note: { type: string, maxLength: 300 }
+    WebAdminCount:
+      type: object
+      required: [lineId, good]
+      properties:
+        lineId: { type: string, format: uuid }
+        good: { type: integer, minimum: 0, maximum: 9999 }
+    WebAdminCancel:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, maxLength: 200 }
+        message: { type: string, maxLength: 300 }
+    WebAdminReference:
+      type: object
+      required: [reference]
+      properties:
+        reference: { type: string, maxLength: 40 }
+    WebAdminText:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, maxLength: 300 }
+    WebAdminReceive:
+      type: object
+      required: [branchId]
+      properties:
+        branchId: { type: string, format: uuid }
+    WebAdminInspect:
+      type: object
+      required: [asDescribed, lines]
+      properties:
+        asDescribed: { type: boolean }
+        note: { type: string, maxLength: 300 }
+        lines: { type: array, items: { $ref: "#/components/schemas/WebAdminPlaced" } }
+    WebAdminPlaced:
+      type: object
+      required: [lineId, destination]
+      properties:
+        lineId: { type: string, format: uuid }
+        destination: { type: string, enum: [SALEABLE, HOLD, RETURN_SUPPLIER, DISPOSE] }
+    WebAdminProduct:
+      type: object
+      required: [isNew, reviewsOn, online, photos]
+      properties:
+        webName: { type: string, maxLength: 160 }
+        description: { type: string, maxLength: 4000 }
+        details: { type: object }
+        was: { type: integer, format: int64, minimum: 1, maximum: 1000000000 }
+        isNew: { type: boolean }
+        reviewsOn: { type: boolean }
+        online: { type: boolean }
+        photos: { type: array, maxItems: 8, items: { type: string } }
+    WebAdminReply:
+      type: object
+      properties:
+        text: { type: string, maxLength: 1000 }
+    WebAdminAssign:
+      type: object
+      properties:
+        personId: { type: string, format: uuid }
+        name: { type: string, maxLength: 120 }
+    WebAdminSeats:
+      type: object
+      required: [seats]
+      properties:
+        seats: { type: array, maxItems: 24, items: { $ref: "#/components/schemas/WebAdminSeat" } }
+    WebAdminSeat:
+      type: object
+      required: [time, seats]
+      properties:
+        time: { type: string, example: "10:00" }
+        seats: { type: integer, minimum: 0, maximum: 20 }
+    WebAdminBlock:
+      type: object
+      required: [store, day, from, to, reason]
+      properties:
+        store: { type: string, format: uuid }
+        day: { type: string, format: date }
+        from: { type: string, example: "10:00" }
+        to: { type: string, example: "10:00" }
+        reason: { type: string, maxLength: 120 }
+    WebAdminPromo:
+      type: object
+      required: [code, kind, minOrder, startsAt, endsAt]
+      properties:
+        code: { type: string, maxLength: 30 }
+        kind: { type: string, enum: [DISCOUNT, FREESHIP] }
+        percent: { type: number }
+        amount: { type: integer, format: int64, minimum: 1, maximum: 1000000000 }
+        minOrder: { type: integer, format: int64, minimum: 0, maximum: 1000000000 }
+        industries: { type: array, items: { type: string, enum: [FASHION, ACCESSORY, COSMETIC] } }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        maxUses: { type: integer, minimum: 1 }
+    WebAdminActive:
+      type: object
+      required: [active]
+      properties:
+        active: { type: boolean }
+    WebRules:
+      type: object
+      required: [capitalFee, otherFee, freeFrom, nationwide, cod, transfer, replyHours]
+      properties:
+        capitalFee: { type: integer, format: int64, minimum: 0 }
+        otherFee: { type: integer, format: int64, minimum: 0 }
+        freeFrom: { type: integer, format: int64, minimum: 0, maximum: 100000000 }
+        nationwide: { type: boolean }
+        cod: { type: boolean }
+        transfer: { type: boolean }
+        replyHours: { type: integer, minimum: 1, maximum: 72 }
+        reopenAt: { type: string, format: date-time }
+    WebHome:
+      type: object
+      required: [blocks, banner]
+      properties:
+        blocks: { type: array, maxItems: 20, items: { $ref: "#/components/schemas/WebBlock" } }
+        banner: { $ref: "#/components/schemas/WebBanner" }
+    WebBlock:
+      type: object
+      required: [key, on]
+      properties:
+        key: { type: string, maxLength: 30 }
+        on: { type: boolean }
+    WebBanner:
+      type: object
+      required: [title, button, href, picks]
+      properties:
+        title: { type: string, maxLength: 80 }
+        button: { type: string, maxLength: 30 }
+        href: { type: string, maxLength: 200 }
+        picks: { type: array, maxItems: 4, items: { type: string, maxLength: 180 } }
     Money:
       type: integer
       format: int64
@@ -1453,6 +3841,185 @@ components:
             properties:
               id: { type: string, format: uuid }
               name: { type: string }
+    StockView:
+      type: object
+      properties:
+        variants:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              sku: { type: string }
+              barcode: { type: string, nullable: true }
+              product: { type: string }
+              size: { type: string, nullable: true }
+              color: { type: string, nullable: true }
+              volume: { type: string, nullable: true }
+              industry: { type: string, enum: [FASHION, COSMETIC, ACCESSORY] }
+              minStock: { type: integer }
+              hidden: { type: boolean }
+        balances:
+          type: array
+          items:
+            type: object
+            properties:
+              branchId: { type: string, format: uuid }
+              variantId: { type: string, format: uuid }
+              lotNo: { type: string, nullable: true }
+              expiry: { type: string, format: date, nullable: true }
+              onHand: { type: integer, description: "Số ở chỗ bán, chưa gồm tester" }
+              reserved: { type: integer }
+              tester: { type: integer }
+    OpeningStockInput:
+      type: object
+      required: [branchId, startDate, lines]
+      properties:
+        branchId: { type: string, format: uuid }
+        startDate: { type: string, format: date }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items:
+            type: object
+            required: [variantId, quantity, unitCost]
+            properties:
+              variantId: { type: string, format: uuid }
+              lotNo: { type: string, maxLength: 40, description: Bắt buộc với mỹ phẩm }
+              expiry: { type: string, format: date, description: Bắt buộc với mỹ phẩm }
+              quantity: { type: integer, minimum: 1, maximum: 99999 }
+              unitCost: { type: integer, format: int64, minimum: 0, maximum: 1000000000 }
+    CodeCreated:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: PO-0060 }
+    PurchasingView:
+      type: object
+      properties:
+        suppliers:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              name: { type: string }
+              contact: { type: string, nullable: true }
+              phone: { type: string, nullable: true }
+              industry: { type: string, enum: [FASHION, COSMETIC, ACCESSORY] }
+              address: { type: string, nullable: true }
+              active: { type: boolean }
+        orders:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              code: { type: string }
+              branchId: { type: string, format: uuid }
+              supplierId: { type: string, format: uuid }
+              status: { type: string, enum: [DRAFT, SENT, RECEIVED, CANCELLED] }
+              orderedOn: { type: string, format: date }
+              expectedOn: { type: string, format: date, nullable: true }
+              note: { type: string, nullable: true }
+              cancelReason: { type: string, nullable: true }
+              reorderOf: { type: string, format: uuid, nullable: true }
+              lines:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    variantId: { type: string, format: uuid }
+                    ordered: { type: integer }
+                    received: { type: integer }
+                    unitPrice: { type: integer, format: int64, nullable: true, description: Null với Nhân viên }
+        receipts:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              code: { type: string }
+              branchId: { type: string, format: uuid }
+              orderId: { type: string, format: uuid, nullable: true }
+              supplierId: { type: string, format: uuid }
+              status: { type: string, enum: [DRAFT, CONFIRMED] }
+              noOrderReason: { type: string, nullable: true }
+              receivedBy: { type: string, format: uuid, description: Mã tài khoản người nhận }
+              deliverer: { type: string, nullable: true }
+              receivedAt: { type: string, format: date-time, nullable: true }
+              lines:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string, format: uuid }
+                    variantId: { type: string, format: uuid }
+                    lotNo: { type: string, nullable: true }
+                    expiry: { type: string, format: date, nullable: true }
+                    delivered: { type: integer }
+                    rejected: { type: integer }
+                    rejectReason: { type: string, nullable: true, enum: [DAMAGED, WRONG_ITEM, EXPIRED, NEAR_EXPIRY, OVER_ORDER, null] }
+                    decision: { type: string, nullable: true, enum: [ACCEPT, REJECT, null] }
+                    unitCost: { type: integer, format: int64, nullable: true, description: Null với Nhân viên }
+                    priceDiffers: { type: boolean, nullable: true, description: Null với Nhân viên }
+    SupplierInput:
+      type: object
+      required: [name, industry]
+      properties:
+        name: { type: string, maxLength: 160 }
+        contact: { type: string, maxLength: 80 }
+        phone: { type: string, maxLength: 15 }
+        industry: { type: string, enum: [FASHION, COSMETIC, ACCESSORY] }
+        address: { type: string, maxLength: 200 }
+    PurchaseOrderInput:
+      type: object
+      required: [branchId, supplierId, orderedOn, sent, lines]
+      properties:
+        branchId: { type: string, format: uuid }
+        supplierId: { type: string, format: uuid }
+        orderedOn: { type: string, format: date }
+        expectedOn: { type: string, format: date }
+        note: { type: string, maxLength: 300 }
+        sent: { type: boolean }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            type: object
+            required: [variantId, quantity, unitPrice]
+            properties:
+              variantId: { type: string, format: uuid }
+              quantity: { type: integer, minimum: 1, maximum: 99999 }
+              unitPrice: { type: integer, format: int64, minimum: 0, maximum: 1000000000 }
+    GoodsReceiptInput:
+      type: object
+      required: [branchId, confirm, lines]
+      properties:
+        branchId: { type: string, format: uuid }
+        orderId: { type: string, format: uuid, description: Bỏ trống là nhận không có đơn }
+        supplierId: { type: string, format: uuid, description: Bắt buộc khi không có đơn }
+        noOrderReason: { type: string, maxLength: 300, description: Bắt buộc khi xác nhận phiếu không có đơn }
+        deliverer: { type: string, maxLength: 80, description: Bắt buộc khi xác nhận }
+        confirm: { type: boolean }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            type: object
+            required: [variantId, delivered, rejected]
+            properties:
+              variantId: { type: string, format: uuid }
+              lotNo: { type: string, maxLength: 40, description: Bắt buộc với mỹ phẩm được nhập kho }
+              expiry: { type: string, format: date, description: Bắt buộc với mỹ phẩm được nhập kho }
+              delivered: { type: integer, minimum: 0, maximum: 99999 }
+              rejected: { type: integer, minimum: 0, maximum: 99999 }
+              rejectReason: { type: string, enum: [DAMAGED, WRONG_ITEM, EXPIRED, NEAR_EXPIRY, OVER_ORDER] }
+              decision: { type: string, enum: [ACCEPT, REJECT] }
+              unitCost: { type: integer, format: int64, minimum: 0, maximum: 1000000000, description: Chỉ Quản lý gửi được }
     VariantStock:
       type: object
       properties:
@@ -1515,12 +4082,231 @@ components:
         total: { $ref: "#/components/schemas/Money" }
         change: { $ref: "#/components/schemas/Money" }
         paidAt: { type: string, format: date-time }
-    AttendanceRecord:
+    Settings:
+      type: object
+      properties:
+        values: { type: object, additionalProperties: true, description: "Khóa trong bảng setting và mức đang dùng" }
+        shopName: { type: string }
+        addresses: { type: object, additionalProperties: { type: string }, description: "ID của nơi và địa chỉ" }
+        holidays: { type: array, items: { $ref: "#/components/schemas/Holiday" } }
+    SettingsChange:
+      type: object
+      properties:
+        values: { type: object, additionalProperties: true }
+        shopName: { type: string, maxLength: 120 }
+        addresses: { type: object, additionalProperties: { type: string } }
+    Holiday:
       type: object
       properties:
         id: { type: string, format: uuid }
-        direction: { type: string, enum: [IN, OUT] }
-        recordedAt: { type: string, format: date-time }
-        lateMinutes: { type: integer }
+        name: { type: string }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        rate: { type: integer, example: 300 }
+    HolidayInput:
+      type: object
+      required: [name, from, to, rate]
+      properties:
+        name: { type: string, maxLength: 120 }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        rate: { type: integer, minimum: 300 }
+    Colleague:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        userId: { type: string, format: uuid }
+        name: { type: string }
+        employmentType: { type: string }
+        homePlace: { type: string, nullable: true, description: Nơi làm chính của người từ nơi khác sang }
+        working: { type: boolean }
+    WorkShift:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        employeeId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        name: { type: string, nullable: true }
+        start: { type: string, example: "14:45" }
+        end: { type: string, example: "14:45" }
+    ScheduleWeek:
+      type: object
+      properties:
+        status: { type: string, enum: [DRAFT, PUBLISHED] }
+        publishedAt: { type: string, format: date-time, nullable: true }
+        understaffReason: { type: string, nullable: true }
+        people: { type: array, items: { $ref: "#/components/schemas/Colleague" } }
+        shifts:
+          type: array
+          items:
+            allOf:
+              - { $ref: "#/components/schemas/WorkShift" }
+              - { type: object, properties: { templateId: { type: string, format: uuid, nullable: true }, clocked: { type: boolean, description: Đã có người chấm công } } }
+        availability: { type: array, items: { type: object, properties: { employeeId: { type: string, format: uuid }, date: { type: string, format: date }, start: { type: string }, end: { type: string } } } }
+        templates: { type: array, items: { $ref: "#/components/schemas/ShiftTemplate" } }
+    OwnShift:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        name: { type: string, nullable: true, description: "Tên ca chính, để trống khi là ca ngắn hoặc giờ riêng" }
+        start: { type: string, example: "06:45" }
+        end: { type: string, example: "14:45" }
+    ShiftChange:
+      type: object
+      properties:
+        branchId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        before: { type: array, description: "Ca trước khi đổi, trống là ngày nghỉ", items: { type: object, properties: { name: { type: string, nullable: true }, start: { type: string, example: "06:45" }, end: { type: string, example: "14:45" } } } }
+        changedBy: { type: string, nullable: true, description: Tên người đổi }
+        changedAt: { type: string, format: date-time }
+        reason: { type: string, nullable: true }
+        seen: { type: boolean }
+        declined: { type: boolean, description: Đã báo không làm được }
+        canDecline: { type: boolean, description: "Còn báo được: ca chưa bắt đầu, chưa báo lần nào" }
+    ShiftChangeRef:
+      type: object
+      required: [branchId, date]
+      properties:
+        branchId: { type: string, format: uuid }
+        date: { type: string, format: date }
+    Notification:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        type: { type: string, example: ScheduleChanged }
+        title: { type: string, example: "Ca của bạn T5 24/12 đã được sửa" }
+        deepLink: { type: string, nullable: true, example: "/app/schedule?day=2026-12-24" }
+        readAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+    FreeDay:
+      type: object
+      required: [date, start, end]
+      properties:
+        date: { type: string, format: date }
+        start: { type: string, example: "13:00" }
+        end: { type: string, example: "19:00" }
+    Registration:
+      type: object
+      properties:
+        weekStart: { type: string, format: date }
+        lastDay: { type: string, format: date, description: "Thứ Bảy, hết ngày này thì khóa" }
+        open: { type: boolean }
+        days: { type: array, items: { $ref: "#/components/schemas/FreeDay" } }
+        templates: { type: array, items: { type: object, properties: { name: { type: string }, start: { type: string }, end: { type: string } } } }
+    ShiftTemplate:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        kind: { type: string, enum: [MAIN, SHORT] }
+        start: { type: string, example: "06:45" }
+        end: { type: string, example: "14:45" }
+        weekday: { type: integer, nullable: true, description: "Số người cần ngày thường, ca ngắn để trống" }
+        weekend: { type: integer, nullable: true }
+    ShiftTemplateRequest:
+      type: object
+      required: [branchId, name, kind, start, end]
+      properties:
+        branchId: { type: string, format: uuid }
+        name: { type: string, maxLength: 30 }
+        kind: { type: string, enum: [MAIN, SHORT] }
+        start: { type: string, example: "06:45" }
+        end: { type: string, example: "14:45" }
+        weekday: { type: integer, maximum: 99, nullable: true }
+        weekend: { type: integer, maximum: 99, nullable: true }
+    CounterTask:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        assigneeId: { type: string, format: uuid }
+        title: { type: string }
+        note: { type: string }
+        dueAt: { type: string, format: date-time }
+        shiftEndsAt: { type: string, format: date-time, nullable: true }
+        photoRequired: { type: boolean }
+        hasPhoto: { type: boolean }
+        doneAt: { type: string, format: date-time, nullable: true }
+    Task:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        assigneeId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        title: { type: string }
+        note: { type: string }
+        dueAt: { type: string, format: date-time }
+        shiftEndsAt: { type: string, format: date-time, nullable: true, description: "Trống là người làm không còn ca đó" }
+        photoRequired: { type: boolean }
+        hasPhoto: { type: boolean }
+        doneAt: { type: string, format: date-time, nullable: true }
+        returnNote: { type: string, nullable: true }
+        createdBy: { type: string, format: uuid }
+    OwnTask:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        date: { type: string, format: date }
+        title: { type: string }
+        note: { type: string }
+        dueAt: { type: string, format: date-time }
+        photoRequired: { type: boolean }
+        hasPhoto: { type: boolean }
+        doneAt: { type: string, format: date-time, nullable: true }
+        returnNote: { type: string, nullable: true }
+        assignerName: { type: string }
+    NewTask:
+      type: object
+      required: [branchId, assigneeId, days, dueTime, title]
+      properties:
+        branchId: { type: string, format: uuid }
+        assigneeId: { type: string, format: uuid }
+        days: { type: array, minItems: 1, maxItems: 31, items: { type: string, format: date } }
+        dueTime: { type: string, example: "14:45" }
+        title: { type: string, maxLength: 160 }
+        note: { type: string, maxLength: 300 }
+        photoRequired: { type: boolean }
+    TaskChange:
+      type: object
+      required: [assigneeId, date, dueTime, title]
+      properties:
+        assigneeId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        dueTime: { type: string, example: "14:45" }
+        title: { type: string, maxLength: 160 }
+        note: { type: string, maxLength: 300 }
+        photoRequired: { type: boolean }
+    TaskTemplate:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        content: { type: string }
+        part: { type: string, enum: [START, DURING, END] }
+        photoRequired: { type: boolean }
+    TaskTemplateInput:
+      type: object
+      required: [branchId, content, part]
+      properties:
+        branchId: { type: string, format: uuid }
+        content: { type: string, maxLength: 160 }
+        part: { type: string, enum: [START, DURING, END] }
+        photoRequired: { type: boolean }
+    AttendanceCard:
+      type: object
+      properties:
+        state: { type: string, enum: [NO_SHIFT, TOO_EARLY, NOT_IN, WORKING, DONE, MISSED], description: "MISSED là ca đã hết giờ mà chưa chấm vào. NO_SHIFT thì các ô về ca đều null" }
+        date: { type: string, format: date }
+        shiftId: { type: string, format: uuid, nullable: true }
+        shiftName: { type: string, nullable: true, example: "Sáng" }
+        start: { type: string, nullable: true, example: "06:45" }
+        end: { type: string, nullable: true, example: "14:45" }
+        opensAt: { type: string, nullable: true, example: "06:15", description: "Giờ sớm nhất bấm được Vào ca" }
+        checkInAt: { type: string, format: date-time, nullable: true }
+        checkOutAt: { type: string, format: date-time, nullable: true }
+        lateMin: { type: integer }
+        earlyLeaveMin: { type: integer }
+        workedMin: { type: integer, nullable: true }
         photoMissing: { type: boolean }
-        message: { type: string, example: "Đã vào ca lúc 08:27" }
+        takePhoto: { type: boolean, description: "Cài đặt có bật chụp ảnh chấm công không" }

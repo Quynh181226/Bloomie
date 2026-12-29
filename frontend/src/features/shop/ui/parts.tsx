@@ -75,9 +75,11 @@ export function Section({ title, all, children }: { title: string; all?: Href; c
 }
 
 /** Đường dẫn đầu trang. Điện thoại chỉ hiện mục cha. */
-export function Crumbs({ items, current }: { items: [label: string, href: Href][]; current: string }) {
-  const all: [string, Href][] = [['Trang chủ', '/'], ...items];
-  const [parent, parentHref] = all[all.length - 1];
+type Crumb = [label: string, href: Href];
+/** `back` là chỗ quay về trên điện thoại khi khác trang cha. */
+export function Crumbs({ items, current, back }: { items: Crumb[]; current: string; back?: Crumb }) {
+  const all: Crumb[] = [['Trang chủ', '/'], ...items];
+  const [parent, parentHref] = back ?? all[all.length - 1];
   return (
     <View role="navigation" aria-label="Đường dẫn">
       <View className="hidden min-h-[20px] flex-row flex-wrap items-center gap-[8px] md:flex">
@@ -115,17 +117,17 @@ export function Pill({ label, active = false, onPress, href, icon, small }: { la
   );
 }
 
-type NoticeProps = { tone: 'good' | 'bad' | 'warn'; children: string; action?: ReactNode };
+type NoticeProps = { tone: 'good' | 'bad' | 'warn' | 'info'; children: string; action?: ReactNode };
 
 /** Dòng báo trong trang: nền trắng, viền màu (D-060). */
 export function Notice({ tone, children, action }: NoticeProps) {
-  const color = { good: colors.success, bad: colors.danger, warn: colors.amber }[tone];
+  const color = { good: colors.success, bad: colors.danger, warn: colors.amber, info: colors.main }[tone];
   return (
     <View
       role={tone === 'bad' ? 'alert' : 'status'}
       style={{ borderColor: color }}
       className="flex-row items-center gap-[12px] rounded-[12px] border bg-surface px-[16px] py-[10px]">
-      <Icon name={tone === 'good' ? 'check' : 'alert'} size={20} color={color} />
+      <Icon name={tone === 'good' ? 'check' : tone === 'info' ? 'info' : 'alert'} size={20} color={color} />
       <Txt className="shrink grow basis-0 text-[16px] leading-[24px]">{children}</Txt>
       {action}
     </View>

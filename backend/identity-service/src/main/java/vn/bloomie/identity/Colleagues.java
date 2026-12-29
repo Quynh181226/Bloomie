@@ -18,8 +18,13 @@ import vn.bloomie.security.TokenUse;
  */
 @RestController
 class Colleagues {
-    /** @param working người đã nghỉ vẫn có tên để đọc lại việc cũ */
-    record Colleague(UUID id, UUID userId, String name, Employees.EmploymentType employmentType, boolean working) {}
+    /**
+     * @param homePlace nơi làm chính, null khi chính là nơi đang hỏi
+     * @param working   người đã nghỉ vẫn có tên để đọc lại việc cũ
+     * @param manager   là Quản lý ở nơi đang hỏi, để service khác biết báo cho ai
+     */
+    record Colleague(UUID id, UUID userId, String name, Employees.EmploymentType employmentType, String homePlace, boolean working,
+                     boolean manager) {}
 
     private final JdbcClient db;
 
@@ -40,11 +45,14 @@ class Colleagues {
                 .param("branch", branchId).param("user", caller.userId()).query(Boolean.class).single();
         if (!known) throw new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Không tìm thấy.");
         return db.sql("""
-                SELECT e.id, e.user_id, e.full_name AS name, e.employment_type, e.status = 'working' AS working
-                FROM employee e
+                SELECT e.id, e.user_id, e.full_name AS name, e.employment_type,
+                       CASE WHEN e.branch_id <> :branch THEN home.name END AS home_place, e.status = 'working' AS working,
+                       EXISTS (SELECT FROM user_role ur JOIN role r ON r.id = ur.role_id
+                               WHERE ur.user_id = e.user_id AND ur.branch_id = :branch AND r.code = 'MANAGER') AS manager
+                FROM employee e JOIN branch home ON home.id = e.branch_id
                 WHERE EXISTS (SELECT FROM user_role ur JOIN role r ON r.id = ur.role_id
-                              WHERE ur.user_id = e.user_id AND ur.branch_id = ? AND r.code <> 'OWNER')
+                              WHERE ur.user_id = e.user_id AND ur.branch_id = :branch AND r.code <> 'OWNER')
                 ORDER BY e.employment_type, length(e.code), e.code""")
-                .param(branchId).query(Colleague.class).list();
+                .param("branch", branchId).query(Colleague.class).list();
     }
 }

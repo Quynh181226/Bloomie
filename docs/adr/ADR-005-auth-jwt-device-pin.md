@@ -42,6 +42,9 @@ Nhiều service phải tự kiểm quyền mà không gọi identity-service m�
 
 - **Người mới và người vừa được đặt lại mật khẩu** nhận mật khẩu tạm, chỉ hiện một lần. Đăng nhập bằng mật khẩu tạm thì token không có vai trò nào, chỉ đổi được mật khẩu.
 
+- **Khách mua trên website (T106)** không dùng JWT và không có mặt trong identity-service. Tài khoản nằm ở `web_account` của commerce, đăng nhập xong nhận một mã phiên ngẫu nhiên, gửi ở header `X-Customer-Token`. Server chỉ lưu bản băm ở bảng kỹ thuật `web_session`, nên mã khách không bao giờ mở được API nội bộ. Đăng ký và quên mật khẩu dùng mã 6 số qua email (D-072). Đặt mật khẩu mới thì mọi phiên cũ dừng.
+- **Khách không đăng nhập** xem hoặc sửa đơn phải gửi kèm số điện thoại đặt hàng. Dò mật khẩu, mã email và mã đơn đều bị chặn theo số lần (`web_attempt`).
+
 *Giả định, PO chỉnh được:* chỉ Chủ đặt lại mật khẩu cho người khác, Nhân viên quên thì tự lấy mã qua email (DOC-16 dòng 1); mật khẩu tạm không tự hết hạn; mỗi máy quầy nhập sai PIN 10 lần trong một phút thì chờ một phút; mỗi tài khoản nhận tối đa 5 mã email một giờ, mỗi mã đoán sai 5 lần là bỏ; Quản lý không cấp được PIN cho Quản lý khác và Chủ, vì PIN đó dùng để duyệt.
 
 ## Phương án đã cân nhắc

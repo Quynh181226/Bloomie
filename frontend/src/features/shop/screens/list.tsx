@@ -184,7 +184,7 @@ export function ListScreen({ title, note, products, section, group }: Props) {
 
 const NUMBERS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
 
-function NoResult({ title, product, active, onChange }: { title: string; product: Product; active: ReturnType<typeof activeFilters>; onChange: (next: Filters) => void }) {
+function NoResult({ title, product, active, onChange }: { title: string; product?: Product; active: ReturnType<typeof activeFilters>; onChange: (next: Filters) => void }) {
   // Bỏ điều kiện gần cuối cùng thường mở lại nhiều hàng nhất; ưu tiên màu như trên Figma.
   const drop = active.find((item) => item.key.startsWith('color')) ?? active.at(-1);
   const filterHint = `Thử bỏ bớt ${drop?.key.startsWith('color') ? 'màu' : 'điều kiện'} hoặc tăng mức giá.`;
@@ -192,9 +192,9 @@ function NoResult({ title, product, active, onChange }: { title: string; product
     <View className="items-center gap-[12px] py-[48px]">
       <View className="h-[144px] w-[120px] opacity-50"><Art product={product} /></View>
       <Txt className="text-center text-[18px] leading-[26px] font-semibold">
-        Không có {title} nào khớp {NUMBERS[active.length] ?? active.length} điều kiện này
+        {active.length ? `Không có ${title} nào khớp ${NUMBERS[active.length] ?? active.length} điều kiện này` : `Chưa có ${title} nào`}
       </Txt>
-      <Txt className="text-center text-[16px] leading-[24px] text-muted">{filterHint}</Txt>
+      {drop ? <Txt className="text-center text-[16px] leading-[24px] text-muted">{filterHint}</Txt> : null}
       {drop ? <RaisedButton kind="secondary" label={`Bỏ ${drop.key.startsWith('color') ? 'màu ' : ''}${drop.label}`} onPress={() => onChange(drop.without)} /> : null}
     </View>
   );

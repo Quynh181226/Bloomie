@@ -6,13 +6,11 @@ import { InputField } from '@/components/ui/input-field';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { money } from '@/lib/format';
-import { FEATURED } from '@/mocks/shop';
-import { PROMOS } from '@/mocks/shop-service';
 
 import { productHref } from '../hrefs';
-import { addLine, type CheckedLine, payable, removeLine, setQty, totalsOf, withPromo } from '../rules';
-import { changeCart, findProduct, findProducts, setPromos, shopService, useCart, useCartCount, usePromos, useReady } from '../store';
-import type { CartLine } from '../types';
+import { addLine, type CheckedLine, payable, priceOf, promoFits, removeLine, setQty, totalsOf, withPromo } from '../rules';
+import { changeCart, FEATURED, findProduct, findProducts, PROMOS, setPromos, shopService, useCart, useCartCount, useFreshStock, usePromos, useReady } from '../store';
+import type { CartLine, Promo } from '../types';
 import { Art } from '../ui/art';
 import { ShopPage } from '../ui/page';
 import { Card, Crumbs, Go, Line, Notice, Section, TextButton, Title, Wrap } from '../ui/parts';
@@ -27,6 +25,8 @@ export function CartScreen() {
   const count = useCartCount();
   const [removed, setRemoved] = useState<CartLine | null>(null);
   const router = useRouter();
+  useFreshStock();
+  const bag = findProduct('tui-tote-canvas');
 
   const remove = ({ slug, variant, qty }: CheckedLine) => {
     changeCart((all) => removeLine(all, { slug, variant }));
@@ -52,7 +52,7 @@ export function CartScreen() {
           <View className="h-[360px]" aria-busy />
         ) : lines.length === 0 ? (
           <Card className="items-center gap-[12px] py-[48px]">
-            <View className="h-[180px] w-[150px]"><Art product={findProduct('tui-tote-canvas')!} /></View>
+            {bag ? <View className="h-[180px] w-[150px]"><Art product={bag} /></View> : null}
             <Title>Giỏ hàng đang trống</Title>
             <Txt className="text-center text-[16px] leading-[24px] text-muted">Món đã thích vẫn nằm trong Yêu thích.</Txt>
             <View className="flex-row flex-wrap justify-center gap-[12px]">
@@ -96,7 +96,7 @@ function CartRow({ line, onRemove }: { line: CheckedLine; onRemove: () => void }
           <Go href={productHref(product.slug)} className="shrink hover:underline">
             <Txt className="text-[16px] leading-[24px] font-semibold">{product.name}</Txt>
           </Go>
-          <Txt className={`text-[16px] leading-[24px] font-semibold ${problem === 'soldOut' ? 'text-muted line-through' : ''}`}>{money(product.price * qty)}</Txt>
+          <Txt className={`text-[16px] leading-[24px] font-semibold ${problem === 'soldOut' ? 'text-muted line-through' : ''}`}>{money(priceOf(product, variant) * qty)}</Txt>
         </View>
         {variant ? <Txt className="text-[14px] leading-[20px] text-muted">{variant}</Txt> : null}
         {problem === 'soldOut' ? (
@@ -141,11 +141,12 @@ function CartSummary({ lines }: { lines: CheckedLine[] }) {
   const router = useRouter();
   const promos = usePromos();
   const blocked = lines.some((line) => line.problem);
+  const totals = totalsOf(payable(lines), promos);
   return (
     <Card className="gap-[16px] lg:w-[400px]">
       <Title level={3}>Tóm tắt đơn</Title>
-      <PromoBox />
-      <TotalRows totals={totalsOf(payable(lines), promos)} codes={promos.map((p) => p.code)} />
+      <PromoBox subtotal={totals.subtotal} />
+      <TotalRows totals={totals} codes={promos.map((p) => p.code)} />
       <RaisedButton label="Đặt hàng" disabled={blocked} onPress={() => router.push('/checkout')} />
       {blocked ? <Txt className="text-[14px] leading-[20px] font-medium text-danger">Sửa món đang báo đỏ để đặt hàng.</Txt> : null}
       <RaisedButton kind="secondary" label="Mua tiếp" onPress={() => router.push('/')} />
@@ -153,8 +154,10 @@ function CartSummary({ lines }: { lines: CheckedLine[] }) {
   );
 }
 
+const minOf = (promo: Promo) => (promo.min ? `đơn từ ${money(promo.min)}` : '');
+
 /** Mỗi đơn dùng một mã giảm tiền và một mã freeship (BR-46). */
-function PromoBox() {
+function PromoBox({ subtotal }: { subtotal: number }) {
   const used = usePromos();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -162,9 +165,11 @@ function PromoBox() {
   const apply = async (text: string) => {
     if (busy || !text.trim()) return;
     setBusy(true);
-    const promo = await shopService.checkPromo(text);
+    const result = await shopService.checkPromo(text);
     setBusy(false);
-    if (!promo) return setError(`Mã ${text.trim().toUpperCase()} không có hoặc đã hết hạn.`);
+    if ('error' in result) return setError(result.error);
+    const { promo } = result;
+    if (!promoFits(promo, subtotal)) return setError(`Mã ${promo.code} chỉ dùng cho ${minOf(promo)}.`);
     setError('');
     setCode('');
     setPromos(withPromo(used, promo));
@@ -175,9 +180,9 @@ function PromoBox() {
       {used.map((promo) => (
         <Notice
           key={promo.code}
-          tone="good"
+          tone={promoFits(promo, subtotal) ? 'good' : 'warn'}
           action={<TextButton label="Bỏ" accessibleLabel={`Bỏ mã ${promo.code}`} onPress={() => setPromos(used.filter((p) => p !== promo))} />}>
-          {`Đã dùng mã ${promo.code}, ${promo.label}`}
+          {promoFits(promo, subtotal) ? `Đã dùng mã ${promo.code}, ${promo.label}` : `Mã ${promo.code} chưa được tính, cần ${minOf(promo)}`}
         </Notice>
       ))}
       {offers.length ? (
@@ -200,7 +205,7 @@ function PromoBox() {
           </View>
           {offers.map((promo) => (
             <View key={promo.code} className="flex-row items-center justify-between gap-[12px] rounded-[12px] border border-card-line px-[12px]">
-              <Txt className="shrink text-[14px] leading-[20px]">{promo.code}: {promo.label}</Txt>
+              <Txt className="shrink text-[14px] leading-[20px]">{[`${promo.code}: ${promo.label}`, minOf(promo)].filter(Boolean).join(' cho ')}</Txt>
               <TextButton label="Dùng mã này" accessibleLabel={`Dùng mã ${promo.code}`} disabled={busy} onPress={() => apply(promo.code)} />
             </View>
           ))}

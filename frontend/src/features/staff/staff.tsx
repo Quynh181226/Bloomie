@@ -228,7 +228,9 @@ export function Staff() {
         <LeaveDialog
           person={open.person}
           onBack={() => setOpen({ kind: 'edit', person: open.person })}
-          onDone={() => done(`Đã cho ${open.person.name} nghỉ việc`)}
+          onDone={(shiftsCleared) =>
+            done(`Đã cho ${open.person.name} nghỉ việc${shiftsCleared ? '' : ', nhưng chưa gỡ được ca sắp tới. Bạn gỡ ở màn Ca làm nhé'}`)
+          }
         />
       ) : null}
       {open?.kind === 'pin' || open?.kind === 'password' ? (

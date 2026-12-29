@@ -1,8 +1,6 @@
 import type { IconName } from '@/components/ui/icons';
 
 /** DỮ LIỆU GIẢ cho màn Tổng quan. Tổng khớp số trên Figma W-01. Đơn vị tiền: đồng. */
-export const UNREAD = 3;
-
 const HOURS = [
   [7, 126],
   [8, 325],

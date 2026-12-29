@@ -27,7 +27,7 @@ public enum Permission {
     /** Giá bán */
     SELLING_PRICE(10, "X S", "X S", "X"),
     /** Giá vốn từng đợt nhập */
-    COST_PRICE(11, "X", "X", "—"),
+    COST_PRICE(11, "X", "X S", "—"),
     /** Nhà cung cấp */
     SUPPLIER(12, "X", "X T S Ẩ", "X"),
     /** Đơn đặt hàng NCC (lập, gửi, chọn nơi nhận) */

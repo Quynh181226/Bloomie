@@ -1,15 +1,18 @@
 import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { View } from 'react-native';
 
+import { ErrorLine } from '@/components/ui/error-line';
 import { Icon } from '@/components/ui/icon';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { money } from '@/lib/format';
+import { useRun } from '@/lib/use-run';
 import { colors } from '@/theme';
 
+import { awaitsMoney } from '../orders';
 import { deliveryRange, orderTime, showPhone } from '../rules';
-import { refillCart, shopService, useOrder, useReady } from '../store';
+import { isLive, refillCart, shopService, useOrder, useReady } from '../store';
 import type { Order } from '../types';
 import { ShopPage } from '../ui/page';
 import { Card, Line, Notice, Title, Wrap } from '../ui/parts';
@@ -40,8 +43,8 @@ function useOrderPage(title: string) {
         {ready ? (
           <>
             <Title level={1}>Không tìm thấy đơn</Title>
-            <Txt className="text-[16px] leading-[24px]">Đơn mẫu chỉ lưu trên trình duyệt đã đặt.</Txt>
-            <RaisedButton label="Về trang chủ" onPress={() => router.push('/')} />
+            <Txt className="text-[16px] leading-[24px]">Nhập mã đơn và số điện thoại đặt hàng để mở lại đơn.</Txt>
+            <RaisedButton label="Tra cứu đơn" onPress={() => router.replace((code ? `/orders?code=${encodeURIComponent(code)}` : '/orders') as Href)} />
           </>
         ) : (
           <View className="h-[360px]" aria-busy />
@@ -65,18 +68,24 @@ function Buttons({ main, other }: { main: ReactNode; other: ReactNode }) {
 export function PaymentScreen() {
   const router = useRouter();
   const { order, fallback } = useOrderPage('Chuyển khoản');
-  const [busy, setBusy] = useState(false);
-  const paid = order?.status === 'paid';
+  const { busy, failure, run } = useRun();
+  const paid = !!order?.paidAt && order.status !== 'cancelled';
   useEffect(() => {
     if (paid) router.replace(`/checkout/success?code=${order.code}` as Href);
   }, [paid, order, router]);
+  const waitingFor = isLive && order && awaitsMoney(order) ? order.code : null;
+  useEffect(() => {
+    if (!waitingFor) return;
+    const timer = setInterval(() => shopService.confirmTransfer(waitingFor).catch(() => {}), 15_000);
+    return () => clearInterval(timer);
+  }, [waitingFor]);
   if (!order) return fallback;
 
   const reorder = () => {
     refillCart(order);
     router.replace('/cart');
   };
-  if (order.status === 'refund') return <Refund order={order} onReorder={reorder} />;
+  if (order.soldOut) return <Refund order={order} onReorder={reorder} />;
   if (order.status === 'cancelled') {
     return (
       <Frame title="Đã hủy đơn">
@@ -90,11 +99,7 @@ export function PaymentScreen() {
     );
   }
 
-  const act = async (work: () => Promise<unknown>) => {
-    setBusy(true);
-    await work();
-    setBusy(false);
-  };
+  const act = (work: () => Promise<unknown>) => run(async () => void (await work()), () => {});
   return (
     <Frame title="Chuyển khoản">
       <Title level={1}>Chuyển khoản</Title>
@@ -117,6 +122,7 @@ export function PaymentScreen() {
       <Txt role="status" className="text-[14px] leading-[20px] text-muted">
         {busy ? 'Đang kiểm tra tiền vào…' : 'Trang tự cập nhật khi cửa hàng nhận được tiền.'}
       </Txt>
+      {failure ? <ErrorLine>{failure}</ErrorLine> : null}
       <Buttons
         main={<RaisedButton label="Tôi đã chuyển" busy={busy} onPress={() => act(() => shopService.confirmTransfer(order.code))} />}
         other={<RaisedButton kind="secondary" label="Hủy đơn" busy={busy} onPress={() => act(() => shopService.cancelOrder(order.code))} />}
@@ -147,7 +153,7 @@ export function SuccessScreen() {
   const router = useRouter();
   const { order, fallback } = useOrderPage('Đã đặt hàng');
   // Mở nhầm trang này khi đơn chưa trả hoặc đã hủy thì về đúng trang của đơn.
-  const settled = order?.status === 'placed' || order?.status === 'paid';
+  const settled = !!order && order.status !== 'cancelled' && !awaitsMoney(order);
   useEffect(() => {
     if (order && !settled) router.replace(`/checkout/payment?code=${order.code}` as Href);
   }, [order, settled, router]);
@@ -180,7 +186,7 @@ export function SuccessScreen() {
         {receiver.note ? <Txt className="text-[14px] leading-[20px] text-muted">Ghi chú: {receiver.note}</Txt> : null}
       </View>
       <Buttons
-        main={<RaisedButton label="Theo dõi đơn" onPress={() => router.push('/orders')} />}
+        main={<RaisedButton label="Theo dõi đơn" onPress={() => router.push(`/orders?code=${order.code}` as Href)} />}
         other={<RaisedButton kind="secondary" label="Mua tiếp" onPress={() => router.push('/')} />}
       />
     </Frame>

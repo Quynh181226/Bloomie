@@ -5,7 +5,7 @@ import { Toast } from '@/components/ui/toast';
 import { Txt } from '@/components/ui/txt';
 import { useSession } from '@/features/auth/session';
 import type { Place } from '@/features/auth/types';
-import { reasonOf } from '@/lib/api';
+import { useRun } from '@/lib/use-run';
 
 import { addDays, canAssign, dayOf, mondayOf } from './rules';
 import { tasksService } from './service';
@@ -142,21 +142,8 @@ export function useTasks() {
 /** Nút trong hộp thoại: khóa khi đang lưu, server từ chối thì hiện câu của server. */
 export function useAct() {
   const { act } = useTasks();
-  const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState('');
-  async function run(work: () => Promise<void>, message: string, done: () => void) {
-    setBusy(true);
-    setFailure('');
-    try {
-      await act(work, message);
-      done();
-    } catch (e) {
-      setFailure(reasonOf(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-  return { busy, failure, run };
+  const { run, ...state } = useRun();
+  return { ...state, run: (work: () => Promise<void>, message: string, done: () => void) => run(() => act(work, message), done) };
 }
 
 /** Dòng chờ hoặc dòng lỗi khi chưa có dữ liệu. */

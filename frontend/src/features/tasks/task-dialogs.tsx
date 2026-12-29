@@ -213,7 +213,7 @@ export function TaskDialog({ task, mode, onClose, onCancelTask }: Props) {
   );
 }
 
-const Pair = ({ children }: { children: React.ReactNode }) => (
+export const Pair = ({ children }: { children: React.ReactNode }) => (
   <View className="gap-[16px] sm:flex-row">
     {(Array.isArray(children) ? children : [children]).filter(Boolean).map((child, i) => (
       <View key={i} className="min-w-0 sm:flex-1">
@@ -224,7 +224,7 @@ const Pair = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** Chọn nhiều ngày trong những ngày người đó có ca. */
-function DayPicker({ days, value, onChange }: { days: string[]; value: string[]; onChange: (days: string[]) => void }) {
+export function DayPicker({ days, value, onChange }: { days: string[]; value: string[]; onChange: (days: string[]) => void }) {
   return (
     <View role="group" aria-label="Những ngày làm" className="flex-row flex-wrap gap-[8px]">
       {days.map((day) => {

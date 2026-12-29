@@ -36,18 +36,24 @@ export function StockTabs({ active }: { active: keyof typeof HREF }) {
   );
 }
 
-/** Cột nơi, chỉ cần khi Chủ xem Tất cả nơi. */
-export function usePlaceColumn<T extends { placeId: string }>(): Column<T>[] {
+/** Cột nơi, chỉ cần khi Chủ xem Tất cả nơi. Ở điện thoại thì ghi nơi ngay dưới tên món cho vừa màn. */
+export function usePlaceColumn<T extends { placeId: string }>(): (compact: boolean) => Column<T>[] {
   const { placeName } = useStock();
-  return placeName ? [{ key: 'place', title: 'Nơi', width: 120, render: (row) => placeName(row.placeId) }] : [];
+  return (compact) =>
+    placeName && !compact ? [{ key: 'place', title: 'Nơi', width: 120, render: (row) => placeName(row.placeId) }] : [];
 }
 
-/** Tên món, dòng nhỏ bên dưới dùng ở điện thoại. */
-export function ItemCell({ item, note }: { item: StockItem; note?: string }) {
+type ItemProps = { item: StockItem; note?: string; placeId?: string };
+
+/** Tên món và dòng nhỏ bên dưới. Có placeId thì ghi thêm nơi khi đang xem nhiều nơi. */
+export function ItemCell({ item, note, placeId }: ItemProps) {
+  const { placeName } = useStock();
+  const place = placeId && placeName?.(placeId);
   return (
     <View className="py-[8px]">
       <Txt className="text-[16px] leading-[22px] font-semibold">{itemName(item)}</Txt>
       {note ? <Txt className="text-[14px] leading-[20px] text-muted">{note}</Txt> : null}
+      {place ? <Txt className="text-[14px] leading-[20px] text-muted">{place}</Txt> : null}
     </View>
   );
 }

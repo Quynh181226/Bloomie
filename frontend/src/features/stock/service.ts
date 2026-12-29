@@ -4,4 +4,6 @@ import { createMockStock } from '@/mocks/stock';
 
 import { createStockService } from './api-service';
 
-export const stockService = api ? createStockService(api) : createMockStock(mockCatalog, 250);
+/** Màn Mua hàng giả nhập kho vào đúng số liệu này. */
+export const mockStock = createMockStock(mockCatalog, 250);
+export const stockService = api ? createStockService(api) : mockStock;

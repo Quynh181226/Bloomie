@@ -10,8 +10,13 @@ const inDays = (days: number) => {
   return isoDate(date);
 };
 
+type Incoming = { itemId: string; lotNo: string | null; expiry: string | null; quantity: number };
+
+/** Màn Mua hàng giả báo số vừa nhập kho về đây. */
+export type MockStock = StockService & { receive(placeId: string, lines: Incoming[]): Promise<void> };
+
 /** DỮ LIỆU GIẢ cho màn Kho. Chia số của màn Hàng hóa ra từng biến thể và lô, để hai màn luôn khớp nhau. */
-export function createMockStock(catalog: MockCatalog, delay = 0): StockService {
+export function createMockStock(catalog: MockCatalog, delay = 0): MockStock {
   const wait = () => new Promise((done) => setTimeout(done, delay));
   let balances: Balance[] | null = null;
 
@@ -74,6 +79,16 @@ export function createMockStock(catalog: MockCatalog, delay = 0): StockService {
         })),
       ];
       for (const { itemId, quantity } of lines) catalog.addStock(itemId, placeId, quantity);
+    },
+    async receive(placeId, lines) {
+      const now = await read();
+      balances = [...now.balances];
+      for (const { itemId, lotNo, expiry, quantity } of lines) {
+        const at = balances.findIndex((b) => b.placeId === placeId && b.itemId === itemId && b.lotNo === lotNo);
+        if (at < 0) balances.push({ placeId, itemId, lotNo, expiry, onHand: quantity, reserved: 0, tester: 0 });
+        else balances[at] = { ...balances[at], onHand: balances[at].onHand + quantity };
+        catalog.addStock(itemId, placeId, quantity);
+      }
     },
   };
 }

@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +42,9 @@ class DemoData implements ApplicationRunner {
             new Person("NV003", "Phạm Thảo Vy", "vy@bloomie.example", Role.STAFF, "Cửa hàng 1"),
             new Person("NV004", "Đỗ Minh Quân", "quan@bloomie.example", Role.STAFF, "Kho tổng"),
             new Person("NV005", "Nguyễn Thảo", "thao@bloomie.example", Role.STAFF, "Cửa hàng 2"));
+    /** Địa chỉ mẫu, website hiện cho khách. */
+    private static final Map<String, String> ADDRESSES = Map.of("Cửa hàng 1", "Số 12 đường Mẫu 1, Hà Nội", "Cửa hàng 2", "Số 34 đường Mẫu 2, Hà Nội",
+            "Cửa hàng 3", "Số 56 đường Mẫu 3, Hà Nội");
 
     private final JdbcClient db;
     private final PasswordEncoder passwords;
@@ -65,8 +69,8 @@ class DemoData implements ApplicationRunner {
         var places = new HashMap<String, UUID>();
         PLACES.forEach((name, kind) -> {
             places.put(name, fixedId(name));
-            db.sql("INSERT INTO branch (id, store_id, name, kind) VALUES (?, ?, ?, ?)")
-                    .params(places.get(name), store, name, kind).update();
+            db.sql("INSERT INTO branch (id, store_id, name, kind, address) VALUES (?, ?, ?, ?, ?)")
+                    .params(Arrays.asList(places.get(name), store, name, kind, ADDRESSES.get(name))).update();
         });
         var roles = new EnumMap<Role, UUID>(Role.class);
         Map.of(Role.OWNER, "Chủ", Role.MANAGER, "Quản lý", Role.STAFF, "Nhân viên").forEach((role, name) -> {

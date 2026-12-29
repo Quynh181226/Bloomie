@@ -88,12 +88,12 @@ Table user_role {
 }
 
 Table setting {
-  branch_id uuid [ref: > branch.id]
+  store_id uuid [ref: > store.id, note: 'Mỗi mức dùng chung cho cả Bloomie']
   key varchar(60) [note: 'discount_threshold_pct, near_expiry_days, receiving_min_days, cash_diff_threshold, late_grace_min, late_alert_count, early_checkin_min, advance_cap_pct, ot_weekday_pct …']
   value jsonb [not null]
   updated_by uuid [ref: > app_user.id]
   updated_at timestamptz [not null]
-  indexes { (branch_id, key) [pk] }
+  indexes { (store_id, key) [pk] }
 }
 
 Table audit_log {
@@ -192,6 +192,11 @@ Table product {
   web_enabled boolean [not null, default: false, note: 'Đang bán trên website; bật được khi có ảnh (WEB-13)']
   web_slug varchar(180) [unique]
   web_description text
+  web_name varchar(160) [note: 'Tên hiện trên website, trống thì dùng `name`']
+  web_is_new boolean [not null, default: false, note: 'Gắn nhãn Mới']
+  web_reviews_on boolean [not null, default: true, note: 'Cho khách đánh giá']
+  was_price bigint [note: 'Giá gạch ngang, chỉ để hiện']
+  web_details jsonb [not null, default: '{}', note: 'Nhóm trên website và các dòng thông tin sản phẩm']
 }
 
 Table product_media {
@@ -282,6 +287,10 @@ Table supplier {
   store_id uuid [not null, ref: > store.id]
   name varchar(160) [not null]
   phone varchar(15)
+  contact varchar(80) [note: 'Người liên hệ']
+  industry varchar(20) [note: 'FASHION | COSMETIC | ACCESSORY']
+  address varchar(200)
+  active boolean [not null, default: true]
 }
 
 Table purchase_order {
@@ -292,6 +301,9 @@ Table purchase_order {
   status varchar(20) [not null, note: 'DRAFT | SENT | RECEIVED | CANCELLED (BR-23)']
   cancel_reason text
   reorder_of uuid [ref: > purchase_order.id, note: 'Đơn đặt lại phần thiếu của đơn cũ']
+  ordered_on date [not null]
+  expected_on date
+  note varchar(300)
 }
 
 Table purchase_order_line {
@@ -306,11 +318,12 @@ Table purchase_order_line {
 Table goods_receipt {
   id uuid [pk]
   branch_id uuid [not null, ref: > branch.id]
-  po_id uuid [ref: > purchase_order.id, note: 'NULL = nhận không có đơn, phải ghi lý do (BR-28)']
+  code varchar(20) [not null, unique]
+  po_id uuid [unique, ref: > purchase_order.id, note: 'NULL = nhận không có đơn, phải ghi lý do (BR-28)']
   supplier_id uuid [not null, ref: > supplier.id]
   status varchar(15) [not null, note: 'DRAFT | CONFIRMED (khóa, BR-27)']
   no_po_reason text
-  received_by uuid [not null, ref: > employee.id, note: 'Ai trong ca cũng nhận được (BR-24)']
+  received_by uuid [not null, ref: > app_user.id, note: 'Ai trong ca cũng nhận được (BR-24)']
   deliverer_name varchar(80) [note: 'Người giao đã đồng ý số lượng']
   received_at timestamptz
 }
@@ -423,6 +436,21 @@ Table sales_order {
   stock_held boolean [not null, default: false, note: 'Đơn chuyển khoản chưa trả thì chưa giữ hàng (BR-45)']
   cancel_reason text
   completed_at timestamptz [note: 'Mốc ghi doanh thu / hoa hồng']
+  created_at timestamptz [note: 'Lúc khách đặt trên website']
+  account_id uuid [ref: > web_account.id, note: 'Khách đăng nhập lúc đặt, hoặc tra đúng mã đơn kèm SĐT']
+  request_id uuid [unique, note: 'Khách bấm hai lần vẫn chỉ một đơn']
+  note varchar(300) [note: 'Khách dặn khi giao']
+  ship_province varchar(40)
+  ship_ward varchar(80)
+  carrier varchar(60) [note: 'Đơn vị vận chuyển']
+  paid_at timestamptz [note: 'Lúc nhận được tiền']
+  promo_min bigint [note: 'Mức đơn tối thiểu của mã đã dùng, để tính tiền hoàn (BR-37)']
+  sold_out varchar(200) [note: 'Món hết hàng lúc tiền về']
+  restocked_at timestamptz [note: 'Lúc đếm xong hàng giao hụt']
+  restock_note varchar(300)
+  refund_reference varchar(40) [note: 'Mã giao dịch trả tiền khi hủy đơn đã trả']
+  refunded_at timestamptz
+  refunded_by uuid [ref: > app_user.id]
 }
 
 Table sales_order_line {
@@ -434,6 +462,7 @@ Table sales_order_line {
   line_discount bigint [not null, default: 0]
   order_discount_share bigint [not null, default: 0, note: 'Phần giảm cả đơn chia cho dòng này, ghi lúc bán; dùng khi hoàn tiền (BR-37)']
   cost_total bigint [note: 'Tổng giá vốn của dòng, cộng từ sales_line_cost lúc xuất hàng']
+  position smallint [not null, default: 0, note: 'Thứ tự món trong đơn']
 }
 
 Table sales_line_cost {
@@ -442,6 +471,7 @@ Table sales_line_cost {
   layer_id uuid [not null, ref: > cost_layer.id, note: 'Đợt đã xuất; hàng trả về lại đúng đợt này']
   qty int [not null]
   unit_cost bigint [not null]
+  returned_qty int [not null, default: 0, note: 'Đã nhập lại kho; ≤ `qty`']
   Note: 'Một dòng bán có thể lấy từ nhiều đợt hoặc nhiều lô (BR-41, BR-03)'
 }
 
@@ -466,8 +496,8 @@ Table sales_return {
   status varchar(20) [not null, note: 'DRAFT | PENDING | NEED_INFO | AWAITING_GOODS | INSPECTING | AWAITING_REFUND | DONE | REJECTED | CANCELLED']
   amount bigint [not null, note: 'Tiền hoàn theo BR-37; âm = khách trả thêm khi đổi món đắt hơn']
   refund_method varchar(10) [note: 'Cách khách trả phần chênh khi đổi món đắt hơn. Tiền hoàn luôn chuyển khoản (BR-38)']
-  refund_bank varchar(60) [note: 'Ngân hàng của khách; bắt buộc khi amount > 0']
-  refund_account_no varchar(30) [note: 'Số tài khoản của khách; nhân viên chỉ thấy 4 số cuối']
+  refund_bank varchar(80) [note: 'Ngân hàng của khách; bắt buộc khi amount > 0']
+  refund_account_no varchar(20) [note: 'Số tài khoản của khách; nhân viên chỉ thấy 4 số cuối']
   refund_account_name varchar(120) [note: 'Tên chủ tài khoản']
   refund_status varchar(12) [not null, note: 'NOT_DUE | WAITING | PROCESSING | REFUNDED | FAILED']
   refund_reference varchar(40) [note: 'Mã giao dịch hoàn']
@@ -476,6 +506,11 @@ Table sales_return {
   approved_by uuid [ref: > employee.id, note: 'Quản lý hoặc Chủ, khác created_by (BR-38, D-085)']
   decision_note text [note: 'Bắt buộc khi từ chối']
   returned_at timestamptz [note: 'Lúc hoàn tất; ngày trừ doanh thu và kỳ giảm hoa hồng (BR-11)']
+  created_at timestamptz
+  way varchar(10) [note: 'STORE | CARRIER — khách mang tới hay gửi về']
+  photos uuid[] [not null, default: '', note: 'Mã ảnh khách gửi, tối đa 3']
+  receive_branch_id uuid [ref: > branch.id, note: 'Nơi nhận hàng trả']
+  refunded_by uuid [ref: > app_user.id, note: 'Người bấm Đã chuyển']
 }
 
 Table sales_return_line {
@@ -509,6 +544,7 @@ Table shift_template {
   end_time time [not null, note: '> start_time, cùng ngày (D-050)']
   headcount_weekday smallint [note: '≥ 1, chỉ ca MAIN (BR-35)']
   headcount_weekend smallint [note: '≥ 1, chỉ ca MAIN (BR-35)']
+  active boolean [not null, note: 'Bỏ ca mẫu thì ẩn, lịch cũ vẫn giữ tên ca']
 }
 
 Table weekly_schedule {
@@ -615,6 +651,7 @@ Table task {
   shift_assignment_id uuid [ref: > shift_assignment.id, note: 'Ca của người làm; trống khi lịch đổi']
   work_date date [not null]
   title varchar(160) [not null]
+  note varchar(300) [not null, default: '', note: 'Người giao dặn thêm']
   due_at timestamptz [not null]
   photo_required boolean [not null, default: false]
   repeat_group uuid [note: 'Các việc tạo từ một lần giao lặp lại']
@@ -622,6 +659,7 @@ Table task {
   done_at timestamptz
   photo_url text
   return_note text [note: 'Lý do khi Quản lý trả lại việc']
+  created_by uuid [not null, ref: > app_user.id, note: 'Người giao']
 }
 
 // ───────── M13 Lương ─────────
@@ -732,6 +770,12 @@ Table web_account {
   password_hash text [not null]
   email_verified_at timestamptz
   deleted_at timestamptz [note: 'Khách xóa tài khoản: ẩn thông tin cá nhân, giữ đơn hàng']
+  phone varchar(15) [note: 'Để điền sẵn khi đặt hàng, chưa xác thực']
+  size varchar(10)
+  shoe varchar(10)
+  skin varchar(40) [note: 'Loại da']
+  news boolean [not null, default: false, note: 'Đồng ý nhận tin khuyến mãi']
+  created_at timestamptz
   Note: 'Tách khỏi app_user: khách không bao giờ vào được trang quản trị (WEB-08)'
 }
 
@@ -749,9 +793,11 @@ Table customer_address {
   customer_id uuid [not null, ref: > customer.id]
   receiver_name varchar(120) [not null]
   phone varchar(15) [not null]
-  area_id uuid [not null, ref: > shipping_area.id]
+  area_id uuid [ref: > shipping_area.id, note: 'Chưa dùng, phí giao tính theo tỉnh']
   detail text [not null]
   is_default boolean [not null, default: false]
+  province varchar(40) [not null]
+  ward varchar(80) [not null]
 }
 
 Table cart {
@@ -792,7 +838,7 @@ Table shipping_area {
 
 Table promo_code {
   id uuid [pk]
-  code varchar(30) [not null, unique]
+  code varchar(30) [not null]
   kind varchar(10) [not null, note: 'DISCOUNT | FREESHIP — mỗi đơn tối đa một mã mỗi loại (BR-46)']
   percent numeric(5,2)
   amount bigint [note: 'Có percent thì đây là mức giảm tối đa']
@@ -801,6 +847,9 @@ Table promo_code {
   ends_at timestamptz [not null]
   max_uses int
   is_active boolean [not null, default: true]
+  store_id uuid [not null, ref: > store.id, note: 'Mã chỉ cần khác nhau trong một cửa hàng']
+  industries varchar(10)[] [not null, default: '', note: 'Trống là mọi ngành']
+  indexes { (store_id, code) [unique] }
 }
 
 Table promo_use {
@@ -814,7 +863,7 @@ Table promo_use {
 Table product_review {
   id uuid [pk]
   product_id uuid [not null, ref: > product.id]
-  order_line_id uuid [not null, unique, ref: - sales_order_line.id, note: 'Chỉ khách đã nhận món mới viết được']
+  order_line_id uuid [unique, ref: - sales_order_line.id, note: 'Chỉ khách đã nhận món mới viết được. Trống ở bài mẫu']
   rating smallint [not null, note: '1 → 5']
   content text
   status varchar(10) [not null, note: 'VISIBLE | HIDDEN — hiện ngay khi gửi (D-073)']
@@ -822,6 +871,9 @@ Table product_review {
   reply text
   replied_by uuid [ref: > employee.id]
   created_at timestamptz [not null]
+  author varchar(120) [not null, note: 'Tên hiện công khai']
+  variant_name varchar(80) [not null, default: '']
+  photos uuid[] [not null, default: '', note: 'Tối đa 3 ảnh']
 }
 
 Table booking {
@@ -834,4 +886,8 @@ Table booking {
   starts_at timestamptz [not null]
   status varchar(10) [not null, note: 'BOOKED | DONE | CANCELLED | NO_SHOW']
   note text
+  account_id uuid [ref: > web_account.id, note: 'Có đăng nhập thì tự đổi, hủy lịch được']
+  assignee_id uuid [ref: > app_user.id, note: 'Người đón khách']
+  assignee_name varchar(120)
+  created_at timestamptz
 }

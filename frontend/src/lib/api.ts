@@ -116,6 +116,8 @@ export function createApi(baseUrl: string, vault: Vault) {
   return {
     send,
     call,
+    /** Địa chỉ đầy đủ, dùng cho ảnh. */
+    url: (path: string) => `${baseUrl}/api/${path}`,
     hasSession: () => vault.get() !== null,
     /** Bắt đầu dùng phiên vừa nhận. */
     open(pair: TokenPair) {

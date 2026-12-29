@@ -54,6 +54,8 @@ abstract class ApiTest {
     static final LocalDate MONDAY = LocalDate.of(2026, 12, 21);
     private static final RSAKey KEY = newKey();
     private static final Map<String, List<Map<String, Object>>> PEOPLE = new HashMap<>();
+    /** Mức trong Cài đặt mà identity-service trả về. */
+    static final Map<String, Object> RULES = new HashMap<>();
 
     @SuppressWarnings("resource")
     private static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>("postgres:16-alpine")
@@ -75,9 +77,19 @@ abstract class ApiTest {
             exchange.getResponseBody().write(body);
             exchange.close();
         });
+        identity.createContext("/v1/attendance-rules", exchange -> {
+            var body = new ObjectMapper().writeValueAsBytes(RULES);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
         identity.start();
         registry.add("spring.datasource.url", DB::getJdbcUrl);
         registry.add("WORKFORCE_DB_PASSWORD", () -> "test");
+        // Test tự gọi phần gửi sự kiện khi cần.
+        registry.add("RABBITMQ_PASSWORD", () -> "test");
+        registry.add("bloomie.events.delay", () -> "PT24H");
         registry.add("IDENTITY_URL", () -> "http://127.0.0.1:" + identity.getAddress().getPort());
     }
 
@@ -143,9 +155,10 @@ abstract class ApiTest {
     @BeforeEach
     void freshWeek() {
         at("2026-12-22T10:00");
+        RULES.putAll(Map.of("lateGraceMin", 5, "earlyMin", 30, "lateCount", 3, "photoDays", 60, "takePhoto", true));
         store1 = UUID.randomUUID();
         store2 = UUID.randomUUID();
-        tung = person("Ngô Thanh Tùng", store1);
+        tung = worksAt(store1, new Person(UUID.randomUUID(), UUID.randomUUID(), "Ngô Thanh Tùng"), "FULL_TIME", true, true);
         vy = person("Phạm Thảo Vy", store1);
         minh = person("Trần Minh Anh", store1);
         thisWeek = schedule(store1, MONDAY, "PUBLISHED");
@@ -157,9 +170,17 @@ abstract class ApiTest {
     }
 
     Person person(String name, UUID branch) {
-        var person = new Person(UUID.randomUUID(), UUID.randomUUID(), name);
-        PEOPLE.computeIfAbsent(branch.toString(), b -> new ArrayList<>()).add(Map.of("id", person.employeeId(),
-                "userId", person.userId(), "name", name, "employmentType", "FULL_TIME", "working", true));
+        return worksAt(branch, new Person(UUID.randomUUID(), UUID.randomUUID(), name), "FULL_TIME", true);
+    }
+
+    /** Một người có thể làm ở nhiều nơi. */
+    Person worksAt(UUID branch, Person person, String employmentType, boolean working) {
+        return worksAt(branch, person, employmentType, working, false);
+    }
+
+    private Person worksAt(UUID branch, Person person, String employmentType, boolean working, boolean manager) {
+        PEOPLE.computeIfAbsent(branch.toString(), b -> new ArrayList<>()).add(Map.of("id", person.employeeId(), "manager", manager,
+                "userId", person.userId(), "name", person.name(), "employmentType", employmentType, "working", working));
         return person;
     }
 
@@ -182,12 +203,21 @@ abstract class ApiTest {
     }
 
     String user(Person person, String role, UUID branch) {
-        return sign(person.userId().toString(), Map.of(BloomieJwt.USE, "user", BloomieJwt.ROLES, Map.of(role, List.of(branch.toString()))));
+        return token(person, Map.of(role, List.of(branch.toString())));
+    }
+
+    /** Người giữ vai trò ở nhiều nơi. */
+    String token(Person person, Map<String, List<String>> roles) {
+        return sign(person.userId().toString(), Map.of(BloomieJwt.USE, "user", BloomieJwt.ROLES, roles));
     }
 
     /** Phiên PIN ở máy quầy. */
     String pin(Person person, UUID branch) {
-        return sign(person.userId().toString(), Map.of(BloomieJwt.USE, "kiosk", BloomieJwt.PURPOSE, "TASKS",
+        return pin(person, branch, "TASKS");
+    }
+
+    String pin(Person person, UUID branch, String purpose) {
+        return sign(person.userId().toString(), Map.of(BloomieJwt.USE, "kiosk", BloomieJwt.PURPOSE, purpose,
                 BloomieJwt.BRANCH, branch.toString(), BloomieJwt.TERMINAL, UUID.randomUUID().toString(),
                 BloomieJwt.EMPLOYEE, person.employeeId().toString(), BloomieJwt.ROLES, Map.of("STAFF", List.of(branch.toString()))));
     }

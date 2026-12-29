@@ -1,7 +1,8 @@
 import { type Href, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Modal, Pressable, View } from 'react-native';
+import { Image, Modal, Pressable, View } from 'react-native';
 
+import { ErrorLine } from '@/components/ui/error-line';
 import { FlatButton } from '@/components/ui/flat-button';
 import { Icon } from '@/components/ui/icon';
 import { InputField } from '@/components/ui/input-field';
@@ -10,17 +11,21 @@ import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { money } from '@/lib/format';
 import { slugOf } from '@/lib/slug';
-import { SIZE_CHARTS } from '@/mocks/shop';
+import { useRun } from '@/lib/use-run';
 import { colors } from '@/theme';
 
-import { addLine, availableOf, isPhone, isSoldOut, percentOff, showPhone, suggestSize, variantOf } from '../rules';
+import { emailSchema } from '../account';
+import { reviewsHref } from '../hrefs';
+import { addLine, availableOf, isSoldOut, percentOff, priceOf, suggestSize, variantOf } from '../rules';
 import { sectionOf } from '../sections';
-import { addToCart, changeCart, findProducts, shopService, useTaken } from '../store';
+import { sizeChartOf } from '../sizes';
+import { addToCart, changeCart, findProducts, shopService, SITE, useCustomer, useFreshStock, useReviews, useTaken } from '../store';
 import type { Product } from '../types';
 import { Art } from '../ui/art';
 import { ShopPage } from '../ui/page';
 import { Crumbs, GoText, Notice, Section, TextButton, Title, Wrap } from '../ui/parts';
 import { HeartButton, ProductGrid } from '../ui/product-card';
+import { ReviewList, Stars } from '../ui/reviews';
 import { Stepper } from '../ui/stepper';
 
 /** Chưa có ảnh thật nên ba ảnh sau là hình minh họa phóng to, theo Figma. */
@@ -31,7 +36,11 @@ const SHOTS = [
   { name: 'Nhìn từ phía trước', scale: 1.28, shift: -18, tint: '#F4E4EB' },
 ];
 
+const shotsOf = ({ photos }: Product) => (photos?.length ? photos.map((_, i) => ({ name: `Ảnh thật số ${i + 1}` })) : SHOTS);
+
 function Shot({ product, color, index, className }: { product: Product; color: number; index: number; className: string }) {
+  const photo = product.photos?.[index];
+  if (photo) return <Image source={{ uri: photo }} resizeMode="cover" className={className} style={{ backgroundColor: product.tint }} />;
   const { scale, shift, tint } = SHOTS[index];
   return (
     <View className={`items-center justify-center overflow-hidden ${className}`} style={{ backgroundColor: tint ?? product.tint }}>
@@ -44,22 +53,12 @@ function Shot({ product, color, index, className }: { product: Product; color: n
   );
 }
 
-function Stars({ value }: { value: number }) {
-  return (
-    <View role="img" aria-label={`${String(value).replace('.', ',')} trên 5 sao`} className="flex-row gap-[2px]">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <Txt key={n} aria-hidden className={`text-[15px] leading-[20px] ${n <= Math.round(value) ? 'text-amber' : 'text-steel'}`}>
-          {n <= Math.round(value) ? '★' : '☆'}
-        </Txt>
-      ))}
-    </View>
-  );
-}
-
 /** S-10 và S-11 Trang sản phẩm. */
 export function ProductScreen({ product }: { product: Product }) {
   const section = sectionOf(product.department);
-  const group = section.groups.find((g) => g.slug === product.group)!;
+  const group = section.groups.find((g) => g.slug === product.group);
+  const shots = shotsOf(product);
+  useFreshStock();
   const [color, setColor] = useState(product.startColor);
   const [shot, setShot] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -69,7 +68,7 @@ export function ProductScreen({ product }: { product: Product }) {
     <ShopPage title={product.name}>
       <Wrap className="gap-[16px] pt-[16px] md:pt-[20px]">
         <Crumbs
-          items={[[section.name, `/${section.slug}` as Href], [group.name, `/${section.slug}/${group.slug}` as Href]]}
+          items={[[section.name, `/${section.slug}` as Href], ...(group ? [[group.name, `/${section.slug}/${group.slug}` as Href] as [string, Href]] : [])]}
           current={product.name}
         />
         {notified ? <Notice tone="good">{notified}</Notice> : null}
@@ -83,11 +82,11 @@ export function ProductScreen({ product }: { product: Product }) {
               className="aspect-[358/400] w-full overflow-hidden rounded-[12px] lg:order-2 lg:aspect-[560/640] lg:w-0 lg:flex-1">
               <Shot product={product} color={color} index={shot} className="h-full w-full" />
               <View className="absolute bottom-[14px] right-[14px] rounded-full bg-surface px-[12px] py-[6px]">
-                <Txt className="text-[14px] leading-[20px] font-medium">{shot + 1} / {SHOTS.length}</Txt>
+                <Txt className="text-[14px] leading-[20px] font-medium">{shot + 1} / {shots.length}</Txt>
               </View>
             </Pressable>
-            <View className="flex-row gap-[12px] lg:order-1 lg:flex-col">
-              {SHOTS.map((item, i) => (
+            <View className="flex-row flex-wrap gap-[12px] lg:order-1 lg:flex-col">
+              {shots.map((item, i) => (
                 <Pressable
                   key={item.name}
                   role="button"
@@ -120,12 +119,14 @@ export function ProductScreen({ product }: { product: Product }) {
             ))}
           </View>
         </View>
-        <Reviews product={product} />
+        {product.reviewsOff ? null : <Reviews product={product} />}
       </Wrap>
 
-      <Section title={product.department === 'beauty' ? 'Dùng cùng' : 'Phối cùng'}>
-        <ProductGrid products={findProducts(product.pairsWith)} />
-      </Section>
+      {findProducts(product.pairsWith).length ? (
+        <Section title={product.department === 'beauty' ? 'Dùng cùng' : 'Phối cùng'}>
+          <ProductGrid products={findProducts(product.pairsWith)} />
+        </Section>
+      ) : null}
 
       <ZoomDialog product={product} color={color} shot={shot} visible={zoom} onShot={setShot} onClose={() => setZoom(false)} />
     </ShopPage>
@@ -137,6 +138,7 @@ type BuyProps = { product: Product; color: number; onColor: (index: number) => v
 function Buy({ product, color, onColor, onNotified }: BuyProps) {
   const router = useRouter();
   const taken = useTaken();
+  const { rating, reviews } = useReviews(product);
   const [option, setOption] = useState<string | undefined>();
   const [qty, setQty] = useState(1);
   const [asked, setAsked] = useState(false);
@@ -166,19 +168,19 @@ function Buy({ product, color, onColor, onNotified }: BuyProps) {
   return (
     <View className="gap-[16px]">
       <View className="gap-[4px]">
-        <GoText href={`/brands/${slugOf(product.brand)}` as Href}>{product.brand}</GoText>
+        {product.brand ? <GoText href={`/brands/${slugOf(product.brand)}` as Href}>{product.brand}</GoText> : null}
         <Title level={1}>{product.name}</Title>
-        {product.rating ? (
+        {rating ? (
           <View className="flex-row items-center gap-[8px]">
-            <Stars value={product.rating} />
+            <Stars value={rating} />
             <Txt className="text-[14px] leading-[20px]">
-              {String(product.rating).replace('.', ',')} · {product.reviewCount} đánh giá
+              {String(rating).replace('.', ',')} · {reviews.length} đánh giá
             </Txt>
           </View>
         ) : null}
       </View>
       <View className="flex-row flex-wrap items-baseline gap-x-[12px]">
-        <Txt className="text-[24px] leading-[32px] font-bold md:text-[32px] md:leading-[42px]">{money(product.price)}</Txt>
+        <Txt className="text-[24px] leading-[32px] font-bold md:text-[32px] md:leading-[42px]">{money(chosen ? priceOf(product, variant) : product.price)}</Txt>
         {product.was ? (
           <>
             <Txt aria-label={`Giá cũ ${money(product.was)}`} className="text-[16px] leading-[24px] text-muted line-through">{money(product.was)}</Txt>
@@ -216,7 +218,7 @@ function Buy({ product, color, onColor, onNotified }: BuyProps) {
         <View role="radiogroup" aria-label={options.label} className="gap-[8px]">
           <View className="flex-row items-center justify-between">
             <Txt className="text-[16px] leading-[24px]"><Txt className="font-semibold">{options.label}:</Txt> {option ?? 'chưa chọn'}</Txt>
-            {SIZE_CHARTS[product.group] ? <TextButton label="Bảng size" onPress={() => setChart(true)} /> : null}
+            {sizeChartOf(product) ? <TextButton label="Bảng size" onPress={() => setChart(true)} /> : null}
           </View>
           <View className="flex-row flex-wrap gap-[8px]">
             {options.values.map((value) => {
@@ -287,12 +289,12 @@ function Buy({ product, color, onColor, onNotified }: BuyProps) {
       <View className="gap-[10px] rounded-[12px] border border-card-line bg-surface p-[16px]">
         <View className="flex-row items-center gap-[12px]">
           <Icon name="truck" size={20} strokeWidth={1.8} />
-          <Txt className="shrink text-[16px] leading-[24px]">Giao ở Hà Nội 1 – 2 ngày, tỉnh khác 3 – 5 ngày</Txt>
+          <Txt className="shrink text-[16px] leading-[24px]">{SITE.nationwide ? 'Giao ở Hà Nội 1 – 2 ngày, tỉnh khác 3 – 5 ngày' : 'Giao ở Hà Nội 1 – 2 ngày'}</Txt>
         </View>
         <View className="flex-row items-center gap-[12px]">
           <Icon name="swap" size={20} strokeWidth={1.8} />
           <Txt className="shrink text-[16px] leading-[24px]">
-            {product.department === 'beauty' ? 'Mỹ phẩm chỉ đổi khi chưa mở nắp' : 'Đổi size, màu trong 7 ngày, còn tem mác'}
+            {product.department === 'beauty' ? 'Mỹ phẩm chỉ đổi khi chưa mở nắp' : `Đổi size, màu trong ${SITE.refundDays} ngày, còn tem mác`}
           </Txt>
         </View>
       </View>
@@ -320,8 +322,7 @@ const soldOutText = ({ options }: Product) =>
   options?.label === 'Size' && options.values.length > 1 ? `${COUNT[options.values.length]} size đang hết hàng.` : 'Món này đang hết hàng.';
 
 function Reviews({ product }: { product: Product }) {
-  const [all, setAll] = useState(false);
-  const { rating, reviewCount, reviews } = product;
+  const { rating, reviews } = useReviews(product);
   if (!rating) {
     return (
       <View className="gap-[16px] lg:flex-1">
@@ -330,40 +331,19 @@ function Reviews({ product }: { product: Product }) {
       </View>
     );
   }
-  const list = (
-    <View>
-      {reviews.map((review) => (
-        <View key={review.name} className="gap-[4px] border-b border-field-off py-[16px]">
-          <View className="flex-row justify-between gap-[12px]">
-            <Txt className="text-[16px] leading-[24px] font-semibold">{review.name}</Txt>
-            <Txt className="text-[14px] leading-[20px] text-muted">{review.date}</Txt>
-          </View>
-          <View className="flex-row items-center gap-[8px]">
-            <Stars value={review.stars} />
-            <Txt className="text-[14px] leading-[20px] text-muted">{review.variant || 'Đã mua'}</Txt>
-          </View>
-          <Txt className="text-[16px] leading-[24px]">{review.text}</Txt>
-        </View>
-      ))}
-    </View>
-  );
   return (
     <View className="lg:flex-1">
       <View className="flex-row items-center justify-between">
-        <Title>Đánh giá {String(rating).replace('.', ',')} ({reviewCount})</Title>
-        <TextButton label="Xem tất cả" onPress={() => setAll(true)} />
+        <Title>Đánh giá {String(rating).replace('.', ',')} ({reviews.length})</Title>
+        <View><GoText href={reviewsHref(product.slug)}>Xem tất cả</GoText></View>
       </View>
-      {list}
-      <Popup title={`Đánh giá ${String(rating).replace('.', ',')} (${reviewCount})`} visible={all} onClose={() => setAll(false)} closeLabel="Đóng" width={640}>
-        {list}
-        <Txt className="pt-[16px] text-[14px] leading-[20px] text-muted">Dữ liệu mẫu có {reviews.length} đánh giá.</Txt>
-      </Popup>
+      <ReviewList product={product} reviews={reviews.slice(0, 3)} />
     </View>
   );
 }
 
 function SizeChart({ product, onClose, onPick }: { product: Product; onClose: () => void; onPick: (size: string) => void }) {
-  const chart = SIZE_CHARTS[product.group];
+  const chart = sizeChartOf(product)!;
   const sizes = product.options!.values;
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
@@ -422,15 +402,18 @@ type NotifyProps = { product: Product; colorName?: string; start?: string; value
 
 function NotifyDialog({ product, colorName, start, values, onClose, onDone }: NotifyProps) {
   const [option, setOption] = useState(start);
-  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState(useCustomer()?.email ?? '');
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { busy, failure, run } = useRun();
   const label = product.options?.label ?? '';
-  const save = async () => {
-    if (!isPhone(phone)) return setError('Số điện thoại cần đủ 10 số.');
-    setBusy(true);
-    await shopService.notifyWhenBack({ slug: product.slug, variant: variantOf(colorName, option), phone });
-    onDone(`Đã ghi nhận. Cửa hàng sẽ nhắn ${showPhone(phone)} khi có ${option ? `${label === 'Dung tích' ? 'loại' : 'size'} ${option}` : 'hàng'}.`);
+  const save = () => {
+    const typed = emailSchema.safeParse({ email });
+    if (!typed.success) return setError(typed.error.issues[0].message);
+    const to = typed.data.email;
+    run(
+      () => shopService.notifyWhenBack({ slug: product.slug, variant: variantOf(colorName, option), email: to }),
+      () => onDone(`Đã ghi nhận. Cửa hàng sẽ gửi email tới ${to} khi có ${option ? `${label === 'Dung tích' ? 'loại' : 'size'} ${option}` : 'hàng'}.`),
+    );
   };
   return (
     <Popup
@@ -465,19 +448,21 @@ function NotifyDialog({ product, colorName, start, values, onClose, onDone }: No
           </View>
         ) : null}
         <InputField
-          label="Số điện thoại"
-          placeholder="09xx xxx xxx"
-          inputMode="tel"
-          autoComplete="tel"
-          value={phone}
+          label="Email"
+          placeholder="ten@gmail.com"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          value={email}
           error={error}
           onChangeText={(text) => {
-            setPhone(text);
+            setEmail(text);
             setError('');
           }}
           onSubmitEditing={save}
         />
-        <Txt className="text-[14px] leading-[20px] text-muted">Cửa hàng nhắn một lần khi có hàng, không gửi quảng cáo.</Txt>
+        <Txt className="text-[14px] leading-[20px] text-muted">Cửa hàng gửi một email khi có hàng, không gửi quảng cáo.</Txt>
+        {failure ? <ErrorLine>{failure}</ErrorLine> : null}
       </View>
     </Popup>
   );
@@ -486,7 +471,8 @@ function NotifyDialog({ product, colorName, start, values, onClose, onDone }: No
 type ZoomProps = { product: Product; color: number; shot: number; visible: boolean; onShot: (index: number) => void; onClose: () => void };
 
 function ZoomDialog({ product, color, shot, visible, onShot, onClose }: ZoomProps) {
-  const move = (step: number) => onShot((shot + step + SHOTS.length) % SHOTS.length);
+  const shots = shotsOf(product);
+  const move = (step: number) => onShot((shot + step + shots.length) % shots.length);
   const arrow = (name: 'chevron-left' | 'chevron-right', label: string, step: number) => (
     <Pressable
       role="button"
@@ -511,7 +497,7 @@ function ZoomDialog({ product, color, shot, visible, onShot, onClose }: ZoomProp
           <Shot product={product} color={color} index={shot} className="h-[60vh] w-full rounded-[12px]" />
           <View className="flex-row items-center justify-between gap-[12px]">
             {arrow('chevron-left', 'Ảnh trước', -1)}
-            <Txt role="status" className="shrink text-center text-[16px] leading-[24px]">{shot + 1} / {SHOTS.length} · {SHOTS[shot].name}</Txt>
+            <Txt role="status" className="shrink text-center text-[16px] leading-[24px]">{shot + 1} / {shots.length} · {shots[shot].name}</Txt>
             {arrow('chevron-right', 'Ảnh sau', 1)}
           </View>
         </View>

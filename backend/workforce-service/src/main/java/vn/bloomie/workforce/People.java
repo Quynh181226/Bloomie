@@ -2,6 +2,7 @@ package vn.bloomie.workforce;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import vn.bloomie.security.ApiException;
+import vn.bloomie.security.Caller;
 
 /**
  * Tên người làm, hỏi identity-service vì service này không đọc được schema đó (ADR-004).
@@ -20,7 +22,11 @@ import vn.bloomie.security.ApiException;
  */
 @Component
 class People {
-    record Person(UUID id, UUID userId, String name, String employmentType, boolean working) {}
+    /**
+     * @param homePlace nơi làm chính của người từ nơi khác sang, còn lại null
+     * @param manager   là Quản lý ở nơi đang hỏi
+     */
+    record Person(UUID id, UUID userId, String name, String employmentType, String homePlace, boolean working, boolean manager) {}
 
     private final RestClient identity;
 
@@ -31,15 +37,31 @@ class People {
         this.identity = builder.baseUrl(address).requestFactory(http).build();
     }
 
+    /** Mọi người ở những nơi mình làm. */
+    List<Person> near(Caller caller) {
+        return caller.branches().stream().flatMap(branch -> at(branch).stream()).toList();
+    }
+
+    /** Người đăng nhập bằng mật khẩu. Token không có mã nhân viên nên dò theo tài khoản ở những nơi họ làm. */
+    Optional<Person> me(Caller caller) {
+        return near(caller).stream().filter(p -> p.userId().equals(caller.userId())).findFirst();
+    }
+
     List<Person> at(UUID branchId) {
+        return ask("/v1/branches/" + branchId + "/people", new ParameterizedTypeReference<>() {}, "Chưa lấy được danh sách nhân viên");
+    }
+
+    /** Mức chấm công trong Cài đặt của Bloomie. */
+    AttendanceRules attendanceRules() {
+        return ask("/v1/attendance-rules", new ParameterizedTypeReference<>() {}, "Chưa đọc được Cài đặt");
+    }
+
+    private <T> T ask(String path, ParameterizedTypeReference<T> type, String failure) {
         var auth = (JwtAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         try {
-            return identity.get().uri("/v1/branches/{id}/people", branchId)
-                    .headers(h -> h.setBearerAuth(auth.getToken().getTokenValue()))
-                    .retrieve().body(new ParameterizedTypeReference<>() {});
+            return identity.get().uri(path).headers(h -> h.setBearerAuth(auth.getToken().getTokenValue())).retrieve().body(type);
         } catch (RestClientException e) {
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "IDENTITY_UNAVAILABLE",
-                    "Chưa lấy được danh sách nhân viên, bạn thử lại sau nhé.");
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "IDENTITY_UNAVAILABLE", failure + ", bạn thử lại sau nhé.");
         }
     }
 }

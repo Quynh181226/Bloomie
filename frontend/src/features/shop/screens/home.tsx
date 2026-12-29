@@ -1,5 +1,5 @@
 import { type Href, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ComponentType, Fragment, useState } from 'react';
 import { View } from 'react-native';
 
 import { Icon } from '@/components/ui/icon';
@@ -7,11 +7,12 @@ import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { money } from '@/lib/format';
 import { slugOf } from '@/lib/slug';
-import { BRANDS, FEATURED } from '@/mocks/shop';
 
-import { productHref } from '../hrefs';
+import { SERVICES } from '../booking';
+import { bookingHref, productHref } from '../hrefs';
 import { SECTIONS } from '../sections';
-import { findProducts, PRODUCTS } from '../store';
+import type { BlockKey } from '../shelf';
+import { BRANDS, FEATURED, findProducts, PRODUCTS, SITE } from '../store';
 import { Art } from '../ui/art';
 import { ShopPage } from '../ui/page';
 import { Go, Pill, Section, Title, Wrap } from '../ui/parts';
@@ -34,19 +35,37 @@ const NEEDS = [
   { label: 'Cần chống nắng', need: 'Chống nắng' },
 ];
 
+/** Các khối theo thứ tự và bật tắt ở W-35. Khối bán hàng mà không có món nào thì tự ẩn. */
+const BLOCKS: Record<BlockKey, ComponentType> = {
+  banner: ShopWindow,
+  departments: Departments,
+  arrivals: () => <Row title="Hàng mới về" all="/new" slugs={FEATURED.arrivals.slice(0, 4)} />,
+  sale: () => <Row title="Đang giảm giá" all="/sale" slugs={FEATURED.sale} />,
+  outfit: Outfit,
+  skincare: SkinCare,
+  brands: Brands,
+  booking: Booking,
+  popular: () => <Row title="Đang được mua nhiều" slugs={FEATURED.popular} />,
+};
+
 export function HomeScreen() {
   return (
     <ShopPage>
-      <ShopWindow />
-      <Departments />
-      <Section title="Hàng mới về" all="/new">
-        <ProductGrid products={findProducts(FEATURED.arrivals.slice(0, 4))} />
-      </Section>
-      <Section title="Giảm giá đến 31/12" all="/sale">
-        <ProductGrid products={findProducts(FEATURED.sale)} />
-      </Section>
-      <Outfit />
-      <SkinCare />
+      {SITE.home.blocks.filter(({ on }) => on).map(({ key }) => {
+        const Block = BLOCKS[key];
+        return <Fragment key={key}><Block /></Fragment>;
+      })}
+    </ShopPage>
+  );
+}
+
+function Row({ title, all, slugs }: { title: string; all?: Href; slugs: string[] }) {
+  if (!slugs.length) return null;
+  return <Section title={title} all={all}><ProductGrid products={findProducts(slugs)} /></Section>;
+}
+
+function Brands() {
+  return (
       <Section title="Mua theo thương hiệu" all="/brands">
         <View className="grid grid-cols-2 gap-[12px] md:grid-cols-3 lg:grid-cols-5">
           {BRANDS.map(([name, sells]) => (
@@ -60,30 +79,29 @@ export function HomeScreen() {
           ))}
         </View>
       </Section>
-      <Booking />
-    </ShopPage>
   );
 }
 
 function ShopWindow() {
   const router = useRouter();
+  const { title, button, href, picks } = SITE.home.banner;
   return (
     <View style={{ backgroundColor: '#ECEEF3' }}>
       <Wrap className="gap-[24px] pt-[32px] xl:h-[560px] xl:flex-row xl:items-center xl:justify-between xl:pt-0">
         <View className="gap-[16px] xl:w-[470px] xl:gap-[20px]">
           <Txt role="heading" aria-level={1} className="text-[30px] leading-[40px] font-bold xl:text-[48px] xl:leading-[62px]">
-            Đồ mặc, phụ kiện và mỹ phẩm ở cùng một chỗ
+            {title}
           </Txt>
           <Txt className="text-[16px] leading-[24px] xl:text-[18px] xl:leading-[28px]">
-            Hàng của 10 nhãn: quần áo, túi, giày, trang sức, trang điểm và chăm sóc da. Giao tận nhà trên toàn quốc.
+            Hàng của {BRANDS.length} nhãn: quần áo, túi, giày, trang sức, trang điểm và chăm sóc da.{SITE.nationwide ? ' Giao tận nhà trên toàn quốc.' : ''}
           </Txt>
           <View className="flex-row flex-wrap gap-[12px]">
-            <RaisedButton label="Xem hàng mới" onPress={() => router.push('/new')} />
-            <RaisedButton label="Xem khuyến mãi" kind="secondary" onPress={() => router.push('/sale')} />
+            <RaisedButton label={button} onPress={() => router.push(href as Href)} />
+            {href === '/sale' ? null : <RaisedButton label="Xem khuyến mãi" kind="secondary" onPress={() => router.push('/sale')} />}
           </View>
         </View>
         <View className="flex-row items-end justify-center gap-[10px] xl:h-full xl:gap-[20px]">
-          {findProducts(FEATURED.window).map((product, i) => (
+          {findProducts(picks).slice(0, WINDOWS.length).map((product, i) => (
             <Go
               key={product.slug}
               href={productHref(product.slug)}
@@ -127,7 +145,7 @@ function Departments() {
                 </View>
                 <View aria-hidden className="flex-row items-end">
                   {findProducts(section.picks).map((product, i) => (
-                    <View key={product.slug} className={i === 0 ? 'h-[101px] w-[84px] lg:h-[122px] lg:w-[102px]' : 'h-[84px] w-[70px] lg:h-[103px] lg:w-[86px]'}>
+                    <View key={product.slug} className={i === 0 ? 'h-[101px] w-[84px] lg:h-[122px] lg:w-[102px]' : 'h-[84px] w-[70px] lg:hidden xl:flex xl:h-[103px] xl:w-[86px]'}>
                       <Art product={product} />
                     </View>
                   ))}
@@ -143,6 +161,7 @@ function Departments() {
 
 function Outfit() {
   const items = findProducts(FEATURED.outfit);
+  if (items.length < 2) return null;
   return (
     <Wrap className="py-[24px] md:py-[40px]">
       <View className="gap-[16px] rounded-[16px] p-[16px] lg:flex-row lg:items-center lg:gap-[32px] lg:p-[32px]" style={{ backgroundColor: '#F4E4EB' }}>
@@ -172,6 +191,7 @@ function SkinCare() {
   const products = need
     ? PRODUCTS.filter((p) => (need.skin ? p.skin?.includes(need.skin) : p.needs?.includes(need.need!))).slice(0, 4)
     : findProducts(FEATURED.skincare);
+  if (!FEATURED.skincare.length) return null;
   return (
     <Section title="Chăm da theo nhu cầu" all="/beauty/skincare">
       <View className="flex-row flex-wrap gap-[8px]">
@@ -179,7 +199,7 @@ function SkinCare() {
           <Pill key={item.label} label={item.label} active={item === need} onPress={() => setNeed(item === need ? null : item)} />
         ))}
       </View>
-      <ProductGrid products={products} />
+      {products.length ? <ProductGrid products={products} /> : <Txt className="text-[16px] leading-[24px] text-muted">Chưa có món nào cho nhu cầu này.</Txt>}
     </Section>
   );
 }
@@ -189,8 +209,8 @@ function Booking() {
     <View className="mt-[24px]" style={{ backgroundColor: '#F5F0E6' }}>
       <Section title="Đặt lịch tại cửa hàng" all="/services">
         <View className="gap-[16px] md:flex-row">
-          {([['drop', 'Tư vấn da', '30'], ['hanger', 'Phối đồ', '45']] as const).map(([icon, name, minutes]) => (
-            <Go key={name} href="/services/booking" className="flex-row items-center gap-[12px] md:flex-1 md:flex-col md:items-start md:gap-[8px]">
+          {SERVICES.map(({ kind, icon, name, minutes }) => (
+            <Go key={name} href={bookingHref(kind)} className="flex-row items-center gap-[12px] md:flex-1 md:flex-col md:items-start md:gap-[8px]">
               <Icon name={icon} size={28} strokeWidth={1.8} />
               <View className="gap-[4px]">
                 <Txt className="text-[16px] leading-[24px] font-semibold">{name}</Txt>

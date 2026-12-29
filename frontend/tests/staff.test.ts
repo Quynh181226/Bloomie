@@ -140,8 +140,10 @@ test('API: đọc danh sách, thêm, sửa, nghỉ việc, cấp PIN, đặt l�
     role: 'STAFF',
     severalRoles: false,
   };
+  let clearing = 200;
   const gateway = await fakeGateway(t, ({ route }) => {
     if (route === 'GET employees') return [200, [row]];
+    if (route === 'POST /api/workforce/v1/shifts/clear') return [clearing, { removed: 2 }];
     if (route === 'POST employees') return [201, { employee: row, pin: '111222', temporaryPassword: 'tam' }];
     if (route === 'POST employees/e3/pin') return [200, { pin: '333444' }];
     if (route === 'POST employees/e3/password') return [200, { temporaryPassword: 'tam2' }];
@@ -189,8 +191,11 @@ test('API: đọc danh sách, thêm, sửa, nghỉ việc, cấp PIN, đặt l�
     role: 'STAFF',
     branchId: 'b1',
   });
-  await staff.leave('e3', '2026-12-31');
-  assert.deepEqual(gateway.seen.at(-1)!.body, { lastDay: '2026-12-31' });
+  assert.equal(await staff.leave(found, '2026-12-31'), true, 'nghỉ việc thì gỡ luôn ca sắp tới');
+  assert.deepEqual(gateway.seen.at(-2)!.body, { lastDay: '2026-12-31' });
+  assert.deepEqual(gateway.seen.at(-1)!.body, { branchId: 'b1', employeeId: 'e3', lastDay: '2026-12-31' });
+  clearing = 503;
+  assert.equal(await staff.leave(found, '2026-12-31'), false, 'gỡ ca hỏng thì vẫn là đã nghỉ, app nhắc gỡ tay');
   assert.equal(await staff.newPin('e3'), '333444');
   assert.equal(await staff.resetPassword('e3'), 'tam2');
 });
@@ -203,7 +208,7 @@ test('dữ liệu giả: mã nối tiếp, chặn trùng, Quản lý chỉ thấ
   await assert.rejects(owner.add(toNewEmployee(draft())), { code: 'PHONE_TAKEN' });
   await owner.change(added.employee.id, toNewEmployee(draft({ name: ' Mai Phương Thào ' })));
   assert.equal((await owner.load()).at(-1)!.name, 'Mai Phương Thào');
-  await owner.leave(added.employee.id, '2026-12-31');
+  await owner.leave(added.employee, '2026-12-31');
   assert.equal((await owner.load()).at(-1)!.working, false);
 
   const manager = createMockStaff(() => ({ ...MANAGER, places: [store1] }));

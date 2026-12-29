@@ -29,7 +29,7 @@ export function Tabs<T extends string>({ label, options, value, onChange }: Prop
             aria-selected={active}
             disabled={option.disabled}
             onPress={() => onChange(option.value)}
-            className="h-[44px] justify-center rounded-[8px] px-[14px] hover:bg-main-soft disabled:opacity-50">
+            className={`h-[44px] justify-center rounded-[8px] px-[14px] ${option.disabled ? 'opacity-50' : 'hover:bg-main-soft'}`}>
             <Txt
               className={`text-[15px] leading-[22px] ${active ? 'font-semibold text-main-edge' : 'font-medium text-muted'}`}>
               {option.label}
@@ -41,6 +41,55 @@ export function Tabs<T extends string>({ label, options, value, onChange }: Prop
         );
       })}
     </View>
+  );
+}
+
+/** Hộp danh sách của ô chọn. */
+function ChoicePopup<T extends string>({ label, options, value, onChange, open, close }: Props<T> & { open: boolean; close: () => void }) {
+  return (
+    <Popup title={label} visible={open} onClose={close}>
+      {options.length === 0 ? <Txt className="text-[16px] leading-[22px]">Chưa có lựa chọn</Txt> : null}
+      {options.map((item) => (
+        <Pressable
+          key={item.value}
+          role="button"
+          aria-selected={item.value === value}
+          disabled={item.disabled}
+          className="min-h-[48px] flex-row items-center rounded-[8px] px-[12px] hover:bg-main-soft active:bg-main-soft disabled:opacity-50"
+          onPress={() => {
+            close();
+            onChange(item.value);
+          }}>
+          <Txt className={`flex-1 text-[16px] leading-[22px] ${item.value === value ? 'font-semibold' : ''}`}>
+            {item.label}
+          </Txt>
+          {item.value === value ? <Icon name="check" /> : null}
+        </Pressable>
+      ))}
+    </Popup>
+  );
+}
+
+/** Ô chọn nằm trong bảng, cùng cỡ với CellInput. */
+export function CellSelect<T extends string>({ label, options, value, onChange, bad }: Props<T> & { bad?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const current = options.find((item) => item.value === value);
+  return (
+    <>
+      <Pressable
+        role="button"
+        aria-expanded={open}
+        aria-label={`${label}, ${current?.label ?? 'chưa chọn'}`}
+        onPress={() => setOpen(true)}
+        style={{ outlineColor: colors.main }}
+        className={`mx-[-2px] h-[40px] flex-row items-center gap-[4px] rounded-[8px] border bg-surface px-[5px] hover:border-main ${bad ? 'border-danger' : 'border-steel'}`}>
+        <Txt numberOfLines={1} className={`flex-1 text-[16px] leading-[22px] ${current ? '' : bad ? 'text-danger' : 'text-muted'}`}>
+          {current?.label ?? 'Chọn'}
+        </Txt>
+        <Icon name="chevron-down" size={16} color={colors.muted} strokeWidth={2.4} />
+      </Pressable>
+      <ChoicePopup label={label} options={options} value={value} onChange={onChange} open={open} close={() => setOpen(false)} />
+    </>
   );
 }
 
@@ -71,37 +120,20 @@ export function SelectField<T extends string>({
         </Txt>
         {disabled ? null : <Icon name="chevron-down" size={20} color={colors.muted} strokeWidth={2.4} />}
       </Pressable>
-      <Popup title={label} visible={open} onClose={() => setOpen(false)}>
-        {options.length === 0 ? <Txt className="text-[16px] leading-[22px]">Chưa có lựa chọn</Txt> : null}
-        {options.map((item) => (
-          <Pressable
-            key={item.value}
-            role="button"
-            aria-selected={item.value === value}
-            disabled={item.disabled}
-            className="min-h-[48px] flex-row items-center rounded-[8px] px-[12px] hover:bg-main-soft active:bg-main-soft disabled:opacity-50"
-            onPress={() => {
-              setOpen(false);
-              onChange(item.value);
-            }}>
-            <Txt className={`flex-1 text-[16px] leading-[22px] ${item.value === value ? 'font-semibold' : ''}`}>
-              {item.label}
-            </Txt>
-            {item.value === value ? <Icon name="check" /> : null}
-          </Pressable>
-        ))}
-      </Popup>
+      <ChoicePopup label={label} options={options} value={value} onChange={onChange} open={open} close={() => setOpen(false)} />
     </FieldShell>
   );
 }
 
-/** Vài lựa chọn hiện sẵn, chọn một. Đang chọn thì viền đậm và nền xám xanh. */
-export function Chips<T extends string>({ label, options, value, onChange, error }: Props<T> & { error?: string }) {
+/** Vài lựa chọn hiện sẵn, chọn một. Đang chọn thì viền đậm và nền xám xanh. `bare`: nhãn chỉ để trình đọc màn đọc. */
+export function Chips<T extends string>({ label, bare, options, value, onChange, error }: Props<T> & { bare?: boolean; error?: string }) {
   return (
     <View role="radiogroup" aria-label={label} className="gap-[8px]">
-      <Txt aria-hidden className="text-[16px] leading-[22px] font-semibold">
-        {label}
-      </Txt>
+      {bare ? null : (
+        <Txt aria-hidden className="text-[16px] leading-[22px] font-semibold">
+          {label}
+        </Txt>
+      )}
       <View className="flex-row flex-wrap gap-[8px]">
         {options.map((option) => {
           const active = value === option.value;

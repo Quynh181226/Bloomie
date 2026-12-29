@@ -1,25 +1,21 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Badge } from '@/components/ui/badge';
 import { Banner } from '@/components/ui/banner';
 import { Page } from '@/components/ui/page';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
-import { EMPLOYMENT_NAMES } from '@/features/staff/types';
-import { colors } from '@/theme';
 
 import { AddButton, Empty, TasksHeader, TextButton } from './parts';
 import { PersonDay } from './person-day';
 import { NotReady, useTasks } from './provider';
-import { addDays, boardCell, dayMonth, dayName, dayOf, mondayOf, shortDay, timeOf, weekHours, weekOf } from './rules';
+import { addDays, boardCell, dayMonth, dayName, dayOf, mondayOf, timeOf } from './rules';
 import { type Open, TaskDialogs } from './task-dialogs';
 import type { Board } from './types';
 import { Unmanned } from './unmanned';
-
-const NAME_WIDTH = 188;
-const CELL_WIDTH = 134;
+import { hoursNote, WeekCell, WeekGrid } from './week-grid';
 
 type Cell = { personId: string; day: string };
 
@@ -112,73 +108,36 @@ export function WeekTasks() {
 
 type GridProps = { board: Board; monday: string; width: number; onOpen: (cell: Cell) => void };
 
+const LOOK = { given: 'filled', open: 'dashed', unmanned: 'danger', past: 'plain' } as const;
+
 function Grid({ board, monday, width, onOpen }: GridProps) {
   const { today } = useTasks();
-  const days = weekOf(monday);
   // Người đã nghỉ chỉ hiện nếu tuần đó còn ca hoặc việc.
   const rows = board.people.filter(
     (p) => p.working || board.shifts.some((s) => s.employeeId === p.id) || board.tasks.some((t) => t.assigneeId === p.id),
   );
-  const cellWidth = Math.max(CELL_WIDTH, (width - 2 - NAME_WIDTH) / 7);
-
   return (
-    <View role="table" aria-label="Việc trong tuần" className="overflow-hidden rounded-[12px] border border-field-off bg-surface">
-      <ScrollView horizontal>
-        <View>
-          <View role="row" className="h-[44px] flex-row items-center bg-band">
-            <Txt role="columnheader" style={{ width: NAME_WIDTH }} className="px-[8px] text-[14px] leading-[20px] font-semibold text-white">
-              Nhân viên
-            </Txt>
-            {days.map((day) => (
-              <Txt
-                key={day}
-                role="columnheader"
-                style={{ width: cellWidth, textDecorationLine: day === today ? 'underline' : 'none' }}
-                className="text-center text-[14px] leading-[20px] font-semibold text-white">
-                {shortDay(day)} {day.slice(8)}
-              </Txt>
-            ))}
-          </View>
-          {rows.map((p) => (
-            <View key={p.id} role="row" className="min-h-[50px] flex-row items-center border-t border-field-off">
-              <View role="rowheader" style={{ width: NAME_WIDTH }} className="px-[8px] py-[4px]">
-                <Txt className="text-[16px] leading-[22px] font-semibold">{p.name}</Txt>
-                <Txt className="text-[14px] leading-[18px] text-muted">
-                  {EMPLOYMENT_NAMES[p.employment]} · {String(weekHours(board.shifts, p.id)).replace('.', ',')} giờ
-                </Txt>
-              </View>
-              {days.map((day) => {
-                const { label, kind } = boardCell(board.shifts, board.tasks, p.id, day, today);
-                return (
-                  <View key={day} role="cell" style={{ width: cellWidth }} className="px-[4px]">
-                    {kind === 'none' ? (
-                      <Txt className="text-center text-[16px] leading-[22px] text-muted">–</Txt>
-                    ) : (
-                      <Pressable
-                        role="button"
-                        aria-label={`${p.name}, ${dayName(day)}: ${label}`}
-                        onPress={() => onOpen({ personId: p.id, day })}
-                        style={{
-                          outlineColor: colors.main,
-                          borderWidth: 1,
-                          borderStyle: kind === 'open' ? 'dashed' : 'solid',
-                          borderColor: kind === 'open' ? colors.ink : kind === 'unmanned' ? colors.danger : 'transparent',
-                        }}
-                        className={`h-[36px] items-center justify-center rounded-[6px] hover:border-main ${kind === 'given' ? 'bg-main-soft' : 'bg-surface'}`}>
-                        <Txt
-                          numberOfLines={1}
-                          className={`text-[14px] leading-[20px] ${kind === 'past' ? 'text-muted' : 'font-semibold'} ${kind === 'unmanned' ? 'text-danger' : ''}`}>
-                          {label}
-                        </Txt>
-                      </Pressable>
-                    )}
-                  </View>
-                );
-              })}
-            </View>
-          ))}
-        </View>
-      </ScrollView>
-    </View>
+    <WeekGrid
+      label="Việc trong tuần"
+      monday={monday}
+      today={today}
+      width={width}
+      minCell={134}
+      people={rows}
+      note={(p) => hoursNote(p, board.shifts)}
+      cell={(p, day) => {
+        const { label, kind } = boardCell(board.shifts, board.tasks, p.id, day, today);
+        return kind === 'none' ? (
+          <WeekCell label="–" look="plain" />
+        ) : (
+          <WeekCell
+            label={label}
+            look={LOOK[kind]}
+            accessibleLabel={`${p.name}, ${dayName(day)}: ${label}`}
+            onPress={() => onOpen({ personId: p.id, day })}
+          />
+        );
+      }}
+    />
   );
 }

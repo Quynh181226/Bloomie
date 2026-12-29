@@ -49,7 +49,7 @@ Lập lịch tuần sau trên một lưới **nhân viên × ngày**, thấy nga
 | E1 | Một người bị xếp hai ca chồng giờ | Chặn lưu ô thứ hai (SHF-02 tiêu chí nghiệm thu) |
 | E1b | Xếp nhân viên bán thời gian dưới 4 hoặc trên 8 tiếng một ngày | Không lưu (BR-34) |
 | E2 | Công bố dù thiếu nhưng bỏ trống lý do | Không công bố |
-| E3 | Sửa lịch đã công bố | Sửa được ca chưa có lượt chấm, ghi nhật ký, gửi thông báo cho người bị đổi (D-070); ca đã có lượt chấm không sửa, không xóa |
+| E3 | Sửa lịch đã công bố | Sửa được ca chưa có lượt chấm, ghi nhật ký, gửi thông báo cho người bị đổi (D-070); ca đã có lượt chấm không sửa, không xóa. Quản lý hỏi người đó trước khi đổi; đổi xong mà người đó lại bận thì báo lại trên app, lịch giữ nguyên tới khi Quản lý sửa (D-092) |
 
 ## 6. Ví dụ (khớp T04-1, T04-6)
 

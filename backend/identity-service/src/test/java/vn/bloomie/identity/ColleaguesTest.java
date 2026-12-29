@@ -30,7 +30,12 @@ class ColleaguesTest extends ApiTest {
         assertThat(list).filteredOn(p -> p.get("id").equals(gone.employeeId().toString()))
                 .first().satisfies(p -> assertThat(p).containsEntry("working", false).containsEntry("name", "Phạm Thảo Vy")
                         .containsEntry("userId", gone.userId().toString()).containsEntry("employmentType", "FULL_TIME")
-                        .containsOnlyKeys("id", "userId", "name", "employmentType", "working"));
+                        .containsEntry("homePlace", null)
+                        .containsOnlyKeys("id", "userId", "name", "employmentType", "homePlace", "working", "manager"));
+        assertThat(list).filteredOn(p -> Boolean.TRUE.equals(p.get("manager"))).extracting(p -> p.get("id"))
+                .containsExactly(tung.employeeId().toString());
+        assertThat(list).filteredOn(p -> p.get("id").equals(thao.employeeId().toString()))
+                .first().satisfies(p -> assertThat(p.get("homePlace")).as("người nơi khác sang").isNotNull());
         assertThat(ask(tokenOf(owner), store2)).extracting(p -> p.get("id")).contains(elsewhere.employeeId().toString());
     }
 

@@ -178,13 +178,13 @@ Một người có thể là Quản lý ở nơi này và Nhân viên ở nơi k
 
 | Cột | Kiểu | Ràng buộc | Ghi chú |
 |---|---|---|---|
-| branch_id | uuid | FK → `branch` |  |
+| store_id | uuid | FK → `store` | Mỗi mức dùng chung cho cả Bloomie |
 | key | varchar(60) |  | discount_threshold_pct, near_expiry_days, receiving_min_days, cash_diff_threshold, late_grace_min, late_alert_count, early_checkin_min, advance_cap_pct, ot_weekday_pct … |
 | value | jsonb | bắt buộc |  |
 | updated_by | uuid | FK → `app_user` |  |
 | updated_at | timestamptz | bắt buộc |  |
 
-*Chỉ mục:* (branch_id, key) khóa chính
+*Chỉ mục:* (store_id, key) khóa chính
 
 #### `audit_log`
 
@@ -229,6 +229,8 @@ Schema `notification`.
 | deep_link | varchar(200) |  | Màn mở khi bấm (sitemap N3) |
 | read_at | timestamptz |  |  |
 | created_at | timestamptz | bắt buộc |  |
+
+Bảng kỹ thuật `processed_event` (không tính trong 66 bảng) giữ mã các sự kiện đã nhận, nhận trùng thì bỏ qua (ADR-003).
 
 ### M02 Nhân sự
 
@@ -293,6 +295,11 @@ Schema `commerce`.
 | web_enabled | boolean | bắt buộc, mặc định false | Đang bán trên website; bật được khi có ảnh (WEB-13) |
 | web_slug | varchar(180) | duy nhất |  |
 | web_description | text |  |  |
+| web_name | varchar(160) |  | Tên hiện trên website, trống thì dùng `name` |
+| web_is_new | boolean | bắt buộc, mặc định false | Gắn nhãn Mới |
+| web_reviews_on | boolean | bắt buộc, mặc định true | Cho khách đánh giá |
+| was_price | bigint |  | Giá gạch ngang, chỉ để hiện |
+| web_details | jsonb | bắt buộc, mặc định trống | Nhóm trên website và các dòng thông tin sản phẩm |
 
 #### `product_media`
 
@@ -377,7 +384,7 @@ Sổ cái tồn: chỉ thêm; on_hand luôn bằng tổng qty
 | variant_id | uuid | bắt buộc, FK → `product_variant` |  |
 | lot_id | uuid | FK → `stock_lot` | Chỉ mỹ phẩm |
 | receipt_line_id | uuid | FK → `goods_receipt_line` | Trống = tồn đầu kỳ |
-| unit_cost | bigint | bắt buộc | Giá nhập thực tế của đợt này |
+| unit_cost | bigint | bắt buộc | Giá nhập của đợt này. Quản lý sửa giá trên phiếu thì số này đổi theo (D-091) |
 | qty_in | int | bắt buộc |  |
 | qty_left | int | bắt buộc | ≥ 0; bán thì trừ đợt received_at cũ nhất trước |
 | received_at | timestamptz | bắt buộc |  |
@@ -394,6 +401,10 @@ Schema `commerce`.
 | store_id | uuid | bắt buộc, ID của `store` (khác schema, không FK) |  |
 | name | varchar(160) | bắt buộc |  |
 | phone | varchar(15) |  |  |
+| contact | varchar(80) |  | Người liên hệ |
+| industry | varchar(20) |  | FASHION \| COSMETIC \| ACCESSORY. API bắt buộc |
+| address | varchar(200) |  |  |
+| active | boolean | bắt buộc, mặc định true | Ngừng dùng thì không chọn được cho đơn mới, đơn cũ vẫn còn |
 
 #### `purchase_order`
 
@@ -406,6 +417,9 @@ Schema `commerce`.
 | status | varchar(20) | bắt buộc | DRAFT \| SENT \| RECEIVED \| CANCELLED (BR-23) |
 | cancel_reason | text |  |  |
 | reorder_of | uuid | FK → `purchase_order` | Đơn đặt lại phần thiếu của đơn cũ |
+| ordered_on | date | bắt buộc | Ngày đặt |
+| expected_on | date |  | Dự kiến về |
+| note | varchar(300) |  | Ghi chú cho nhà cung cấp |
 
 #### `purchase_order_line`
 
@@ -424,11 +438,12 @@ Schema `commerce`.
 |---|---|---|---|
 | id | uuid | PK |  |
 | branch_id | uuid | bắt buộc, ID của `branch` (khác schema, không FK) |  |
-| po_id | uuid | FK → `purchase_order` | NULL = nhận không có đơn, phải ghi lý do (BR-28) |
+| code | varchar(20) | bắt buộc, duy nhất | PN-0001, máy tự đánh số |
+| po_id | uuid | duy nhất, FK → `purchase_order` | NULL = nhận không có đơn, phải ghi lý do (BR-28) |
 | supplier_id | uuid | bắt buộc, FK → `supplier` |  |
 | status | varchar(15) | bắt buộc | DRAFT \| CONFIRMED (khóa, BR-27) |
 | no_po_reason | text |  |  |
-| received_by | uuid | bắt buộc, ID của `employee` (khác schema, không FK) | Ai trong ca cũng nhận được (BR-24) |
+| received_by | uuid | bắt buộc, ID của `app_user` (khác schema, không FK) | Ai trong ca cũng nhận được (BR-24) |
 | deliverer_name | varchar(80) |  | Người giao đã đồng ý số lượng |
 | received_at | timestamptz |  |  |
 
@@ -544,6 +559,21 @@ Schema `commerce`.
 | stock_held | boolean | bắt buộc, mặc định false | Đơn chuyển khoản chưa trả thì chưa giữ hàng (BR-45) |
 | cancel_reason | text |  |  |
 | completed_at | timestamptz |  | Mốc ghi doanh thu / hoa hồng |
+| created_at | timestamptz |  | Lúc khách đặt trên website |
+| account_id | uuid | FK → `web_account` | Khách đăng nhập lúc đặt, hoặc tra đúng mã đơn kèm SĐT |
+| request_id | uuid | duy nhất | Khách bấm hai lần vẫn chỉ một đơn |
+| note | varchar(300) |  | Khách dặn khi giao |
+| ship_province | varchar(40) |  |  |
+| ship_ward | varchar(80) |  |  |
+| carrier | varchar(60) |  | Đơn vị vận chuyển |
+| paid_at | timestamptz |  | Lúc nhận được tiền |
+| promo_min | bigint |  | Mức đơn tối thiểu của mã đã dùng, để tính tiền hoàn (BR-37) |
+| sold_out | varchar(200) |  | Món hết hàng lúc tiền về |
+| restocked_at | timestamptz |  | Lúc đếm xong hàng giao hụt |
+| restock_note | varchar(300) |  |  |
+| refund_reference | varchar(40) |  | Mã giao dịch trả tiền khi hủy đơn đã trả |
+| refunded_at | timestamptz |  |  |
+| refunded_by | uuid | ID của `app_user` (khác schema, không FK) |  |
 
 #### `sales_order_line`
 
@@ -557,6 +587,7 @@ Schema `commerce`.
 | line_discount | bigint | bắt buộc, mặc định 0 |  |
 | order_discount_share | bigint | bắt buộc, mặc định 0 | Phần giảm cả đơn chia cho dòng này, ghi lúc bán; dùng khi hoàn tiền (BR-37) |
 | cost_total | bigint |  | Tổng giá vốn của dòng, cộng từ sales_line_cost lúc xuất hàng |
+| position | smallint | bắt buộc, mặc định 0 | Thứ tự món trong đơn |
 
 #### `sales_line_cost`
 
@@ -569,6 +600,7 @@ Một dòng bán có thể lấy từ nhiều đợt hoặc nhiều lô (BR-41, 
 | layer_id | uuid | bắt buộc, FK → `cost_layer` | Đợt đã xuất; hàng trả về lại đúng đợt này |
 | qty | int | bắt buộc |  |
 | unit_cost | bigint | bắt buộc |  |
+| returned_qty | int | bắt buộc, mặc định 0 | Đã nhập lại kho; ≤ `qty` |
 
 #### `payment`
 
@@ -596,8 +628,8 @@ Một dòng bán có thể lấy từ nhiều đợt hoặc nhiều lô (BR-41, 
 | status | varchar(20) | bắt buộc | DRAFT \| PENDING \| NEED_INFO \| AWAITING_GOODS \| INSPECTING \| AWAITING_REFUND \| DONE \| REJECTED \| CANCELLED |
 | amount | bigint | bắt buộc | Tiền hoàn theo BR-37; âm = khách trả thêm khi đổi món đắt hơn |
 | refund_method | varchar(10) |  | Cách khách trả phần chênh khi đổi món đắt hơn. Tiền hoàn luôn chuyển khoản (BR-38) |
-| refund_bank | varchar(60) |  | Ngân hàng của khách; bắt buộc khi amount > 0 |
-| refund_account_no | varchar(30) |  | Số tài khoản của khách. Dữ liệu cá nhân: chỉ Quản lý, Chủ xem đủ; nhân viên thấy 4 số cuối |
+| refund_bank | varchar(80) |  | Ngân hàng của khách; bắt buộc khi amount > 0 |
+| refund_account_no | varchar(20) |  | Số tài khoản của khách. Dữ liệu cá nhân: chỉ Quản lý, Chủ xem đủ; nhân viên thấy 4 số cuối |
 | refund_account_name | varchar(120) |  | Tên chủ tài khoản |
 | refund_status | varchar(12) | bắt buộc | NOT_DUE \| WAITING \| PROCESSING \| REFUNDED \| FAILED |
 | refund_reference | varchar(40) |  | Mã giao dịch hoàn |
@@ -606,6 +638,11 @@ Một dòng bán có thể lấy từ nhiều đợt hoặc nhiều lô (BR-41, 
 | approved_by | uuid | ID của `employee` (khác schema, không FK) | Quản lý hoặc Chủ, khác created_by (BR-38, D-085) |
 | decision_note | text |  | Bắt buộc khi từ chối |
 | returned_at | timestamptz |  | Lúc hoàn tất; ngày trừ doanh thu và kỳ giảm hoa hồng (BR-11) |
+| created_at | timestamptz |  |  |
+| way | varchar(10) |  | STORE \| CARRIER — khách mang tới hay gửi về |
+| photos | uuid[] | bắt buộc, mặc định trống | Mã ảnh khách gửi, tối đa 3 |
+| receive_branch_id | uuid | ID của `branch` (khác schema, không FK) | Nơi nhận hàng trả |
+| refunded_by | uuid | ID của `app_user` (khác schema, không FK) | Người bấm Đã chuyển |
 
 #### `sales_return_line`
 
@@ -635,6 +672,9 @@ Schema `workforce`.
 | end_time | time | bắt buộc | > start_time, cùng ngày (D-050) |
 | headcount_weekday | smallint |  | ≥ 1, chỉ ca MAIN (BR-35) |
 | headcount_weekend | smallint |  | ≥ 1, chỉ ca MAIN (BR-35) |
+| active | boolean | bắt buộc, mặc định true | Bỏ ca mẫu thì ẩn, lịch cũ vẫn giữ tên ca |
+
+*Chỉ mục:* (branch_id, tên không phân biệt hoa thường) duy nhất trong các ca đang dùng
 
 #### `weekly_schedule`
 
@@ -675,6 +715,8 @@ Không chồng giờ cho cùng nhân viên (US-SHF-02 AC3)
 | start_time | time | bắt buộc | Giờ được xếp, dùng để chấm công (BR-10) |
 | end_time | time | bắt buộc | Bán thời gian: dài 4–8 tiếng (BR-34) |
 
+Bảng kỹ thuật `shift_change` (không tính trong 66 bảng) giữ ca trước khi đổi của lịch đã công bố, ai đổi, lúc nào, người bị đổi đã xem hay đã báo bận chưa (D-092). M-10 đọc từ đây để hiện dòng "Vừa đổi".
+
 #### `attendance_record`
 
 | Cột | Kiểu | Ràng buộc | Ghi chú |
@@ -692,6 +734,8 @@ Không chồng giờ cho cùng nhân viên (US-SHF-02 AC3)
 | early_leave_min | int | mặc định 0 |  |
 | worked_min | int |  | BR-10, theo phút |
 | approved_ot_min | int | mặc định 0 | Làm thêm đã duyệt (BR-17) |
+
+Ảnh chấm công đang nằm ở bảng kỹ thuật `attendance_photo` (không tính trong 66 bảng), tự xóa theo số ngày trong Cài đặt. Hai cột `photo_url` ghi đường dẫn tới ảnh, xóa ảnh thì về trống. Có chỗ chứa ảnh riêng thì chuyển sang đó.
 
 #### `attendance_adjustment`
 
@@ -763,6 +807,7 @@ Việc mẫu để giao nhanh; hệ thống không tự giao (BR-33)
 | shift_assignment_id | uuid | FK → `shift_assignment` | Ca của người làm; trống khi lịch đổi |
 | work_date | date | bắt buộc |  |
 | title | varchar(160) | bắt buộc |  |
+| note | varchar(300) | bắt buộc, mặc định trống | Người giao dặn thêm |
 | due_at | timestamptz | bắt buộc |  |
 | photo_required | boolean | bắt buộc, mặc định false |  |
 | repeat_group | uuid |  | Các việc tạo từ một lần giao lặp lại |
@@ -770,6 +815,9 @@ Việc mẫu để giao nhanh; hệ thống không tự giao (BR-33)
 | done_at | timestamptz |  |  |
 | photo_url | text |  |  |
 | return_note | text |  | Lý do khi Quản lý trả lại việc |
+| created_by | uuid | bắt buộc, ID của `app_user` (khác schema, không FK) | Người giao |
+
+Ảnh xác nhận đang nằm ở bảng kỹ thuật `task_photo` (không tính trong 66 bảng), `photo_url` chưa dùng. Có chỗ chứa ảnh riêng thì chuyển sang đó.
 
 ### M13 Lương
 
@@ -883,6 +931,12 @@ Tách khỏi app_user: khách không bao giờ vào được trang quản trị 
 | password_hash | text | bắt buộc |  |
 | email_verified_at | timestamptz |  |  |
 | deleted_at | timestamptz |  | Khách xóa tài khoản: ẩn thông tin cá nhân, giữ đơn hàng |
+| phone | varchar(15) |  | Để điền sẵn khi đặt hàng, chưa xác thực |
+| size | varchar(10) |  |  |
+| shoe | varchar(10) |  |  |
+| skin | varchar(40) |  | Loại da |
+| news | boolean | bắt buộc, mặc định false | Đồng ý nhận tin khuyến mãi |
+| created_at | timestamptz |  |  |
 
 #### `web_code`
 
@@ -903,9 +957,11 @@ Tách khỏi app_user: khách không bao giờ vào được trang quản trị 
 | customer_id | uuid | bắt buộc, FK → `customer` |  |
 | receiver_name | varchar(120) | bắt buộc |  |
 | phone | varchar(15) | bắt buộc |  |
-| area_id | uuid | bắt buộc, FK → `shipping_area` |  |
+| area_id | uuid | FK → `shipping_area` | Chưa dùng, phí giao tính theo tỉnh |
 | detail | text | bắt buộc |  |
 | is_default | boolean | bắt buộc, mặc định false |  |
+| province | varchar(40) | bắt buộc |  |
+| ward | varchar(80) | bắt buộc |  |
 
 #### `cart`
 
@@ -961,7 +1017,7 @@ Giỏ website không giữ hàng
 | Cột | Kiểu | Ràng buộc | Ghi chú |
 |---|---|---|---|
 | id | uuid | PK |  |
-| code | varchar(30) | bắt buộc, duy nhất |  |
+| code | varchar(30) | bắt buộc |  |
 | kind | varchar(10) | bắt buộc | DISCOUNT \| FREESHIP — mỗi đơn tối đa một mã mỗi loại (BR-46) |
 | percent | numeric(5,2) |  |  |
 | amount | bigint |  | Có percent thì đây là mức giảm tối đa |
@@ -970,6 +1026,10 @@ Giỏ website không giữ hàng
 | ends_at | timestamptz | bắt buộc |  |
 | max_uses | int |  |  |
 | is_active | boolean | bắt buộc, mặc định true |  |
+| store_id | uuid | bắt buộc, ID của `store` (khác schema, không FK) | Mã chỉ cần khác nhau trong một cửa hàng |
+| industries | varchar(10)[] | bắt buộc, mặc định trống | Trống là mọi ngành |
+
+*Chỉ mục:* (store_id, code) duy nhất
 
 #### `promo_use`
 
@@ -987,7 +1047,7 @@ Giỏ website không giữ hàng
 |---|---|---|---|
 | id | uuid | PK |  |
 | product_id | uuid | bắt buộc, FK → `product` |  |
-| order_line_id | uuid | bắt buộc, duy nhất, FK → `sales_order_line` | Chỉ khách đã nhận món mới viết được |
+| order_line_id | uuid | duy nhất, FK → `sales_order_line` | Chỉ khách đã nhận món mới viết được. Trống ở bài mẫu |
 | rating | smallint | bắt buộc | 1 → 5 |
 | content | text |  |  |
 | status | varchar(10) | bắt buộc | VISIBLE \| HIDDEN — hiện ngay khi gửi (D-073) |
@@ -995,6 +1055,9 @@ Giỏ website không giữ hàng
 | reply | text |  |  |
 | replied_by | uuid | ID của `employee` (khác schema, không FK) |  |
 | created_at | timestamptz | bắt buộc |  |
+| author | varchar(120) | bắt buộc | Tên hiện công khai |
+| variant_name | varchar(80) | bắt buộc, mặc định trống |  |
+| photos | uuid[] | bắt buộc, mặc định trống | Tối đa 3 ảnh |
 
 #### `booking`
 
@@ -1009,6 +1072,28 @@ Giỏ website không giữ hàng
 | starts_at | timestamptz | bắt buộc |  |
 | status | varchar(10) | bắt buộc | BOOKED \| DONE \| CANCELLED \| NO_SHOW |
 | note | text |  |  |
+| account_id | uuid | FK → `web_account` | Có đăng nhập thì tự đổi, hủy lịch được |
+| assignee_id | uuid | ID của `app_user` (khác schema, không FK) | Người đón khách |
+| assignee_name | varchar(120) |  |  |
+| created_at | timestamptz |  |  |
+
+#### Bảng kỹ thuật của website
+
+Các bảng này chỉ để hệ thống chạy, không tính trong 66 bảng:
+
+| Bảng | Giữ gì |
+|---|---|
+| `stock_hold` | Hàng đang giữ cho từng dòng đơn hoặc dòng đổi món, theo đúng lô sẽ xuất |
+| `web_event` | Các mốc của đơn website và phiếu đổi trả: ai làm, lúc nào, ghi chú |
+| `web_session` | Phiên đăng nhập của khách, chỉ lưu bản băm của mã phiên |
+| `web_attempt` | Đếm lượt thử để chặn dò mật khẩu, mã email và mã đơn; quá một ngày thì xóa |
+| `web_photo` | Ảnh hàng, ảnh đánh giá, ảnh phiếu trả. Có chỗ chứa ảnh riêng thì chuyển sang đó |
+| `web_message` | Lời nhắn của khách, đồng thời gửi vào hộp thư cửa hàng |
+| `web_settings` | Cài đặt website (W-36) và trang chủ (W-35). Phí giao nằm ở đây, chưa dùng `shipping_area` |
+| `booking_slot` | Số khách đón được ở mỗi giờ của từng cửa hàng, chưa đặt là 1 |
+| `booking_block` | Khung giờ đang khóa và lý do |
+
+Giỏ hàng đang nằm trên máy của khách, nên `cart` và `cart_item` chưa dùng.
 
 ## Lịch sử phiên bản
 
@@ -1022,3 +1107,5 @@ Giỏ website không giữ hàng
 | v2.1 | 24/12/2026 | D-082: ghi rõ `salary_policy.effective_from`; không đổi cột | PO |
 | v2.2 | 24/12/2026 | D-084: ghi rõ `sales_return.approved_by`; không đổi cột | PO |
 | v2.3 | 24/12/2026 | D-085: `sales_return` thêm 3 cột tài khoản nhận tiền, đổi nghĩa `refund_method`, `cash_shift_id`, `approved_by` | PO |
+| v2.4 | 25/12/2026 | T034, T036: `setting` theo cửa hàng (`store_id`) thay cho từng nơi. T067: `task` thêm `note`, `created_by` | PO |
+| v2.5 | 25/12/2026 | T103 → T108: cột của website ở 10 bảng, 9 bảng kỹ thuật, mã giảm giá theo cửa hàng. Vẫn 66 bảng | PO |

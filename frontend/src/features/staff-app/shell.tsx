@@ -1,3 +1,4 @@
+import { type Href, usePathname, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,13 +7,14 @@ import { Icon } from '@/components/ui/icon';
 import type { IconName } from '@/components/ui/icons';
 import { Txt } from '@/components/ui/txt';
 import { useSession } from '@/features/auth/session';
+import { Bell } from '@/features/notifications/bell';
 import { colors } from '@/theme';
 
-/** Tab dưới của app nhân viên (sitemap mục 3). Mới có tab Việc, tab khác mờ đi tới khi code xong. */
-const TABS: { label: string; icon: IconName; ready?: boolean }[] = [
+/** Tab dưới của app nhân viên (sitemap mục 3). Tab chưa có đường dẫn thì mờ đi tới khi code xong. */
+const TABS: { label: string; icon: IconName; href?: Href & string }[] = [
   { label: 'Hôm nay', icon: 'home' },
-  { label: 'Lịch', icon: 'calendar' },
-  { label: 'Việc', icon: 'checklist', ready: true },
+  { label: 'Lịch', icon: 'calendar', href: '/app/schedule' },
+  { label: 'Việc', icon: 'checklist', href: '/app/tasks' },
   { label: 'Thu nhập', icon: 'wallet' },
   { label: 'Tôi', icon: 'user' },
 ];
@@ -23,6 +25,8 @@ type Props = { title: string; onBack?: () => void; footer?: ReactNode; children:
 export function AppScreen({ title, onBack, footer, children }: Props) {
   const insets = useSafeAreaInsets();
   const { signOut } = useSession();
+  const router = useRouter();
+  const path = usePathname();
   return (
     <View className="flex-1 items-center bg-login">
       <View className="w-full max-w-[480px] flex-1">
@@ -32,6 +36,7 @@ export function AppScreen({ title, onBack, footer, children }: Props) {
             <Txt role="heading" aria-level={1} className="flex-1 text-[24px] leading-[33px] font-bold">
               {title}
             </Txt>
+            {path === '/app/notifications' ? null : <Bell onPress={() => router.push('/app/notifications')} />}
             {/* Tạm để đây, tab Tôi (M-60) xong thì chuyển vào đó. */}
             {onBack ? null : <HeaderButton icon="logout" label="Đăng xuất" onPress={signOut} />}
           </View>
@@ -39,16 +44,22 @@ export function AppScreen({ title, onBack, footer, children }: Props) {
         <View className="min-h-0 flex-1">{children}</View>
         {footer ? <View className="border-t border-line bg-surface p-[16px]">{footer}</View> : null}
         <View className="flex-row border-t border-line bg-surface" style={{ paddingBottom: insets.bottom }}>
-          {TABS.map(({ label, icon, ready }) => (
-            <View
-              key={label}
-              aria-disabled={!ready}
-              aria-current={ready ? 'page' : undefined}
-              className={`h-[64px] flex-1 items-center justify-center gap-[4px] ${ready ? '' : 'opacity-40'}`}>
-              <Icon name={icon} size={22} color={ready ? colors.ink : colors.muted} />
-              <Txt className={`text-[13px] leading-[18px] ${ready ? 'font-semibold' : 'text-muted'}`}>{label}</Txt>
-            </View>
-          ))}
+          {TABS.map(({ label, icon, href }) => {
+            const active = !!href && path.startsWith(href);
+            return (
+              <Pressable
+                key={label}
+                role="link"
+                disabled={!href}
+                aria-current={active ? 'page' : undefined}
+                onPress={() => router.replace(href!)}
+                style={{ outlineColor: colors.main }}
+                className={`h-[64px] flex-1 items-center justify-center gap-[4px] ${href ? 'hover:bg-main-soft' : 'opacity-40'}`}>
+                <Icon name={icon} size={22} color={active ? colors.ink : colors.muted} />
+                <Txt className={`text-[13px] leading-[18px] ${active ? 'font-semibold' : 'text-muted'}`}>{label}</Txt>
+              </Pressable>
+            );
+          })}
         </View>
       </View>
     </View>

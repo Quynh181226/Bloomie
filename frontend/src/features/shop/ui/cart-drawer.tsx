@@ -7,7 +7,7 @@ import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { money } from '@/lib/format';
 
-import { payable, SHIPPING, totalsOf } from '../rules';
+import { payable, SHIPPING, totalsOf, priceOf } from '../rules';
 import { closeCartDrawer, findProduct, useCart, useCartCount, useJustAdded } from '../store';
 import { Notice, Title } from './parts';
 import { Thumb } from './product-card';
@@ -45,7 +45,7 @@ export function CartDrawer() {
                   {line.variant ? <Txt className="text-[14px] leading-[20px] text-muted">{line.variant}</Txt> : null}
                   <Txt className="text-[14px] leading-[20px]">Số lượng {line.qty}</Txt>
                 </View>
-                <Txt className="text-[16px] leading-[24px] font-semibold">{money(line.product.price * line.qty)}</Txt>
+                <Txt className="text-[16px] leading-[24px] font-semibold">{money(priceOf(line.product, line.variant) * line.qty)}</Txt>
               </View>
             ))}
           </ScrollView>

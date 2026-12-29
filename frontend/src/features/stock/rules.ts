@@ -108,6 +108,18 @@ export function searchItems(items: StockItem[], text: string) {
   return wanted ? items.filter((item) => matches(item, wanted)) : [];
 }
 
+/** Món để thêm khi bấm Enter: khớp đúng mã, hoặc chỉ còn một món. Máy quét mã vạch gõ xong mã thì bấm Enter. */
+export function onlyMatch(found: StockItem[], text: string) {
+  const code = text.trim().toLowerCase();
+  return found.find((i) => [i.barcode, i.sku.toLowerCase()].includes(code)) ?? (found.length === 1 ? found[0] : null);
+}
+
+/** "12" → 12, tối đa 5 chữ số. Ô trống là null. */
+export function parseCount(text: string) {
+  const only = text.replace(/\D/g, '').slice(0, 5);
+  return only ? Number(only) : null;
+}
+
 export type LineErrors = Partial<Record<'quantity' | 'unitCost' | 'lotNo' | 'expiry', string>>;
 
 const lotKey = (line: OpeningDraft) => line.lotNo.trim().toUpperCase();

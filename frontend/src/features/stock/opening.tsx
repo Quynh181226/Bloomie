@@ -1,6 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View, type ViewStyle } from 'react-native';
 
 import { Banner } from '@/components/ui/banner';
 import { CellInput } from '@/components/ui/cell-input';
@@ -15,22 +15,17 @@ import { showDate } from '@/features/products/rules';
 import { formatDateTyping, parseDate } from '@/features/settings/rules';
 import { reasonOf } from '@/lib/api';
 import { money } from '@/lib/format';
-import { colors } from '@/theme';
 
+import { Found } from './found';
 import { useStock } from './provider';
-import { checkLine, itemName, type LineErrors, openable, searchItems } from './rules';
+import { checkLine, itemName, type LineErrors, onlyMatch, openable, parseCount, searchItems } from './rules';
 import { stockService } from './service';
 import type { OpeningDraft, StockItem } from './types';
 
-const SHOWN = 6;
-const DATE_HINT = 'Ngày/tháng/năm';
+const DATE_HINT = 'dd/mm/yyyy';
 
 type Row = { line: OpeningDraft; item: StockItem; errors: LineErrors };
 
-const digits = (text: string, max: number) => {
-  const only = text.replace(/\D/g, '').slice(0, max);
-  return only ? Number(only) : null;
-};
 const total = ({ quantity, unitCost }: OpeningDraft) => (quantity ?? 0) * (unitCost ?? 0);
 
 /** W-40 · Nhập tồn đầu kỳ (FR-PRD-07). */
@@ -72,7 +67,8 @@ export function OpeningStock() {
     const last = lines.findLast((l) => l.itemId === item.id);
     const key = Math.max(0, ...lines.map((l) => l.key)) + 1;
     setLines([...lines, { key, itemId: item.id, lotNo: '', expiry: '', quantity: null, unitCost: last?.unitCost ?? null }]);
-    setText('');
+    // Còn size, màu khác khớp chữ đang gõ thì giữ lại để bấm tiếp, khỏi gõ lần nữa.
+    if (found.every((other) => other === item)) setText('');
     setFailure('');
   }
 
@@ -176,7 +172,7 @@ export function OpeningStock() {
           inputMode="numeric"
           bad={tried && !!errors.quantity}
           value={String(line.quantity ?? '')}
-          onChangeText={(typed) => change(line.key, { quantity: digits(typed, 5) })}
+          onChangeText={(typed) => change(line.key, { quantity: parseCount(typed) })}
         />
       ),
     },
@@ -197,6 +193,19 @@ export function OpeningStock() {
     { key: 'total', title: 'Thành tiền', width: 140, align: 'right', render: ({ line }) => money(total(line)) },
     { key: 'remove', title: '', width: 66, align: 'center', render: remove },
   ];
+
+  const dateField = (style?: ViewStyle) => (
+    <View style={style}>
+      <InputField
+        label="Ngày bắt đầu"
+        placeholder={DATE_HINT}
+        inputMode="numeric"
+        value={start}
+        onChangeText={(typed) => setStart(formatDateTyping(typed))}
+        error={tried ? startError : undefined}
+      />
+    </View>
+  );
 
   return (
     <Page
@@ -242,6 +251,8 @@ export function OpeningStock() {
                 />
               </View>
             ) : null}
+            {/* Ở điện thoại ngày lên trước, để món tìm thấy hiện ngay dưới ô tìm. */}
+            {inner < 700 ? dateField() : null}
             <View style={inner < 700 ? undefined : { flex: 2 }}>
               <InputField
                 label="Thêm hàng"
@@ -253,23 +264,15 @@ export function OpeningStock() {
                 onChangeText={setText}
                 // Máy quét mã vạch gõ xong mã thì bấm Enter.
                 onSubmitEditing={() => {
-                  const exact = found.find((i) => [i.barcode, i.sku.toLowerCase()].includes(text.trim().toLowerCase()));
-                  const only = exact ?? (found.length === 1 ? found[0] : null);
-                  if (only) add(only);
+                  const only = onlyMatch(found, text);
+                  if (!only) return;
+                  add(only);
+                  setText('');
                 }}
                 submitBehavior="submit"
               />
             </View>
-            <View style={inner < 700 ? undefined : { flex: 1 }}>
-              <InputField
-                label="Ngày bắt đầu"
-                placeholder={DATE_HINT}
-                inputMode="numeric"
-                value={start}
-                onChangeText={(typed) => setStart(formatDateTyping(typed))}
-                error={tried ? startError : undefined}
-              />
-            </View>
+            {inner < 700 ? null : dateField({ flex: 1 })}
           </View>
           {text.trim() && placeId ? (
             <Found
@@ -309,36 +312,6 @@ export function OpeningStock() {
         </>
       )}
     </Page>
-  );
-}
-
-function Found({ items, empty, onPick }: { items: StockItem[]; empty: string; onPick: (item: StockItem) => void }) {
-  if (!items.length)
-    return (
-      <Txt role="status" className="text-[16px] leading-[22px] text-muted">
-        {empty}
-      </Txt>
-    );
-  return (
-    <View role="list" aria-label="Món tìm thấy" className="overflow-hidden rounded-[12px] border border-steel bg-surface">
-      {items.slice(0, SHOWN).map((item) => (
-        <Pressable
-          key={item.id}
-          role="button"
-          aria-label={`Thêm ${itemName(item)}`}
-          onPress={() => onPick(item)}
-          style={{ outlineColor: colors.main }}
-          className="min-h-[48px] flex-row flex-wrap items-center justify-between gap-x-[12px] px-[12px] py-[8px] hover:bg-main-soft active:bg-main-soft">
-          <Txt className="text-[16px] leading-[22px] font-semibold">{itemName(item)}</Txt>
-          <Txt className="text-[14px] leading-[20px] text-muted">{item.sku}</Txt>
-        </Pressable>
-      ))}
-      {items.length > SHOWN ? (
-        <Txt className="px-[12px] py-[8px] text-[14px] leading-[20px] text-muted">
-          Còn {items.length - SHOWN} món nữa, gõ thêm để tìm.
-        </Txt>
-      ) : null}
-    </View>
   );
 }
 
@@ -386,7 +359,7 @@ function LineCard({ row: { line, item, errors: all }, tried, action, onChange }:
             inputMode="numeric"
             value={String(line.quantity ?? '')}
             error={errors.quantity}
-            onChangeText={(typed) => onChange({ quantity: digits(typed, 5) })}
+            onChangeText={(typed) => onChange({ quantity: parseCount(typed) })}
           />
         </View>
         <View className="min-w-0 flex-1">

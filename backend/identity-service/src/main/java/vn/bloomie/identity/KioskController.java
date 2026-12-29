@@ -27,15 +27,18 @@ class KioskController {
 
     record PinRequest(@NotNull @Pattern(regexp = "\\d{6}") String pin, @NotNull Pins.Purpose purpose) {}
 
-    record TerminalInfo(UUID id, String name, boolean canClockIn, UUID branchId, String branchName, String branchKind) {}
+    /** @param takePhoto Cài đặt có bật chụp ảnh khi chấm công không */
+    record TerminalInfo(UUID id, String name, boolean canClockIn, boolean takePhoto, UUID branchId, String branchName, String branchKind) {}
 
     private final Terminals terminals;
     private final Pins pins;
+    private final Settings settings;
     private final Map<String, Object> publicKeys;
 
-    KioskController(Terminals terminals, Pins pins, RSAKey key) {
+    KioskController(Terminals terminals, Pins pins, Settings settings, RSAKey key) {
         this.terminals = terminals;
         this.pins = pins;
+        this.settings = settings;
         this.publicKeys = new JWKSet(key.toPublicJWK()).toJSONObject();
     }
 
@@ -59,7 +62,14 @@ class KioskController {
     @GetMapping("/v1/kiosk/terminal")
     TerminalInfo terminal() {
         var t = terminals.of(Caller.current());
-        return new TerminalInfo(t.id(), t.name(), t.canClockIn(), t.branchId(), t.branchName(), t.branchKind());
+        return new TerminalInfo(t.id(), t.name(), t.canClockIn(), settings.attendance(t.storeId()).takePhoto(), t.branchId(), t.branchName(),
+                t.branchKind());
+    }
+
+    /** workforce-service hỏi khi có người chấm công, bằng chính phiên ở máy quầy. */
+    @GetMapping("/v1/attendance-rules")
+    Settings.AttendanceRules attendanceRules() {
+        return settings.attendance(terminals.of(Caller.current()).storeId());
     }
 
     @PostMapping("/v1/kiosk/pin-sessions")

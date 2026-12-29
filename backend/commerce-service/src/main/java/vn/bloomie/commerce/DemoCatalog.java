@@ -12,6 +12,7 @@ import java.util.UUID;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -25,6 +26,7 @@ import vn.bloomie.security.TokenUse;
 
 /** HÀNG GIẢ để chạy thử, chỉ có khi bật profile `demo`. Giống frontend/src/mocks/products.ts. */
 @Component
+@Order(1)
 @Profile("demo")
 class DemoCatalog implements ApplicationRunner {
     private record Demo(List<DemoCategory> categories, List<String> brands, List<DemoProduct> products) {}
@@ -40,14 +42,19 @@ class DemoCatalog implements ApplicationRunner {
     private final Categories categories;
     private final Products products;
     private final Stock stock;
+    private final Suppliers suppliers;
+    private final PurchaseOrders orders;
     private final ObjectMapper json;
     private final Clock clock;
 
-    DemoCatalog(JdbcClient db, Categories categories, Products products, Stock stock, ObjectMapper json, Clock clock) {
+    DemoCatalog(JdbcClient db, Categories categories, Products products, Stock stock, Suppliers suppliers,
+                PurchaseOrders orders, ObjectMapper json, Clock clock) {
         this.db = db;
         this.categories = categories;
         this.products = products;
         this.stock = stock;
+        this.suppliers = suppliers;
+        this.orders = orders;
         this.json = json;
         this.clock = clock;
     }
@@ -82,6 +89,28 @@ class DemoCatalog implements ApplicationRunner {
             }
         }
         opening.forEach((place, lines) -> stock.open(owner, fixedId(place), CommerceConfig.today(clock), lines));
+        purchasing();
+    }
+
+    /** Nhà cung cấp theo Figma W-50, một đơn đang soạn và hai đơn đang chờ giao ở Cửa hàng 1 để thử nhận hàng. */
+    private void purchasing() {
+        var store = fixedId("Cửa hàng 1");
+        var manager = new Caller(fixedId("manager"), TokenUse.USER, Map.of(Role.MANAGER, Set.of(store)), null, null, null, null,
+                fixedId("Bloomie"));
+        var skin = suppliers.add(manager, new Suppliers.Details("Mộc Skin Việt Nam", "Chị Hạnh", "0900000220", Industry.COSMETIC, "Hà Nội"));
+        suppliers.add(manager, new Suppliers.Details("Hạ Cosmetics", "Anh Phúc", "0900000221", Industry.COSMETIC, "Hà Nội"));
+        var linen = suppliers.add(manager, new Suppliers.Details("Xưởng may Linen Nhà", "Cô Tư", "0900000222", Industry.FASHION, "Hà Nội"));
+        suppliers.add(manager, new Suppliers.Details("Bloomie Studio", "Chị Mai", "0900000223", Industry.FASHION, "Hà Nội"));
+        order(manager, store, linen, 4, true, "ASM-TR-M", 12, 165_000);
+        order(manager, store, skin, 4, true, "KCN-50ML", 200, 155_000);
+        order(manager, store, linen, 0, false, "ASM-TR-S", 60, 165_000);
+    }
+
+    private void order(Caller manager, UUID store, UUID supplier, int daysAgo, boolean sent, String sku, int quantity, long price) {
+        var variant = db.sql("SELECT id FROM product_variant WHERE sku = ?").param(sku).query(UUID.class).single();
+        var day = CommerceConfig.today(clock).minusDays(daysAgo);
+        orders.add(manager, new PurchaseOrders.Details(store, supplier, day, day.plusDays(5), null, sent,
+                List.of(new PurchaseOrders.NewLine(variant, quantity, price))));
     }
 
     /** Giá vốn mẫu bằng nửa giá bán. Kem chống nắng có thêm một lô sắp hết hạn để xem tab Cận hạn. */
@@ -96,7 +125,7 @@ class DemoCatalog implements ApplicationRunner {
     }
 
     /** Phải giống DemoData của identity-service để tồn mẫu nằm đúng cửa hàng. */
-    private static UUID fixedId(String name) {
+    static UUID fixedId(String name) {
         return UUID.nameUUIDFromBytes(("bloomie-demo/" + name).getBytes(StandardCharsets.UTF_8));
     }
 }

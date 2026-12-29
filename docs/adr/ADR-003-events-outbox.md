@@ -24,6 +24,9 @@ Sau ADR-002, nhiều việc chỉ cần **báo cho service khác biết**: tồn
 ## Chi tiết khi code (24/12/2026, T041)
 
 - commerce-service đã có bảng `outbox` và ghi `AuditRecorded` khi đổi giá, đổi hoa hồng, trong cùng giao dịch. **Chưa làm** tiến trình gửi, RabbitMQ và bên nhận ở identity-service, nên các dòng này đang nằm chờ với `sent_at` trống.
+- 25/12/2026 (T061): workforce-service cũng có `outbox`, ghi `SchedulePublished`, `ScheduleChanged` và `AuditRecorded` khi sửa lịch đã công bố. `EmployeeDeactivated` chưa có, nên app gọi thẳng workforce-service để gỡ ca của người nghỉ việc.
+- 25/12/2026 (T063): đã có tiến trình gửi ở module `backend/common-events` (thay tên dự kiến `libs/common-events`), workforce-service gửi, notification-service nhận. Hàng đợi `notification.events`, lỗi 5 lần thì vào `notification.events.dead`. `AuditRecorded` chưa gửi vì identity-service chưa có chỗ nhận. commerce-service chưa gửi gì.
+- 25/12/2026 (T064): workforce-service gửi thêm `AttendancePhotoMissing` (lượt chấm thiếu ảnh) và `LateRepeated` (đi muộn đủ số lần trong tháng) cho Quản lý nơi đó.
 
 ## Phương án đã cân nhắc
 

@@ -1,14 +1,15 @@
+import type { Card, Press, RunningShift } from '@/features/attendance/types';
 import type { Place } from '@/features/auth/types';
 import type { CounterBoard } from '@/features/tasks/types';
 
-/** Người tìm được theo mã PIN. */
-export type KioskPerson = { id: string; code: string; name: string };
+/** Người tìm được theo mã PIN. `role` là chức vụ để hiện, phiên ở máy quầy luôn chỉ có quyền Nhân viên. */
+export type KioskPerson = { id: string; code: string; name: string; role: 'staff' | 'manager' };
 
-/** Máy quầy đã đăng ký: tên máy và nơi đặt máy. */
-export type Terminal = { name: string; place: Place };
+/** Máy quầy đã đăng ký: tên máy và nơi đặt máy. `takePhoto` false khi Cài đặt tắt chụp ảnh chấm công. */
+export type Terminal = { name: string; place: Place; takePhoto?: boolean };
 
-/** Vào bán hàng (SELL) hay tích việc của ca (TASKS). */
-export type PinPurpose = 'SELL' | 'TASKS';
+/** Vào bán hàng (SELL), tích việc của ca (TASKS) hay chấm công (ATTENDANCE). */
+export type PinPurpose = 'SELL' | 'TASKS' | 'ATTENDANCE';
 /** `session` là phiên của người vừa nhập PIN, chỉ dùng ở máy quầy này và hết hạn sau vài phút. */
 export type PinResult = { ok: true; person: KioskPerson; session: string } | { ok: false; message: string };
 export type RegisterResult = { ok: true } | { ok: false; message: string };
@@ -26,4 +27,10 @@ export type KioskService = {
   tasks(): Promise<CounterBoard>;
   /** Tích xong một việc bằng phiên của chính người làm. */
   finishTask(id: string, session: string, photo?: string): Promise<void>;
+  /** Thẻ chấm công hôm nay của người vừa nhập PIN (W-03). */
+  attendance(session: string): Promise<Card>;
+  /** Vào ca hoặc Ra ca. Gửi lại lần nữa thì server giữ giờ lần đầu, nên mất mạng cứ thử lại. */
+  clock(session: string, press: Press): Promise<Card>;
+  /** Các ca hôm nay của nơi đặt máy và ai đang trong ca, xem được khi chưa nhập PIN (W-02). */
+  shifts(): Promise<RunningShift[]>;
 };

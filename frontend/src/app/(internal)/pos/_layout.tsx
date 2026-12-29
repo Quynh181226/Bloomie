@@ -6,7 +6,7 @@ import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { TerminalInfo } from '@/features/kiosk/terminal-info';
 
-const TITLES: Record<string, string> = { '/pos/tasks': 'Việc của ca' };
+const TITLES: Record<string, string> = { '/pos/tasks': 'Việc của ca', '/pos/attendance': 'Chấm công' };
 
 export default function KioskLayout() {
   const path = usePathname();

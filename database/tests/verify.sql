@@ -11,10 +11,10 @@ DECLARE
 BEGIN
     FOR spec IN SELECT * FROM (VALUES
         ('identity', 12, 75, 17),
-        ('commerce', 38, 283, 52),
-        ('workforce', 11, 86, 7),
+        ('commerce', 47, 377, 56),
+        ('workforce', 14, 108, 8),
         ('payroll', 7, 49, 3),
-        ('notification', 1, 7, 0)
+        ('notification', 2, 9, 0)
     ) AS expected(svc, tables, cols, fks)
     LOOP
         SELECT count(DISTINCT table_name), count(*) INTO actual_tables, actual_columns

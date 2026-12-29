@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import type { Metadata } from 'expo-router/server';
 
-import { MissingScreen } from '@/features/shop/screens/missing';
+import { UnknownScreen } from '@/features/shop/screens/errors';
 import { ProductScreen } from '@/features/shop/screens/product';
 import { findProduct, PRODUCTS } from '@/features/shop/store';
 
@@ -15,5 +15,5 @@ export function generateMetadata(_: unknown, { slug }: Record<string, string | s
 export default function ProductPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const product = findProduct(slug);
-  return product ? <ProductScreen key={slug} product={product} /> : <MissingScreen />;
+  return product ? <ProductScreen key={slug} product={product} /> : <UnknownScreen />;
 }

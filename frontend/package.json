@@ -46,7 +46,7 @@
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit && tsc -p tests",
     "test": "node --test \"tests/*.test.ts\"",
-    "build:web": "node --stack-size=4000 node_modules/expo/bin/cli export --platform web",
+    "build:web": "node scripts/build-web.mjs",
     "lint": "expo lint"
   },
   "private": true

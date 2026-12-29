@@ -5,11 +5,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Logo } from '@/components/brand/logo';
 import { Icon } from '@/components/ui/icon';
+import { Popup } from '@/components/ui/popup';
 import { Txt } from '@/components/ui/txt';
 import { useSession } from '@/features/auth/session';
 import { ROLE_NAMES, type User } from '@/features/auth/types';
+import { Bell } from '@/features/notifications/bell';
+import { NotificationList } from '@/features/notifications/list';
 import { initials } from '@/lib/format';
-import { UNREAD } from '@/mocks/dashboard';
 import { colors } from '@/theme';
 
 import { canOpen, MENU, menuOf } from './menu';
@@ -39,7 +41,7 @@ export function AdminShell({ user, children }: { user: User; children: ReactNode
         <View className="h-[64px] flex-row items-center justify-between border-b border-line bg-surface px-[10px]">
           <IconButton name="menu" label="Mở menu" onPress={() => setDrawer(true)} />
           <Logo width={112} />
-          <Bell />
+          <Inbox />
         </View>
         <View className="flex-1 bg-bg">{children}</View>
         {drawer ? (
@@ -75,7 +77,7 @@ export function AdminShell({ user, children }: { user: User; children: ReactNode
         <View className="h-[64px] flex-row items-center pl-[20px] pr-[24px]" style={{ zIndex: 5 }}>
           <IconButton name="menu" label={slim ? 'Mở rộng menu' : 'Thu gọn menu'} onPress={() => setSlimChoice(!slim)} />
           <View className="flex-1" />
-          <Bell />
+          <Inbox />
           <Account user={user} />
         </View>
         <View className="flex-1 overflow-hidden rounded-tl-[32px] bg-bg">{children}</View>
@@ -96,18 +98,18 @@ function IconButton({ name, label, onPress }: { name: 'menu'; label: string; onP
   );
 }
 
-/** Mới hiện số. Danh sách thông báo làm cùng US-SYS-04. */
-function Bell() {
+/** Chuông, bấm vào mở danh sách trong hộp (US-SYS-04). */
+function Inbox() {
+  const [open, setOpen] = useState(false);
   return (
-    <View
-      role="img"
-      aria-label={`${UNREAD} thông báo chưa đọc`}
-      className="h-[44px] w-[44px] items-center justify-center">
-      <Icon name="bell" size={25} />
-      <View className="absolute right-[2px] top-[3px] h-[17px] min-w-[18px] items-center justify-center rounded-full bg-main px-[5px]">
-        <Txt className="text-[11px] leading-[14px] font-bold text-white">{UNREAD}</Txt>
-      </View>
-    </View>
+    <>
+      <Bell onPress={() => setOpen(true)} />
+      {open ? (
+        <Popup visible title="Thông báo" closeLabel="Đóng" onClose={() => setOpen(false)}>
+          <NotificationList onOpen={() => setOpen(false)} />
+        </Popup>
+      ) : null}
+    </>
   );
 }
 

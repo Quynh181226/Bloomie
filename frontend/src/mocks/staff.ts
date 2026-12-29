@@ -56,7 +56,11 @@ const random = (from: string, length: number) =>
 type Viewer = Pick<User, 'id' | 'roles' | 'places'>;
 
 /** Giữ trong bộ nhớ, tải lại trang là về ban đầu. Người mới thêm ở đây không đăng nhập thử được. */
-export function createMockStaff(viewer: () => Viewer | null, delay = 0): StaffService {
+export function createMockStaff(
+  viewer: () => Viewer | null,
+  delay = 0,
+  clearShifts: (employeeId: string, lastDay: string) => void = () => {},
+): StaffService {
   let people = FIGMA_STAFF;
   const wait = () => new Promise((done) => setTimeout(done, delay));
   const isOwner = () => !!viewer()?.roles.includes('owner');
@@ -109,9 +113,11 @@ export function createMockStaff(viewer: () => Viewer | null, delay = 0): StaffSe
       guardTaken(rest, id);
       replace({ ...old, ...rest, place: PLACES.find((p) => p.id === placeId)! });
     },
-    async leave(id, lastDay) {
+    async leave({ id }, lastDay) {
       await wait();
       replace({ ...find(id), working: false, endDate: lastDay });
+      clearShifts(id, lastDay);
+      return true;
     },
     async newPin(id) {
       await wait();

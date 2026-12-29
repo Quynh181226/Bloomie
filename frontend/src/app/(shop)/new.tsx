@@ -1,8 +1,7 @@
 import type { Metadata } from 'expo-router/server';
 
 import { ListScreen } from '@/features/shop/screens/list';
-import { findProducts } from '@/features/shop/store';
-import { FEATURED } from '@/mocks/shop';
+import { FEATURED, findProducts } from '@/features/shop/store';
 
 export function generateMetadata(): Metadata {
   return { title: 'Hàng mới | Bloomie', description: 'Hàng lên kệ trong 30 ngày gần đây ở Bloomie.' };
