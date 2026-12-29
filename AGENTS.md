@@ -6,8 +6,14 @@ Before changing the project, read these files in order:
 
 1. `docs/PROJECT_CONTEXT.md`
 2. `docs/PROGRESS.md`
-3. `docs/DECISION_LOG.md`
+3. `docs/DECISION_SUMMARY.md`
 4. `docs/HANDOFF.md`
+
+These are short versions. Before working on an area, search `docs/DECISION_LOG.md`
+for the decision IDs listed for that area and read those full rows, then read the
+related business rules, SRS, user stories, and API sections. If a short version
+disagrees with an official document, the official document wins. Do not read the
+`docs/*_ARCHIVE_*.md` files at session start; open them only to look up history.
 
 Treat `docs/_legacy-do-not-touch/` as read-only source material. Do not edit,
 move, rename, or delete anything in that directory.
@@ -49,6 +55,25 @@ If the file is inaccessible, identify any local references used and state
 which frames remain unverified. Never store Figma passwords or access tokens
 in project files, logs, prompts, or commits.
 
+## Testing rules
+
+- Take expected results from approved business rules, acceptance criteria, and
+  decisions, never from current code behavior. If they are missing or conflict,
+  ask the PO; do not invent a rule.
+- Write the test first for money, stock, attendance, payroll, and permissions,
+  and for every bug fix (reproduce, find the cause, add a regression test, fix).
+- Never weaken, skip, or change the expected result of a test just to make it
+  pass. Do not compute an expected value with the function under test.
+- Use real PostgreSQL (existing Testcontainers setup) for transactions,
+  constraints, and concurrency. Reuse existing tests and tools; ask before
+  adding a test framework.
+- Run only related tests while working; run the full suites once at the end.
+- After each feature, give the PO a short manual checklist: account, URL, data,
+  steps, expected result. Reuse scenarios in `docs/10-testing/test-cases.md`.
+  After a whole business flow, give a cross-module acceptance scenario.
+- Only the PO marks manual or acceptance tests as passed. Until then, report the
+  feature as ready for manual testing, not as accepted.
+
 ## Working rules
 
 - Never commit, push, or create a branch or git worktree on your own. The user
@@ -59,4 +84,8 @@ in project files, logs, prompts, or commits.
 - Keep business assumptions explicitly marked as assumptions or simulated data.
 - Update `docs/PROGRESS.md`, `docs/DECISION_LOG.md`, or `docs/HANDOFF.md` only
   when the task materially changes project status, decisions, or handoff state.
+  Record a new decision in full in `docs/DECISION_LOG.md` and add one line to
+  `docs/DECISION_SUMMARY.md`. In `PROGRESS.md` and `HANDOFF.md`, update existing
+  rows and remove finished items instead of appending a diary; keep them within
+  the size limits stated at the top of each file.
 - Verify code changes with the smallest relevant checks and report what was run.

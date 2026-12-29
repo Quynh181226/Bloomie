@@ -1,50 +1,8 @@
 # HANDOFF — Bloomie
 
-> Bàn giao ngữ cảnh giữa GPT, Codex, PO và giữa các phiên làm việc.
-> **Đầu mỗi phiên:** dán `PROJECT_CONTEXT.md` + mục "Bàn giao mới nhất" dưới đây + tài liệu liên quan trực tiếp.
-> **Cuối mỗi phiên:** ghi đè mục "Bàn giao mới nhất", chuyển bản cũ xuống "Lịch sử".
-
-**25/12/2026 · Website cho khách đã có 8 màn đường mua hàng, dữ liệu giả.** Màn ở `frontend/src/features/shop`, địa chỉ ở `frontend/src/app/(shop)`. **Việc sau cần nhớ:** (1) màn chưa làm nằm trong `features/shop/pending.ts`, thêm file route thật thì xóa dòng ở đó; (2) nối API thì thay `shopService` trong `features/shop/store.ts`; (3) trang web có phần thay đổi trong địa chỉ phải khai báo `generateStaticParams`, không thì bản đóng gói không có sẵn HTML cho từng địa chỉ; (4) lượt 3 làm đổi trả thì dùng R-01 → R-09 làm kiểm tra tự động.
-
-**24/12/2026 · T037 Nhân sự W-70 đã xong cả API và giao diện.** API ở `Employees.java`, màn ở `frontend/src/features/staff`. **Việc sau cần nhớ:** T061 phải gỡ ca sắp tới khi cho nghỉ việc, rồi thêm lại câu báo trong hộp nghỉ việc. W-99 nối API thì dùng `userId` trong danh sách nhân viên. Chưa làm: ảnh đại diện (FR-HR-04, Figma chưa vẽ). Hộp sửa có ô Họ tên, Figma đã vẽ thêm (D-086). Giả định cần PO xem ở [ADR-005](adr/ADR-005-auth-jwt-device-pin.md).
-
-**DB còn thiếu so với ERD (D-085):** `sales_return` của commerce chưa có `refund_bank`, `refund_account_no`, `refund_account_name`. Trước khi làm API đổi trả phải thêm một migration mới cho commerce (V2 đã dùng cho `outbox`), rồi sửa số cột trong `database/tests/verify.sql`. Chi tiết: [data-dictionary.md](05-system/data-dictionary.md).
-
-**24/12/2026 · Giao diện Cài đặt W-98, W-99 đã xong, dữ liệu giả.** Nối API (T034, T036) thì thay ở `frontend/src/features/settings/service.ts`. Chưa có: thêm cửa hàng hoặc kho mới (US-SYS-03 AC4, Figma chưa vẽ), xóa ngày lễ, ghi nhật ký thay đổi (server làm). Chỗ khác Figma: [frontend/README.md](../frontend/README.md).
-
-**24/12/2026 · Hàng hóa W-30, W-31, W-32 đã nối server (T038, T041, T042).** API ở `backend/commerce-service`, app ở `frontend/src/features/products/api-service.ts`. **Việc sau cần nhớ:** (1) nhật ký đổi giá, đổi hoa hồng đang nằm ở bảng `outbox` của commerce, chưa có phần gửi sang identity-service (ADR-003); (2) API mới của commerce lấy doanh nghiệp bằng `caller.requireStore()`, quyền với dữ liệu chung bằng `requireAnywhere`; (3) tồn chỉ có trong dữ liệu mẫu cho tới khi làm nhập hàng (T045); (4) W-10 cần thêm API tìm hàng nhanh `variants/search`. *Giả định:* hàng mới có mức tồn tối thiểu 5.
-
-Bảng, tab, ô chọn, ô nhập, hộp thoại dùng chung trong `frontend/src/components/ui` đã theo đúng Figma quản trị, màn sau dùng lại. Chi tiết và chỗ khác Figma: [frontend/README.md](../frontend/README.md).
-
-**24/12/2026 · T031 và T032 đã kiểm tra cục bộ.** Xem [hướng dẫn chạy](../deployment/README.md) và [DB](../database/README.md). Maven và `node testing/smoke.mjs` đạt với Java 21, Gateway và 5 service. DB kiểm tra đã được dọn, chưa nạp dữ liệu mẫu. Thêm migration mới sau V1 khi thay đổi DB. Cổng 8084 trên máy phát triển đang được ứng dụng khác dùng lúc kiểm tra. Bài kiểm tra tự chọn cổng trống.
-
-**T033, T034 đã xong phía server (24/12/2026).** Code ở `backend/identity-service`, `backend/common-security` (bảng quyền, dùng cho mọi service) và `TokenFilter` của Gateway; giả định cần PO xem ở [ADR-005](adr/ADR-005-auth-jwt-device-pin.md). API mới phải gọi `Caller.current().require(...)` để kiểm quyền.
-
-**T035 đã xong (24/12/2026):** W-00 và W-02 gọi server thật, bật bằng `node testing/smoke.mjs --keep` và `npm --prefix frontend run web:api`. Màn mới gọi API qua `api` trong `frontend/src/lib/backend.ts`, theo mẫu `features/auth/api-service.ts`. **Việc sau cần nhớ:** T036 làm danh sách máy, nút thu hồi và lựa chọn “dùng chấm công”. W-10 phải giữ `kioskSessionToken` khi nhập PIN, hiện app mới dùng tên người. M-60 chưa có nên nhân viên chưa tự lấy được PIN, Quản lý cấp ở W-70. Nơi lấy từ server dò sang số liệu mẫu bằng `mockPlaceId`, bỏ khi màn đó có API. **Chưa đối chiếu Figma:** hộp “Đăng ký máy này” và màn đặt mật khẩu lần đầu (đã bỏ hai ô PIN theo D-078).
-
-[W-02](../frontend/README.md) đã theo Figma. Bán hàng: chỉ nhập PIN, không chọn tên, không khóa (D-078). PIN không ai trùng ai: máy cấp, lưu HMAC trong `employee.pin_hmac` (migration V2 của identity). Trang Nhân sự W-70 chia theo chức vụ (D-079); W-03, W-10, W-04 chưa làm. Kiểm tra CI sau khi đẩy mã và rà soát các cảnh báo npm trước khi phát hành.
-
-**24/12/2026 · D-065 → D-075 · PO trả lời hết câu hỏi mở và cho qua Gate 1.** 3 cửa hàng ở Hà Nội và 1 kho tổng cho website; còn 3 vai trò; bỏ đơn Facebook, Zalo; đơn chờ giữ hàng; quên mật khẩu qua email; chốt quy tắc website và code website trước 15/01. **Đã sửa theo:** quy tắc v1.9 (46 BR), SRS v1.3 (131 FR), story v1.5 (46 story, 182 AC), phân quyền v2.0, BRD v2.0, use case, quy trình To-be và 12 sơ đồ, ERD v2.0 (66 bảng), trạng thái, kiến trúc, sitemap v2.0, RTM v2.0 (không thiếu liên kết), backlog v2.0 (53 mục), Excel kế hoạch, hình 70 → 72. **App:** quên mật khẩu qua email, 3 vai trò, ô chọn nơi cho Chủ, Tổng quan theo từng nơi (dữ liệu giả, kiểm tra tự động đạt). **Figma:** đã sửa theo, gồm cả phần website. **Kịch bản test:** đã viết cho 13 story Mức 1 còn thiếu, xem `docs/10-testing/test-cases.md`. **T006 đã xong:** PO chốt `INT-02_kinh-nghiem-PO.md`; bổ sung D-076: Quản lý tính công trước, nhân viên tự xem và kiểm công của mình.
-
-**24/12/2026 · Bắt đầu code frontend.** Khung Expo trong `frontend/` (không phải `apps/bloomie` như dự kiến cũ), bộ màu và thành phần chung theo D-060, W-00 đăng nhập đủ trạng thái, khung quản trị theo vai trò, W-01 tổng quan. Tất cả chạy bằng **dữ liệu giả**, chưa nối API. Đã đóng gói được bản web và Android; chưa chạy trên máy điện thoại thật. Lịch code từng màn: `frontend/README.md`.
-
-**23/12/2026 · D-060 → D-063 · PO chốt giao diện, cách trả tiền, tiền để lại két, đổi trả.** Figma page 1 → 8 đã theo bản chốt: [mở file](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/); bản xem nhanh là `Bloomie-ban-chot.html`. Đã cập nhật quy tắc (v1.8, 40 BR), SRS (107 FR), story (142 AC), quy trình QT-01 và QT-06, UC-09, UC-14, ERD (vẫn 48 bảng), trạng thái SM-13, design-system v0.5, và sinh lại `RTM.xlsx` v1.2, không thiếu liên kết. Tài liệu mới: `docs/03-analysis/returns-and-refunds.md`, hình 65 → 69. Tên cửa hàng trong tài liệu và sơ đồ đã đổi thành Bloomie. **Còn lại:** POS-05 đổi trả chưa có story, FR và mốc giao; đường đổi trả trên Figma mới dò liên kết, chưa bấm thử; các quy tắc tạm của website (trừ 5 → 7) và thời điểm code website chờ PO.
-
-**23/12/2026 · D-057 · Đã thiết kế website cho khách (PO duyệt giao diện cùng ngày, D-060).** Trước đây tài liệu ghi website bán hàng là ngoài phạm vi nên chưa vẽ. Đã thêm trên [Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/): 32 màn website (page 7: 111 khung máy tính, page 8: 112 khung điện thoại), 7 màn quản lý website và 4 khung giao đơn tại máy quầy; tổng là 86 màn. Thêm ngành Phụ kiện vào hàng hóa và máy quầy. Đã bấm thử đường mua hàng, đổi hàng trên bản máy tính; đường mua tới bước Đặt hàng và đăng nhập tới bước nhập mã trên bản điện thoại; đặt lịch; hai tab quản lý website. Các màn còn lại kiểm bằng cách dò liên kết. Hình sản phẩm là hình vẽ thay ảnh chụp. 12 quy tắc BA đặt tạm và thời điểm code chờ PO: `docs/04-ui-ux/storefront.md`. Chưa sửa SRS, story, RTM (vẫn 47 màn), ERD, API.
-
-**22/12/2026 · Đã bấm thử prototype và sửa lỗi dẫn.** Đã bấm thật các đường chính ở cả ba phần: máy quầy (chấm công, bán hàng, giảm giá, đóng két, chấm ra), quản trị (xếp lịch, duyệt công, làm thêm, chốt công, khóa lương, tạm ứng), app (đăng ký ca, duyệt nhanh, việc của tôi, Chủ duyệt). Các màn còn lại kiểm bằng cách dò liên kết, chưa bấm từng nút. Đã sửa nút dẫn sai và thêm 61 khung cho kết quả sau khi bấm; không thêm màn hay chức năng mới. Còn 0 liên kết hỏng, 0 khung thiếu đường vào, không tính bản màn hình nhỏ. Có 79 điểm bắt đầu, gồm nhóm "Trường hợp" và "Nên có". Giới hạn: bàn phím PIN, nút + / −, ô nhập và một số nút phụ (lưu cài đặt, tuần trước, in) là hình tĩnh.
-
-**22/12/2026 · D-055, D-056 · Việc giao cho từng người; đóng két lệch không cần PIN Quản lý.** Đã bỏ checklist chung: Quản lý giao theo tuần, theo ngày hoặc trong ca, sửa lúc nào cũng được. Lệch két thì thu ngân ghi lý do rồi đóng ca; Quản lý đối chiếu nhiều nguồn ở W-14 rồi mới chốt. Đã sửa Figma (W-02, W-04, W-12, W-14, W-80, W-98, M-20, page 6), quy tắc, SRS, story, quy trình QT-06 và QT-07, ERD (48 bảng) và hình. PO đã xác nhận hai luật và các mặc định BA suy ra. Đã sinh lại `RTM.xlsx` v1.1: 139 AC, 106 FR, 47 màn, không thiếu liên kết.
-
-**22/12/2026 · D-053, D-054 · Nhân viên bán thời gian 4–8 tiếng, cách đóng két và bàn giao.** Đã sửa Figma (W-03, W-71, W-72, M-10, M-11, page 6) và tài liệu. Không còn câu nào chờ PO ở page 6.
-
-**22/12/2026 · D-050 → D-052 · Giờ mở cửa 07:00–22:30, ca Sáng 06:45–14:45, ca Chiều 14:45–22:45.** Đã đổi trên Figma, tài liệu và hình. Đã bỏ ca Full.
-
-**22/12/2026 · UI đủ 47 màn và 12 chức năng "Nên có" trên Figma, chờ PO duyệt:** [file Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/), page 6 có luồng một ngày, cách tính, 59 chức năng. Tài liệu: `docs/04-ui-ux/store-day-flow.md`. Chưa vẽ 10 chức năng "để sau".
-
-**22/12/2026 · Đã dựng UI 32 màn Mức 1 trên Figma, chờ PO duyệt** (theo yêu cầu PO, dựng thẳng, không qua Stitch): [file Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/), màu B2, có trạng thái, hộp thoại, bản màn hình nhỏ và prototype trong từng page. Chi tiết và điểm chờ PO: `04-ui-ux/design-plan.md` mục 7.
-
-**22/12/2026 · D-047 · 9 phối màu cá nhân, B2 mặc định.** Đã cập nhật tài liệu và mẫu thử. Tiếp theo xuất wireframe 32 màn, bắt đầu với 5 màn máy quầy. Stitch MCP đọc được danh sách dự án.
+> Bản gọn, bàn giao giữa GPT, Claude, Codex và PO. Bản cũ nguyên vẹn: [HANDOFF_ARCHIVE_2026-12-29.md](HANDOFF_ARCHIVE_2026-12-29.md).
+> **Đầu phiên:** đọc `PROJECT_CONTEXT.md`, `PROGRESS.md`, `DECISION_SUMMARY.md`, file này, rồi mở bản đầy đủ của mảng sắp làm. AI không đọc được repo thì PO dán bốn file đó.
+> **Cuối phiên:** sửa mục "Việc cần nhớ theo mảng": thêm việc mới, xóa việc đã xong. Không chép lại nhật ký. Giữ file dưới 13.000 ký tự.
 
 ## Phân vai
 
@@ -55,27 +13,8 @@ Bảng, tab, ô chọn, ô nhập, hộp thoại dùng chung trong `frontend/src
 | Visual Paradigm | Mở / kiểm tra file BPMN, UML sinh từ đặc tả (D-025, D-036) | Tự thêm nghiệp vụ, chính sách |
 | PO (bạn) | Review chéo, phát hiện mâu thuẫn; chốt phạm vi, business rule; duyệt mọi đầu ra; nghiệm thu sơ đồ (D-036), không vẽ tay; tự commit, push | — |
 
----
+## Quy tắc mọi AI phải biết
 
-## Bàn giao mới nhất — 24/12/2026
-
-**Trạng thái:** Gate 1 đã qua (D-075). Tài liệu đã theo D-065 → D-075. Sprint 1 đã có khung server và DB (T031, T032), đã kiểm tra tích hợp cục bộ. W-02 đã hiển thị trên Chrome 1366 × 768 với dữ liệu giả. Còn chờ review và CI trên GitHub. Hai công cụ cùng sửa một thư mục thì chia rõ file trước khi làm.
-
-**Nguồn sự thật hiện tại:**
-- Business Rules: `docs/03-analysis/business-rules.md` (**v1.13**, BR-01 → BR-46). Đổi trả: `docs/03-analysis/returns-and-refunds.md`.
-- Thuật ngữ: `docs/02-discovery/glossary.md`.
-- Quyết định: `docs/DECISION_LOG.md` — D-001 → D-087 **Đã chốt** (D-030 thay bởi D-036; D-084 thay bởi D-085; D-077 thay bởi D-078; có hai dòng mang mã D-043 — phân hệ và hạn chốt).
-- BPMN As-is: `docs/02-discovery/bpmn/as-is/` (DOC-08 v1.2) — 6 sơ đồ `ASIS-*.bpmn` + `.svg`, `review.md`.
-- BPMN To-be: `docs/02-discovery/bpmn/to-be/` (DOC-09 v1.4, QT-05A sửa theo D-044) — `process-specifications.md` là nguồn nghiệp vụ và **kịch bản kiểm thử T01 → T08**; `review.md` là kết quả review.
-- Phân hệ: `docs/05-system/module-catalog.md` (15 phân hệ M01 → M15, D-043).
-- **Mới (nháp):** BRD `03-analysis/BRD.md` (DOC-11) · Use case `03-analysis/use-case-diagram.md` (DOC-13, UC-01 → UC-30) + `use-cases/` (DOC-14, 8 UC lõi) · User story `03-analysis/user-stories.md` (DOC-15, 46 story, 183 AC) · Quyền `03-analysis/permission-matrix.md/.xlsx` (DOC-16) · `04-ui-ux/sitemap.md` (màn W-xx web, M-xx app) + `user-flows.md` (UF-01 → UF-06) (DOC-19) · `05-system/erd.dbml` + `data-dictionary.md` (DOC-25, 66 bảng).
-- **Mới 18/12 (nháp):** SRS `03-analysis/SRS.md` (DOC-17, FR-xxx-nn, NFR-01 → 16) · RTM `03-analysis/RTM.xlsx` + `RTM.md` (DOC-18) · `05-system/state-machines.md` (DOC-26, SM-01 → 13) + `sequence-diagrams.md` (DOC-27, SD-01 → 04) · `06-architecture/hla.md` (DOC-29) + `openapi.yaml` (DOC-30 v0.1) · `docs/adr/` ADR-001 → 005 (DOC-31) · `07-planning/product-backlog.md` + `.csv` (DOC-34) · `04-ui-ux/design-system.md` (DOC-21) + `wireframes.md` (DOC-20) + `stitch-prompts-muc1.md`.
-- Câu hỏi mở cho PO: không còn, đã trả lời hết 24/12 (D-065 → D-075).
-- Hình: dùng tới fig-74. Số kế tiếp: **fig-75**.
-- QT-03 đặt + nhận hàng: `docs/02-discovery/review-qt03-receiving.md` (D-031, E-01 → E-11).
-- Persona: `docs/02-discovery/personas.md` v1.2 · Đối thủ: `docs/01-research/competitors.md` + `feature-matrix.xlsx` · Gap: `docs/01-research/gap-analysis.md` · Pain point As-is: `docs/02-discovery/interview-notes/pain-point-analysis.md` (DOC-07).
-
-**Quy tắc quan trọng mọi AI phải biết:**
 0. **Không sửa, xóa hay di chuyển bất cứ file nào trong `docs/_legacy-do-not-touch/`** — chỉ đọc (D-014).
 0b. **AI không commit, không push.** PO tự commit và push cuối mỗi ngày; AI chỉ đề xuất tên commit theo mẫu `Day N - <Chủ đề> [Docs] vN.M` (vd `Day 2 - Persona & Competitor Research Docs v2.0`; sửa lại ngày cũ thì tăng số phụ, vd `Day 1 - Project Overview Docs v1.1`). Không thêm dòng `Co-Authored-By` của AI (D-015).
 1. **Không có khoản "phạt" trong lương.** Đi muộn chỉ ảnh hưởng giờ công thực tế + thưởng chuyên cần (mặc định tắt); lệch két không tự động trừ lương, mọi khoản thiếu (không có ngưỡng) đều mở hồ sơ cho Quản lý kết luận; khấu trừ chỉ gồm tạm ứng và bồi thường có biên bản (≤ 30%). (BR-10, 12, 18–22; C-01, C-02)
@@ -93,29 +32,82 @@ Bảng, tab, ô chọn, ô nhập, hộp thoại dùng chung trong `frontend/src
 13. **Kiến trúc đã chốt (D-045):** 5 service — identity (M01, M02), commerce (M03 → M09, dashboard M14), workforce (M10 → M12), payroll (M13), notification (M15) — sau Spring Cloud Gateway; bán + trừ tồn + két là **một giao dịch** trong commerce; sự kiện qua outbox + RabbitMQ; mỗi service một schema PostgreSQL. Đổi thì viết ADR mới.
 14. **Stitch:** khóa chỉ lấy từ biến môi trường `STITCH_API_KEY` (`.mcp.json` dùng `${STITCH_API_KEY}`); không đọc `.env`, không chép khóa vào chat hay tài liệu.
 
-**Cập nhật 20/12:** ADR-001 → 005 đã chốt (D-045). Phỏng vấn T006 hiện là **bản mô phỏng** (INT-01_chu-shop_MO-PHONG.md) — không ghi là phỏng vấn thật. Kế hoạch thiết kế: `04-ui-ux/design-plan.md` D-047 · 9 phối màu cá nhân, B2 mặc định (v0.3). Stitch: `.mcp.json` đã sửa về `${STITCH_API_KEY}`.
+Giao diện nay theo Figma đã chốt (D-060); quy tắc 7 và 14 về Stitch chỉ dùng khi PO yêu cầu.
 
-**Việc tiếp theo:**
-0. **Lịch (D-043):** CP2 31/12 (đo tốc độ), Gate 2 (Mức 1) 12/01, nộp 15/01. Lịch từng màn: `frontend/README.md`.
-1. T006 đã đóng: INT-02 v1.0 (24/12).
-2. Review bộ khung server, cơ sở dữ liệu, W-02 trước khi PO commit.
-3. 26/12: nối API đăng nhập, quên mật khẩu qua email, phân quyền (T033 → T035).
-4. T030: Jira đã đủ 53 thẻ (`BLM-1` → `BLM-53`, 24/12). Còn GitHub Project, cần PO cấp quyền `project`. Đã xếp 3 sprint, PO bấm bắt đầu S1 ngày 25/12.
-5. Figma đã theo D-066, D-068, D-073 ở page 3, 4, 5, 6, 7, 8. PO xem lại phần website. Khung nhận tại cửa hàng nằm ở page “Để sau”.
-6. [Kịch bản test](10-testing/test-cases.md) (DOC-40, 94 kịch bản) PO đã duyệt 24/12/2026, chưa chạy. Các chỗ tài liệu chưa khớp đã chốt hết (D-080 → D-088). Code xong story nào thì chạy kịch bản của story đó. Figma M-11, W-72, W-90, page 6 đã theo D-081, D-082.
-7. PO đăng ký Oracle Cloud miễn phí trước 08/01 (D-074).
+## Mở tài liệu nào khi cần
 
----
+| Cần | Mở |
+|---|---|
+| Quy tắc nghiệp vụ, đổi trả | `03-analysis/business-rules.md` (BR-01 → BR-46), `03-analysis/returns-and-refunds.md` |
+| Yêu cầu, tiêu chí nghiệm thu, quyền | `03-analysis/`: `SRS.md`, `user-stories.md`, `use-cases/`, `permission-matrix.md`, `RTM.md`, `BRD.md` |
+| Quyết định đầy đủ | `DECISION_LOG.md` |
+| Quy trình, kịch bản T01 → T08 | `02-discovery/bpmn/to-be/process-specifications.md` · As-is: `02-discovery/bpmn/as-is/` |
+| Dữ liệu, trạng thái, trình tự, phân hệ | `05-system/`: `erd.dbml`, `data-dictionary.md`, `state-machines.md`, `sequence-diagrams.md`, `module-catalog.md` |
+| Kiến trúc, API, ADR | `06-architecture/hla.md`, `06-architecture/openapi.yaml`, `adr/` |
+| Màn, luồng, thiết kế | `04-ui-ux/`: `sitemap.md`, `user-flows.md`, `design-system.md`, `storefront.md`, `store-day-flow.md` · [Figma](https://www.figma.com/design/Gxcx9NkS91sXnssAhqgtny/) |
+| Kịch bản test | `10-testing/test-cases.md` (xong story nào chạy kịch bản story đó) |
+| Cách chạy, cài đặt | [deployment/README.md](../deployment/README.md), [database/README.md](../database/README.md), `11-devops/tech-guide.md` |
+| Màn đã code, giả định, chỗ khác Figma | [frontend/README.md](../frontend/README.md) |
+| Backlog, lịch | `07-planning/product-backlog.md`, `00-initiation/replan-deadline-2027-01-15.md` |
+| Thuật ngữ, persona, đối thủ | `02-discovery/glossary.md`, `02-discovery/personas.md`, `01-research/` |
 
-## Lịch sử
+Hình mới đánh số từ **fig-79**.
 
-| Ngày | Phiên | Tóm tắt |
-|---|---|---|
-| 24/12/2026 | Ngày thật | Qua Gate 1; D-064 → D-075; sửa đồng bộ tài liệu, RTM, backlog, Excel; app: đăng nhập, khung quản trị, Tổng quan |
-| 18/12/2026 | Ngày thật | Làm trước task 21 → 24/12: DOC-26 12 SM + DOC-27 4 sequence (T019); SRS 103 FR (T027); RTM.xlsx + RTM.md (T028); HLA 5 service + ADR-001 → 005 + OpenAPI v0.1 (T029); backlog 44 mục + CSV (T030, chưa lên GitHub); design system v0.1 (T022); wireframe 32 màn Mức 1 + tự review UX (T020, T021, T026 một phần); prompt Stitch 29 màn; T023 → T025 bị chặn (thiếu STITCH_API_KEY); fig-41a → fig-56; PO-17 → PO-27, DQ-4 → DQ-6 |
-| 16/12/2026 | Ngày thật | Làm trước task 17 → 20/12: As-is 6 `.bpmn` (T009); DOC-13 (T012); DOC-16 + PO-14 → PO-16 (T098); DOC-14 8 UC (T013, T014); DOC-15 37 US / 122 AC (T015); DOC-11 BRD (T099); DOC-19 sitemap + user flow (T016, T017); DOC-25 ERD 49 bảng (T018); hình fig-33 → fig-40; Excel cập nhật, bỏ "phạt" ở PAY-01/03; PO chốt D-044 (chấm công máy quầy), sửa đồng bộ BR-09 v1.5, QT-05A, UC-19, sitemap, UF-01, ERD |
-| 18/12/2026 | Day 05 | D-036: sinh sơ đồ BPMN 2.0 thay PO vẽ tay (D-030 hết hiệu lực); 5 sơ đồ Day 04 + 7 sơ đồ Day 05 (QT-05A/B, QT-06, QT-07A/B, QT-08A/B, D-037 đề xuất); review 12 sơ đồ; đối chiếu nháp GPT Day 05 (bỏ "phạt", áp BR-10/16/17/19/20); PO-9 → PO-13; DOC-24 nháp Module Catalog + fig-31; PO chốt PO-9 → PO-13 → D-038 → D-042, DOC-12 v1.4, DOC-09 v1.3 |
-| 17/12/2026 | Day 04 | Review nháp GPT Day 04 (10 điểm lệch: QT-03 trái D-031, draw.io trái D-025/D-030…); DOC-09 đặc tả QT-01 → QT-04 (QT-03 tách 03A/03B), hình fig-27 → fig-30, checklist 15 tiêu chí, câu hỏi PO-5 → PO-8 → PO chốt D-032 → D-035, DOC-12 v1.3 |
-| 16/12/2026 | Day 03 | DOC-07 pain-point-analysis + mẫu INT-01; DOC-08 đặc tả 6 sơ đồ As-is, prompt tham khảo, checklist; hình fig-18 → fig-26; D-025 → D-031 (D-030 vẽ tay VP; D-031 đặt hàng + nhận theo đơn → 37 Must, BR-23 → BR-28, GAP-14, PPH-30/31); benchmark Mua hàng FM-41 → FM-45; review Day 03 + review QT-03. Commit: Day 1 v1.2, Day 2 v2.1, Day 3 v3.1 |
-| 15/12/2026 | Day 02 | DOC-05 personas, DOC-02 competitors + feature-matrix.xlsx (đối chiếu 13 nguồn), DOC-03 gap-analysis, validation-questions, vision-and-scope.md; review Day 02 |
-| 14/12/2026 | Day 01 | Khởi tạo repo và bộ tài liệu nền; DOC-12 v1.1, DOC-10, DOC-04, DOC-06; review Day 01 |
+## Việc cần nhớ theo mảng
+
+**Mọi API mới**
+- Kiểm quyền bằng `Caller.current().require(...)`. Commerce lấy doanh nghiệp bằng `caller.requireStore()`, quyền dữ liệu chung bằng `requireAnywhere`.
+- App gọi qua `api` trong `frontend/src/lib/backend.ts`, theo mẫu `features/auth/api-service.ts`. Dùng lại bảng, tab, hộp thoại trong `frontend/src/components/ui`.
+- Đổi DB thì thêm migration mới, không sửa bản đã có.
+- Bỏ `mockPlaceId` khi màn đó đã có API. Mục nào hết là trang chờ thì bỏ tên khỏi `WAITING` trong `[section].tsx`. Trang web có phần thay đổi trong địa chỉ phải khai báo `generateStaticParams`.
+
+**Bán tại quầy W-10 → W-14 (T049 → T055)**
+- Giữ `kioskSessionToken` khi nhập PIN; hiện app mới dùng tên người.
+- Thêm API tìm hàng nhanh `variants/search`.
+- Mở ca thu ngân phải hỏi người đó đã vào ca chưa (BR-07); chặn Ra ca khi ca thu ngân còn mở.
+- Đọc ngưỡng từ `setting`. Quản lý sửa giá nhập thì `cost_layer.unit_cost` đổi theo: phải quyết đơn đã ghi giá vốn có đổi không.
+- Có W-10 rồi thì hiện hóa đơn cửa hàng trong tài khoản khách.
+
+**Đổi trả tại quầy (T080)**
+- Tiền hoàn đúng R-01 → R-09. App kiểm đủ 9, server kiểm 7 (`RefundsTest`); thêm R-07 cây thứ hai nửa giá và R-08 giữ quà vào `Refunds.java`.
+
+**Công, chấm công (T065 → T067)**
+- Ảnh ở bảng `attendance_photo`, tự xóa theo Cài đặt; API xem ảnh làm cùng W-74.
+- Có W-73 thì đổi địa chỉ hai thông báo thiếu ảnh, đi muộn trong `Notice.java` (đang mở W-72).
+- Đã có `attendance_record` thì ca tự khóa.
+
+**M-60 tài khoản (T039)**
+- Làm nút Lấy mã PIN mới (khung Quên mã PIN đã chỉ người dùng tới đây; hiện Quản lý cấp ở W-70) và chuyển nút đăng xuất vào đây.
+
+**Mua hàng, kho**
+- Chưa chặn người chưa vào ca nhận hàng (UC-07 E5); chấm công đã có nên làm được.
+- Ngưỡng hạn dùng khi nhận cố định 60 ngày ở `GoodsReceipts.MIN_DAYS`, chưa đọc `receivingMinDays`. Mức cận hạn của Nhân viên cũng cố định 60 ngày vì họ không đọc được Cài đặt.
+- Nhập tồn đầu kỳ chỉ cho hàng có sẵn khi mới dùng Bloomie; hàng mới có tồn qua nhận hàng (D-090).
+
+**Sự kiện, thông báo, nhật ký**
+- Thông báo mới: ghi sự kiện có `userId` hoặc `userIds` vào `outbox`, thêm câu chữ và địa chỉ trong `Notice.java`. Service gửi lần đầu thì thêm `common-events` vào pom, khối `rabbitmq` và `bloomie.events.source` vào `application.yml`.
+- Chạy tay workforce, notification cần `RABBITMQ_PASSWORD`.
+- `AuditRecorded` của workforce và commerce còn chờ trong `outbox` tới khi identity-service có chỗ nhận.
+- App đang tự gọi `shifts/clear` khi cho nghỉ việc; sau này chuyển sang `EmployeeDeactivated`.
+- Thông báo đẩy cần PO có tài khoản Expo và bản cài trên điện thoại; app đang hỏi server mỗi 60 giây.
+
+**Website**
+- Thêm sản phẩm thì đóng gói lại web ([cách làm](../deployment/README.md#đóng-gói-website)). `/closed`, `/offline` là trang tĩnh; địa chỉ lạ trả `+not-found.html` kèm mã 404.
+- Khách chỉ thấy đơn đặt lúc đăng nhập hoặc đã tra đúng mã và số điện thoại; không gắn đơn chỉ vì trùng số.
+
+**Khác**
+- Ảnh tạm ở `task_photo`, `web_photo`; có kho ảnh riêng thì chuyển.
+- Chưa đối chiếu Figma: hộp "Đăng ký máy này", màn đặt mật khẩu lần đầu.
+- Trước khi phát hành: xem CI trên GitHub, rà cảnh báo npm. Cổng 8084 trên máy phát triển từng bị ứng dụng khác dùng.
+- Hai công cụ cùng sửa một thư mục thì chia rõ file trước.
+
+## Chờ PO
+
+- Website: số tài khoản nhận tiền, hotline, email, địa chỉ, phí giao, máy chủ gửi email.
+- Đăng ký Oracle Cloud miễn phí trước 08/01 (D-074); tài khoản Expo; quyền `project` cho GitHub Projects (T030).
+- Xem các giả định ở [ADR-005](adr/ADR-005-auth-jwt-device-pin.md) và [frontend/README.md](../frontend/README.md); hàng mới đang đặt mức tồn tối thiểu 5; xem `11-devops/tech-guide.md`.
+- Đối chiếu văn bản luật cho BR-17, BR-22 (D-008).
+
+## Việc tiếp theo
+
+Theo bảng "Còn lại trước 15/01" trong [PROGRESS.md](PROGRESS.md).
