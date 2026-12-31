@@ -2,6 +2,7 @@ package vn.bloomie.workforce;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +16,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import vn.bloomie.security.ApiException;
 import vn.bloomie.security.Caller;
+import vn.bloomie.security.Role;
 
 /**
  * Tên người làm, hỏi identity-service vì service này không đọc được schema đó (ADR-004).
@@ -27,6 +29,8 @@ class People {
      * @param manager   là Quản lý ở nơi đang hỏi
      */
     record Person(UUID id, UUID userId, String name, String employmentType, String homePlace, boolean working, boolean manager) {}
+
+    private record Settings(Map<String, Object> values) {}
 
     private final RestClient identity;
 
@@ -49,6 +53,18 @@ class People {
 
     List<Person> at(UUID branchId) {
         return ask("/v1/branches/" + branchId + "/people", new ParameterizedTypeReference<>() {}, "Chưa lấy được danh sách nhân viên");
+    }
+
+    /** Người đang gọi không làm ở nơi đó thì từ chối luôn, khỏi hỏi identity-service. */
+    List<Person> at(Caller caller, UUID branchId) {
+        if (!caller.roles().containsKey(Role.OWNER) && !caller.branches().contains(branchId)) throw Caller.forbidden();
+        return at(branchId);
+    }
+
+    /** Số phút ân hạn (BR-10). Quản lý và Chủ đọc thẳng Cài đặt, vì mức dưới đây chỉ trả cho máy quầy. */
+    int lateGrace() {
+        Settings settings = ask("/v1/settings", new ParameterizedTypeReference<>() {}, "Chưa đọc được Cài đặt");
+        return ((Number) settings.values().get("lateGraceMin")).intValue();
     }
 
     /** Mức chấm công trong Cài đặt của Bloomie. */

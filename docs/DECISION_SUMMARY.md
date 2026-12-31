@@ -3,7 +3,7 @@
 > Bản đọc đầu phiên. Bản đầy đủ, có lý do và ảnh hưởng: [DECISION_LOG.md](DECISION_LOG.md). **Hai bản lệch nhau thì theo bản đầy đủ.**
 > **Trước khi làm một mảng, tìm và đọc trọn dòng các mã của mảng đó trong DECISION_LOG** (cột Ảnh hưởng cũng có quy tắc), rồi đọc BR, SRS, story liên quan.
 > Có quyết định mới: ghi 1 dòng ở DECISION_LOG, thêm 1 dòng ngắn ở đây.
-> Tới **D-093** (25/12/2026). Có **hai dòng cùng mã D-043**: phân hệ và hạn chốt.
+> Tới **D-095** (30/12/2026). Có **hai dòng cùng mã D-043**: phân hệ và hạn chốt.
 
 ## Đã bị thay
 
@@ -88,6 +88,8 @@ Mục "một phần" là nhận xét khi đối chiếu các dòng với nhau; c
 - D-092: đổi ca đã công bố thì hỏi trước; người bị đổi báo "Mình không đổi được" một lần; lịch không tự đổi.
 - D-044, D-078: chấm công chỉ ở máy quầy đã đăng ký, bằng PIN và ảnh webcam; webcam lỗi vẫn ghi giờ và báo Quản lý.
 - D-038: không có ca thì không chấm được. D-039: đã chốt công thì không nhận chỉnh công; lương chưa khóa thì mở lại, đã khóa thì điều chỉnh kỳ sau.
+- D-094: ở lại sau ca từ 15 phút mới hiện ở W-74 chờ duyệt làm thêm; không duyệt thì không tính công.
+- D-095: kỳ công đã chốt thì Quản lý hoặc Chủ mở lại được, có lý do; gửi và chốt vẫn chỉ Quản lý.
 - D-055: Quản lý giao việc cho từng người, đổi lúc nào cũng được; chỉ người được giao tích được; việc dở không trừ lương.
 
 ## Lương

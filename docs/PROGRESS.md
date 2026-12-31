@@ -26,8 +26,10 @@
 | Kho | W-40, W-41 | T046, T047 | Kiểm kê (T081) |
 | Ca làm | W-71, W-72, M-10, M-11 | T060 → T062 | Màu ca mẫu, kéo thả |
 | Thông báo trong app | M-70 | T063 | Thông báo đẩy, cần tài khoản Expo (T075) |
-| Chấm công máy quầy | W-03 | T064 | Xem lại ảnh (T066); chặn ra ca khi két còn mở |
+| Chấm công máy quầy | W-03 | T064 | Chặn ra ca khi két còn mở |
+| Lịch sử công, duyệt chỉnh công, bảng công | M-12, W-74, M-40, W-73 | T065 → T067 | Chờ PO bấm thử; kiểm bảng lương đã khóa khi mở lại kỳ công (T072) |
 | Giao việc | W-80, W-04, M-20 | T068, T069 | — |
+| Bán tại quầy | W-10 | T049 → T053 | Chờ PO bấm thử. Chưa có màn thu tiền (T054), mở ca (T055), ô khách hàng (T048) |
 | Website và quản trị website | S-01 → S-49, W-20, W-22 → W-24, W-33 → W-36 | T057, T103 → T108 | Hóa đơn cửa hàng trong tài khoản khách (chờ W-10); thông tin thật của cửa hàng |
 
 **Chưa thử ở mọi mảng:** điện thoại thật, webcam thật, máy chủ email thật.
@@ -38,13 +40,10 @@
 |---|---|---|---|
 | App nhân viên | M-01 trang chủ, M-60 tài khoản | T039 | 27/12 |
 | Khách hàng | W-60 | T048 | 30/12 |
-| Bán tại quầy | W-10 | T049 → T053 | 31/12 → 01/01 |
 | Thanh toán, ca thu ngân | W-10 → W-14 | T054, T055 | 02/01 |
 | Tổng quan nối số liệu thật | W-01 (đang dùng dữ liệu giả) | T077 | 03/01 |
 | Đổi trả tại quầy | W-13, W-22, M-40 | T080 | 03/01 |
 | Tự kiểm tra bán hàng, kho | — | T058 | 03/01 |
-| Lịch sử công, chỉnh công | M-12, W-74, M-40 | T065 (phần còn lại), T066 | 07/01 |
-| Bảng công, chốt công | W-73 | T067 | 08/01 |
 | Chính sách lương, tạm ứng | W-90, W-91, M-32 | T070, T071 | 09/01 |
 | Tính lương và kiểm tra | — | T072, T076 | 10/01 |
 | Bảng lương, phiếu lương | W-92, W-93, M-31 | T073 → T075 | 11/01 |

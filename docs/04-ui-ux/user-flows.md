@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DOC-19 Sitemap + User Flow — phần 2: User Flow |
-| Phiên bản | v1.2 |
+| Phiên bản | v1.3 |
 | Ngày cập nhật | 24/12/2026 (D-068 → D-071) |
 | Trạng thái | **PO duyệt 24/12/2026 (D-075)** |
 | Nguồn | [sitemap.md](sitemap.md) (mã màn W-xx, M-xx), DOC-14 (8 use case lõi), DOC-15 (AC), DOC-12 v1.9 |
@@ -80,3 +80,4 @@ Mỗi màn chính cần đủ các trạng thái sau (đầu vào cho DOC-20 và
 | v1.0 | 16/12/2026 | 6 user flow Mức 1, trạng thái màn cho wireframe, hình 39a, 39b | PO |
 | v1.1 | 16/12/2026 | D-044: UF-01 vẽ lại — chấm công tại máy quầy bằng PIN + ảnh webcam (W-02 → W-03), thêm trạng thái W-03 | PO |
 | v1.2 | 24/12/2026 | D-068 → D-071: 3 vai trò, Đã nhận tiền, đếm mệnh giá, xác nhận công trước khi chốt | PO |
+| v1.3 | 30/12/2026 | D-095: Chủ cũng mở lại được kỳ công đã chốt, sửa hình 39b | PO |

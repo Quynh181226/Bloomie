@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Import(ApiTest.Keys.class)
 abstract class ApiTest {
-    private static final RSAKey KEY = newKey();
+    static final RSAKey KEY = newKey();
 
     @SuppressWarnings("resource")
     private static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>("postgres:16-alpine")
@@ -99,11 +99,14 @@ abstract class ApiTest {
     }
 
     String token(UUID business, String role, UUID branch) {
+        return sign(userId, 900, Map.of(BloomieJwt.USE, "user", BloomieJwt.STORE, business.toString(),
+                BloomieJwt.ROLES, Map.of(role, List.of(branch.toString()))));
+    }
+
+    static String sign(UUID subject, long seconds, Map<String, Object> extra) {
         var now = Instant.now();
-        var claims = JwtClaimsSet.builder().issuer(BloomieJwt.ISSUER).subject(userId.toString())
-                .issuedAt(now).expiresAt(now.plusSeconds(900)).claim(BloomieJwt.USE, "user")
-                .claim(BloomieJwt.STORE, business.toString())
-                .claim(BloomieJwt.ROLES, Map.of(role, List.of(branch.toString()))).build();
+        var claims = JwtClaimsSet.builder().issuer(BloomieJwt.ISSUER).subject(subject.toString())
+                .issuedAt(now.minusSeconds(600)).expiresAt(now.plusSeconds(seconds)).claims(c -> c.putAll(extra)).build();
         return new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(KEY))).encode(JwtEncoderParameters.from(claims)).getTokenValue();
     }
 

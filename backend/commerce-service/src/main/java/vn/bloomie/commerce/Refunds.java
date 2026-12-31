@@ -53,6 +53,17 @@ final class Refunds {
             rest -= off;
             shares.add(off);
         }
+        // Làm tròn có thể đẩy một dòng giá lẻ vượt quá giá của nó, phần vượt chuyển sang dòng còn chỗ.
+        rest = 0;
+        for (var i = 0; i < amounts.size(); i++) {
+            rest += Math.max(0, shares.get(i) - amounts.get(i));
+            shares.set(i, Math.min(shares.get(i), amounts.get(i)));
+        }
+        for (var i = 0; i < amounts.size() && rest > 0; i++) {
+            var more = Math.min(rest, amounts.get(i) - shares.get(i));
+            shares.set(i, shares.get(i) + more);
+            rest -= more;
+        }
         return shares;
     }
 

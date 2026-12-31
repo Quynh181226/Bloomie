@@ -10,21 +10,29 @@ import { useSession } from '@/features/auth/session';
 import { Bell } from '@/features/notifications/bell';
 import { colors } from '@/theme';
 
+type Tab = { label: string; icon: IconName; href?: Href & string };
+
+const APPROVE: Tab = { label: 'Duyệt', icon: 'checklist', href: '/app/approvals' };
 /** Tab dưới của app nhân viên (sitemap mục 3). Tab chưa có đường dẫn thì mờ đi tới khi code xong. */
-const TABS: { label: string; icon: IconName; href?: Href & string }[] = [
+const TABS: Tab[] = [
   { label: 'Hôm nay', icon: 'home' },
   { label: 'Lịch', icon: 'calendar', href: '/app/schedule' },
   { label: 'Việc', icon: 'checklist', href: '/app/tasks' },
   { label: 'Thu nhập', icon: 'wallet' },
   { label: 'Tôi', icon: 'user' },
 ];
+/** Quản lý có Duyệt thay cho Việc, Chủ chỉ có ba tab (khung M-40). */
+const MANAGER_TABS = TABS.map((tab) => (tab.label === 'Việc' ? APPROVE : tab));
+const OWNER_TABS: Tab[] = [{ label: 'Tổng quan', icon: 'home' }, APPROVE, { label: 'Tôi', icon: 'user' }];
 
 type Props = { title: string; onBack?: () => void; footer?: ReactNode; children: ReactNode };
 
 /** Khung một màn trên app nhân viên. Mở bằng máy tính thì giữ bề ngang như điện thoại. */
 export function AppScreen({ title, onBack, footer, children }: Props) {
   const insets = useSafeAreaInsets();
-  const { signOut } = useSession();
+  const { signOut, user } = useSession();
+  const roles = user?.roles ?? [];
+  const tabs = roles.includes('manager') ? MANAGER_TABS : roles.includes('owner') ? OWNER_TABS : TABS;
   const router = useRouter();
   const path = usePathname();
   return (
@@ -44,7 +52,7 @@ export function AppScreen({ title, onBack, footer, children }: Props) {
         <View className="min-h-0 flex-1">{children}</View>
         {footer ? <View className="border-t border-line bg-surface p-[16px]">{footer}</View> : null}
         <View className="flex-row border-t border-line bg-surface" style={{ paddingBottom: insets.bottom }}>
-          {TABS.map(({ label, icon, href }) => {
+          {tabs.map(({ label, icon, href }) => {
             const active = !!href && path.startsWith(href);
             return (
               <Pressable

@@ -133,7 +133,27 @@ Trong PowerShell, chạy `$env:EXPO_PUBLIC_DEMO_TERMINAL='1'; npm run web` để
 
 Với server thật: mở `/pos`, bấm **Đăng ký máy này**, Chủ hoặc Quản lý đăng nhập, chọn nơi và đặt tên máy. Xong thì tài khoản đó được đăng xuất và máy thành máy quầy. Chủ thu hồi máy thì lần nhập PIN kế tiếp máy trở về màn chưa đăng ký. Kho tổng không có nút Bán hàng (FR-SYS-16).
 
-Đồng hồ dùng giờ máy, trạng thái mạng do trình duyệt báo. Dòng dưới cùng lấy ca trong lịch đã công bố và tên người đang trong ca, hỏi lại mỗi phút. Quản trị dùng W-00 và tự đăng xuất sau 2 phút không thao tác ở chế độ máy quầy. Bán hàng: chỉ nhập PIN 6 số, máy tự biết là ai (D-078), đúng mã thì báo màn W-10 chưa làm. Sai thì nhập lại, không khóa. Danh sách máy và nút thu hồi nằm ở W-98.
+Đồng hồ dùng giờ máy, trạng thái mạng do trình duyệt báo. Dòng dưới cùng lấy ca trong lịch đã công bố và tên người đang trong ca, hỏi lại mỗi phút. Quản trị dùng W-00 và tự đăng xuất sau 2 phút không thao tác ở chế độ máy quầy. Bán hàng: chỉ nhập PIN 6 số, máy tự biết là ai (D-078), đúng mã thì vào W-10. Sai thì nhập lại, không khóa. Danh sách máy và nút thu hồi nằm ở W-98.
+
+## Bán tại quầy W-10
+
+Địa chỉ `/pos/sell`, chỉ vào được bằng nút Bán hàng ở màn chờ. Màn ở `src/features/pos`, quy tắc trong `rules.ts`, có kiểm tra tự động. Tồn, giá, lô, ngưỡng giảm và người duyệt do server kiểm lại.
+
+Dữ liệu giả có sẵn ca thu ngân của Phạm Thảo Vy (PIN 246813). Quản lý duyệt giảm giá bằng PIN 112358. Tải lại trang là về ban đầu.
+
+- Ô tìm luôn nhận chữ để quét liên tiếp. Phím tắt: F3 tìm, F4 đơn chờ, F6 giảm giá đơn, F8 người tư vấn, F9 thanh toán, F10 lưu đơn chờ.
+- Mỗi máy giữ tối đa 5 đơn chờ. Hàng trong đơn chờ được giữ, bỏ món ra là bán được ngay cho khách khác.
+- Đổi giỏ sau khi Quản lý duyệt thì phải duyệt lại.
+- Hết phiên PIN thì nhập lại mã, giỏ vẫn còn.
+
+Khác Figma:
+
+- Chân bảng đơn chờ ghi hàng được giữ cho khách. Figma ghi "chưa trừ tồn kho", dễ hiểu là chưa giữ (D-069).
+- Thêm dòng "Giảm giá đơn" trong giỏ, vì Figma vẽ hộp giảm giá nhưng chưa có chỗ mở.
+- Menu ở tên người bán có thêm bảng Phím tắt.
+- Chưa có ô Khách hàng (T048), màn thu tiền và in hóa đơn (T054), nút Mở ca (T055).
+
+**Giả định:** các phím tắt trên; "Hay bán" là 12 hàng bán nhiều nhất trong 30 ngày ở cửa hàng đó; trả thẻ hoặc ví phải ghi mã giao dịch; số hóa đơn chạy liên tục, không về 0001 mỗi ngày.
 
 ## Chấm công ở máy quầy W-03
 
@@ -245,17 +265,37 @@ Khác Figma:
 
 - Ngày bị đổi thành nghỉ thì không có nút "Mình không đổi được", Figma có vẽ (D-092). Báo rồi thì dòng đó hiện "Đã báo bận".
 - Nhãn "Vừa đổi" nền trắng có viền, Figma tô nền.
-- Tab con Chấm công mờ đi, chờ M-12.
 - Câu tổng số giờ trong tuần hiện cho mọi người, Figma chỉ vẽ ở người bán thời gian.
 - Gửi rồi thì bấm thẳng vào ngày để sửa. Nút Cập nhật đăng ký chỉ sáng khi có thay đổi. Bỏ hết các ngày thì nút thành Rút đăng ký.
 
 Chưa thử trên điện thoại thật, nhất là lúc bàn phím hiện lên che ô nhập giờ.
 
+## Chấm công M-12, W-73, W-74, M-40
+
+Màn ở `src/features/timesheet`, quy tắc trong `rules.ts`, có kiểm tra tự động. Chạy `npm run web:api` thì gọi server thật, chạy `npm run web` thì dùng dữ liệu giả trong `src/mocks/timesheet.ts`. Lượt chấm ở máy quầy giả không chảy sang đây, server thật thì có.
+
+| Màn | Địa chỉ | Ai dùng |
+|---|---|---|
+| M-12 công của tôi | `/app/schedule/attendance` | Người có ca: xem công, xin chỉnh, xác nhận công tháng |
+| W-73 bảng công | `/admin/attendance` | Quản lý gửi, chốt; mở lại thì cả Quản lý và Chủ (D-095) |
+| W-74 yêu cầu, làm thêm | `/admin/attendance/requests`, `/admin/attendance/overtime` | Quản lý duyệt cho nhân viên, Chủ duyệt cho Quản lý (D-070) |
+| M-40 duyệt nhanh | `/app/approvals` | Như trên, mới có phần chỉnh công |
+
+Khác Figma:
+
+- W-73 thêm nút Gửi cho nhân viên và các cột Xác nhận, Giờ làm thêm, Không chấm (D-076).
+- M-12 thêm tổng công của tháng và khung Xác nhận công.
+- Dòng đang chọn ở W-74 có mũi tên, Figma tô nền.
+- Chưa có nút Sang bảng lương, chờ W-92.
+- M-40 của Quản lý thay tab Việc như Figma vẽ.
+
+Chưa thử trên điện thoại thật.
+
 ## Thông báo M-70
 
 Chuông ở góc trên app nhân viên mở `/app/notifications`. Chuông ở trang quản trị mở hộp danh sách. Màn ở `src/features/notifications`. Chạy `npm run web:api` thì gọi server thật, chạy `npm run web` thì dùng dữ liệu giả trong `src/mocks/notifications.ts`.
 
-Có thông báo khi: công bố lịch, sửa ca đã công bố, có người báo không làm được ca, giao việc, đổi hạn, đổi người, bỏ việc, trả lại việc. Bấm vào thì mở đúng màn và tính là đã đọc. App hỏi server lúc mở và mỗi 60 giây.
+Có thông báo khi: công bố lịch, sửa ca đã công bố, có người báo không làm được ca, giao việc, đổi hạn, đổi người, bỏ việc, trả lại việc, xin chỉnh công, duyệt hoặc từ chối chỉnh công và làm thêm, có bảng công chờ xác nhận. Bấm vào thì mở đúng màn và tính là đã đọc. App hỏi server lúc mở và mỗi 60 giây.
 
 Khác Figma:
 
@@ -264,7 +304,7 @@ Khác Figma:
 - Chuông ẩn ở chính màn M-70.
 - Chưa làm hai khung "Thông báo đã cũ" và "Đăng nhập lại".
 
-Chưa có thông báo đẩy ra màn hình khóa, cần tài khoản Expo và bản cài trên điện thoại. Thông báo chỉnh công và phiếu lương chờ các màn đó. Chưa báo khi mở đăng ký ca rảnh mỗi thứ Hai (UC-17 bước 2).
+Chưa có thông báo đẩy ra màn hình khóa, cần tài khoản Expo và bản cài trên điện thoại. Thông báo phiếu lương chờ màn đó. Chưa báo khi mở đăng ký ca rảnh mỗi thứ Hai (UC-17 bước 2).
 
 ## Nhân sự W-70
 
@@ -303,15 +343,15 @@ Ngày theo Excel kế hoạch, giữ nguyên theo D-064, trừ các thay đổi 
 | 28/12 | W-30 danh sách sản phẩm, W-31 tạo và sửa sản phẩm, lô và hạn dùng | T041 → T043 | Xong giao diện, sớm hơn lịch. Số lô và hạn dùng nhập ở Kho, sau này cả khi nhận hàng (W-52) |
 | 29/12 | W-50 nhà cung cấp, W-51 đơn đặt hàng, W-52 nhận hàng | T045, T100, T101 | Xong, sớm hơn lịch |
 | 30/12 | W-40 tồn kho, W-41 cảnh báo, W-60 khách hàng | T046 → T048 | Xong W-40, W-41, sớm hơn lịch. Còn W-60 |
-| 31/12 | W-10 bán tại quầy: tìm, quét, giỏ, đơn chờ. **CP2: đo tốc độ** | T049, T050 | |
-| 01/01 | W-10: người tư vấn, phím tắt, giảm giá | T051 → T053 | |
+| 31/12 | W-10 bán tại quầy: tìm, quét, giỏ, đơn chờ. **CP2: đo tốc độ** | T049, T050 | Sẵn sàng bấm thử, sớm hơn lịch. Chưa đo tốc độ |
+| 01/01 | W-10: người tư vấn, phím tắt, giảm giá | T051 → T053 | Sẵn sàng bấm thử, sớm hơn lịch |
 | 02/01 | W-10 thanh toán và in; W-11 mở ca, W-12 đóng ca, W-13 hóa đơn, W-14 ca thu ngân | T054, T055 | |
 | 03/01 | W-01 nối số liệu thật. Đổi trả tại quầy. Tự kiểm tra bán hàng và kho | T077, T080, T058 | |
 | 04/01 | W-71 ca mẫu, W-72 lịch tuần | T060, T061 | Xong, sớm hơn lịch |
 | 05/01 | M-10 lịch của tôi, M-11 đăng ký ca rảnh, M-70 thông báo | T062, T063 | Xong, sớm hơn lịch. Còn thông báo đẩy ra điện thoại |
 | 06/01 | W-03 chấm công máy quầy | T064 | Xong, sớm hơn lịch |
-| 07/01 | M-12 lịch sử công, W-74 duyệt chỉnh công, M-40 duyệt nhanh | T065, T066 | |
-| 08/01 | W-73 bảng công, W-80 giao việc, W-04 việc của ca, M-20 việc của tôi | T067 → T069 | Xong W-80, W-04, M-20, sớm hơn lịch. Còn W-73 |
+| 07/01 | M-12 lịch sử công, W-74 duyệt chỉnh công, M-40 duyệt nhanh | T065, T066 | Xong, sớm hơn lịch. M-40 mới có phần chỉnh công |
+| 08/01 | W-73 bảng công, W-80 giao việc, W-04 việc của ca, M-20 việc của tôi | T067 → T069 | Xong, sớm hơn lịch |
 | 09/01 | W-90 chính sách lương, W-91 tạm ứng, M-32 xin tạm ứng | T070, T071 | |
 | 10/01 | Không có màn mới, làm phần tính lương | T072, T076 | |
 | 11/01 | W-92 bảng lương, W-93 phản hồi, M-31 phiếu lương | T073 → T075 | |

@@ -12,7 +12,7 @@ const GATEWAY_PORT = 8080, WEB_ORIGIN = 'http://localhost:3000';
 
 const services = ['identity', 'commerce', 'workforce', 'payroll', 'notification'];
 // Bảng kỹ thuật, không nằm trong 66 bảng nghiệp vụ của ERD.
-const technicalTables = ['attendance_photo', 'flyway_schema_history', 'refresh_token', 'outbox', 'processed_event', 'shift_change', 'task_photo',
+const technicalTables = ['attendance_photo', 'discount_approval', 'flyway_schema_history', 'refresh_token', 'outbox', 'processed_event', 'shift_change', 'task_photo',
   'booking_block', 'booking_slot', 'stock_hold', 'web_attempt', 'web_event', 'web_message', 'web_photo', 'web_session', 'web_settings'];
 const root = join(import.meta.dirname, '..');
 const project = 'bloomie-test-' + randomBytes(6).toString('hex');
@@ -516,7 +516,7 @@ try {
     SMTP_HOST: '127.0.0.1', SMTP_PORT: String(mailServer.address().port) };
   for (const name of services) {
     const key = name.toUpperCase() + '_DB_PASSWORD';
-    start(name, { DB_PORT, DB_HOST: '127.0.0.1', [key]: secrets[key], IDENTITY_URL: url('identity'),
+    start(name, { DB_PORT, DB_HOST: '127.0.0.1', [key]: secrets[key], IDENTITY_URL: url('identity'), WORKFORCE_URL: url('workforce'),
       ...(name === 'identity' && identityOnly), ...(['identity', 'commerce'].includes(name) && people), ...(['workforce', 'notification'].includes(name) && broker), ...(name === 'workforce' && { SPRING_PROFILES_ACTIVE: 'demo' }) });
     routes[name.toUpperCase() + '_URL'] = url(name);
   }

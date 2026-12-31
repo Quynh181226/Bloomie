@@ -14,7 +14,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
 /**
- * Giữ, xuất và nhập lại hàng của đơn website (BR-06, SM-01). Mọi hàm phải gọi trong giao dịch của đơn.
+ * Giữ, xuất và nhập lại hàng của đơn website và đơn tại quầy (BR-06, BR-43, SM-01, SM-02). Mọi hàm phải gọi trong giao dịch của đơn.
  * Khóa biến thể theo một thứ tự cố định như {@link Stock}, nên hai khách mua món cuối cùng thì chỉ một người được.
  */
 @Component
@@ -85,11 +85,20 @@ class StockHolds {
      * @param sale dòng đơn bán thì ghi lại giá vốn, dòng đổi món thì không
      */
     void ship(Collection<UUID> lines, UUID document, boolean sale) {
+        ship(lines, document, sale, "WEB_SHIP", "WEB");
+    }
+
+    /** Khách trả tiền ở quầy rồi cầm hàng về luôn. */
+    void sell(Collection<UUID> lines, UUID order) {
+        ship(lines, order, true, "SALE", "POS");
+    }
+
+    private void ship(Collection<UUID> lines, UUID document, boolean sale, String type, String source) {
         var now = Timestamp.from(clock.instant());
         for (var held : take(lines)) {
             db.sql("UPDATE stock_balance SET on_hand = on_hand - :qty, reserved = reserved - :qty, version = version + 1 WHERE id = :id")
                     .param("qty", held.qty()).param("id", held.balanceId()).update();
-            move(held.balanceId(), "WEB_SHIP", -held.qty(), document, now);
+            move(held.balanceId(), type, -held.qty(), source, document, now);
             var rest = held.qty();
             for (var layer : db.sql("""
                     SELECT id, qty_left, unit_cost FROM cost_layer
@@ -141,7 +150,7 @@ class StockHolds {
                     ON CONFLICT (branch_id, variant_id, lot_id, location)
                     DO UPDATE SET on_hand = stock_balance.on_hand + excluded.on_hand, version = stock_balance.version + 1
                     RETURNING id""").params(UUID.randomUUID(), branch, cost.variantId(), cost.lotId(), back).query(UUID.class).single();
-            move(balance, "RETURN", back, document, now);
+            move(balance, "RETURN", back, "WEB", document, now);
             rest -= back;
         }
         if (rest > 0) throw new IllegalStateException("Order line " + orderLine + " has no cost for " + rest + " items");
@@ -166,14 +175,14 @@ class StockHolds {
                 .param("lines", lines).query(Held.class).list();
     }
 
-    private void lock(Collection<UUID> variants) {
+    void lock(Collection<UUID> variants) {
         if (variants.isEmpty()) return;
         db.sql("SELECT id FROM product_variant WHERE id IN (:ids) ORDER BY id FOR UPDATE").param("ids", variants).query(UUID.class).list();
     }
 
-    private void move(UUID balance, String type, int qty, UUID document, Timestamp at) {
-        db.sql("INSERT INTO stock_movement (balance_id, type, qty, ref_type, ref_id, at) VALUES (?, ?, ?, 'WEB', ?, ?)")
-                .params(balance, type, qty, document, at).update();
+    private void move(UUID balance, String type, int qty, String source, UUID document, Timestamp at) {
+        db.sql("INSERT INTO stock_movement (balance_id, type, qty, ref_type, ref_id, at) VALUES (?, ?, ?, ?, ?, ?)")
+                .params(balance, type, qty, source, document, at).update();
     }
 
     private LocalDate today() {

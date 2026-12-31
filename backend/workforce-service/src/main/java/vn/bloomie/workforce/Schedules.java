@@ -11,7 +11,6 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -350,16 +349,7 @@ class Schedules {
 
     /** Sửa lịch đã công bố thì ghi nhật ký (D-070). */
     private void log(Caller caller, UUID branchId, String action, Assigned before, Assigned after, String reason) {
-        var shift = after == null ? before : after;
-        var audit = new LinkedHashMap<String, Object>();
-        audit.put("actorId", caller.userId());
-        audit.put("entity", "shift_assignment");
-        audit.put("entityId", shift.id());
-        audit.put("action", action);
-        audit.put("oldValue", before);
-        audit.put("newValue", after);
-        audit.put("reason", reason);
-        outbox.add("AuditRecorded", branchId, audit);
+        outbox.audit(caller, branchId, "shift_assignment", (after == null ? before : after).id(), action, before, after, reason);
     }
 
     /**

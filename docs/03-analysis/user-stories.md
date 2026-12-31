@@ -349,7 +349,7 @@ Quản lý tự thêm người mới ở nơi mình phụ trách, với vai trò
 |---|---|---|---|
 | AC1 | Còn 1 yêu cầu chỉnh công Chờ duyệt | Bấm Chốt công | Không chốt; liệt kê việc tồn (T08-1) |
 | AC2 | Không còn việc tồn | Chốt công | Kỳ công khóa; không nhận chỉnh công nữa (BR-32) |
-| AC3 | Đã chốt, bảng lương chưa khóa | Quản lý mở lại chốt | Được, có ghi nhật ký; người có công thay đổi phải xác nhận lại (BR-32) |
+| AC3 | Đã chốt, bảng lương chưa khóa | Quản lý hoặc Chủ mở lại chốt, có lý do (D-095) | Được, có ghi nhật ký; người có công thay đổi phải xác nhận lại (BR-32) |
 | AC4 | Vy chưa xác nhận công tháng | Quản lý bấm Chốt công | Không chốt; hiện tên Vy trong danh sách chưa xác nhận (BR-44, D-071) |
 | AC5 | Anh Huy đã rà và gửi bảng công tháng 12; Vy tự nhẩm 82 giờ, bảng ghi 80 giờ | Vy mở từng ngày, thấy ngày 10/12 thiếu 2 giờ, bấm Sai, gửi chỉnh công | Yêu cầu tới Quản lý; duyệt xong bảng thành 82 giờ, Vy xem lại rồi bấm Xác nhận (BR-44) |
 | AC6 | Đang giữa tháng, ngày 15/12 | Vy mở M-12 | Thấy số ngày công, giờ công tạm tính tới hôm nay và cách tính từng ngày; chưa có nút Xác nhận vì Quản lý chưa gửi bảng công (D-076) |

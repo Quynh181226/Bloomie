@@ -222,7 +222,7 @@ Giả định A-01 → A-09 (DOC-12 mục 6) và thêm **A-10**: *bản đầu k
 | FR-ATT-11 | Khi duyệt: cập nhật giờ, tính lại muộn / giờ công, lưu cũ → mới, người duyệt, thời điểm | US-ATT-03 AC1 | 1 |
 | FR-ATT-12 | Hiện bảng công tháng (nhân viên × ngày: giờ công, phút muộn, về sớm, ca thiếu giờ ra) và tổng theo nhân viên | US-ATT-05, ATT-05 | 1 |
 | FR-ATT-13 | Chỉ cho chốt kỳ công khi không còn yêu cầu chờ duyệt, ca thiếu giờ ra và **người chưa xác nhận công**; nếu còn, liệt kê kèm link sang W-74 | US-ATT-05 AC1, AC2, AC4, T08-1, BR-44 | 1 |
-| FR-ATT-14 | Cho Quản lý mở lại kỳ đã chốt khi bảng lương kỳ đó chưa khóa; ghi nhật ký; hủy bảng lương nháp; người có công thay đổi phải xác nhận lại | US-ATT-05 AC3, BR-32 | 1 |
+| FR-ATT-14 | Cho Quản lý hoặc Chủ (D-095) mở lại kỳ đã chốt khi bảng lương kỳ đó chưa khóa; bắt buộc lý do, ghi nhật ký; hủy bảng lương nháp; người có công thay đổi phải xác nhận lại | US-ATT-05 AC3, BR-32 | 1 |
 | FR-ATT-15 | Cuối tháng Quản lý rà bảng công rồi bấm **Gửi cho nhân viên**; chỉ gửi được khi không còn ca thiếu giờ ra và yêu cầu chờ duyệt. Trên app, nhân viên so với công mình tự tính rồi bấm **Xác nhận công**, hoặc gửi chỉnh công nếu sai; nhắc bằng thông báo; Quản lý xác nhận thay phải ghi lý do | US-ATT-05 AC4, AC5, BR-44 (D-071, D-076) | 1 |
 
 ### 3.11 M12 Công việc

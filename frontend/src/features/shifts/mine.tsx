@@ -24,7 +24,7 @@ import { shiftsService } from './service';
 import type { FreeChoice, FreeDay, OwnShift, OwnWeek, Registration, ShiftChange } from './types';
 
 const weekLabel = (monday: string) => `${dayMonth(monday)} – ${dayMonth(addDays(monday, 6))}`;
-const Loading = () => (
+export const Loading = () => (
   <Txt role="status" className="text-[16px] leading-[22px] text-muted">
     Đang tải…
   </Txt>
@@ -32,8 +32,10 @@ const Loading = () => (
 
 type Tab = 'schedule' | 'register' | 'attendance';
 
-/** Khung chung của hai màn trong tab Lịch. Chấm công (M-12) chưa code nên còn mờ. */
-function ScheduleScreen({ tab, title, footer, children }: { tab: Tab; title: string; footer?: ReactNode; children: ReactNode }) {
+const PATHS = { schedule: '/app/schedule', register: '/app/schedule/register', attendance: '/app/schedule/attendance' } as const;
+
+/** Khung chung của ba màn trong tab Lịch. */
+export function ScheduleScreen({ tab, title, footer, children }: { tab: Tab; title: string; footer?: ReactNode; children: ReactNode }) {
   const router = useRouter();
   const { user } = useSession();
   const works = hasShifts(user?.roles ?? []);
@@ -47,10 +49,10 @@ function ScheduleScreen({ tab, title, footer, children }: { tab: Tab; title: str
               options={[
                 { value: 'schedule', label: 'Lịch' },
                 { value: 'register', label: 'Đăng ký' },
-                { value: 'attendance', label: 'Chấm công', disabled: true },
+                { value: 'attendance', label: 'Chấm công' },
               ]}
               value={tab}
-              onChange={(next) => router.replace(next === 'register' ? '/app/schedule/register' : '/app/schedule')}
+              onChange={(next) => router.replace(PATHS[next])}
             />
             {children}
           </>
@@ -232,7 +234,7 @@ function ChangeSheet({ change, now, onAnswered, onClose }: ChangeProps) {
   );
 }
 
-const Arrow = ({ icon, label, onPress }: { icon: 'chevron-left' | 'chevron-right'; label: string; onPress: () => void }) => (
+export const Arrow = ({ icon, label, onPress }: { icon: 'chevron-left' | 'chevron-right'; label: string; onPress: () => void }) => (
   <Pressable
     role="button"
     aria-label={label}

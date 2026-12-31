@@ -84,6 +84,14 @@ abstract class ApiTest {
             exchange.getResponseBody().write(body);
             exchange.close();
         });
+        // W-98: Quản lý và Chủ đọc được Cài đặt. Đường attendance-rules ở trên chỉ dành cho máy quầy.
+        identity.createContext("/v1/settings", exchange -> {
+            var body = new ObjectMapper().writeValueAsBytes(Map.of("values", RULES));
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
         identity.start();
         registry.add("spring.datasource.url", DB::getJdbcUrl);
         registry.add("WORKFORCE_DB_PASSWORD", () -> "test");
@@ -169,6 +177,15 @@ abstract class ApiTest {
         clock.now = java.time.LocalDateTime.parse(local).atZone(ZoneId.of("Asia/Ho_Chi_Minh")).toInstant();
     }
 
+    Person managerAt(UUID branch, String name) {
+        return worksAt(branch, new Person(UUID.randomUUID(), UUID.randomUUID(), name), "FULL_TIME", true, true);
+    }
+
+    /** Chủ đi được mọi nơi và không nằm trong danh sách người làm của nơi nào. */
+    String owner() {
+        return user(new Person(UUID.randomUUID(), UUID.randomUUID(), "Lê Thị Hà"), "OWNER", store1);
+    }
+
     Person person(String name, UUID branch) {
         return worksAt(branch, new Person(UUID.randomUUID(), UUID.randomUUID(), name), "FULL_TIME", true);
     }
@@ -196,6 +213,19 @@ abstract class ApiTest {
         db.sql("INSERT INTO shift_assignment (id, schedule_id, employee_id, work_date, start_time, end_time) VALUES (?, ?, ?, ?, ?, ?)")
                 .params(id, schedule, person.employeeId(), day, LocalTime.parse(start), LocalTime.parse(end)).update();
         return id;
+    }
+
+    /** Chấm công ở máy quầy như thật. Giờ ra null là quên Ra ca. */
+    void clocked(Person person, UUID branch, UUID shift, LocalDate day, String in, String out) {
+        press(person, branch, shift, day, "IN", in);
+        if (out != null) press(person, branch, shift, day, "OUT", out);
+    }
+
+    private void press(Person person, UUID branch, UUID shift, LocalDate day, String action, String time) {
+        at(day + "T" + time);
+        var reply = post("/v1/kiosk/attendance", pin(person, branch, "ATTENDANCE"),
+                Map.of("shiftId", shift, "action", action, "photo", "data:image/jpeg;base64,AAAA"));
+        if (reply.status() != 201) throw new AssertionError(reply);
     }
 
     String manager() {

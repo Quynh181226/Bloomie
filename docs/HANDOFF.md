@@ -61,20 +61,23 @@ Hình mới đánh số từ **fig-79**.
 - Đổi DB thì thêm migration mới, không sửa bản đã có.
 - Bỏ `mockPlaceId` khi màn đó đã có API. Mục nào hết là trang chờ thì bỏ tên khỏi `WAITING` trong `[section].tsx`. Trang web có phần thay đổi trong địa chỉ phải khai báo `generateStaticParams`.
 
-**Bán tại quầy W-10 → W-14 (T049 → T055)**
-- Giữ `kioskSessionToken` khi nhập PIN; hiện app mới dùng tên người.
-- Thêm API tìm hàng nhanh `variants/search`.
+**Bán tại quầy W-11 → W-14 (T054, T055)**
+- API chốt đơn `pos/orders` đã có và có test. T054 chỉ cần nối: thay hộp "Thanh toán" ở cuối `features/pos/screen.tsx`, thêm `sell` vào `PosService`.
+- Bảng `cash_shift` chưa có chỗ tạo dòng: với server thật, W-10 dừng ở hộp "Chưa mở ca thu ngân" tới khi có T055.
+- Chưa có ô khách hàng trong giỏ và cột khách trong lệnh chốt đơn (T048).
 - Mở ca thu ngân phải hỏi người đó đã vào ca chưa (BR-07); chặn Ra ca khi ca thu ngân còn mở.
-- Đọc ngưỡng từ `setting`. Quản lý sửa giá nhập thì `cost_layer.unit_cost` đổi theo: phải quyết đơn đã ghi giá vốn có đổi không.
+- Quản lý sửa giá nhập thì `cost_layer.unit_cost` đổi theo: phải quyết đơn đã ghi giá vốn có đổi không.
 - Có W-10 rồi thì hiện hóa đơn cửa hàng trong tài khoản khách.
 
 **Đổi trả tại quầy (T080)**
 - Tiền hoàn đúng R-01 → R-09. App kiểm đủ 9, server kiểm 7 (`RefundsTest`); thêm R-07 cây thứ hai nửa giá và R-08 giữ quà vào `Refunds.java`.
 
-**Công, chấm công (T065 → T067)**
-- Ảnh ở bảng `attendance_photo`, tự xóa theo Cài đặt; API xem ảnh làm cùng W-74.
-- Có W-73 thì đổi địa chỉ hai thông báo thiếu ảnh, đi muộn trong `Notice.java` (đang mở W-72).
-- Đã có `attendance_record` thì ca tự khóa.
+**Công, chấm công (T065 → T067 chờ PO bấm thử)**
+- Cách tính ở `WorkTime.java`, gộp theo tháng ở `WorkDays.java`, app ở `src/features/timesheet`.
+- T072 cần thêm API `timesheet-periods/{id}/summary` và chặn mở lại kỳ công khi bảng lương đã khóa (`Timesheets.reopen`). Sự kiện `TimesheetPeriodClosed` đã phát.
+- Xác nhận công chỉ còn giá trị khi giờ công và giờ làm thêm chưa đổi từ lúc bấm.
+- Profile `demo` có sẵn công tháng trước để thử gửi và chốt (`DemoAttendance`).
+- Đăng nhập app xong Quản lý và Chủ vẫn vào `/app/tasks`, có M-01 thì đổi.
 
 **M-60 tài khoản (T039)**
 - Làm nút Lấy mã PIN mới (khung Quên mã PIN đã chỉ người dùng tới đây; hiện Quản lý cấp ở W-70) và chuyển nút đăng xuất vào đây.

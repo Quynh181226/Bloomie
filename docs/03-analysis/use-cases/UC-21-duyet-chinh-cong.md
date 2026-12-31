@@ -42,7 +42,7 @@ Sửa lượt chấm quên hoặc sai **có duyệt và có dấu vết** (giờ
 
 | Mã | Tình huống | Hệ thống phản hồi |
 |---|---|---|
-| E1 | Gửi yêu cầu cho ca thuộc kỳ đã chốt | Không nhận yêu cầu (BR-32). Bảng lương chưa khóa → Quản lý mở lại chốt công (ghi nhật ký) rồi xử lý; đã khóa → không sửa nữa (BR-14); vì vậy mỗi người phải xác nhận công trước khi chốt (BR-44) |
+| E1 | Gửi yêu cầu cho ca thuộc kỳ đã chốt | Không nhận yêu cầu (BR-32). Bảng lương chưa khóa → Quản lý hoặc Chủ (D-095) mở lại chốt công (ghi nhật ký) rồi xử lý; đã khóa → không sửa nữa (BR-14); vì vậy mỗi người phải xác nhận công trước khi chốt (BR-44) |
 | E2 | Giờ đề nghị nằm ngoài khung ca quá xa (vd ra ca 22:45 cho ca Sáng kết thúc 14:45) | Hệ thống cảnh báo; phần ngoài ca chỉ tính khi có làm thêm đã duyệt (BR-10) |
 | E3 | Hai yêu cầu cho cùng một lượt | Chỉ giữ yêu cầu Chờ duyệt mới nhất; yêu cầu cũ chuyển "Đã thay thế" |
 

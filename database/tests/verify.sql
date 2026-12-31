@@ -11,8 +11,8 @@ DECLARE
 BEGIN
     FOR spec IN SELECT * FROM (VALUES
         ('identity', 12, 75, 17),
-        ('commerce', 47, 377, 56),
-        ('workforce', 14, 108, 8),
+        ('commerce', 48, 391, 57),
+        ('workforce', 14, 115, 8),
         ('payroll', 7, 49, 3),
         ('notification', 2, 9, 0)
     ) AS expected(svc, tables, cols, fks)

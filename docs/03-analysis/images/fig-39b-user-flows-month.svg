@@ -62,7 +62,7 @@
 <text x="1037" y="328" font-size="10.5" text-anchor="middle" fill="#101828">Nhân viên</text>
 <text x="1037" y="341" font-size="10.5" text-anchor="middle" fill="#101828">nhận kết quả</text>
 <path d="M257 364 L257 388" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="262" y="380" font-size="9.5" fill="#B42318">đã chốt</text>
-<rect x="196" y="390" width="220" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="204" y="404" font-size="10" fill="#101828">Không nhận yêu cầu; Quản lý mở lại</text><text x="204" y="417" font-size="10" fill="#101828">sửa ngay trước khi chốt</text>
+<rect x="196" y="390" width="220" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="204" y="404" font-size="10" fill="#101828">Không nhận; Quản lý hoặc Chủ mở lại</text><text x="204" y="417" font-size="10" fill="#101828">kỳ công, nếu chưa khóa lương</text>
 <path d="M725 364 L725 388" stroke="#B42318" stroke-width="1.2" marker-end="url(#r)"/><text x="730" y="380" font-size="9.5" fill="#B42318">không</text>
 <rect x="664" y="390" width="200" height="34" rx="6" fill="#FEF3F2" stroke="#F04438"/><text x="672" y="404" font-size="10" fill="#101828">Từ chối + lý do bắt buộc;</text><text x="672" y="417" font-size="10" fill="#101828">công giữ nguyên</text>
 <path d="M864 407 L1037 407 L1037 362" stroke="#B42318" stroke-dasharray="4 3" fill="none" marker-end="url(#r)"/>

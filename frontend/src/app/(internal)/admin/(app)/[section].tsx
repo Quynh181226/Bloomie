@@ -5,7 +5,7 @@ import { Txt } from '@/components/ui/txt';
 import { MENU } from '@/features/admin/menu';
 
 /** Mục chưa code. Code xong thì bỏ khỏi đây, nếu không bản đóng gói sẽ thiếu các trang con của mục đó. */
-const WAITING = ['customers', 'attendance', 'payroll', 'reports'];
+const WAITING = ['customers', 'payroll', 'reports'];
 
 export const generateStaticParams = () => WAITING.map((section) => ({ section }));
 

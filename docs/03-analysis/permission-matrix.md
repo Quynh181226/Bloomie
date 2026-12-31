@@ -80,7 +80,7 @@
 | 40 | M11 Chấm công | Lượt chấm, giờ công, muộn / về sớm | ATT-02 | X | X | X (m) | Không ai sửa trực tiếp |
 | 41 | M11 Chấm công | Gửi yêu cầu chỉnh công | ATT-03 | — | T (m) | T (m) |  |
 | 42 | M11 Chấm công | Duyệt / từ chối chỉnh công | ATT-03 | X D | D | — | Q4; Chủ duyệt yêu cầu của Quản lý (D-070) |
-| 43 | M11 Chấm công | Bảng công tháng: xác nhận công của mình; chốt công, mở lại chốt | ATT-05 | X | X D | X D (m) | Mỗi người xác nhận công của mình trước khi chốt (BR-44) |
+| 43 | M11 Chấm công | Bảng công tháng: xác nhận công của mình; chốt công, mở lại chốt | ATT-05 | X | X D | X D (m) | Mỗi người xác nhận công của mình trước khi chốt (BR-44). Riêng mở lại chốt thì Chủ cũng được (D-095) |
 | 44 | M12 Công việc | Việc mẫu để giao nhanh | TSK-01 | X | X T S Ẩ | — |  |
 | 45 | M12 Công việc | Giao việc cho từng người: theo tuần, theo ngày, trong ca | TSK-01 | X | X T S Ẩ | — | BR-33 (D-055) |
 | 46 | M12 Công việc | Đổi người, dời ngày, bỏ, trả lại việc | TSK-02 | X | X T S Ẩ | — | Báo người cũ và người mới |

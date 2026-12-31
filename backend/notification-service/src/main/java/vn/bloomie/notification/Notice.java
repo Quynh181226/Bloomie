@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -33,11 +34,20 @@ record Notice(UUID userId, String title, String deepLink) {
             }
             case "ShiftDeclined" -> one(p, name(p, "name") + " không làm được ca " + day(date(p, "date")),
                     week(event));
-            // Chưa có bảng công (T066) nên mở lịch tuần đó.
             case "LateRepeated" -> each(p, name(p, "name") + " đi muộn lần thứ " + need(p, "count").asInt() + " trong tháng "
-                    + date(p, "date").getMonthValue(), week(event));
+                    + date(p, "date").getMonthValue(), timesheet(event, "", date(p, "date")));
             case "AttendancePhotoMissing" -> each(p, name(p, "name") + " chấm công lúc " + moment(p, "at") + " thiếu ảnh, webcam lỗi",
-                    week(event));
+                    timesheet(event, "", Instant.parse(need(p, "at").asText()).atZone(ZONE).toLocalDate()));
+            case "RequestSubmitted" -> each(p, name(p, "name") + " xin chỉnh công ca " + day(date(p, "date")),
+                    timesheet(event, "/requests", date(p, "date")));
+            case "RequestDecided" -> one(p, "Yêu cầu chỉnh công ca " + day(date(p, "date"))
+                    + (need(p, "approved").asBoolean() ? " đã được duyệt" : " bị từ chối: " + name(p, "note")), ownTimesheet(YearMonth.from(date(p, "date"))));
+            case "OvertimeDecided" -> one(p, need(p, "minutes").asInt() + " phút làm thêm " + day(date(p, "date"))
+                    + (need(p, "approved").asBoolean() ? " đã được duyệt" : " không được duyệt: " + name(p, "note")), ownTimesheet(YearMonth.from(date(p, "date"))));
+            case "TimesheetSent" -> {
+                var month = YearMonth.parse(need(p, "month").asText());
+                yield each(p, "Bảng công tháng " + month.getMonthValue() + " đã có, bạn xem rồi xác nhận nhé", ownTimesheet(month));
+            }
             case "TaskAssigned" -> {
                 var days = need(p, "dates").size();
                 yield days > 1 ? one(p, "Việc mới: " + name(p, "title") + ", " + days + " ngày từ " + firstDay(p), "/app/tasks")
@@ -62,6 +72,16 @@ record Notice(UUID userId, String title, String deepLink) {
 
     private static String week(Event event) {
         return "/admin/shifts?week=" + date(event.payload(), "weekStart") + "&place=" + event.branchId();
+    }
+
+    /** W-73, W-74 của tháng đó ở nơi có chuyện. */
+    private static String timesheet(Event event, String tab, LocalDate day) {
+        return "/admin/attendance" + tab + "?month=" + YearMonth.from(day) + "&place=" + event.branchId();
+    }
+
+    /** M-12 */
+    private static String ownTimesheet(YearMonth month) {
+        return "/app/schedule/attendance?month=" + month;
     }
 
     private static String task(JsonNode payload) {

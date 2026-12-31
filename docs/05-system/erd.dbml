@@ -451,6 +451,10 @@ Table sales_order {
   refund_reference varchar(40) [note: 'Mã giao dịch trả tiền khi hủy đơn đã trả']
   refunded_at timestamptz
   refunded_by uuid [ref: > app_user.id]
+  terminal_id uuid [ref: > store_terminal.id, note: 'Máy quầy lập đơn; đơn chờ thuộc từng máy']
+  cashier_id uuid [ref: > employee.id, note: 'Thu ngân lập đơn']
+  order_discount bigint [not null, default: 0, note: 'Phần giảm cả đơn, đã nằm trong discount']
+  discount_approval_id uuid [unique, note: 'Lượt Quản lý duyệt giảm giá cho đúng giỏ này (D-034)']
 }
 
 Table sales_order_line {
@@ -484,6 +488,7 @@ Table payment {
   status varchar(10) [not null, note: 'PENDING | CONFIRMED | FAILED — chưa CONFIRMED thì không hoàn tất đơn']
   reference varchar(40) [note: 'Mã giao dịch của máy quẹt thẻ, ví, ngân hàng']
   confirmed_by uuid [ref: > employee.id, note: 'Người bấm Đã nhận tiền với chuyển khoản (D-069)']
+  cash_received bigint [note: 'Tiền khách đưa, để tính tiền thối']
 }
 
 Table sales_return {
@@ -591,6 +596,10 @@ Table attendance_record {
   early_leave_min int [default: 0]
   worked_min int [note: 'BR-10, theo phút']
   approved_ot_min int [default: 0, note: 'Làm thêm đã duyệt (BR-17)']
+  overtime_status varchar(10) [note: 'APPROVED | REJECTED; NULL = chưa ai quyết. Từ 15 phút mới cần quyết (D-094)']
+  overtime_by uuid [ref: > employee.id, note: 'Quản lý, hoặc Chủ với giờ của Quản lý']
+  overtime_at timestamptz
+  overtime_note text [note: 'Bắt buộc khi từ chối']
 }
 
 Table attendance_adjustment {
@@ -601,7 +610,8 @@ Table attendance_adjustment {
   old_value timestamptz
   new_value timestamptz [not null]
   reason text [not null]
-  status varchar(12) [not null, note: 'PENDING | APPROVED | REJECTED']
+  status varchar(12) [not null, note: 'PENDING | APPROVED | REJECTED | REPLACED']
+  requested_at timestamptz [not null, note: 'Giờ gửi']
   reviewed_by uuid [ref: > employee.id, note: '≠ requested_by (Q4); yêu cầu của Quản lý do Chủ duyệt (D-070)']
   review_note text
   reviewed_at timestamptz
@@ -622,6 +632,8 @@ Table timesheet_confirmation {
   period_id uuid [not null, ref: > timesheet_period.id]
   employee_id uuid [not null, ref: > employee.id]
   worked_min int [not null, note: 'Giờ công lúc xác nhận; đổi thì phải xác nhận lại']
+  overtime_min int [not null, default: 0, note: 'Giờ làm thêm lúc gửi, lúc xác nhận; đổi thì phải xác nhận lại']
+  sent_at timestamptz [not null, note: 'Quản lý xác nhận thay được sau 2 ngày kể từ lúc này']
   confirmed_at timestamptz [note: 'NULL = chưa xác nhận, chưa chốt được kỳ (BR-44)']
   confirmed_by uuid [ref: > employee.id, note: 'Khác employee_id khi Quản lý xác nhận thay']
   substitute_reason text [note: 'Bắt buộc khi Quản lý xác nhận thay']

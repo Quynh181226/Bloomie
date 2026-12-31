@@ -153,7 +153,7 @@ class MySchedule {
     }
 
     /** Những nơi người đang dùng app có quyền này với dữ liệu của chính mình. */
-    private static List<UUID> branches(Permission permission, Action action) {
+    static List<UUID> branches(Permission permission, Action action) {
         var caller = Caller.current();
         caller.requireUse(TokenUse.USER);
         var allowed = caller.branches().stream().sorted().filter(b -> caller.canForUser(permission, action, b, caller.userId())).toList();

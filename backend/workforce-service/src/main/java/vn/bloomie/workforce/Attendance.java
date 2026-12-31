@@ -3,12 +3,10 @@ package vn.bloomie.workforce;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import java.sql.Timestamp;
 import java.time.Clock;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -113,12 +111,10 @@ class Attendance {
         return id;
     }
 
-    /** BR-10: trong ân hạn thì tính theo giờ ca, quá ân hạn thì tính theo giờ bấm. Ngoài giờ ca không tính. */
     private UUID clockOut(Caller caller, Own shift, AttendanceRules rules) {
         if (shift.checkInAt() == null) throw Schedules.refused("NOT_CLOCKED_IN", "Bạn chưa vào ca này.");
-        var left = now().isBefore(at(shift.end())) ? minutes(now(), at(shift.end())) : 0;
-        var early = left > rules.lateGraceMin() ? left : 0;
-        var worked = Math.max(0, minutes(at(shift.start()), at(shift.end())) - shift.lateMin() - early);
+        var early = WorkTime.earlyLeave(at(shift.end()), now(), rules.lateGraceMin());
+        var worked = WorkTime.worked(at(shift.start()), at(shift.end()), shift.lateMin(), early);
         db.sql("UPDATE attendance_record SET check_out_at = ?, check_out_terminal_id = ?, early_leave_min = ?, worked_min = ? WHERE id = ?")
                 .params(Timestamp.from(clock.instant()), caller.terminalId(), early, worked, shift.recordId()).update();
         return shift.recordId();
@@ -174,8 +170,7 @@ class Attendance {
     }
 
     private int late(Own shift, AttendanceRules rules) {
-        var late = minutes(at(shift.start()), now());
-        return late > rules.lateGraceMin() ? late : 0;
+        return WorkTime.late(at(shift.start()), now(), rules.lateGraceMin());
     }
 
     private Own find(Caller caller, UUID shiftId) {
@@ -199,9 +194,8 @@ class Attendance {
         return at(shift.start()).minusMinutes(rules.earlyMin());
     }
 
-    /** Bỏ phần giây: 06:50:59 vẫn là 06:50. */
     private LocalDateTime now() {
-        return LocalDateTime.ofInstant(clock.instant(), Shifts.ZONE).truncatedTo(ChronoUnit.MINUTES);
+        return WorkTime.local(clock.instant());
     }
 
     private LocalDate today() {
@@ -210,9 +204,5 @@ class Attendance {
 
     private LocalDateTime at(LocalTime time) {
         return today().atTime(time);
-    }
-
-    private static int minutes(LocalDateTime from, LocalDateTime to) {
-        return (int) Duration.between(from, to).toMinutes();
     }
 }

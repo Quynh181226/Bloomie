@@ -36,7 +36,7 @@ class Outbox {
         add("AuditRecorded", null, payload);
     }
 
-    private void add(String type, UUID branchId, Object payload) {
+    void add(String type, UUID branchId, Object payload) {
         db.sql("""
                 INSERT INTO outbox (event_id, type, occurred_at, branch_id, correlation_id, payload)
                 VALUES (?, ?, ?, ?, ?, ?::jsonb)""")

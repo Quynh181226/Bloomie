@@ -11,6 +11,7 @@ import java.util.UUID;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 /** LỊCH VÀ VIỆC GIẢ để chạy thử, chỉ có khi bật profile `demo`. Lịch đã công bố cho tuần trước, tuần này, tuần sau. */
 @Component
 @Profile("demo")
+@Order(1)
 class DemoTasks implements ApplicationRunner {
     private final JdbcClient db;
     private final Clock clock;
@@ -105,12 +107,12 @@ class DemoTasks implements ApplicationRunner {
                 .params(UUID.randomUUID(), branch, title, at(day, due), photo, fixedId("user NV002"), employee, day).update();
     }
 
-    private static Timestamp at(LocalDate day, String time) {
+    static Timestamp at(LocalDate day, String time) {
         return Timestamp.from(day.atTime(LocalTime.parse(time)).atZone(Shifts.ZONE).toInstant());
     }
 
     /** Phải giống DemoData của identity-service để ca và việc trỏ đúng người, đúng cửa hàng. */
-    private static UUID fixedId(String name) {
+    static UUID fixedId(String name) {
         return UUID.nameUUIDFromBytes(("bloomie-demo/" + name).getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -36,6 +36,13 @@ class RefundsTest {
         assertEquals(refund, Refunds.total(lines, min, backs));
     }
 
+    /** FR-POS-05: không dòng nào bị giảm quá giá của nó, kể cả khi giá lẻ dưới 100đ. */
+    @Test
+    void aShareIsNeverMoreThanItsLine() {
+        assertEquals(List.of(140L, 140L), Refunds.share(List.of(140L, 140L), 280));
+        assertEquals(List.of(150L, 150L), Refunds.share(List.of(150L, 150L), 300));
+    }
+
     /** 50.000đ giảm cả đơn ở R-06 chia 27.400 cho áo, 22.600 cho kem. */
     @Test
     void theDiscountIsSharedByPrice() {

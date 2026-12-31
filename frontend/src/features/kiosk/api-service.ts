@@ -1,13 +1,14 @@
 import { type Api, ApiError, type Vault } from '../../lib/api.ts';
 import { toPlace } from '../auth/api-service.ts';
 import { terminalStore } from './terminal-store.ts';
+import { createPosService } from '../pos/api-service.ts';
 import type { Card, RunningShift } from '../attendance/types.ts';
 import type { CounterBoard } from '../tasks/types.ts';
 import type { KioskService, Terminal } from './types.ts';
 
 type Saved = { token: string; terminal: Terminal };
 type TerminalInfo = { name: string; branchId: string; branchName: string; branchKind: 'STORE' | 'WAREHOUSE'; takePhoto: boolean };
-type PinSession = { employeeId: string; employeeCode: string; name: string; role: 'STAFF' | 'MANAGER'; kioskSessionToken: string };
+type PinSession = { employeeId: string; employeeCode: string; name: string; role: 'STAFF' | 'MANAGER' | null; kioskSessionToken: string | null; approvalToken?: string | null };
 
 /** Máy quầy với identity-service. Token thiết bị cất ở máy, kèm tên để mất mạng vẫn biết đây là máy nào. */
 export function createKioskService(api: Api, vault: Vault): KioskService {
@@ -68,12 +69,12 @@ export function createKioskService(api: Api, vault: Vault): KioskService {
 
     async enterPin(pin, purpose) {
       try {
-        const { employeeId, employeeCode, name, role, kioskSessionToken } = await asTerminal<PinSession>(
+        const { employeeId, employeeCode, name, role, kioskSessionToken, approvalToken } = await asTerminal<PinSession>(
           'POST',
           'identity/v1/kiosk/pin-sessions',
           { pin, purpose },
         );
-        return { ok: true, person: { id: employeeId, code: employeeCode, name, role: role === 'MANAGER' ? 'manager' : 'staff' }, session: kioskSessionToken };
+        return { ok: true, person: { id: employeeId, code: employeeCode, name, role: role === 'MANAGER' ? 'manager' : 'staff' }, session: (approvalToken ?? kioskSessionToken)! };
       } catch (e) {
         return refusal(e);
       }
@@ -85,6 +86,7 @@ export function createKioskService(api: Api, vault: Vault): KioskService {
     attendance: (session) => asTerminal<Card>('GET', 'workforce/v1/kiosk/attendance', undefined, session),
     clock: (session, press) => asTerminal<Card>('POST', 'workforce/v1/kiosk/attendance', press, session),
     shifts: async () => (await asTerminal<{ shifts: RunningShift[] }>('GET', 'workforce/v1/kiosk/shifts')).shifts,
+    sell: (session) => createPosService(asTerminal, session),
   };
 }
 

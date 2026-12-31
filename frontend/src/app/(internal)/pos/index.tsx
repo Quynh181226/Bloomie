@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/ui/icon';
-import { Popup } from '@/components/ui/popup';
 import { RaisedButton } from '@/components/ui/raised-button';
 import { Txt } from '@/components/ui/txt';
 import { isLead } from '@/features/admin/menu';
@@ -17,6 +16,7 @@ import { RegisterDialog } from '@/features/kiosk/register-dialog';
 import { kioskService } from '@/features/kiosk/service';
 import { useTerminal } from '@/features/kiosk/terminal';
 import type { Terminal } from '@/features/kiosk/types';
+import { setSeller } from '@/features/pos/seller';
 import { colors } from '@/theme';
 
 type Action = {
@@ -41,7 +41,6 @@ function Idle({ terminal }: { terminal: Terminal }) {
   const { user, signOut, pending, reset } = useSession();
   const now = useNow(focused);
   const [pinOpen, setPinOpen] = useState(false);
-  const [notice, setNotice] = useState<{ title: string; text: string } | null>(null);
   useEffect(() => {
     if (focused && (user || pending || reset)) signOut();
   }, [focused, user, signOut, pending, reset]);
@@ -94,13 +93,11 @@ function Idle({ terminal }: { terminal: Terminal }) {
         visible={pinOpen}
         title="Bán hàng"
         onClose={() => setPinOpen(false)}
-        onDone={(person) =>
-          setNotice({ title: 'Bán hàng', text: `${person.name}, ${person.code}. Màn bán hàng (W-10) chưa làm.` })
-        }
+        onDone={(person, session) => {
+          setSeller({ person, session });
+          router.push('/pos/sell');
+        }}
       />
-      <Popup visible={!!notice} title={notice?.title ?? ''} closeLabel="Đóng" onClose={() => setNotice(null)}>
-        <Txt className="text-[18px] leading-[25px] text-muted">{notice?.text}</Txt>
-      </Popup>
     </ScrollView>
   );
 }

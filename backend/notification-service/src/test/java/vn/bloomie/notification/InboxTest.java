@@ -127,9 +127,44 @@ class InboxTest {
         send("LateRepeated", Map.of("userIds", List.of(minh), "name", "Phạm Thảo Vy", "count", 3, "date", "2026-12-24", "weekStart", "2026-12-21"));
         send("AttendancePhotoMissing", Map.of("userIds", List.of(vy), "name", "Trần Minh Anh", "at", "2026-12-23T23:42:00Z", "weekStart", "2026-12-21"));
         assertThat(only(minh)).containsEntry("title", "Phạm Thảo Vy đi muộn lần thứ 3 trong tháng 12")
-                .containsEntry("deepLink", "/admin/shifts?week=2026-12-21&place=" + STORE);
+                .containsEntry("deepLink", "/admin/attendance?month=2026-12&place=" + STORE);
         assertThat(only(vy)).containsEntry("title", "Trần Minh Anh chấm công lúc 06:42 T5 24/12 thiếu ảnh, webcam lỗi")
-                .containsEntry("deepLink", "/admin/shifts?week=2026-12-21&place=" + STORE);
+                .containsEntry("deepLink", "/admin/attendance?month=2026-12&place=" + STORE);
+    }
+
+    @Test
+    void aCorrectionRequestOpensTheRequestList() {
+        send("RequestSubmitted", Map.of("userIds", List.of(minh), "name", "Phạm Thảo Vy", "date", "2026-12-10"));
+        assertThat(only(minh)).containsEntry("title", "Phạm Thảo Vy xin chỉnh công ca T5 10/12")
+                .containsEntry("deepLink", "/admin/attendance/requests?month=2026-12&place=" + STORE);
+    }
+
+    @Test
+    void theRequesterHearsTheDecisionAndTheReason() {
+        send("RequestDecided", Map.of("userId", vy, "approved", true, "date", "2026-12-10", "note", ""));
+        send("RequestDecided", Map.of("userId", minh, "approved", false, "date", "2026-12-10", "note", "Camera thấy bạn về lúc 13:00"));
+        assertThat(only(vy)).containsEntry("title", "Yêu cầu chỉnh công ca T5 10/12 đã được duyệt")
+                .containsEntry("deepLink", "/app/schedule/attendance?month=2026-12");
+        assertThat(only(minh)).as("TC-SYS-04-04")
+                .containsEntry("title", "Yêu cầu chỉnh công ca T5 10/12 bị từ chối: Camera thấy bạn về lúc 13:00")
+                .containsEntry("deepLink", "/app/schedule/attendance?month=2026-12");
+    }
+
+    @Test
+    void aLongReasonStillFits() {
+        send("RequestDecided", Map.of("userId", vy, "approved", false, "date", "2026-12-10", "note", "dài ".repeat(75)));
+        assertThat((String) only(vy).get("title")).hasSizeLessThanOrEqualTo(160).endsWith("…");
+    }
+
+    @Test
+    void overtimeAndTheMonthsHoursOpenTheirOwnTimesheet() {
+        send("OvertimeDecided", Map.of("userId", vy, "approved", true, "date", "2026-12-10", "minutes", 60, "note", ""));
+        send("OvertimeDecided", Map.of("userId", vy, "approved", false, "date", "2026-12-11", "minutes", 20, "note", "Không có việc"));
+        send("TimesheetSent", Map.of("userIds", List.of(vy, minh), "month", "2026-12"));
+        send("TimesheetPeriodClosed", Map.of("periodId", UUID.randomUUID(), "month", "2026-12"));
+        await().untilAsserted(() -> assertThat(titles(vy)).containsExactly("Bảng công tháng 12 đã có, bạn xem rồi xác nhận nhé",
+                "20 phút làm thêm T6 11/12 không được duyệt: Không có việc", "60 phút làm thêm T5 10/12 đã được duyệt"));
+        assertThat(only(minh)).containsEntry("deepLink", "/app/schedule/attendance?month=2026-12");
     }
 
     @Test

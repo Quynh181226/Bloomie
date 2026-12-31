@@ -12,6 +12,8 @@ export default function KioskLayout() {
   const path = usePathname();
   const router = useRouter();
   if (Platform.OS !== 'web') return <Redirect href="/admin" />;
+  // Màn bán hàng có thanh đầu riêng (W-10).
+  if (path === '/pos/sell') return <Slot />;
   return (
     <View className="flex-1 bg-login">
       <View className="h-20 flex-row items-center justify-between border-b border-field-off bg-surface px-[32px]">

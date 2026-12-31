@@ -734,6 +734,10 @@ Bảng kỹ thuật `shift_change` (không tính trong 66 bảng) giữ ca trư�
 | early_leave_min | int | mặc định 0 |  |
 | worked_min | int |  | BR-10, theo phút |
 | approved_ot_min | int | mặc định 0 | Làm thêm đã duyệt (BR-17) |
+| overtime_status | varchar(10) |  | APPROVED \| REJECTED. NULL = chưa ai quyết. Ở lại từ 15 phút mới cần quyết (D-094) |
+| overtime_by | uuid | ID của `employee` (khác schema, không FK) | Quản lý, hoặc Chủ với giờ của Quản lý |
+| overtime_at | timestamptz |  |  |
+| overtime_note | text |  | Bắt buộc khi từ chối |
 
 Ảnh chấm công đang nằm ở bảng kỹ thuật `attendance_photo` (không tính trong 66 bảng), tự xóa theo số ngày trong Cài đặt. Hai cột `photo_url` ghi đường dẫn tới ảnh, xóa ảnh thì về trống. Có chỗ chứa ảnh riêng thì chuyển sang đó.
 
@@ -748,7 +752,8 @@ Bảng kỹ thuật `shift_change` (không tính trong 66 bảng) giữ ca trư�
 | old_value | timestamptz |  |  |
 | new_value | timestamptz | bắt buộc |  |
 | reason | text | bắt buộc |  |
-| status | varchar(12) | bắt buộc | PENDING \| APPROVED \| REJECTED |
+| requested_at | timestamptz | bắt buộc | Giờ gửi |
+| status | varchar(12) | bắt buộc | PENDING \| APPROVED \| REJECTED \| REPLACED. REPLACED: đã gửi yêu cầu khác cho cùng lượt chấm |
 | reviewed_by | uuid | ID của `employee` (khác schema, không FK) | ≠ requested_by (Q4); yêu cầu của Quản lý do Chủ duyệt (D-070) |
 | review_note | text |  |  |
 | reviewed_at | timestamptz |  |  |
@@ -774,6 +779,8 @@ Bảng kỹ thuật `shift_change` (không tính trong 66 bảng) giữ ca trư�
 | period_id | uuid | bắt buộc, FK → `timesheet_period` |  |
 | employee_id | uuid | bắt buộc, ID của `employee` (khác schema, không FK) |  |
 | worked_min | int | bắt buộc | Dòng được tạo khi Quản lý gửi bảng công (D-076). Giờ công lúc gửi, lúc xác nhận; đổi thì phải xác nhận lại |
+| overtime_min | int | bắt buộc, mặc định 0 | Giờ làm thêm lúc gửi, lúc xác nhận; đổi thì phải xác nhận lại |
+| sent_at | timestamptz | bắt buộc | Quản lý xác nhận thay được sau 2 ngày kể từ lúc này |
 | confirmed_at | timestamptz |  | NULL = chưa xác nhận, chưa chốt được kỳ (BR-44) |
 | confirmed_by | uuid | ID của `employee` (khác schema, không FK) | Khác employee_id khi Quản lý xác nhận thay |
 | substitute_reason | text |  | Bắt buộc khi Quản lý xác nhận thay |

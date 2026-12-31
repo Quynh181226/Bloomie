@@ -426,6 +426,23 @@ paths:
             application/json:
               schema: { type: object, properties: { lateGraceMin: { type: integer, example: 5 }, earlyMin: { type: integer, example: 30 }, lateCount: { type: integer, example: 3 }, photoDays: { type: integer, example: 60 }, takePhoto: { type: boolean } } }
         "403": { $ref: "#/components/responses/Problem" }
+  /api/identity/v1/sales-rules:
+    get:
+      tags: [identity]
+      summary: Ngưỡng giảm giá của cửa hàng đặt máy, commerce-service hỏi bằng chính token của máy quầy
+      x-level: 1
+      x-fr: [FR-POS-06]
+      security:
+        - deviceToken: []
+        - kioskSession: []
+          deviceToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { discountPct: { type: integer, example: 10 } } }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/identity/v1/kiosk/pin-sessions/renew:
     post:
       tags: [identity]
@@ -1233,6 +1250,149 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/CashShift" }
         "409": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/catalog:
+    get:
+      tags: [commerce]
+      summary: Hàng đang bán ở cửa hàng này, kèm tồn bán được, lô và ngưỡng giảm giá
+      description: App tìm và quét ngay trên danh sách này. Không trả giá vốn.
+      x-level: 1
+      x-fr: [FR-POS-02, FR-POS-03]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PosCatalog" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/advisors:
+    get:
+      tags: [commerce]
+      summary: Người đang trong ca làm ở cửa hàng, để chọn người tư vấn
+      x-level: 1
+      x-fr: [FR-POS-08]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { people: { type: array, items: { $ref: "#/components/schemas/PosAdvisor" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/held-orders:
+    get:
+      tags: [commerce]
+      summary: Đơn chờ của máy này
+      x-level: 1
+      x-fr: [FR-POS-04]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { orders: { type: array, items: { $ref: "#/components/schemas/PosHeldOrder" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [commerce]
+      summary: Lưu đơn chờ và giữ hàng ngay (BR-43)
+      description: Tối đa 5 đơn mỗi máy. Gửi lại cùng requestId thì vẫn là đơn đó, lấy giỏ mới nhất.
+      x-level: 1
+      x-fr: [FR-POS-04]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PosHeldInput" }
+      responses:
+        "201":
+          description: Đã lưu
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/held-orders/{orderId}:
+    put:
+      tags: [commerce]
+      summary: Đổi đơn chờ, giữ lại hàng theo giỏ mới
+      x-level: 1
+      x-fr: [FR-POS-04]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PosHeldInput" }
+      responses:
+        "200":
+          description: Đã đổi
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [commerce]
+      summary: Xóa đơn chờ, hàng bán được ngay cho khách khác
+      x-level: 1
+      x-fr: [FR-POS-04]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Đã xóa" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/commerce/v1/pos/discount-approvals:
+    post:
+      tags: [commerce]
+      summary: Ghi Quản lý duyệt giảm giá cho đúng giỏ này (BR-08, D-034)
+      description: Mã duyệt lấy từ pin-sessions với purpose MANAGER_APPROVAL, dùng một lần. Người duyệt phải khác người bán.
+      x-level: 1
+      x-fr: [FR-POS-06]
+      x-screen: [W-10]
+      security:
+        - kioskSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PosApprovalInput" }
+      responses:
+        "201":
+          description: Đã duyệt, gửi id này khi lưu đơn chờ hoặc chốt đơn
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
   /api/commerce/v1/pos/orders:
     post:
       tags: [commerce]
@@ -1240,14 +1400,13 @@ paths:
       description: |
         Một giao dịch DB: khóa tồn, soát lại, trừ lô FEFO, ghi khoản thu vào ca đang mở, đơn PAID,
         ghi outbox `SalesOrderPaid`. Mỗi đơn một khoản thu, bằng tổng đơn (BR-39).
-        Giảm giá vượt ngưỡng cần `discountApprovalToken` còn hiệu lực với đúng giỏ (BR-08, D-034).
+        Giảm giá vượt ngưỡng cần `approvalId` của đúng giỏ này (BR-08, D-034).
+        Gửi lại cùng `requestId` thì trả lại đơn cũ, không bán hai lần.
       x-level: 1
       x-fr: [FR-POS-05, FR-POS-06, FR-POS-07, FR-POS-08, FR-POS-09, FR-POS-10, FR-POS-11]
       x-screen: [W-10]
       security:
         - kioskSession: []
-      parameters:
-        - { $ref: "#/components/parameters/IdempotencyKey" }
       requestBody:
         required: true
         content:
@@ -1260,7 +1419,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/SalesOrder" }
         "409":
-          description: "STOCK_NOT_ENOUGH (tồn vừa bị giữ), SHIFT_NOT_OPEN, APPROVAL_STALE"
+          description: "STOCK_NOT_ENOUGH (tồn vừa bị giữ), SHIFT_NOT_OPEN, SHIFT_OF_ANOTHER, APPROVAL_STALE, PRICE_CHANGED, ORDER_CHANGED"
           content:
             application/problem+json:
               schema: { $ref: "#/components/schemas/Problem" }
@@ -2469,6 +2628,22 @@ paths:
             application/json:
               schema: { type: object, properties: { shifts: { type: array, items: { type: object, properties: { name: { type: string, nullable: true, example: "Sáng" }, start: { type: string, example: "06:45" }, end: { type: string, example: "14:45" }, here: { type: array, items: { type: string } } } } } } }
         "401": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/kiosk/on-duty:
+    get:
+      tags: [workforce]
+      summary: Người đã vào ca, chưa ra ca hôm nay ở nơi đặt máy
+      description: commerce-service hỏi bằng phiên quầy để lấy danh sách người tư vấn.
+      x-level: 1
+      x-fr: [FR-POS-08]
+      security:
+        - kioskSession: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/PosAdvisor" } }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/attendance/on-duty:
     get:
       tags: [workforce]
@@ -2706,33 +2881,63 @@ paths:
         "403": { $ref: "#/components/responses/Problem" }
         "404": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/attendance-adjustments:
+    get:
+      tags: [workforce]
+      summary: Yêu cầu chỉnh công của một nơi trong tháng (W-74)
+      x-level: 1
+      x-fr: [FR-ATT-10]
+      x-screen: [W-74]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: month, in: query, required: true, schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" }, example: "2026-11" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { adjustments: { type: array, items: { $ref: "#/components/schemas/Adjustment" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
     post:
       tags: [workforce]
-      summary: Nhân viên gửi yêu cầu chỉnh công (M-12)
+      summary: Người có ca gửi yêu cầu chỉnh công (M-12)
+      description: "Gửi lại cho cùng lượt chấm thì yêu cầu đang chờ thành REPLACED (UC-20 E3). `code`: REASON_REQUIRED, SHIFT_NOT_OVER, TIME_IN_FUTURE, TIME_ORDER là 422; TIMESHEET_CLOSED là 409. Phát RequestSubmitted."
       x-level: 1
       x-fr: [FR-ATT-09]
       x-screen: [M-12]
-      parameters:
-        - { $ref: "#/components/parameters/IdempotencyKey" }
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [workDate, reason]
-              properties:
-                attendanceId: { type: string, format: uuid }
-                workDate: { type: string, format: date }
-                requestedIn: { type: string, format: date-time }
-                requestedOut: { type: string, format: date-time }
-                reason: { type: string }
+            schema: { type: object, required: [shiftId, field, time, reason], properties: { shiftId: { type: string, format: uuid }, field: { type: string, enum: [CHECK_IN, CHECK_OUT] }, time: { type: string, example: "14:45" }, reason: { type: string } } }
       responses:
-        "201": { description: "Đã gửi, trạng thái PENDING" }
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string, format: uuid } } }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/attendance-adjustments/waiting:
+    get:
+      tags: [workforce]
+      summary: Yêu cầu đang chờ chính người gọi duyệt, ở mọi nơi họ phụ trách (M-40)
+      description: "Quản lý thấy yêu cầu của nhân viên nơi mình, Chủ thấy yêu cầu của Quản lý (D-070)."
+      x-level: 1
+      x-fr: [FR-ATT-10]
+      x-screen: [M-40]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { adjustments: { type: array, items: { $ref: "#/components/schemas/Adjustment" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/attendance-adjustments/{requestId}/decision:
     post:
       tags: [workforce]
-      summary: Quản lý duyệt / từ chối yêu cầu chỉnh công (W-74, M-40)
+      summary: Duyệt hoặc từ chối yêu cầu chỉnh công (W-74, M-40)
+      description: "Người khác đã quyết trước thì trả 409 ALREADY_DECIDED kèm `status`, `decidedBy`, `decidedAt`. Phát RequestDecided và AuditRecorded."
       x-level: 1
       x-fr: [FR-ATT-10, FR-ATT-11]
       x-screen: [W-74, M-40]
@@ -2742,43 +2947,125 @@ paths:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [decision, version]
-              properties:
-                decision: { type: string, enum: [APPROVE, REJECT] }
-                note: { type: string }
-                version: { type: integer }
+            schema: { type: object, required: [decision], properties: { decision: { type: string, enum: [APPROVE, REJECT] }, note: { type: string, description: "Bắt buộc khi từ chối" } } }
       responses:
-        "200": { description: "Đã quyết; phát sự kiện RequestDecided" }
+        "204": { description: "Đã quyết" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
         "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/overtime:
+    get:
+      tags: [workforce]
+      summary: Giờ ở lại sau ca của một nơi trong tháng (W-74)
+      description: "Chỉ có lượt ở lại từ 15 phút (D-094)."
+      x-level: 1
+      x-fr: [FR-ATT-06]
+      x-screen: [W-74]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: month, in: query, required: true, schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" }, example: "2026-11" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { overtime: { type: array, items: { $ref: "#/components/schemas/Overtime" } } } }
+        "403": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/overtime/{attendanceId}/decision:
+    post:
+      tags: [workforce]
+      summary: Duyệt hoặc từ chối giờ làm thêm (W-74)
+      description: "Chưa duyệt thì không tính công (BR-17). Đã quyết thì trả 409 ALREADY_DECIDED, đã chốt công thì 409 TIMESHEET_CLOSED. Phát OvertimeDecided và AuditRecorded."
+      x-level: 1
+      x-fr: [FR-ATT-06]
+      x-screen: [W-74]
+      parameters:
+        - { name: attendanceId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [decision], properties: { decision: { type: string, enum: [APPROVE, REJECT] }, note: { type: string, description: "Bắt buộc khi từ chối" } } }
+      responses:
+        "204": { description: "Đã quyết" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/attendance/{attendanceId}/photos/{kind}:
+    get:
+      tags: [workforce]
+      summary: Ảnh webcam của một lượt chấm (W-74, M-40)
+      description: "404 khi lượt chấm không có ảnh hoặc ảnh đã tự xóa."
+      x-level: 1
+      x-fr: [FR-ATT-10]
+      x-screen: [W-74, M-40]
+      parameters:
+        - { name: attendanceId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: kind, in: path, required: true, schema: { type: string, enum: [IN, OUT] } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { data: { type: string, description: "Ảnh dạng data URL" } } }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/me/timesheet:
     get:
       tags: [workforce]
-      summary: Nhân viên xem công tạm tính của mình, từng ngày trong tháng (M-12, D-076)
+      summary: Công của mình, từng ca trong tháng (M-12, D-076)
       x-level: 1
-      x-fr: [FR-ATT-09]
+      x-fr: [FR-ATT-09, FR-ATT-15]
       x-screen: [M-12]
       parameters:
         - { name: month, in: query, required: true, schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" }, example: "2026-12" }
       responses:
-        "200": { description: "Số ngày công, giờ công, phút muộn, làm thêm đã duyệt; giờ vào, giờ ra và cách tính từng ngày" }
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OwnTimesheet" }
+  /api/workforce/v1/timesheet-periods:
+    get:
+      tags: [workforce]
+      summary: Bảng công tháng của một nơi (W-73)
+      description: "Chưa có kỳ công thì tạo ở trạng thái OPEN. Tháng chưa tới trả 400."
+      x-level: 1
+      x-fr: [FR-ATT-13, FR-ATT-15]
+      x-screen: [W-73]
+      parameters:
+        - { $ref: "#/components/parameters/BranchIdQuery" }
+        - { name: month, in: query, required: true, schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" }, example: "2026-11" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TimesheetPeriod" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/timesheet-periods/{periodId}/send:
     post:
       tags: [workforce]
-      summary: Quản lý rà xong, gửi bảng công cho từng nhân viên (W-73, D-076)
+      summary: Quản lý gửi bảng công cho mọi người xác nhận (W-73, D-076)
+      description: "Ca cuối của tháng chưa hết thì 422 MONTH_NOT_OVER. Còn yêu cầu chờ hoặc ca thiếu giờ thì 409 TIMESHEET_NOT_READY kèm `pending`, `missing`. Phát TimesheetSent."
       x-level: 1
       x-fr: [FR-ATT-15]
       x-screen: [W-73]
       parameters:
         - { name: periodId, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
-        "200": { description: "Đã gửi; mỗi người có một dòng chờ xác nhận" }
+        "204": { description: "Đã gửi, mỗi người có một dòng chờ xác nhận" }
+        "403": { $ref: "#/components/responses/Problem" }
         "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/timesheet-periods/{periodId}/confirmations:
     post:
       tags: [workforce]
-      summary: Nhân viên xác nhận công của mình, hoặc Quản lý xác nhận thay có lý do (M-12, W-73)
+      summary: Xác nhận công của mình, hoặc Quản lý xác nhận thay có lý do (M-12, W-73)
+      description: "Số gửi lên khác số hiện tại thì 409 HOURS_CHANGED. Xác nhận thay chỉ được sau 2 ngày kể từ lúc gửi (422 TOO_SOON), trừ người đã nghỉ việc."
       x-level: 1
       x-fr: [FR-ATT-15]
       x-screen: [M-12, W-73]
@@ -2788,29 +3075,47 @@ paths:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [workedMin]
-              properties:
-                workedMin: { type: integer, description: "Giờ công người xác nhận đang thấy, tính bằng phút; khác số hiện tại thì trả 409" }
-                employeeId: { type: string, format: uuid, description: "Chỉ dùng khi Quản lý xác nhận thay" }
-                substituteReason: { type: string, description: "Bắt buộc khi Quản lý xác nhận thay" }
+            schema: { type: object, required: [workedMin, overtimeMin], properties: { workedMin: { type: integer, description: "Giờ công người xác nhận đang thấy, tính bằng phút" }, overtimeMin: { type: integer, description: "Giờ làm thêm đã duyệt đang thấy" }, employeeId: { type: string, format: uuid, description: "Chỉ dùng khi Quản lý xác nhận thay" }, substituteReason: { type: string, description: "Bắt buộc khi Quản lý xác nhận thay" } } }
       responses:
-        "200": { description: "Đã xác nhận" }
+        "204": { description: "Đã xác nhận" }
+        "403": { $ref: "#/components/responses/Problem" }
         "409": { $ref: "#/components/responses/Problem" }
         "422": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/timesheet-periods/{periodId}/close:
     post:
       tags: [workforce]
-      summary: Chốt công tháng — không còn yêu cầu PENDING, mọi người đã xác nhận công (W-73)
+      summary: Chốt công tháng (W-73)
+      description: "Không còn yêu cầu chờ, không còn ca thiếu giờ và mọi người đã xác nhận. Thiếu điều kiện thì 409 TIMESHEET_NOT_READY kèm `pending`, `missing`, `unconfirmed`. Phát TimesheetPeriodClosed và AuditRecorded."
       x-level: 1
       x-fr: [FR-ATT-13]
       x-screen: [W-73]
       parameters:
         - { name: periodId, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
-        "200": { description: "Kỳ công CLOSED; phát sự kiện TimesheetPeriodClosed" }
+        "204": { description: "Kỳ công CLOSED" }
+        "403": { $ref: "#/components/responses/Problem" }
         "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /api/workforce/v1/timesheet-periods/{periodId}/reopen:
+    post:
+      tags: [workforce]
+      summary: Mở lại kỳ công đã chốt, có lý do (W-73)
+      description: "Quản lý nơi đó hoặc Chủ (D-095). Kiểm tra bảng lương đã khóa chưa làm cùng T072. Phát AuditRecorded."
+      x-level: 1
+      x-fr: [FR-ATT-14]
+      x-screen: [W-73]
+      parameters:
+        - { name: periodId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [reason], properties: { reason: { type: string } } }
+      responses:
+        "204": { description: "Kỳ công OPEN" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
   /api/workforce/v1/timesheet-periods/{periodId}/summary:
     get:
       tags: [workforce]
@@ -4043,26 +4348,93 @@ components:
         openedAt: { type: string, format: date-time }
         closedAt: { type: string, format: date-time }
         version: { type: integer }
-    PosOrderInput:
+    PosAdvisor:
       type: object
-      required: [cashShiftId, salesEmployeeId, lines, payment]
       properties:
-        cashShiftId: { type: string, format: uuid }
-        salesEmployeeId: { type: string, format: uuid, description: "Người tư vấn — tính hoa hồng (BR-11)" }
-        customerId: { type: string, format: uuid }
-        lines:
+        id: { type: string, format: uuid }
+        name: { type: string }
+    PosLot:
+      type: object
+      properties:
+        lotNo: { type: string }
+        expiry: { type: string, format: date }
+        available: { type: integer }
+    PosCatalog:
+      type: object
+      properties:
+        discountPct: { type: integer, description: "Giảm quá mức này cần PIN Quản lý (BR-08)" }
+        popular: { type: array, items: { type: string, format: uuid }, description: "Hàng bán nhiều nhất 30 ngày ở cửa hàng này, tối đa 12 (giả định)" }
+        items:
           type: array
-          minItems: 1
           items:
             type: object
-            required: [variantId, quantity, unitPrice]
+            properties:
+              id: { type: string, format: uuid }
+              productId: { type: string, format: uuid }
+              product: { type: string }
+              sku: { type: string }
+              barcode: { type: string, nullable: true }
+              size: { type: string, nullable: true }
+              color: { type: string, nullable: true }
+              volume: { type: string, nullable: true }
+              category: { type: string }
+              industry: { type: string }
+              price: { $ref: "#/components/schemas/Money" }
+              available: { type: integer }
+              lots: { type: array, items: { $ref: "#/components/schemas/PosLot" }, description: "Lô bán trước đứng trước (FEFO)" }
+    PosLineInput:
+      type: object
+      required: [variantId, quantity, unitPrice]
+      properties:
+        variantId: { type: string, format: uuid }
+        quantity: { type: integer, minimum: 1 }
+        unitPrice: { $ref: "#/components/schemas/Money" }
+        lineDiscount: { $ref: "#/components/schemas/Money" }
+    PosHeldInput:
+      type: object
+      required: [requestId, lines, salesEmployeeId]
+      properties:
+        requestId: { type: string, format: uuid }
+        lines: { type: array, minItems: 1, items: { $ref: "#/components/schemas/PosLineInput" } }
+        orderDiscount: { $ref: "#/components/schemas/Money" }
+        salesEmployeeId: { type: string, format: uuid }
+        approvalId: { type: string, format: uuid }
+    PosApprovalInput:
+      type: object
+      required: [approvalToken, lines]
+      properties:
+        approvalToken: { type: string }
+        lines: { type: array, minItems: 1, items: { $ref: "#/components/schemas/PosLineInput" } }
+        orderDiscount: { $ref: "#/components/schemas/Money" }
+    PosHeldOrder:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        savedAt: { type: string, format: date-time }
+        salesEmployeeId: { type: string, format: uuid }
+        approvalId: { type: string, format: uuid, nullable: true }
+        orderDiscount: { $ref: "#/components/schemas/Money" }
+        total: { $ref: "#/components/schemas/Money" }
+        lines:
+          type: array
+          items:
+            type: object
             properties:
               variantId: { type: string, format: uuid }
-              quantity: { type: integer, minimum: 1 }
-              unitPrice: { $ref: "#/components/schemas/Money" }
+              quantity: { type: integer }
               lineDiscount: { $ref: "#/components/schemas/Money" }
+              lots: { type: array, items: { $ref: "#/components/schemas/PosLot" }, description: "Lô đang giữ cho đơn này" }
+    PosOrderInput:
+      type: object
+      required: [requestId, cashShiftId, salesEmployeeId, lines, payment]
+      properties:
+        requestId: { type: string, format: uuid }
+        heldOrderId: { type: string, format: uuid, description: "Chốt từ một đơn chờ" }
+        cashShiftId: { type: string, format: uuid }
+        salesEmployeeId: { type: string, format: uuid, description: "Người tư vấn — tính hoa hồng (BR-11)" }
+        lines: { type: array, minItems: 1, items: { $ref: "#/components/schemas/PosLineInput" } }
         orderDiscount: { $ref: "#/components/schemas/Money" }
-        discountApprovalToken: { type: string, description: "Từ PIN Quản lý, gắn với dấu vân tay giỏ (D-034)" }
+        approvalId: { type: string, format: uuid, description: "Từ pos/discount-approvals, gắn với đúng giỏ (D-034)" }
         payment:
           type: object
           description: "Mỗi đơn một cách trả (BR-39)"
@@ -4079,6 +4451,8 @@ components:
         id: { type: string, format: uuid }
         code: { type: string, example: "HD-20261218-0042" }
         status: { type: string, enum: [HELD, PAID, NEW, PACKING, SHIPPING, COMPLETED, CANCELLED, RETURNED] }
+        subtotal: { $ref: "#/components/schemas/Money" }
+        discount: { $ref: "#/components/schemas/Money" }
         total: { $ref: "#/components/schemas/Money" }
         change: { $ref: "#/components/schemas/Money" }
         paidAt: { type: string, format: date-time }
@@ -4293,6 +4667,138 @@ components:
         content: { type: string, maxLength: 160 }
         part: { type: string, enum: [START, DURING, END] }
         photoRequired: { type: boolean }
+    DayRequest:
+      type: object
+      properties:
+        field: { type: string, enum: [CHECK_IN, CHECK_OUT] }
+        time: { type: string }
+        reason: { type: string }
+        status: { type: string, enum: [PENDING, APPROVED, REJECTED, REPLACED] }
+        reviewNote: { type: string, nullable: true }
+        requestedAt: { type: string, format: date-time }
+    WorkDay:
+      type: object
+      properties:
+        shiftId: { type: string, format: uuid }
+        attendanceId: { type: string, format: uuid, nullable: true }
+        branchId: { type: string, format: uuid }
+        employeeId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        shiftName: { type: string, nullable: true }
+        start: { type: string }
+        end: { type: string }
+        checkInAt: { type: string, format: date-time, nullable: true }
+        checkOutAt: { type: string, format: date-time, nullable: true }
+        state: { type: string, enum: [UPCOMING, WORKING, DONE, MISSING_IN, MISSING_OUT, ABSENT] }
+        lateMin: { type: integer }
+        earlyLeaveMin: { type: integer }
+        workedMin: { type: integer }
+        photoMissing: { type: boolean }
+        extraMin: { type: integer }
+        overtimeStatus: { type: string, enum: [PENDING, APPROVED, REJECTED], nullable: true }
+        overtimeMin: { type: integer }
+        overtimeNote: { type: string, nullable: true }
+        requests: { type: array, items: { $ref: "#/components/schemas/DayRequest" } }
+    TimesheetTotal:
+      type: object
+      properties:
+        workDays: { type: integer }
+        workedMin: { type: integer }
+        overtimeMin: { type: integer }
+        lateCount: { type: integer }
+        lateMin: { type: integer }
+        earlyLeaveMin: { type: integer }
+        missing: { type: integer }
+        absent: { type: integer }
+    OwnTimesheetPeriod:
+      type: object
+      properties:
+        id: { type: string, format: uuid, nullable: true }
+        branchId: { type: string, format: uuid }
+        status: { type: string, enum: [OPEN, CLOSED] }
+        confirmation: { type: string, enum: [NOT_SENT, WAITING, CONFIRMED] }
+        workedMin: { type: integer }
+        overtimeMin: { type: integer }
+        confirmedByOther: { type: boolean }
+    OwnTimesheet:
+      type: object
+      properties:
+        month: { type: string }
+        total: { $ref: "#/components/schemas/TimesheetTotal" }
+        days: { type: array, items: { $ref: "#/components/schemas/WorkDay" } }
+        periods: { type: array, items: { $ref: "#/components/schemas/OwnTimesheetPeriod" } }
+    TimesheetPerson:
+      allOf:
+        - { $ref: "#/components/schemas/TimesheetTotal" }
+        - type: object
+          properties:
+            employeeId: { type: string, format: uuid }
+            name: { type: string }
+            working: { type: boolean }
+            confirmation: { type: string, enum: [NOT_SENT, WAITING, CONFIRMED] }
+            sentAt: { type: string, format: date-time, nullable: true }
+            confirmedAt: { type: string, format: date-time, nullable: true }
+            substituteReason: { type: string, nullable: true }
+            mine: { type: boolean }
+            canSubstitute: { type: boolean }
+            days: { type: array, items: { $ref: "#/components/schemas/WorkDay" } }
+    TimesheetPeriod:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        month: { type: string }
+        status: { type: string, enum: [OPEN, CLOSED] }
+        closedBy: { type: string, nullable: true }
+        closedAt: { type: string, format: date-time, nullable: true }
+        monthOver: { type: boolean }
+        pending: { type: integer }
+        missing: { type: integer }
+        people: { type: array, items: { $ref: "#/components/schemas/TimesheetPerson" } }
+    Adjustment:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        attendanceId: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        employeeId: { type: string, format: uuid }
+        name: { type: string }
+        date: { type: string, format: date }
+        shiftName: { type: string, nullable: true }
+        start: { type: string }
+        end: { type: string }
+        checkInAt: { type: string, format: date-time, nullable: true }
+        checkOutAt: { type: string, format: date-time, nullable: true }
+        field: { type: string, enum: [CHECK_IN, CHECK_OUT] }
+        oldValue: { type: string, format: date-time, nullable: true }
+        newValue: { type: string, format: date-time }
+        reason: { type: string }
+        requestedAt: { type: string, format: date-time }
+        status: { type: string, enum: [PENDING, APPROVED, REJECTED, REPLACED] }
+        reviewedBy: { type: string, nullable: true }
+        reviewedAt: { type: string, format: date-time, nullable: true }
+        reviewNote: { type: string, nullable: true }
+        photos: { type: array, items: { type: string, enum: [IN, OUT] } }
+        mine: { type: boolean }
+        canDecide: { type: boolean }
+    Overtime:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        employeeId: { type: string, format: uuid }
+        name: { type: string }
+        date: { type: string, format: date }
+        shiftName: { type: string, nullable: true }
+        start: { type: string }
+        end: { type: string }
+        checkOutAt: { type: string, format: date-time }
+        extraMin: { type: integer }
+        status: { type: string, enum: [PENDING, APPROVED, REJECTED] }
+        decidedBy: { type: string, nullable: true }
+        decidedAt: { type: string, format: date-time, nullable: true }
+        note: { type: string, nullable: true }
+        mine: { type: boolean }
+        canDecide: { type: boolean }
     AttendanceCard:
       type: object
       properties:

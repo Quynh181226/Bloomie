@@ -412,7 +412,7 @@ Hủy đơn đặt trước khi hàng về (trạng thái *Đã hủy*) là thao
 | SE | Nhân viên | Start | Phát hiện quên hoặc sai lượt chấm | | |
 | K01 | Nhân viên | User Task | Gửi yêu cầu: ca, loại (vào / ra), giờ đề nghị, lý do | Yêu cầu chỉnh công | ATT-03 |
 | K02 | Bloomie | Service Task | Kiểm tra: ca thuộc nhân viên, ca đã diễn ra, kỳ công chưa chốt | | ATT-03, ATT-05 |
-| G01 | Bloomie | Gateway | Hợp lệ? Không → E01 · Có → K03 | | BR-32 (D-039) |
+| G01 | Bloomie | Gateway | Hợp lệ? Không → E01 · Có → K03 | | BR-32 (D-039, D-095) |
 | E01 | Bloomie | End Event | Không nhận yêu cầu, báo lý do | | |
 | K03 | Bloomie | Service Task | Lưu yêu cầu **Chờ duyệt**, thông báo Quản lý | Yêu cầu chỉnh công | SYS-04 |
 | K04 | Quản lý | User Task | Đối chiếu lịch ca và thực tế, quyết định | | ATT-03 |
@@ -793,7 +793,7 @@ PO chốt cả 5 câu theo phương án đề xuất ngày 18/12/2026 → D-038 
 | Mã | Câu hỏi | Quyết định | Quy tắc | Ảnh hưởng |
 |---|---|---|---|---|
 | PO-9 | Nhân viên làm đột xuất (không có trong lịch đã công bố) chấm công thế nào? | Từ chối chấm; Quản lý thêm ca vào lịch (SHF-02) rồi nhân viên chấm | D-038, BR-31 | QT-05A G01, E01 |
-| PO-10 | Yêu cầu chỉnh công cho ca thuộc kỳ **đã chốt công**? | Không nhận. Bảng lương chưa khóa → Quản lý mở lại chốt công; đã khóa → không sửa nữa (D-071) | D-039, BR-32, BR-14 | QT-05B K02, G01; QT-08A |
+| PO-10 | Yêu cầu chỉnh công cho ca thuộc kỳ **đã chốt công**? | Không nhận. Bảng lương chưa khóa → Quản lý hoặc Chủ mở lại chốt công (D-095); đã khóa → không sửa nữa (D-071) | D-039, BR-32, BR-14 | QT-05B K02, G01; QT-08A |
 | PO-11 | Mở ca thu ngân có bắt buộc thu ngân **đã vào ca làm** hôm đó? | Bắt buộc | D-040, BR-07 | QT-06 K02; DOC-24 F04 |
 | PO-12 | Checklist của ca dùng chung hay mỗi nhân viên một bản? | ~~Dùng chung; mỗi việc ghi người tích~~ → 22/12: Quản lý giao cho từng người | D-041 → **D-055**, BR-33 | QT-07A V03 |
 | PO-13 | Hạn mức tạm ứng 50% tính từng lần hay cộng dồn? | Cộng dồn trong tháng. Ví dụ: công tới 15/12 = 1.200.000đ → trần 600.000đ; đã ứng 400.000đ → lần sau tối đa 200.000đ | D-042, BR-13 | PAY-02; QT-08A P04 |
